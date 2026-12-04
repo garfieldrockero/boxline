@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Acerca de · Box Line</title>
+<meta name="description" content="Qué es Box Line, de dónde salen los datos, cómo se tratan tus tiempos y la licencia de la fuente.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/pages/acerca.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 3v18M6 4h12l-2.5 4L18 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__name">Box Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="circuitos.html">Circuitos</a></li>
+        <li><a href="coches.html">Coches</a></li>
+        <li><a href="mis-tiempos.html">Mis tiempos</a></li>
+        <li><a href="analizador.html">Analizador</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+        <li><a href="acerca.html" aria-current="page">Acerca de</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="tema" class="theme-toggle" aria-pressed="false">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="theme-toggle__label">Modo claro</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" class="page-column" tabindex="-1">
+  <header class="page-intro">
+    <h1>Acerca de Box Line</h1>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p class="lede">Una web de aficionados para preparar las sesiones de iRacing, hecha para leerse de un vistazo junto al simulador.</p>
+  </header>
+
+  <article class="prose">
+    <section class="callout callout--notice" aria-labelledby="aviso">
+      <h2 class="section-title" id="aviso">Sitio no oficial</h2>
+      <p>Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    </section>
+
+    <section aria-labelledby="que-es">
+      <h2 class="section-title" id="que-es">Qué es</h2>
+      <p>Box Line reúne mapas interactivos de circuito, consejos curva a curva y fichas de coche. La idea es simple: que puedas leer la trazada, la marcha y el punto de frenada de un vistazo, también desde una segunda pantalla junto al simulador.</p>
+      <p>Es un proyecto estático, sin servidor, sin registro y sin publicidad. Se puede consultar desde el móvil o el ordenador y funciona con el navegador de turno.</p>
+    </section>
+
+    <section aria-labelledby="datos">
+      <h2 class="section-title" id="datos">De dónde salen los datos</h2>
+      <p>Los tiempos de referencia que ves ahora son estimaciones propias, pensadas para orientarte mientras no hay datos publicados de la temporada. Cuando se generen desde la API de iRacing, se publicarán solo agregados: medianas y percentiles por circuito, coche, licencia y división. Nunca nombres ni identificadores de otros pilotos.</p>
+      <p>Las fichas de coche y los consejos son textos de Box Line. La geometría de los circuitos sale de OpenStreetMap; las curvas, la trazada y las frenadas son estimaciones propias sobre esa forma real.</p>
+    </section>
+
+    <section aria-labelledby="trazados">
+      <h2 class="section-title" id="trazados">Trazados</h2>
+      <p>La geometría de los circuitos sale de <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a>, bajo la licencia Open Database License (ODbL 1.0), y se cita como «© colaboradores de OpenStreetMap».</p>
+      <p>Los datos de los circuitos (<code>data/circuits.json</code>), incluida esa geometría, se publican con la licencia ODbL 1.0. El código de la web sigue con la licencia Apache-2.0.</p>
+      <p>Las curvas, la trazada y los puntos de frenada son estimaciones de Box Line calculadas sobre esa forma real: no son datos oficiales del circuito ni telemetría de iRacing.</p>
+    </section>
+
+    <section aria-labelledby="privacidad">
+      <h2 class="section-title" id="privacidad">Privacidad</h2>
+      <p>Tus tiempos, tu alias y tus notas se guardan en el almacenamiento local del navegador, bajo la clave <code>irapp:v1</code>. No se envían a ningún servidor y no los ve nadie más. Si borras los datos del sitio o usas el botón de borrar todas las vueltas, desaparecen de este dispositivo.</p>
+      <p>La web no usa cookies, ni analítica, ni telemetría, ni recursos de terceros. No hay forma de identificarte y no se recoge ningún dato personal.</p>
+    </section>
+
+    <section aria-labelledby="fuente">
+      <h2 class="section-title" id="fuente">La fuente</h2>
+      <p>La tipografía es Titillium Web, de la Accademia di Belle Arti di Urbino, publicada bajo la SIL Open Font License 1.1. Se sirve desde <code>assets/fonts/</code> junto a su licencia (<code>OFL.txt</code>), copiada del repositorio oficial de Google Fonts, sin cargar nada desde servicios externos.</p>
+      <p>El código es HTML, CSS y JavaScript nativo, sin dependencias, sin CDN y sin proceso de compilación.</p>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">Box Line</p>
+    <p class="site-footer__notice">Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    <p class="site-footer__meta">© <span id="anio" data-year>2026</span> Box Line. Hecho por y para pilotos de simracing.</p>
+  </div>
+</footer>
+</body>
+</html>

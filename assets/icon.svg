@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-icono">
+  <title id="titulo-icono">Box Line</title>
+  <rect width="64" height="64" rx="14" fill="#0b0d10"/>
+  <path d="M17 50V14" fill="none" stroke="#eef1f4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M21 17h28v15H21z" fill="#f2f6fa" stroke="#ff3b4e" stroke-width="1.5"/>
+  <rect x="21" y="17" width="7" height="7.5" fill="#ff3b4e"/>
+  <rect x="35" y="17" width="7" height="7.5" fill="#ff3b4e"/>
+  <rect x="28" y="24.5" width="7" height="7.5" fill="#ff3b4e"/>
+  <rect x="42" y="24.5" width="7" height="7.5" fill="#ff3b4e"/>
+  <path d="M13 53h38" fill="none" stroke="#ff3b4e" stroke-width="3" stroke-linecap="round"/>
+</svg>

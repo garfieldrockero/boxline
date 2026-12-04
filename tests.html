@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Tests · Box Line</title>
+<meta name="description" content="Comprobaciones de la lógica de Box Line. Solo para desarrollo: esta página no se enlaza desde el menú.">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script type="module" src="js/tests.js"></script>
+<script type="module" src="js/tests-ibt.js"></script>
+<script type="module" src="js/tests-analisis.js"></script>
+<script type="module" src="js/tests-match.js"></script>
+<script type="module" src="js/tests-chart.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 3v18M6 4h12l-2.5 4L18 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__name">Box Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="circuitos.html">Circuitos</a></li>
+        <li><a href="coches.html">Coches</a></li>
+        <li><a href="mis-tiempos.html">Mis tiempos</a></li>
+        <li><a href="analizador.html">Analizador</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+        <li><a href="acerca.html">Acerca de</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="tema" class="theme-toggle" aria-pressed="false">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="theme-toggle__label">Modo claro</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <header class="page-intro">
+    <h1>Tests de la lógica</h1>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p class="lede">Comprobaciones de laptime.js, dom.js, data.js, glossary.js, track-geometry.js, track-canvas.js, track-map.js, storage.js, compare.js, ibt.js, lap-analysis.js, track-match.js y trace-chart.js. Esta página no se enlaza desde el menú.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="fixture-mapa-titulo">
+    <h2 class="section-title" id="fixture-mapa-titulo">Fixture del mapa</h2>
+    <p class="card-meta">Figura de prueba para la vista previa de portada (A4) y el puente del cruce (A5).</p>
+    <figure id="mapa-preview-test" class="track-map-figure is-loading">
+      <canvas class="track-canvas track-canvas--base" aria-hidden="true"></canvas>
+      <canvas class="track-canvas track-canvas--anim" aria-hidden="true"></canvas>
+    </figure>
+  </section>
+
+  <section class="panel" aria-labelledby="tests-titulo">
+    <h2 class="section-title" id="tests-titulo">Resultados</h2>
+    <p class="hint">Incluye las pruebas de la lógica, la telemetría .ibt, el análisis de vueltas, el encaje con GPS y las gráficas de telemetría. El resumen espera a los cinco módulos.</p>
+    <p id="resumen-tests" class="card-meta"></p>
+    <ol id="resultados" role="list"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="tests-analisis-titulo">
+    <h2 class="section-title" id="tests-analisis-titulo">Análisis de vueltas</h2>
+    <p id="resumen-analisis" class="card-meta"></p>
+    <ol id="resultados-analisis" role="list"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="tests-match-titulo">
+    <h2 class="section-title" id="tests-match-titulo">Encaje de vueltas con GPS</h2>
+    <p id="resumen-match" class="card-meta"></p>
+    <ol id="resultados-match" role="list"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="tests-chart-titulo">
+    <h2 class="section-title" id="tests-chart-titulo">Gráficas de telemetría</h2>
+    <p id="resumen-chart" class="card-meta"></p>
+    <ol id="resultados-chart" role="list"></ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">Box Line</p>
+    <p class="site-footer__notice">Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    <p class="site-footer__meta">© <span id="anio" data-year>2026</span> Box Line. Hecho por y para pilotos de simracing.</p>
+  </div>
+</footer>
+</body>
+</html>

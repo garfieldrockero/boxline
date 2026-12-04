@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Analizador · Box Line</title>
+<meta name="description" content="Analiza tus ficheros .ibt de iRacing curva a curva: delta, velocidad, acelerador, freno y marcha frente a tu referencia, sin subir el fichero a ningún sitio.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/pages/analizador.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 3v18M6 4h12l-2.5 4L18 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__name">Box Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="circuitos.html">Circuitos</a></li>
+        <li><a href="coches.html">Coches</a></li>
+        <li><a href="mis-tiempos.html">Mis tiempos</a></li>
+        <li><a href="analizador.html" aria-current="page">Analizador</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+        <li><a href="acerca.html">Acerca de</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="tema" class="theme-toggle" aria-pressed="false">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="theme-toggle__label">Modo claro</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <header class="page-intro">
+    <h1>Analizador</h1>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p class="lede">Abre la telemetría de una sesión de iRacing y compárala con tu mejor vuelta, con la guía de la pista o con el fichero de otra persona. Todo se lee aquí mismo y el fichero no sale de tu navegador.</p>
+  </header>
+
+  <noscript>
+    <p class="state-empty">Sin JavaScript no se pueden leer los ficheros .ibt ni dibujar las gráficas. Activa JavaScript y recarga la página.</p>
+  </noscript>
+
+  <div class="analysis-stage">
+    <section class="analysis-panel analysis-session" aria-labelledby="sesion-titulo">
+      <h2 class="section-title" id="sesion-titulo">Sesión y vueltas</h2>
+
+      <div id="ibt-subida" class="drop-zone">
+        <label class="drop-zone__label" for="ibt-fichero">
+          <svg class="drop-zone__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 16V4M8 8l4-4 4 4M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Abrir un .ibt</span>
+        </label>
+        <input id="ibt-fichero" class="drop-zone__input visually-hidden" type="file" accept=".ibt" aria-describedby="ibt-ayuda">
+        <p id="ibt-ayuda" class="hint">Hasta 1 GiB. La lectura va por bloques para no congelar la página.</p>
+      </div>
+
+      <p class="privacy-note">
+        <svg class="privacy-note__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        El fichero se lee en tu navegador y no se sube a ningún sitio.
+      </p>
+
+      <div class="analysis-progress">
+        <label id="ibt-progreso-etiqueta" class="analysis-progress__label" for="ibt-progreso">Lectura del fichero</label>
+        <progress id="ibt-progreso" class="analysis-progress__bar" role="progressbar" max="100" value="0" aria-labelledby="ibt-progreso-etiqueta"></progress>
+      </div>
+
+      <div class="field">
+        <button type="button" id="ibt-otro" class="button" aria-describedby="ibt-otro-ayuda" hidden>Abrir otro .ibt</button>
+        <p id="ibt-otro-ayuda" class="hint">Opcional. Sus vueltas entran en la lista con su propio origen.</p>
+      </div>
+
+      <div id="sesion" class="session-block"></div>
+
+      <h3 class="analysis-subtitle">Vueltas</h3>
+      <p class="hint">Elige una vuelta de referencia y hasta tres para comparar. Cada una lleva su color y su estilo de línea.</p>
+      <ul id="vueltas" class="lap-list" role="list"></ul>
+    </section>
+
+    <section class="analysis-panel analysis-map" aria-labelledby="mapa-titulo">
+      <h2 class="section-title" id="mapa-titulo">Mapa</h2>
+      <figure id="mapa" class="track-map-figure" aria-labelledby="mapa-titulo" aria-describedby="mapa-ayuda">
+        <canvas class="track-canvas track-canvas--base" aria-hidden="true"></canvas>
+        <canvas class="track-canvas track-canvas--anim" aria-hidden="true"></canvas>
+        <div class="map-zoom" role="group" aria-label="Zoom del mapa" hidden>
+          <button type="button" data-zoom="in" aria-label="Acercar" title="Acercar">
+            <svg class="map-zoom__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M15.2 15.2 21 21M7.5 10.5h6M10.5 7.5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" data-zoom="out" aria-label="Alejar" title="Alejar">
+            <svg class="map-zoom__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M15.2 15.2 21 21M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" data-zoom="reset" aria-label="Ver todo" title="Ver todo">
+            <svg class="map-zoom__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="track-map-figure__status">El mapa aparecerá cuando abras un .ibt.</p>
+      </figure>
+      <p class="track-attribution">© colaboradores de <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a></p>
+      <div class="map-legend">
+        <div class="map-legend__row">
+          <p class="map-legend__title" id="leyenda-trazada">Color de la trazada</p>
+          <ul role="list" aria-labelledby="leyenda-trazada">
+            <li><span class="map-legend__sample map-legend__sample--brake-heavy" aria-hidden="true"></span>Frenada fuerte</li>
+            <li><span class="map-legend__sample map-legend__sample--brake-medium" aria-hidden="true"></span>Frenada media</li>
+            <li><span class="map-legend__sample map-legend__sample--relief" aria-hidden="true"></span>Alivio</li>
+          </ul>
+        </div>
+        <div class="map-legend__row">
+          <p class="map-legend__title" id="leyenda-delta">Color del delta</p>
+          <ul role="list" aria-labelledby="leyenda-delta">
+            <li><span class="map-legend__sample map-legend__sample--delta-gain" aria-hidden="true"></span>Ganas tiempo</li>
+            <li><span class="map-legend__sample map-legend__sample--delta-loss" aria-hidden="true"></span>Pierdes tiempo</li>
+          </ul>
+        </div>
+      </div>
+      <p id="mapa-ayuda" class="hint">El punto de cada vuelta sigue al cursor de las gráficas. Toca la pista para llevar allí el cursor.</p>
+    </section>
+
+    <section class="analysis-panel analysis-traces" aria-labelledby="trazas-titulo">
+      <h2 class="section-title" id="trazas-titulo">Gráficas por distancia</h2>
+      <div id="trazas" class="trace-chart" role="group" aria-labelledby="trazas-titulo" aria-describedby="trazas-ayuda">
+        <p class="trace-chart__vacio">Las gráficas aparecerán cuando abras un .ibt. Nada sale de tu navegador.</p>
+      </div>
+      <p id="trazas-lectura" class="trace-readout" aria-live="polite">Abre un fichero .ibt para ver la lectura del cursor.</p>
+      <p id="trazas-ayuda" class="hint">Flechas: 2 m; con Mayúsculas, 50 m. Teclas + y − para el zoom, 0 para restablecerlo. Arrastra sobre el eje o usa Ctrl con la rueda.</p>
+    </section>
+
+    <div class="analysis-bottom">
+      <section class="analysis-panel analysis-table" aria-labelledby="tabla-curvas-titulo">
+        <h2 class="section-title" id="tabla-curvas-titulo">Tabla por curva</h2>
+        <p class="hint">Pulsa una fila para acercar las gráficas a esa curva. Los encabezados ordenan la tabla.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tabla-curvas-caption">
+          <table id="tabla-curvas" class="timing-table analysis-curves">
+            <caption id="tabla-curvas-caption">Frenada, velocidad mínima, gas, marcha, pérdida y consejo en cada curva</caption>
+            <thead>
+              <tr>
+                <th scope="col">Curva</th>
+                <th scope="col" class="time">Frenada (m)</th>
+                <th scope="col" class="time">Vel. mínima</th>
+                <th scope="col" class="time">Gas</th>
+                <th scope="col" class="pos">Marcha</th>
+                <th scope="col" class="delta">Pérdida (s)</th>
+                <th scope="col">Consejo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="analysis-panel analysis-level" aria-labelledby="nivel-titulo">
+        <h2 class="section-title" id="nivel-titulo">Comparación con la referencia</h2>
+        <div id="comparacion-nivel" class="compare-result"></div>
+        <div id="resumen-acciones" class="analysis-actions">
+          <button type="button" id="pasar-a-tiempos" class="button button--primary">Pasar a Mis tiempos</button>
+          <button type="button" id="borrar-analisis" class="button button--danger">Borrar mis análisis</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">Box Line</p>
+    <p class="site-footer__notice">Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    <p class="site-footer__meta">© <span id="anio" data-year>2026</span> Box Line. Hecho por y para pilotos de simracing.</p>
+  </div>
+</footer>
+</body>
+</html>

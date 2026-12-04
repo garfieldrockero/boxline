@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Inicio · Box Line</title>
+<meta name="description" content="Trazadas, frenadas y tiempos de referencia para preparar cada vuelta en iRacing. Sin cuenta, sin cookies y sin analítica.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/pages/index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 3v18M6 4h12l-2.5 4L18 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__name">Box Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="circuitos.html">Circuitos</a></li>
+        <li><a href="coches.html">Coches</a></li>
+        <li><a href="mis-tiempos.html">Mis tiempos</a></li>
+        <li><a href="analizador.html">Analizador</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+        <li><a href="acerca.html">Acerca de</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="tema" class="theme-toggle" aria-pressed="false">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="theme-toggle__label">Modo claro</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="hero-titulo">Lee la trazada. Gana la frenada.</h1>
+      <p id="estado" role="status" aria-live="polite"></p>
+      <p class="hero__subtitle">Mapas interactivos, marcha y punto de frenada curva a curva, y tiempos de referencia para comparar tu vuelta. Sin cuenta y sin ruido.</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="circuitos.html">Circuitos</a>
+        <a class="button" href="coches.html">Coches</a>
+        <a class="button button--ghost" href="mis-tiempos.html">Mis tiempos</a>
+      </div>
+    </div>
+    <div class="hero__map">
+      <a class="hero__map-link" href="circuito.html?id=spa" aria-label="Ver Spa-Francorchamps curva a curva">
+        <figure id="mapa-portada" class="track-map-figure track-map-figure--preview is-loading">
+          <canvas class="track-canvas track-canvas--base" aria-hidden="true"></canvas>
+          <canvas class="track-canvas track-canvas--anim" aria-hidden="true"></canvas>
+        </figure>
+      </a>
+      <p class="track-attribution">© colaboradores de <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a></p>
+    </div>
+  </section>
+
+  <section class="intro" aria-labelledby="intro-titulo">
+    <h2 class="section-title" id="intro-titulo">Antes de salir a pista</h2>
+    <p class="lede">Box Line reúne lo que miras antes de una sesión: el dibujo del circuito con la trazada óptima y las zonas de frenada, el detalle de cada curva y una tabla de tiempos de referencia por licencia y división. También puedes guardar tus vueltas en este navegador y compararlas al instante.</p>
+    <div id="recuentos"></div>
+  </section>
+
+  <section class="feature-section" aria-labelledby="ofrece-titulo">
+    <div class="feature-section__intro">
+      <h2 class="section-title" id="ofrece-titulo">Trazada, tiempos y tus vueltas</h2>
+      <p class="lede">Tres formas de preparar la sesión: la trazada, la referencia y tu propia vuelta.</p>
+    </div>
+    <ul class="feature-grid" role="list">
+      <li class="card card--circuit">
+        <h3>Mapa y trazada</h3>
+        <p>Sigue la trazada, distingue los pianos y consulta dónde se frena fuerte, medio o solo se levanta el pie.</p>
+        <a class="card-cta" href="circuitos.html">Circuitos</a>
+      </li>
+      <li class="card card--circuit">
+        <h3>Tiempos de referencia</h3>
+        <p>Medianas de referencia para hacerte una idea de dónde estás antes de la primera vuelta cronometrada.</p>
+        <a class="card-cta" href="circuito.html?id=spa">Ver un ejemplo: Spa</a>
+      </li>
+      <li class="card card--car">
+        <h3>Tus vueltas, en tu navegador</h3>
+        <p>Apunta tus tiempos y compáralos con las referencias. Se guardan solo en este dispositivo, sin cuentas ni cookies.</p>
+        <a class="card-cta" href="mis-tiempos.html">Abrir Mis tiempos</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="callout" aria-labelledby="privacidad-titulo">
+    <h2 class="section-title" id="privacidad-titulo">Sin cuenta, sin cookies</h2>
+    <p>No hay inicio de sesión, ni cookies, ni analítica. Tus tiempos y tu alias se quedan en el almacenamiento local de tu navegador y nunca salen de él.</p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">Box Line</p>
+    <p class="site-footer__notice">Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    <p class="site-footer__meta">© <span id="anio" data-year>2026</span> Box Line. Hecho por y para pilotos de simracing.</p>
+  </div>
+</footer>
+</body>
+</html>

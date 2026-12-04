@@ -1,0 +1,4421 @@
+/* Box Line · hoja de estilo única
+   HUD futurista en blanco y negro: cromo monocromo (negro puro de fondo y
+   grises neutros) y color solo para los datos del mapa y del cronometraje.
+   Tokens en :root. Oscuro siempre por defecto; el claro se activa con el botón
+   de tema (:root[data-theme="light"]) y los tokens resuelven con light-dark().
+   Sin recursos externos: la fuente Titillium Web se sirve desde assets/fonts/. */
+
+@layer reset, base, layout, components, utilities;
+
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../assets/fonts/TitilliumWeb-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../assets/fonts/TitilliumWeb-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../assets/fonts/TitilliumWeb-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  src: url("../assets/fonts/TitilliumWeb-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tokens                                                                      */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Oscuro siempre por defecto; el claro solo con el botón (data-theme="light"). */
+  color-scheme: dark;
+
+  /* Colores base: valores literales para cada esquema. Negro puro de fondo y
+     grises neutros, sin tinte azul. El color queda para los datos. */
+  --color-carbon: #000000;
+  --color-carbon-soft: #0a0a0a;
+  --color-carbon-raised: #141414;
+  --color-paper: #ffffff;
+  --color-paper-soft: #f7f7f7;
+  --color-paper-raised: #ededed;
+  --color-ink: #000000;
+  --color-ink-soft: #454545;
+  --color-line-light: #111111;
+  --color-line-dark: #2b2b2b;
+  --color-red-light: #b3122b;
+  --color-red-dark: #ff4d5e;
+  --color-red-strong-light: #8f0d21;
+  --color-red-strong-dark: #ff7180;
+  /* El acento es el blanco/negro de selección, no un color decorativo. */
+  --color-cyan-light: #000000;
+  --color-cyan-dark: #ffffff;
+  --color-green-light: #08703a;
+  --color-green-dark: #3ee07a;
+  --color-purple-light: #6a1fa8;
+  --color-purple-dark: #c58bff;
+  --color-amber-light: #8a5200;
+  --color-amber-dark: #ffb02e;
+  /* Azul de datos para la vuelta 1 del analizador. */
+  --color-blue-light: #0b5fc4;
+  --color-blue-dark: #6cb6ff;
+
+  /* Colores semánticos. */
+  --color-bg: light-dark(var(--color-paper), var(--color-carbon));
+  --color-surface: light-dark(var(--color-paper-soft), var(--color-carbon-soft));
+  --color-surface-raised: light-dark(var(--color-paper-raised), var(--color-carbon-raised));
+  --color-text: light-dark(var(--color-ink), #f4f4f4);
+  --color-text-muted: light-dark(var(--color-ink-soft), #a6a6a6);
+  --color-border: light-dark(var(--color-line-light), var(--color-line-dark));
+  /* Borde de campo con contraste no textual ≥ 3:1 sobre el panel en los dos modos. */
+  --color-field-border: light-dark(#666666, #7c7c7c);
+  /* Rojo de marca, ajustado a AA en los dos temas. El texto sobre el acento
+     es blanco en claro y negro en oscuro para no bajar de 4.5:1. */
+  --color-accent: light-dark(var(--color-red-light), var(--color-red-dark));
+  --color-accent-strong: light-dark(var(--color-red-strong-light), var(--color-red-strong-dark));
+  --color-on-accent: light-dark(#ffffff, #000000);
+  --color-cyan: light-dark(#000000, #ffffff);
+  --color-on-cyan: light-dark(#ffffff, #000000);
+  --color-green: light-dark(var(--color-green-light), var(--color-green-dark));
+  --color-purple: light-dark(var(--color-purple-light), var(--color-purple-dark));
+  --color-amber: light-dark(var(--color-amber-light), var(--color-amber-dark));
+  /* El rojo de error no se usa como adorno: solo para fallos y validación. */
+  --color-error: light-dark(var(--color-red-light), var(--color-red-dark));
+  --color-error-strong: light-dark(var(--color-red-strong-light), var(--color-red-strong-dark));
+  --color-on-error: light-dark(#ffffff, #000000);
+
+  /* Analizador: color de cada vuelta. Son datos, no adorno, y cada vuelta
+     lleva además su estilo de línea (continua, discontinua o punteada) para
+     no depender solo del color. Todos superan 3:1 sobre --color-surface en
+     los dos temas. */
+  --lap-ref: light-dark(var(--color-red-light), var(--color-red-dark));
+  --lap-1: light-dark(var(--color-blue-light), var(--color-blue-dark));
+  --lap-2: light-dark(var(--color-green-light), var(--color-green-dark));
+  --lap-3: light-dark(var(--color-purple-light), var(--color-purple-dark));
+  /* Delta frente a la referencia: verde si ganas tiempo, rojo si lo pierdes. */
+  --delta-gana: var(--color-green);
+  --delta-pierde: var(--color-error);
+
+  /* Paleta del mapa: la lee js/track-canvas.js con getComputedStyle. La
+     trazada es blanca en oscuro y negra en claro; el resto del color se
+     reserva a frenadas, alivio y selección. */
+  --map-asphalt: light-dark(#dedede, #1a1a1a);
+  --map-edge: light-dark(#5c5c5c, #8f8f8f);
+  --map-line: light-dark(#000000, #ffffff);
+  --map-brake-hard: light-dark(#b3122b, #ff4d5e);
+  --map-brake-mid: light-dark(#8a5200, #ffb02e);
+  --map-gas: light-dark(#08703a, #3ee07a);
+  --map-selected: light-dark(#000000, #ffffff);
+  --map-car: light-dark(#000000, #ffffff);
+  --map-grid: light-dark(#c9c9c9, #2e2e2e);
+  /* Alias antiguos que aún puede leer el motor del mapa mientras se migra. */
+  --color-kerb-white: var(--map-edge);
+  --color-track-outline: var(--map-edge);
+  --color-track-start: var(--map-car);
+
+  /* Tipografía. */
+  --font-sans: "Titillium Web", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: clamp(1.5rem, 2.6vw, 2rem);
+  --text-2xl: clamp(2rem, 4.4vw, 3.25rem);
+  --text-hero: clamp(2.75rem, 7.2vw, 6.5rem);
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 0.95;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+
+  /* Espaciado, tamaños y radios. */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+
+  --size-content: 72rem;
+  --size-narrow: 46rem;
+  --size-header: 4.5rem;
+  /* Altura a reservar al saltar a un ancla; crece cuando el menú ocupa varias filas. */
+  --size-header-offset: var(--size-header);
+
+  --radius-xs: 0px;
+  --radius-s: 0px;
+  --radius-m: 2px;
+  --radius-pill: 2px;
+
+  --border-hairline: 1px solid var(--color-border);
+
+  /* Lenguaje HUD: esquinas en escuadra con corchetes de 1 px. Ocho capas de
+     fondo dibujan las cuatro esquinas (horizontal y vertical de cada una) sin
+     imágenes ni clip-path. Los corchetes van 1 px hacia dentro para no quedar
+     tapados por el borde. */
+  --corner-size: 0.8rem;
+  --corner-weight: 1px;
+  --corner-line: var(--color-text);
+  --hud-corners:
+    linear-gradient(var(--corner-line), var(--corner-line)) left 1px top 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) left 1px top 1px / var(--corner-weight) var(--corner-size) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) right 1px top 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) right 1px top 1px / var(--corner-weight) var(--corner-size) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) left 1px bottom 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) left 1px bottom 1px / var(--corner-weight) var(--corner-size) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) right 1px bottom 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--corner-line), var(--corner-line)) right 1px bottom 1px / var(--corner-weight) var(--corner-size) no-repeat;
+
+  /* Variante de los corchetes para la acción principal: se dibujan en el
+     color del texto sobre el acento, que cambia con el tema. */
+  --hud-corners-on-accent:
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) left 1px top 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) left 1px top 1px / var(--corner-weight) var(--corner-size) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) right 1px top 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) right 1px top 1px / var(--corner-weight) var(--corner-size) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) left 1px bottom 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) left 1px bottom 1px / var(--corner-weight) var(--corner-size) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) right 1px bottom 1px / var(--corner-size) var(--corner-weight) no-repeat,
+    linear-gradient(var(--color-on-accent), var(--color-on-accent)) right 1px bottom 1px / var(--corner-weight) var(--corner-size) no-repeat;
+
+  /* Sombras neutras: sin neones ni brillos de color. */
+  --shadow-card: 0 1px 0 color-mix(in srgb, var(--color-text) 6%, transparent);
+  --shadow-hover: 0 0 0 1px color-mix(in srgb, var(--color-text) 38%, transparent);
+
+  /* Rejilla muy tenue en lugar de la fibra de carbono. */
+  --texture-carbon:
+    linear-gradient(color-mix(in srgb, var(--color-border) 30%, transparent) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(90deg, color-mix(in srgb, var(--color-border) 30%, transparent) 1px, transparent 1px) 0 0 / 4rem 4rem;
+
+  /* Movimiento y foco. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 3px;
+
+  accent-color: var(--color-cyan);
+  scrollbar-color: color-mix(in srgb, var(--color-text) 35%, transparent) transparent;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reset                                                                       */
+/* -------------------------------------------------------------------------- */
+
+@layer reset {
+  :where(*, *::before, *::after) {
+    box-sizing: inherit;
+  }
+
+  html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block-start: calc(var(--size-header-offset) + var(--space-s));
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100svh;
+  }
+
+  :where(h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
+    margin: 0;
+  }
+
+  :where(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(img, svg) {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(button) {
+    cursor: pointer;
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+  }
+
+  :where(fieldset) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  :where(legend) {
+    padding: 0;
+  }
+
+  :where(dialog) {
+    margin: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                        */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    background-image: var(--texture-carbon);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-m);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    text-rendering: optimizeLegibility;
+    font-synthesis: none;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :where(a) {
+    color: var(--color-cyan);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  :where(a:hover) {
+    color: var(--color-cyan);
+    text-decoration-thickness: 2px;
+  }
+
+  :where(h1, h2, h3, h4) {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    /* El tope en vw evita que un título largo desborde a 320 px con el texto
+       ampliado; overflow-wrap deja partir palabras si aun así no cabe. */
+    font-size: min(var(--text-2xl), 13vw);
+    line-height: var(--leading-tight);
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    font-size: var(--text-l);
+  }
+
+  :where(code, kbd, samp) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  :where(strong, b) {
+    font-weight: var(--weight-semibold);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Layout                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer layout {
+  .site-header__inner,
+  .site-footer__inner,
+  main {
+    inline-size: min(100% - (2 * var(--space-s)), var(--size-content));
+    margin-inline: auto;
+  }
+
+  main {
+    padding-block: var(--space-l) var(--space-2xl);
+  }
+
+  main > * + * {
+    margin-block-start: var(--space-l);
+  }
+
+  /* Los elementos de rejilla y de la cabecera pueden encogerse: con el texto
+     al 200 % nada debe empujar el ancho del viewport. */
+  .site-header__inner > *,
+  .page-intro > *,
+  .circuit-stage > *,
+  .car-layout > *,
+  .card-grid > *,
+  .feature-grid > *,
+  .form-grid > *,
+  .tips-grid > *,
+  .detail-grid > * {
+    min-inline-size: 0;
+  }
+
+  .page-intro {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block-end: var(--space-m);
+    border-block-end: var(--border-hairline);
+  }
+
+  .circuit-stage,
+  .car-layout {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .circuit-map-column,
+  .circuit-detail-column,
+  .circuit-controls {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  /* Destinos de las pestañas de circuito.html. Con la cabecera fija, al llegar
+     con un ancla (#trazada, #curvas, #tiempos, #comparar) el destino y la fila
+     de pestañas quedaban tapados; el margen les devuelve el alto de la
+     cabecera (prueba 16, D4). */
+  :where(#trazada, #curvas, #tiempos, #comparar) {
+    scroll-margin-block-start: var(--size-header-offset);
+  }
+
+  .card-grid,
+  .feature-grid {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  /* Sección memorable de la portada: el texto se queda fijo mientras pasan
+     las tres tarjetas. Sin JS y sin mover la maquetación al hacer scroll. */
+  .feature-section {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .feature-section__intro {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .feature-section__intro .lede {
+    max-inline-size: 34ch;
+  }
+
+  @media (min-width: 60rem) {
+    .feature-section {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .feature-section__intro {
+      position: sticky;
+      inset-block-start: calc(var(--size-header-offset) + var(--space-s));
+      align-self: start;
+    }
+
+    .feature-section .feature-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .prose {
+    max-inline-size: 68ch;
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  /* Acerca de y Glosario: el intro y el contenido comparten la columna de
+     68ch y arrancan en la misma línea de la rejilla, sin centrarse. */
+  .page-column > .page-intro,
+  .page-column > .prose {
+    max-inline-size: 68ch;
+    margin-inline: 0 auto;
+  }
+
+  .prose > section {
+    min-inline-size: 0;
+  }
+
+  .prose > section > .section-title {
+    margin-block-end: var(--space-2xs);
+  }
+
+  .prose > section.callout > .section-title {
+    margin-block-end: 0;
+  }
+
+  .table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-color: color-mix(in srgb, var(--color-text) 35%, transparent) transparent;
+  }
+
+  @media (min-width: 60rem) {
+    .car-layout {
+      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+    }
+  }
+
+  /* Circuito en escritorio: el mapa manda (1.5fr) y lleva debajo, en su misma
+     columna, la atribución, la leyenda y las capas. A la derecha, el detalle
+     de la curva elegida, que crece con la página y no tiene scroll interno.
+     En móvil el orden es mapa, detalle y capas. */
+  @media (min-width: 64rem) {
+    .circuit-stage {
+      /* El detalle necesita más ancho: con 2fr quedaba en ≈376 px y partía
+         cada texto en muchas líneas. El mapa conserva la mayoría del ancho
+         (1.5fr) y la columna arranca en 22rem. */
+      grid-template-columns: minmax(0, 1.5fr) minmax(22rem, 1fr);
+      align-items: start;
+    }
+
+    .circuit-map-column {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+    }
+
+    .circuit-detail-column {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+
+    /* Las capas siguen bajo el mapa, aunque en el DOM vayan detrás de la
+       columna de curvas para que el móvil las lea al final. La leyenda se
+       queda pegada a la atribución, dentro de .circuit-map-column. */
+    .circuit-controls {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+  }
+
+  /* Segunda pantalla: el escenario del circuito puede crecer hasta 88rem sin
+     ensanchar la prosa ni las tablas, que siguen en la columna de 72rem. */
+  @media (min-width: 100rem) {
+    .circuit-stage {
+      inline-size: min(88rem, calc(100vw - 2 * var(--space-s)));
+      margin-inline: calc((100% - min(88rem, calc(100vw - 2 * var(--space-s)))) / 2);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Componentes                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* Cabecera y navegación. */
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background-color: transparent;
+    border-block-end: var(--border-hairline);
+    backdrop-filter: blur(14px);
+    view-transition-name: site-header;
+  }
+
+  /* La capa de fondo vive en ::before para poder aclararla con el scroll sin
+     tocar el color del texto. En reposo tapa el fondo; al bajar deja ver más
+     el desenfoque. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    pointer-events: none;
+  }
+
+  /* Marcas de escala y una línea roja de marca a la izquierda. El resto de
+     marcas son neutras: 1 px cada 8 px en el borde inferior, solo a la derecha. */
+  .site-header::after {
+    content: "";
+    display: block;
+    block-size: 3px;
+    background-image:
+      linear-gradient(90deg, var(--color-accent) 0 4rem, transparent 4rem),
+      repeating-linear-gradient(90deg,
+        color-mix(in srgb, var(--color-text) 45%, transparent) 0 1px,
+        transparent 1px 8px);
+    background-repeat: no-repeat, no-repeat;
+    background-position: left center, right center;
+    background-size: 4rem 100%, 12rem 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .site-header__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-m);
+    min-block-size: var(--size-header);
+    padding-block: var(--space-2xs);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 3rem;
+    min-inline-size: 0;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .brand__mark {
+    inline-size: 2rem;
+    block-size: 2rem;
+    color: var(--color-accent);
+    flex: none;
+  }
+
+  .brand__name {
+    min-inline-size: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-l);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs);
+  }
+
+  .site-nav {
+    min-inline-size: 0;
+  }
+
+  .site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 3rem;
+    padding-inline: var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-xs);
+    inset-block-end: 0.45rem;
+    block-size: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"],
+  .site-nav a.is-active {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* El enlace activo lleva el rojo de marca, en el texto y en la barra. */
+  .site-nav a[aria-current="page"],
+  .site-nav a.is-active {
+    color: var(--color-accent);
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a[aria-current="page"]::after,
+  .site-nav a.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* Botón de tema: oscuro por defecto, claro a petición (CONTRATO §4). */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 3rem;
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+  }
+
+  .theme-toggle:hover {
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
+  .theme-toggle__icon {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    flex: none;
+    color: var(--color-text);
+  }
+
+  /* Barra fina de progreso de lectura: solo aparece con animaciones de scroll
+     y en las páginas largas que la incluyen en el HTML. */
+  .scroll-progress {
+    display: none;
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 60;
+    block-size: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
+  /* Pie. */
+  .site-footer {
+    border-block-start: var(--border-hairline);
+    padding-block: var(--space-l);
+    background-color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .site-footer__brand {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+  }
+
+  .site-footer__notice {
+    max-inline-size: 70ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+  }
+
+  .site-footer__meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* Tipografía de apoyo. */
+  .lede {
+    max-inline-size: 66ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-l);
+    line-height: var(--leading-body);
+  }
+
+  .hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  /* El corchete de título marca los h2 de página, no los h3 de tarjeta ni los
+     títulos internos que crea la lógica dentro de un panel. */
+  h2.section-title::before {
+    content: "";
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-block-start: 1px solid var(--color-text);
+    border-inline-start: 1px solid var(--color-text);
+    flex: none;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs);
+    font-size: var(--text-s);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    margin-inline-start: calc(-1 * var(--space-2xs));
+    padding-inline: var(--space-2xs);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-cyan);
+    text-decoration: underline;
+  }
+
+  /* Navegación interna de circuito.html: cuatro anclas a las secciones.
+     Caja simple de 1 px, sin capas recortadas ni corchetes. */
+  .page-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-2xs);
+  }
+
+  .page-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--space-s);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+  }
+
+  .page-nav a:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* Portada: el texto abre la página y el mapa de Spa lo acompaña. */
+  .hero {
+    display: grid;
+    gap: var(--space-l);
+    padding-block: clamp(var(--space-l), 6vw, var(--space-2xl));
+    border-block-end: var(--border-hairline);
+  }
+
+  .hero__copy,
+  .hero__map,
+  .hero__map-link {
+    min-inline-size: 0;
+  }
+
+  /* Columna flexible para poder llevar #estado al final del bloque de texto
+     (ver el comentario de #estado más abajo), igual que en .page-intro. */
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* La atribución sale del enlace grande de la portada para no anidar enlaces
+     y para quedar debajo de la figura, no encima del dibujo (M3). */
+  .hero__map {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .hero__title {
+    max-inline-size: 18ch;
+    font-size: min(var(--text-hero), 14vw);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+  }
+
+  .hero__subtitle {
+    max-inline-size: 58ch;
+    margin-block-start: var(--space-m);
+    color: var(--color-text-muted);
+    font-size: var(--text-l);
+    line-height: var(--leading-body);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-l);
+  }
+
+  .hero__map-link {
+    display: block;
+    border-radius: var(--radius-s);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .hero__map-link:hover {
+    color: var(--color-text);
+  }
+
+  .hero__map-link:hover .track-map-figure,
+  .hero__map-link:focus-visible .track-map-figure {
+    border-color: var(--color-text);
+    box-shadow: var(--shadow-card), var(--shadow-hover);
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: var(--space-xl);
+    }
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .intro .lede {
+    max-inline-size: 72ch;
+  }
+
+  /* Botones. Caja simple de 1 px; el corchete queda para la acción principal
+     y para el estado activo o seleccionado. El texto va en caja de frase. */
+  .button {
+    --button-fill: var(--color-surface);
+    --button-line: var(--color-field-border);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs);
+    min-block-size: 44px;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--button-line);
+    border-radius: var(--radius-xs);
+    background-color: var(--button-fill);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.02em;
+    line-height: var(--leading-snug);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .button:hover:not(:disabled):not([aria-disabled="true"]) {
+    --button-fill: var(--color-surface-raised);
+    --button-line: var(--color-text);
+    color: var(--color-text);
+    text-decoration: none;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .button--primary {
+    --button-fill: var(--color-accent);
+    --button-line: var(--color-accent);
+    background-image: var(--hud-corners-on-accent);
+    background-origin: border-box;
+    color: var(--color-on-accent);
+  }
+
+  .button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    --button-fill: var(--color-accent-strong);
+    --button-line: var(--color-accent-strong);
+    color: var(--color-on-accent);
+  }
+
+  .button--ghost {
+    --button-fill: var(--color-bg);
+  }
+
+  .button--danger {
+    --button-line: var(--color-error);
+    --button-fill: var(--color-surface);
+    color: var(--color-error);
+  }
+
+  .button--danger:hover:not(:disabled):not([aria-disabled="true"]) {
+    --button-fill: var(--color-error);
+    --button-line: var(--color-error);
+    color: var(--color-on-error);
+  }
+
+  /* Botones deshabilitados: se nota que no se pueden pulsar. */
+  button:disabled,
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Tarjetas. */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    overflow: clip;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--color-text-muted);
+    box-shadow: var(--shadow-card), var(--shadow-hover);
+  }
+
+  .card h2,
+  .card h3 {
+    font-size: var(--text-l);
+  }
+
+  /* Ganchos para la transición tarjeta → cabecera cuando la lógica asigne un
+     view-transition-name único a la tarjeta pulsada. */
+  .card--circuit {
+    view-transition-class: circuit-card;
+  }
+
+  .card--car {
+    view-transition-class: car-card;
+  }
+
+  .card p {
+    color: var(--color-text-muted);
+  }
+
+  /* Los enlaces al glosario dentro de una tarjeta ganan a la capa estirada del
+     CTA (.card-cta::after), que ocupa toda la tarjeta con z-index 1. */
+  .card .term-link {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Dato de la tarjeta, no un rótulo: sin mayúsculas forzadas ni tracking. */
+  .card-meta {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-block-start: auto;
+    min-block-size: 44px;
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  /* ::after estira el enlace sobre toda la tarjeta. */
+  .card-cta::after,
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .card-cta:hover {
+    color: var(--color-text);
+    text-decoration-thickness: 2px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    max-inline-size: 100%;
+    min-block-size: 1.75rem;
+    padding-inline: 0.65rem;
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  /* Si el texto va envuelto en un span, fluye como inline normal (conserva
+     los espacios alrededor de los enlaces .term-link) y puede partirse. */
+  .chip > span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+  }
+
+  /* Avisos y bloques. */
+  .callout {
+    padding: var(--space-m);
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+  }
+
+  .callout > * + * {
+    margin-block-start: var(--space-s);
+  }
+
+  .callout p {
+    color: var(--color-text-muted);
+  }
+
+  /* El aviso de sitio no oficial es la única caja destacada de Acerca de. */
+  .callout--notice {
+    border-inline-start: 3px solid var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 7%, var(--color-surface));
+  }
+
+  .callout--notice p {
+    color: var(--color-text);
+  }
+
+  .panel {
+    /* En pantallas estrechas el padding se recoge para dejar sitio al texto
+       ampliado sin perder el aire del panel en escritorio. */
+    padding: clamp(var(--space-s), 5vw, var(--space-m));
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel > * + * {
+    margin-block-start: var(--space-s);
+  }
+
+  .panel h2 {
+    font-size: var(--text-l);
+  }
+
+  .prose p {
+    color: var(--color-text-muted);
+  }
+
+  .prose p + p {
+    margin-block-start: var(--space-s);
+  }
+
+  .prose code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-xs);
+    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  /* Mapa del circuito v2: dos canvas (base y coche) bajo un SVG de marcadores.
+     Aquí solo va el marco y la capa interactiva; la pista, la trazada, los
+     pianos y las frenadas los pinta js/track-canvas.js en el canvas. */
+  /* track-map.js escribe --map-ratio (entre 1.1 y 2.2, ancho / alto) según el
+     bbox girado del circuito. Sin JS o sin dato, se queda en el 4/3 de siempre.
+     El tope de alto evita que un trazado vertical se coma la pantalla. */
+  .track-map-figure {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: var(--map-ratio, 4 / 3);
+    max-block-size: 72svh;
+    overflow: clip;
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    background-image: var(--hud-corners);
+    background-origin: border-box;
+    box-shadow: var(--shadow-card);
+    /* El mapa solo se queda los gestos horizontales: la página sigue
+       desplazándose en vertical aunque el dedo caiga sobre él. Con el zoom
+       activo no hay gesto nativo que respetar. */
+    touch-action: pan-y;
+  }
+
+  /* Con el zoom puesto el gesto es del mapa: se arrastra para moverse por la
+     pista, así que se anula el desplazamiento táctil de la página. */
+  .track-map-figure.is-zoomed {
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .track-map-figure.is-zoomed:active {
+    cursor: grabbing;
+  }
+
+  /* Respaldo sin --map-ratio: un bbox vertical mantiene el 3/4 de antes. Si la
+     lógica ya escribió la variable, esta regla la respeta tal cual. */
+  .track-map-figure--tall {
+    aspect-ratio: var(--map-ratio, 3 / 4);
+  }
+
+  /* Mientras carga, un esqueleto de rejilla ocupa la figura. La clase la quita
+     la lógica al terminar; si se olvidara, :has lo oculta en cuanto hay SVG. */
+  .track-map-figure.is-loading {
+    min-block-size: 14rem;
+  }
+
+  .track-map-figure.is-loading::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--map-grid) 55%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem,
+      linear-gradient(0deg, color-mix(in srgb, var(--map-grid) 55%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .track-map-figure:has(.track-overlay)::after {
+    content: none;
+  }
+
+  /* El aviso de «todavía no hay mapa» (analizador.html) desaparece en cuanto
+     la lógica monta la capa SVG de marcadores. Sin JS no hay overlay y el
+     aviso sigue a la vista, que es justo lo que se quiere. */
+  .track-map-figure:has(.track-overlay) .track-map-figure__status {
+    display: none;
+  }
+
+  /* Aviso dentro de la figura (por ejemplo, «Vista previa no disponible»).
+     Va por encima del esqueleto y del canvas, pero no intercepta el enlace. */
+  .track-map-figure__status {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: var(--space-s);
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    line-height: var(--leading-body);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* Los dos canvas ocupan la figura entera y quedan debajo del SVG. */
+  .track-canvas {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  /* El SVG de marcadores va encima, con coordenadas en px reales 1:1. Solo
+     los marcadores reciben el puntero; el resto deja pasar los eventos. */
+  .track-overlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* Zoom del mapa: tres botones de icono apilados en la esquina superior
+     derecha, por encima del canvas y de los marcadores. Caja de 1 px, fondo
+     del panel y foco visible, sin sombra ni color decorativo. */
+  .map-zoom {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: var(--space-s);
+    inset-inline-end: var(--space-s);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+  }
+
+  .map-zoom button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 0;
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .map-zoom__icon {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  @media (hover: hover) {
+    .map-zoom button:hover {
+      border-color: var(--color-text);
+      background-color: var(--color-surface-raised);
+    }
+  }
+
+  /* En pantallas estrechas el zoom sale de la esquina: pasa a una fila de
+     tres botones alineada a la derecha justo debajo del mapa, para no tapar
+     los marcadores (M7). La figura deja ver lo que sobresale y reserva ese
+     alto con un margen; la atribución queda debajo. Solo afecta a las
+     figuras que llevan controles de zoom. */
+  @media (max-width: 48rem) {
+    .track-map-figure:has(.map-zoom) {
+      overflow: visible;
+      margin-block-end: calc(3.5rem + var(--space-2xs));
+    }
+
+    .map-zoom {
+      inset-block-start: auto;
+      inset-block-end: calc(-1 * 3.5rem);
+      inset-inline-end: 0;
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .map-zoom button {
+      transition: background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+    }
+  }
+
+  /* Atribución de OpenStreetMap: texto estático debajo de la figura, sin caja
+     ni posición absoluta, para no tapar el dibujo ni robar toques a los
+     marcadores (M3). El enlace conserva sus 44 px de objetivo táctil. */
+  .track-attribution {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  .track-attribution a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--space-3xs);
+    color: var(--color-cyan);
+  }
+
+  .corner-marker {
+    cursor: pointer;
+    pointer-events: all;
+  }
+
+  /* Zona de toque invisible: 44 px reales de diámetro (r=22) que pone
+     js/track-map.js; el CSS no fija ni r ni font-size. */
+  .corner-hit {
+    fill: transparent;
+    stroke: none;
+    pointer-events: all;
+  }
+
+  .corner-marker circle:not(.corner-hit),
+  .corner-marker .corner-disc,
+  .corner-marker .corner-badge {
+    fill: var(--color-surface);
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5;
+  }
+
+  .corner-marker .corner-number {
+    fill: var(--color-text);
+    font-family: var(--font-sans);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: var(--color-surface);
+    stroke-width: 3px;
+    pointer-events: none;
+  }
+
+  /* Nombre de la curva en la etiqueta del mapa: texto HUD pequeño sobre el
+     fondo del panel y con 1 px de borde, como una caja. La caja la pinta
+     .corner-label-bg y el texto .corner-label-text (js/track-map.js);
+     .corner-badge__name se mantiene como alias por si el motor la renombra. */
+  .corner-marker .corner-label {
+    pointer-events: none;
+  }
+
+  .corner-marker .corner-label-bg {
+    fill: var(--color-surface);
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+  }
+
+  .corner-marker .corner-label-text,
+  .corner-badge__name {
+    fill: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    paint-order: normal;
+    stroke: none;
+    pointer-events: none;
+  }
+
+  /* La insignia va con 1 px de borde, como una caja del panel. */
+  .corner-marker .corner-badge {
+    stroke-width: 1;
+  }
+
+  .corner-marker:hover circle:not(.corner-hit),
+  .corner-marker:hover .corner-disc,
+  .corner-marker:hover .corner-badge,
+  .corner-marker:focus-visible circle:not(.corner-hit),
+  .corner-marker:focus-visible .corner-disc,
+  .corner-marker:focus-visible .corner-badge {
+    fill: var(--color-cyan);
+    stroke: var(--color-cyan);
+    stroke-width: 3;
+  }
+
+  .corner-marker:hover .corner-number,
+  .corner-marker:focus-visible .corner-number {
+    fill: var(--color-on-cyan);
+    stroke: var(--color-cyan);
+  }
+
+  .corner-marker:hover .corner-badge__name,
+  .corner-marker:hover .corner-label-text,
+  .corner-marker:focus-visible .corner-badge__name,
+  .corner-marker:focus-visible .corner-label-text {
+    fill: var(--color-on-cyan);
+    stroke: none;
+  }
+
+  .corner-marker:focus-visible {
+    filter: none;
+  }
+
+  /* Indicador de foco propio y distinto del seleccionado: anillo discontinuo
+     alrededor de la zona de toque, sin pisar el relleno de selección. */
+  .corner-marker:focus-visible .corner-hit {
+    stroke: var(--color-cyan);
+    stroke-width: 2;
+    stroke-dasharray: 3 3;
+  }
+
+  .corner-marker.is-selected circle:not(.corner-hit),
+  .corner-marker.is-selected .corner-disc,
+  .corner-marker.is-selected .corner-badge {
+    fill: var(--map-selected);
+    stroke: var(--color-bg);
+    stroke-width: 3;
+  }
+
+  .corner-marker.is-selected .corner-number {
+    fill: var(--color-bg);
+    stroke: var(--map-selected);
+  }
+
+  /* El nombre de la curva seleccionada se destaca: sobre el relleno de la
+     insignia (--map-selected) va en el color del fondo y en negrita. */
+  .corner-badge.is-selected .corner-badge__name,
+  .corner-badge.is-selected .corner-label-text,
+  .corner-marker.is-selected .corner-badge__name,
+  .corner-marker.is-selected .corner-label-text {
+    fill: var(--color-bg);
+    font-weight: var(--weight-bold);
+    stroke: none;
+  }
+
+  .corner-marker.is-selected {
+    filter: none;
+  }
+
+  .is-hidden {
+    display: none;
+  }
+
+  /* Cursores del analizador sobre la pista: un halo con el trazo de cada
+     vuelta (continua, 6/4, 2/3 y 10/3/2/3) y un punto central con su color.
+     Son datos: no se tocan con el puntero y conservan el color en
+     forced-colors, igual que las muestras de la leyenda. */
+  .map-cursors {
+    pointer-events: none;
+    forced-color-adjust: none;
+  }
+
+  .map-cursor {
+    pointer-events: none;
+    forced-color-adjust: none;
+  }
+
+  .map-cursor-halo {
+    fill: var(--color-bg);
+  }
+
+  .map-cursor-dot {
+    stroke: var(--color-bg);
+    stroke-width: 1;
+  }
+
+  .map-cursor--ref .map-cursor-halo {
+    stroke: var(--lap-ref);
+  }
+
+  .map-cursor--ref .map-cursor-dot {
+    fill: var(--lap-ref);
+  }
+
+  .map-cursor--a .map-cursor-halo {
+    stroke: var(--lap-1);
+  }
+
+  .map-cursor--a .map-cursor-dot {
+    fill: var(--lap-1);
+  }
+
+  .map-cursor--b .map-cursor-halo {
+    stroke: var(--lap-2);
+  }
+
+  .map-cursor--b .map-cursor-dot {
+    fill: var(--lap-2);
+  }
+
+  .map-cursor--c .map-cursor-halo {
+    stroke: var(--lap-3);
+  }
+
+  .map-cursor--c .map-cursor-dot {
+    fill: var(--lap-3);
+  }
+
+  .layers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    padding: var(--space-s);
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+  }
+
+  .layers legend {
+    padding-inline: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+  }
+
+  .layers label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 44px;
+    color: var(--color-text);
+    font-size: var(--text-s);
+    cursor: pointer;
+  }
+
+  .layers input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: var(--color-cyan);
+  }
+
+  /* Leyenda del mapa: la fila «Color de la trazada» y otra de referencias. El
+     propio trazo lleva el color y la forma de cada tramo, como pinta
+     js/track-canvas.js: rojo y ámbar para las frenadas, verde a trazos para el
+     alivio y blanco a fondo o sin zona. Las muestras son decorativas
+     (aria-hidden en el HTML); lo que se lee es el texto. */
+  .map-legend {
+    display: grid;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    line-height: var(--leading-snug);
+  }
+
+  .map-legend__row {
+    /* Título y lista comparten línea cuando caben; si no, la lista baja a la
+       línea siguiente y la leyenda hace reflow en vez de recortarse (prueba
+       16, D2: en el panel estrecho del analizador «Ganas tiempo» y «Pierdes
+       tiempo» se cortaban). */
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+    align-items: start;
+  }
+
+  .map-legend__title {
+    flex: 0 1 9.5rem;
+    color: var(--color-text);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    line-height: 1.5;
+  }
+
+  .map-legend ul {
+    flex: 1 1 13rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    min-inline-size: 0;
+  }
+
+  .map-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+  }
+
+  /* Muestras de 5 px de grosor: el mismo trazo que se pinta sobre la pista a
+     ese tamaño, sin bandas aparte. Cada patrón imita el del mapa: levantada
+     con puntos redondos, frenada ligera con guiones largos (12/5) y alivio
+     con guiones medios (6/4). */
+  .map-legend__sample {
+    flex: none;
+    inline-size: 2.25rem;
+    block-size: 5px;
+  }
+
+  .map-legend__sample--brake-heavy {
+    background-color: var(--map-brake-hard);
+  }
+
+  .map-legend__sample--brake-medium {
+    background-color: var(--map-brake-mid);
+  }
+
+  /* Ámbar a guiones largos: frenada ligera. */
+  .map-legend__sample--brake-light {
+    background-image: repeating-linear-gradient(90deg,
+      var(--map-brake-mid) 0 12px, transparent 12px 17px);
+  }
+
+  /* Ámbar en puntos redondos: solo levantar. */
+  .map-legend__sample--lift {
+    background-image: radial-gradient(circle, var(--map-brake-mid) 0 2.5px, transparent 2.5px);
+    background-size: 10px 100%;
+    background-repeat: repeat-x;
+  }
+
+  /* Verde a guiones medios: alivio. */
+  .map-legend__sample--relief {
+    background-image: repeating-linear-gradient(90deg,
+      var(--map-gas) 0 6px, transparent 6px 10px);
+  }
+
+  /* A fondo o sin zona: el blanco de la trazada neutra (negro en el tema claro,
+     igual que en el mapa). */
+  .map-legend__sample--no-zone {
+    background-color: var(--map-line);
+  }
+
+  /* Referencias: la curva elegida es el velo suave que se pinta sobre el
+     asfalto (12 % de --map-selected) y el coche, su punto. */
+  .map-legend__sample--selected {
+    block-size: 0.75rem;
+    background-color: color-mix(in srgb, var(--map-selected) 12%, var(--map-asphalt));
+  }
+
+  .map-legend__sample--car {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--map-car);
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+
+  /* Delta del analizador: verde si ganas tiempo, rojo si lo pierdes, igual
+     que js/track-canvas.js pinta el tramo sobre la pista. */
+  .map-legend__sample--delta-gain {
+    background-color: var(--delta-gana);
+  }
+
+  .map-legend__sample--delta-loss {
+    background-color: var(--delta-pierde);
+  }
+
+  @media (min-width: 64rem) {
+    /* Detalle compacto: solo la marcha y la velocidad de referencia van en
+       dos columnas. Los textos largos (frenada, referencia, vértice, salida,
+       dónde apurar, error típico y pianos) ocupan todo el ancho. La columna
+       crece con la página: sin alto máximo ni scroll interno. */
+    .circuit-detail-column .detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2xs);
+      font-size: var(--text-s);
+    }
+
+    .circuit-detail-column .detail-grid > *:nth-child(n + 3) {
+      grid-column: 1 / -1;
+    }
+
+    .circuit-detail-column .detail-grid > * {
+      padding: var(--space-2xs);
+    }
+
+    .circuit-detail-column .detail-grid dd {
+      font-size: var(--text-s);
+    }
+  }
+
+  /* Detalle de curva. */
+  .corner-detail {
+    display: grid;
+    gap: var(--space-s);
+    min-block-size: 6rem;
+    padding: var(--space-m);
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    background-image: var(--hud-corners);
+    background-origin: border-box;
+  }
+
+  .corner-detail:empty {
+    display: none;
+  }
+
+  .corner-detail h2,
+  .corner-detail h3 {
+    font-size: var(--text-l);
+  }
+
+  .corner-detail p {
+    color: var(--color-text-muted);
+  }
+
+  .corner-detail p + p {
+    margin-block-start: var(--space-2xs);
+  }
+
+  /* El detalle ocupa la columna derecha y crece con el contenido: sin alto
+     máximo ni desplazamiento interno. Los pares van en una rejilla de dos
+     columnas en escritorio. */
+  .corner-detail dl {
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  .corner-detail dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .corner-detail dd {
+    margin: 0;
+  }
+
+  .detail-grid {
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+
+  .detail-grid > * {
+    padding: var(--space-s);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+  }
+
+  .gear-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: var(--space-3xs);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-family: var(--font-display);
+    font-size: var(--text-l);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* Fichas de coche. */
+  .spec-list {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .spec-list dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .spec-list dd {
+    margin: 0 0 var(--space-2xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tips-grid {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .tips-grid:empty {
+    display: none;
+  }
+
+  .tips-grid > section {
+    padding: var(--space-s);
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+  }
+
+  .tips-grid h3 {
+    font-size: var(--text-m);
+  }
+
+  .tips-grid ul,
+  .tip-list {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-2xs);
+  }
+
+  .tips-grid li,
+  .tip-list li {
+    position: relative;
+    padding-inline-start: 1.1rem;
+    color: var(--color-text-muted);
+  }
+
+  .tips-grid li::before,
+  .tip-list li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.6em;
+    inset-inline-start: 0;
+    inline-size: 0.35rem;
+    block-size: 0.35rem;
+    background-color: var(--color-text);
+  }
+
+  .tip-list {
+    margin-block-start: 0;
+  }
+
+  /* Tablas de cronometraje. */
+  .timing-table {
+    inline-size: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pos,
+  .time,
+  .delta {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--weight-semibold);
+  }
+
+  #tabla-ref {
+    min-inline-size: 30rem;
+  }
+
+  #lista-vueltas {
+    min-inline-size: 46rem;
+  }
+
+  #lista-vueltas button,
+  .timing-table button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: var(--space-3xs) var(--space-2xs);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+  }
+
+  .timing-table caption {
+    padding-block-end: var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    text-align: start;
+    caption-side: top;
+  }
+
+  .timing-table th {
+    padding: var(--space-2xs) var(--space-xs);
+    border-block-end: 1px solid var(--color-border);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.08em;
+    text-align: start;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .timing-table td {
+    padding: var(--space-2xs) var(--space-xs);
+    border-block-end: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  }
+
+  .timing-table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--color-text) 4%, transparent);
+  }
+
+  .timing-table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  .timing-table tbody tr.is-you {
+    background-color: color-mix(in srgb, var(--color-text) 12%, transparent);
+    box-shadow: inset 2px 0 0 var(--color-text);
+  }
+
+  .timing-table .pos {
+    inline-size: 5ch;
+    font-weight: var(--weight-semibold);
+    text-align: end;
+  }
+
+  .timing-table .time {
+    font-weight: var(--weight-semibold);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .timing-table .delta {
+    font-weight: var(--weight-semibold);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .delta--faster {
+    color: var(--delta-gana);
+  }
+
+  .delta--slower {
+    color: var(--delta-pierde);
+  }
+
+  .is-you {
+    color: var(--color-text);
+  }
+
+  .timing-table .time--best,
+  .timing-table tr.is-best .time {
+    color: var(--color-purple);
+  }
+
+  .badge-estimate,
+  .badge-api {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    min-block-size: 1.75rem;
+    padding-inline: 0.6rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-pill);
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-estimate {
+    color: var(--color-amber);
+  }
+
+  .badge-api {
+    color: var(--color-green);
+  }
+
+  /* Leyenda del morado de las tablas de cronometraje. */
+  .table-legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-s);
+  }
+
+  .table-legend::before {
+    content: "";
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+    flex: none;
+    background-color: var(--color-purple);
+  }
+
+  /* Glosario: índice por letras y lista de definiciones. */
+  #glosario-indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    margin-block-start: var(--space-s);
+  }
+
+  #glosario-indice ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+  }
+
+  /* Letras de ~44 px en caja cuadrada, sin cortes ni adornos. */
+  #glosario-indice a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding-inline: var(--space-2xs);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-s);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  #glosario-indice a:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* El texto del glosario se lee en una columna corta, como una ficha, y
+     arranca en la misma línea de rejilla que el intro (M-5). */
+  #glosario {
+    max-inline-size: 68ch;
+    margin-inline: 0 auto;
+  }
+
+  /* El índice de letras vive en la columna del glosario, no en la cabecera. */
+  .page-column > #glosario-indice {
+    max-inline-size: 68ch;
+    margin-inline: 0 auto;
+  }
+
+  /* Cada letra abre un grupo; no es una etiqueta decorativa, es la estructura
+     del índice. */
+  #glosario :where(h2, .glossary-letter) {
+    margin-block-start: var(--space-xl);
+    padding-block-end: var(--space-3xs);
+    border-block-end: 1px solid var(--color-text);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    scroll-margin-block-start: var(--size-header-offset);
+  }
+
+  #glosario :where(h2, .glossary-letter):first-child {
+    margin-block-start: 0;
+  }
+
+  /* La lista funciona con un <dl> plano o con un <div> por entrada. */
+  #glosario dl {
+    display: block;
+  }
+
+  #glosario dl > div {
+    margin-block-start: var(--space-l);
+  }
+
+  #glosario dl > div:first-child {
+    margin-block-start: 0;
+  }
+
+  #glosario dt {
+    margin-block-start: var(--space-l);
+    padding: var(--space-2xs) var(--space-s);
+    border-inline-start: 2px solid transparent;
+    border-radius: var(--radius-xs);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-l);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-snug);
+    scroll-margin-block-start: var(--size-header-offset);
+  }
+
+  #glosario dl > :first-child,
+  #glosario dl > div > :first-child {
+    margin-block-start: 0;
+  }
+
+  #glosario dd {
+    margin: 0;
+    padding-inline: var(--space-s);
+    color: var(--color-text);
+    font-size: var(--text-l);
+    line-height: var(--leading-body);
+  }
+
+  #glosario dd > * + * {
+    margin-block-start: var(--space-2xs);
+  }
+
+  /* La definición corta destaca sobre los párrafos largos, tanto si va en un
+     párrafo propio como si es el primer texto de la descripción. */
+  #glosario dd p {
+    color: var(--color-text-muted);
+    font-size: var(--text-m);
+  }
+
+  #glosario dd > :first-child,
+  #glosario .glossary-short {
+    color: var(--color-text);
+    font-size: var(--text-l);
+  }
+
+  #glosario dd nav,
+  #glosario dd .glossary-see {
+    margin-block-start: var(--space-xs);
+    font-size: var(--text-s);
+  }
+
+  #glosario dd a {
+    color: var(--color-cyan);
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Enlace de término dentro de un consejo: discreto, sin cambiar el peso.
+     Subrayado continuo de 1 px para que se lea como enlace; en hover solo
+     engorda y conserva el color de texto. */
+  .term-link {
+    color: var(--color-cyan);
+    font-weight: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    padding-block: 0.08em;
+    border-radius: var(--radius-xs);
+  }
+
+  .term-link:hover {
+    color: var(--color-cyan);
+    text-decoration-thickness: 2px;
+  }
+
+  .term-link:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  #glosario dt:target {
+    border-inline-start-color: var(--color-accent);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Estados de carga, vacío y error. */
+  .state-empty,
+  .state-error,
+  .state-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .state-error {
+    border-color: var(--color-error);
+    background-color: color-mix(in srgb, var(--color-error) 8%, var(--color-surface));
+    color: var(--color-error);
+  }
+
+  .state-loading::before {
+    content: "";
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: none;
+    border: 2px solid color-mix(in srgb, var(--color-text-muted) 30%, transparent);
+    border-block-start-color: var(--color-text);
+    border-radius: 50%;
+  }
+
+  /* Los estados de carga, vacío y error son un ítem más de la rejilla de
+     tarjetas: ocupan toda la fila y no una sola columna. */
+  #lista-circuitos > :is(.state-loading, .state-empty, .state-error),
+  #lista-coches > :is(.state-loading, .state-empty, .state-error) {
+    grid-column: 1 / -1;
+  }
+
+  /* Formularios. */
+  .form-grid {
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: end;
+  }
+
+  .inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-s);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-3xs);
+    min-inline-size: 0;
+  }
+
+  .field label,
+  .field legend {
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+  }
+
+  .field > input:not([type="checkbox"]):not([type="radio"]),
+  .field > select,
+  .field > textarea {
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: max(1rem, 1em);
+  }
+
+  .field > input:not([type="checkbox"]):not([type="radio"]):hover,
+  .field > select:hover,
+  .field > textarea:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  .field > input:not([type="checkbox"]):not([type="radio"]):user-invalid,
+  .field > select:user-invalid,
+  .field > textarea:user-invalid {
+    border-color: var(--color-error);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder,
+  .time-row input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  /* Alias dentro de «Vueltas guardadas»: solo da título a esa tabla. */
+  .alias-block {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  /* Tu tiempo: minutos y segundos en línea, como «2 : 18.452». El fieldset es
+     el contenedor de la consulta para apilar los campos cuando no quepan. */
+  .field--time {
+    container-type: inline-size;
+    container-name: tiempo;
+  }
+
+  .time-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+  }
+
+  .time-row input {
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: var(--space-2xs) var(--space-xs);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: max(1rem, 1em);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Etiquetas de minutos y segundos: fuera de la vista mientras la fila cabe
+     (la ayuda ya explica el formato) y visibles cuando los campos se apilan. */
+  .time-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .time-row input:hover {
+    border-color: var(--color-text-muted);
+  }
+
+  .time-row input:user-invalid {
+    border-color: var(--color-error);
+  }
+
+  .time-input--min {
+    inline-size: 2.75rem;
+    flex: none;
+  }
+
+  .time-input--seg {
+    inline-size: 6.5rem;
+    min-inline-size: 0;
+    flex: 1 1 6.5rem;
+    max-inline-size: 9rem;
+  }
+
+  .time-sep {
+    color: var(--color-text-muted);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Con texto grande o en columnas estrechas, minutos y segundos se apilan a
+     ancho completo y recuperan su etiqueta visible. */
+  @container tiempo (max-width: 30rem) {
+    .time-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3xs);
+    }
+
+    .time-label {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+    }
+
+    .time-sep {
+      display: none;
+    }
+
+    .time-input--min,
+    .time-input--seg {
+      inline-size: 100%;
+      max-inline-size: none;
+      min-inline-size: 0;
+      padding-inline: var(--space-2xs);
+    }
+  }
+
+  .inline-form > .field:not(.field--check) {
+    flex: 1 1 14rem;
+  }
+
+  .field--check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 44px;
+  }
+
+  .field--check input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    min-block-size: 1.25rem;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--color-cyan);
+    flex: none;
+  }
+
+  .field--check label {
+    font-weight: var(--weight-regular);
+  }
+
+  /* Resultado de la comparación. */
+  .compare-result {
+    display: grid;
+    gap: var(--space-s);
+    min-inline-size: 0;
+    margin-block-start: var(--space-m);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .compare-result:empty {
+    margin-block-start: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .compare-result .timing-table :is(th, td) {
+      padding-inline: var(--space-2xs);
+    }
+
+    .compare-result .timing-table th {
+      white-space: normal;
+    }
+  }
+
+  /* Diálogo de confirmación. */
+  dialog {
+    inline-size: min(32rem, calc(100% - 2 * var(--space-s)));
+    max-block-size: 85svh;
+    overflow: auto;
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card), var(--shadow-hover);
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background-color: color-mix(in srgb, var(--color-carbon) 72%, transparent);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  dialog h2 {
+    margin-block-end: var(--space-s);
+  }
+
+  dialog p {
+    color: var(--color-text-muted);
+  }
+
+  .dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-s);
+    margin-block-start: var(--space-m);
+  }
+
+  /* Mensaje de estado: siempre en el árbol, con role="status" y aria-live, y
+     bajo el h1 en el marcado (contrato §3). En la vista va al final del intro,
+     después de los datos y antes de los enlaces de sección: la línea de HUD
+     que se reserva ya no abre un hueco entre el titular y el resumen. */
+  :where(#estado) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 2.75rem;
+    margin-block-start: 0;
+    padding-block: 0;
+    padding-inline: var(--space-s);
+    border-inline-start: 2px solid transparent;
+    border-radius: var(--radius-xs);
+    background-color: transparent;
+    color: var(--color-text);
+  }
+
+  :where(#estado:not(:empty)) {
+    border-inline-start-color: var(--color-text-muted);
+    background-color: var(--color-surface);
+  }
+
+  /* Las clases de estado no cambian el alto de la línea: solo el color. */
+  :where(#estado).state-loading,
+  :where(#estado).state-empty {
+    padding-block: 0;
+    padding-inline: var(--space-s);
+  }
+
+  :where(#estado).state-error {
+    padding-block: 0;
+    padding-inline: var(--space-s);
+  }
+
+  /* Colocación del aviso: al final del intro, después de los datos y antes de
+     los enlaces de sección. El orden visual no altera el del DOM (el aviso se
+     anuncia donde está) y se mantiene la reserva de alto para que aparecer o
+     desaparecer no mueva el titular ni el mapa. */
+  .page-intro > #estado {
+    order: 1;
+  }
+
+  .page-intro > .page-nav {
+    order: 2;
+  }
+
+  .hero__copy > #estado {
+    order: 1;
+  }
+
+  /* Resumen de nivel. */
+  #resumen-nivel:empty {
+    display: none;
+  }
+
+  #resumen-nivel {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  /* Analizador de telemetría (.ibt). En escritorio es una hoja fija: sesión,
+     gráficas y mapa en tres columnas, y la tabla por curva debajo. En el móvil
+     va en una columna en el orden del contrato (sesión, mapa, gráficas,
+     tabla). Los paneles son cajas de 1 px y las cifras van tabulares. */
+  .analysis-stage {
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .analysis-panel {
+    display: grid;
+    /* La columna implícita puede encogerse por debajo de su contenido: sin
+       minmax(0, 1fr), un canvas de 300 px o la tabla ancha estiraban el panel
+       y, con él, la página entera a 375 px. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    align-content: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: clamp(var(--space-s), 3vw, var(--space-m));
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Ningún hijo directo del panel puede quedar más ancho que su columna; lo
+     que no quepa se desplaza dentro de su propio marco (tabla y gráficas). */
+  .analysis-panel > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .analysis-panel > .section-title {
+    margin: 0;
+  }
+
+  .analysis-subtitle {
+    margin-block-start: var(--space-2xs);
+    color: var(--color-text);
+    font-size: var(--text-m);
+  }
+
+  .analysis-session {
+    align-content: start;
+  }
+
+  /* Prueba 16, D3: «Abrir otro .ibt» empieza con [hidden] y su bloque no
+     ocupa sitio hasta que hay un primer fichero. La lógica quita el atributo
+     al cargar la sesión y, al dejar de coincidir :has(), el bloque vuelve a
+     mostrarse con su ayuda. */
+  .analysis-session > .field:has(#ibt-otro[hidden]) {
+    display: none;
+  }
+
+  /* Zona de soltar: borde discontinuo que pasa a continuo y toma el acento
+     con el arrastre. El foco se marca con el borde y una línea interior,
+     además del anillo del propio input. */
+  .drop-zone {
+    display: grid;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+    padding: var(--space-s);
+    border: 1px dashed var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+  }
+
+  .drop-zone > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .drop-zone:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  /* La lógica marca el arrastre con una clase o con data-dragover; se aceptan
+     los dos nombres habituales para no depender de uno solo. */
+  .drop-zone:is(.is-dragover, .is-dragging, [data-dragover]) {
+    border-style: solid;
+    border-color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  /* La etiqueta es el único control visible de la zona: un botón que abre el
+     selector. El input real va oculto a la vista (no con display:none) para
+     que siga siendo accesible y reciba el foco; el anillo lo enseña
+     .drop-zone:focus-within. */
+  .drop-zone__label {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: var(--space-2xs);
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-m);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .drop-zone__label:hover {
+      border-color: var(--color-text);
+    }
+  }
+
+  .drop-zone__icon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    flex: none;
+    color: var(--color-accent);
+  }
+
+  /* El selector de fichero de la zona no se ve, pero sigue en el árbol y se
+     abre desde la etiqueta. #ibt-otro es un botón normal: la lógica le crea
+     su input oculto y lo abre al pulsarlo. */
+  .drop-zone__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    line-height: var(--leading-snug);
+  }
+
+  .privacy-note__icon {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    flex: none;
+    margin-block-start: 0.1rem;
+    color: var(--color-text-muted);
+  }
+
+  .analysis-progress {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .analysis-progress__label {
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+  }
+
+  .analysis-progress__bar {
+    inline-size: 100%;
+    block-size: 0.75rem;
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+    accent-color: var(--color-accent);
+  }
+
+  .analysis-progress__bar::-webkit-progress-bar {
+    background-color: var(--color-bg);
+  }
+
+  .analysis-progress__bar::-webkit-progress-value {
+    background-color: var(--color-accent);
+  }
+
+  .analysis-progress__bar::-moz-progress-bar {
+    background-color: var(--color-accent);
+  }
+
+  .session-block {
+    display: grid;
+    gap: var(--space-2xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .session-block:empty {
+    display: none;
+  }
+
+  /* La sesión puede llegar como <dl> o como párrafos; los dos se leen bien. */
+  .session-block dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-3xs) var(--space-s);
+  }
+
+  .session-block dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .session-block dd {
+    margin: 0;
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .session-block p {
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+  }
+
+  .lap-list {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .lap-list:empty {
+    display: none;
+  }
+
+  .lap-list > li {
+    min-inline-size: 0;
+    padding: var(--space-2xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+  }
+
+  .lap-list :where(label, button) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    text-align: start;
+  }
+
+  .lap-list :where(input[type="radio"], input[type="checkbox"]) {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex: none;
+    margin: 0;
+    accent-color: var(--color-cyan);
+  }
+
+  .lap-list :where(time, .time) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cada vuelta: muestra de línea a la izquierda y, a su derecha, el texto y
+     los dos controles (referencia y comparar). Los controles se apilan porque
+     la columna de sesión es estrecha en escritorio. */
+  .lap-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2xs) var(--space-xs);
+    align-items: start;
+    border-inline-start: 2px solid transparent;
+  }
+
+  .lap-item:has(input[type="checkbox"]:checked) {
+    border-inline-start-color: var(--color-text-muted);
+  }
+
+  .lap-item:has(input[type="radio"]:checked) {
+    border-inline-start-color: var(--lap-ref);
+    background-color: color-mix(in srgb, var(--lap-ref) 7%, var(--color-bg));
+  }
+
+  .lap-swatch {
+    position: relative;
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* Trazo de la vuelta dentro de la muestra: continuo, 6/4, 2/3 y
+     10/3/2/3, el mismo que usa el canvas. */
+  .lap-swatch::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.2rem;
+    inset-block-end: 0.18rem;
+    block-size: 2px;
+    background-color: transparent;
+  }
+
+  .lap-swatch[data-lap="ref"] {
+    border-color: var(--lap-ref);
+    color: var(--lap-ref);
+  }
+
+  .lap-swatch[data-lap="ref"]::after {
+    background-color: var(--lap-ref);
+  }
+
+  .lap-swatch[data-lap="1"] {
+    border-color: var(--lap-1);
+    color: var(--lap-1);
+  }
+
+  .lap-swatch[data-lap="1"]::after {
+    background-image: repeating-linear-gradient(90deg,
+      var(--lap-1) 0 6px, transparent 6px 10px);
+  }
+
+  .lap-swatch[data-lap="2"] {
+    border-color: var(--lap-2);
+    color: var(--lap-2);
+  }
+
+  .lap-swatch[data-lap="2"]::after {
+    background-image: repeating-linear-gradient(90deg,
+      var(--lap-2) 0 2px, transparent 2px 5px);
+  }
+
+  .lap-swatch[data-lap="3"] {
+    border-color: var(--lap-3);
+    color: var(--lap-3);
+  }
+
+  .lap-swatch[data-lap="3"]::after {
+    background-image: repeating-linear-gradient(90deg,
+      var(--lap-3) 0 10px, transparent 10px 13px,
+      var(--lap-3) 13px 15px, transparent 15px 18px);
+  }
+
+  .lap-control {
+    grid-column: 2;
+    padding-inline: var(--space-2xs);
+    border: 1px solid transparent;
+    border-radius: var(--radius-xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .lap-control:hover {
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .lap-text {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .analysis-traces {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    min-block-size: 24rem;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  /* La lectura y la ayuda no se encogen: el único que cede alto es el
+     gráfico, que ya tiene su propio desplazamiento. */
+  .analysis-traces > :is(.section-title, .trace-readout, .hint) {
+    flex: none;
+  }
+
+  .trace-chart {
+    display: grid;
+    flex: 1 1 auto;
+    gap: var(--space-2xs);
+    align-content: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 18rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    /* El cursor de lectura es una cruz sobre toda la hoja de canales; el
+       gesto horizontal es del gráfico y el vertical sigue siendo de la
+       página (touch-action: pan-y). */
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+
+  /* El foco del gráfico va hacia dentro: el panel recorta el desbordamiento
+     en escritorio y un anillo exterior quedaría cortado. */
+  .trace-chart:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: calc(-1 * var(--focus-offset));
+  }
+
+  .trace-chart canvas,
+  .trace-chart__canvas {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    block-size: auto;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+
+  /* Los canales se apilan en un solo marco de 1 px. El alto real de cada
+     canvas lo fija js/trace-chart.js (Δt algo más alto); forzarlo aquí
+     deformaría el mapa de bits, así que el CSS solo pone el marco. */
+  .trace-chart__lienzos {
+    display: grid;
+    /* Los canvas traen 300 px de ancho intrínseco: con una pista minmax(0, 1fr)
+       se ajustan al panel en vez de estirar la columna. */
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border: var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .trace-chart__canal {
+    position: relative;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border-block-start: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    background-color: var(--color-bg);
+  }
+
+  .trace-chart__canal:first-child {
+    border-block-start: 0;
+  }
+
+  /* Aviso de gráficas vacías: puede venir del HTML (analizador.html) o
+     crearlo la lógica. Con marco propio se lee como un estado, no como un
+     hueco; el de carga añade además el giro de .state-loading. */
+  .trace-chart__vacio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 10rem;
+    margin-block: 0;
+    padding: var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .trace-chart ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-s);
+  }
+
+  /* Lectura del cursor: una línea de instrumento, con el delta en cifras
+     tabulares y reserva de alto para que no baile la maquetación al moverlo. */
+  .trace-readout {
+    min-block-size: 2.75rem;
+    padding: var(--space-2xs) var(--space-s);
+    border-inline-start: 2px solid var(--color-accent);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  /* Lectura que crea js/trace-chart.js cuando la página no trae la suya.
+     El alto lo fija el contenido: aquí solo van las filas y sus muestras. */
+  .trace-chart__lectura {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .trace-chart__lectura-distancia {
+    display: block;
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace-chart__lectura-filas {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  .trace-chart__lectura-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-2xs);
+    min-inline-size: 0;
+  }
+
+  /* Muestra de línea de cada vuelta: mismo color y mismo trazo que en el
+     canvas (continua, 6/4, 2/3 y 10/3/2/3). */
+  .trace-chart__lectura-fila::before {
+    content: "";
+    inline-size: 1.5rem;
+    block-size: 2px;
+    flex: none;
+    align-self: center;
+    background-color: var(--fila-color, var(--color-text));
+  }
+
+  .trace-chart__lectura-fila[data-lap="0"] {
+    --fila-color: var(--lap-ref);
+  }
+
+  .trace-chart__lectura-fila[data-lap="1"] {
+    --fila-color: var(--lap-1);
+  }
+
+  .trace-chart__lectura-fila[data-lap="1"]::before {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(90deg,
+      var(--lap-1) 0 6px, transparent 6px 10px);
+  }
+
+  .trace-chart__lectura-fila[data-lap="2"] {
+    --fila-color: var(--lap-2);
+  }
+
+  .trace-chart__lectura-fila[data-lap="2"]::before {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(90deg,
+      var(--lap-2) 0 2px, transparent 2px 5px);
+  }
+
+  .trace-chart__lectura-fila[data-lap="3"] {
+    --fila-color: var(--lap-3);
+  }
+
+  .trace-chart__lectura-fila[data-lap="3"]::before {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(90deg,
+      var(--lap-3) 0 10px, transparent 10px 13px,
+      var(--lap-3) 13px 15px, transparent 15px 18px);
+  }
+
+  .trace-chart__lectura-fila--ref {
+    box-shadow: inset 2px 0 0 var(--lap-ref);
+    padding-inline-start: var(--space-2xs);
+  }
+
+  .trace-chart__lectura-nombre {
+    color: var(--fila-color, var(--color-text));
+    font-weight: var(--weight-semibold);
+  }
+
+  .trace-chart__lectura-valores {
+    min-inline-size: 0;
+    color: var(--color-text-muted);
+  }
+
+  .trace-chart__lectura-valor {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .trace-chart__lectura-valor[data-channel="delta"] {
+    font-weight: var(--weight-semibold);
+  }
+
+  .analysis-map {
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  .analysis-map .track-map-figure {
+    max-block-size: none;
+  }
+
+  .analysis-bottom {
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .analysis-table {
+    align-content: start;
+  }
+
+  /* La tabla es ancha por naturaleza: se desplaza en horizontal dentro de su
+     propio marco y la cabecera y la columna de curvas se quedan a la vista. */
+  .analysis-table .table-scroll {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  #tabla-curvas {
+    min-inline-size: 48rem;
+  }
+
+  #tabla-curvas tbody tr {
+    cursor: pointer;
+  }
+
+  #tabla-curvas tbody tr:focus-within {
+    outline: var(--focus-ring);
+    outline-offset: calc(-1 * var(--focus-offset));
+  }
+
+  #tabla-curvas tbody tr.is-selected {
+    background-color: color-mix(in srgb, var(--color-accent) 9%, transparent);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+
+  #tabla-curvas tbody tr.is-selected > :is(th, td) {
+    border-block-end-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  #tabla-curvas thead th button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-transform: inherit;
+  }
+
+  /* Ordenación: un rombo tenue cuando la columna no ordena y una flecha
+     cuando sí. El estado real lo anuncia aria-sort en el <th>. */
+  #tabla-curvas .th-sort {
+    color: var(--color-text-muted);
+  }
+
+  #tabla-curvas .th-sort:hover,
+  #tabla-curvas .th-sort:focus-visible {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  #tabla-curvas .th-sort::after {
+    content: "";
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    flex: none;
+    background-color: currentColor;
+    opacity: 0.35;
+    transform: rotate(45deg);
+  }
+
+  #tabla-curvas thead th[aria-sort="ascending"] .th-sort,
+  #tabla-curvas thead th[aria-sort="descending"] .th-sort {
+    color: var(--color-text);
+  }
+
+  #tabla-curvas thead th[aria-sort="ascending"] .th-sort::after {
+    inline-size: 0;
+    block-size: 0;
+    background-color: transparent;
+    border-block: 0;
+    border-block-end: 0.35rem solid currentColor;
+    border-inline: 0.3rem solid transparent;
+    opacity: 1;
+    transform: none;
+  }
+
+  #tabla-curvas thead th[aria-sort="descending"] .th-sort::after {
+    inline-size: 0;
+    block-size: 0;
+    background-color: transparent;
+    border-block: 0;
+    border-block-start: 0.35rem solid currentColor;
+    border-inline: 0.3rem solid transparent;
+    opacity: 1;
+    transform: none;
+  }
+
+  #tabla-curvas tbody th {
+    padding: var(--space-2xs) var(--space-xs);
+    border-block-end: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: var(--text-m);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0;
+    text-align: start;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  /* El enlace de la curva es el disparador del zoom: se lee como texto con
+     subrayado y conserva los 44 px de objetivo táctil. */
+  #tabla-curvas .corner-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0 var(--space-3xs);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: var(--weight-bold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  #tabla-curvas .corner-link:hover {
+    color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+
+  #tabla-curvas .time,
+  #tabla-curvas .delta {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  #tabla-curvas .tips-cell {
+    min-inline-size: 14rem;
+    color: var(--color-text);
+    font-size: var(--text-s);
+    line-height: var(--leading-body);
+    text-wrap: pretty;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #tabla-curvas td:last-child {
+    min-inline-size: 14rem;
+    white-space: normal;
+  }
+
+  @media (min-width: 48rem) {
+    #tabla-curvas thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    #tabla-curvas thead th:first-child {
+      inset-inline-start: 0;
+      z-index: 3;
+      background-color: var(--color-surface-raised);
+    }
+
+    #tabla-curvas tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background-color: var(--color-surface);
+    }
+
+    #tabla-curvas tbody tr.is-selected > th {
+      background-color: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface));
+    }
+  }
+
+  .delta--gana {
+    color: var(--delta-gana);
+  }
+
+  .delta--pierde {
+    color: var(--delta-pierde);
+  }
+
+  .analysis-level {
+    align-content: start;
+  }
+
+  .analysis-saved {
+    flex: 1 1 100%;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--color-border);
+    border-inline-start: 2px solid var(--color-text);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .cursor-readout {
+    padding: var(--space-2xs) var(--space-s);
+    border-inline-start: 2px solid var(--color-accent);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .analysis-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block-start: auto;
+  }
+
+  .analysis-actions:empty {
+    display: none;
+  }
+
+  /* Tabla por curva como tarjetas en el móvil: se oculta el encabezado a la
+     vista (sigue en el árbol) y cada celda recupera su etiqueta. La primera
+     celda, que es el nombre de la curva, hace de título de la tarjeta. */
+  @media (max-width: 47.99rem) {
+    /* En tarjetas la tabla no necesita ancho propio, pero el marco sigue
+       siendo el que desplaza si algo no cabe: nunca la página. */
+    .analysis-table .table-scroll {
+      overflow-x: auto;
+      min-inline-size: 0;
+    }
+
+    #tabla-curvas {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    #tabla-curvas caption {
+      display: block;
+      inline-size: auto;
+      text-align: start;
+      white-space: normal;
+    }
+
+    /* La cabecera no se oculta: es la barra de ordenación de las tarjetas.
+       Si se recortara, sus botones quedarían en el tabulador sin verse. */
+    #tabla-curvas thead {
+      display: block;
+    }
+
+    #tabla-curvas tbody,
+    #tabla-curvas tbody tr,
+    #tabla-curvas tbody :is(td, th) {
+      display: block;
+    }
+
+    /* La regla de escritorio #tabla-curvas tbody th (1-0-2) pesa más que la de
+       tarjeta (1-0-1) y dejaba el nombre de la curva con `white-space: nowrap`:
+       su texto largo se salía de la tarjeta y ensanchaba la página. */
+    #tabla-curvas tbody th {
+      white-space: normal;
+    }
+
+    #tabla-curvas tbody tr {
+      margin-block-end: var(--space-s);
+      padding: var(--space-xs);
+      border: var(--border-hairline);
+      border-radius: var(--radius-xs);
+      background-color: var(--color-bg);
+    }
+
+    #tabla-curvas tbody :is(td, th) {
+      display: grid;
+      grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+      gap: var(--space-2xs);
+      padding-block: var(--space-3xs);
+      padding-inline: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    #tabla-curvas tbody tr > :first-child {
+      display: block;
+      padding-block-end: var(--space-2xs);
+      padding-inline: 0;
+      border-block-end: 1px solid var(--color-border);
+      font-family: var(--font-display);
+      font-size: var(--text-m);
+      font-weight: var(--weight-bold);
+      white-space: normal;
+    }
+
+    #tabla-curvas tbody tr > :first-child::before {
+      content: none;
+    }
+
+    #tabla-curvas tbody :is(td, th)::before {
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+    }
+
+    #tabla-curvas tbody :is(td, th):nth-child(2)::before {
+      content: "Frenada" / "";
+    }
+
+    #tabla-curvas tbody :is(td, th):nth-child(3)::before {
+      content: "Vel. mínima" / "";
+    }
+
+    #tabla-curvas tbody :is(td, th):nth-child(4)::before {
+      content: "Gas" / "";
+    }
+
+    #tabla-curvas tbody :is(td, th):nth-child(5)::before {
+      content: "Marcha" / "";
+    }
+
+    #tabla-curvas tbody :is(td, th):nth-child(6)::before {
+      content: "Pérdida" / "";
+    }
+
+    #tabla-curvas tbody :is(td, th):nth-child(7)::before {
+      content: "Consejo" / "";
+    }
+
+    /* La fila de botones se desliza en horizontal si no cabe. */
+    #tabla-curvas thead tr {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--space-3xs);
+      margin-block-end: var(--space-s);
+      padding: 0 0 var(--space-2xs);
+      border: 0;
+      background-color: transparent;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+
+    #tabla-curvas thead th {
+      display: block;
+      flex: none;
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+      white-space: nowrap;
+    }
+
+    #tabla-curvas thead th button {
+      padding-inline: var(--space-2xs);
+      border: 1px solid var(--color-field-border);
+      border-radius: var(--radius-xs);
+      background-color: var(--color-surface);
+    }
+
+    #tabla-curvas thead th button:hover {
+      border-color: var(--color-text);
+      background-color: var(--color-surface-raised);
+    }
+
+    #tabla-curvas thead th[aria-sort="ascending"] button,
+    #tabla-curvas thead th[aria-sort="descending"] button {
+      border-color: var(--color-text-muted);
+    }
+
+    /* El anillo va hacia dentro para que la barra que desliza no lo recorte. */
+    #tabla-curvas thead th button:focus-visible {
+      outline-offset: calc(-1 * var(--focus-offset));
+    }
+
+    #tabla-curvas td:last-child {
+      min-inline-size: 0;
+    }
+  }
+
+  /* Red de seguridad en pantallas estrechas: el escenario del analizador no
+     puede aportar ancho a la página. Lo que no quepa ya se desplaza dentro de
+     la tabla o de las gráficas; esto solo impide que un residuo de 1-2 px
+     haga que el documento se desplace en horizontal (y, con el menú, arrastre
+     la cabecera y el titular fuera de la vista). */
+  @media (max-width: 47.99rem) {
+    .analysis-stage {
+      overflow-x: clip;
+    }
+  }
+
+  /* Hoja fija en escritorio: tres columnas arriba y la tabla a lo ancho
+     debajo. La fila de arriba tiene un alto acotado; lo que no cabe se
+     desplaza por dentro del panel, nunca empuja la página. */
+  @media (min-width: 64rem) {
+    .analysis-stage {
+      grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2.3fr) minmax(14rem, 1fr);
+      grid-template-rows: minmax(28rem, 58svh) auto;
+      grid-template-areas:
+        "session traces map"
+        "bottom bottom bottom";
+      align-items: stretch;
+    }
+
+    .analysis-session {
+      grid-area: session;
+      max-block-size: 100%;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+
+    .analysis-traces {
+      grid-area: traces;
+      min-block-size: 0;
+      overflow: hidden;
+    }
+
+    .analysis-map {
+      grid-area: map;
+      max-block-size: 100%;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+
+    .analysis-bottom {
+      grid-area: bottom;
+    }
+
+    .trace-chart {
+      min-block-size: 0;
+    }
+  }
+
+  /* Segunda pantalla: la hoja puede crecer hasta 88rem, como el circuito. */
+  @media (min-width: 100rem) {
+    .analysis-stage {
+      inline-size: min(88rem, calc(100vw - 2 * var(--space-s)));
+      margin-inline: calc((100% - min(88rem, calc(100vw - 2 * var(--space-s)))) / 2);
+    }
+  }
+
+  /* Animaciones. */
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.985);
+    }
+  }
+
+  /* Tabla de vueltas como tarjetas apiladas en pantallas estrechas (M6). */
+  @media (max-width: 39.99rem) {
+    .table-scroll--laps {
+      overflow: visible;
+    }
+
+    #lista-vueltas {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    /* Con la tabla en display:block, el <caption> se queda sin tabla que lo
+       dimensione y se encoje a una palabra por línea. Pasa a bloque de ancho
+       completo y conserva el estilo de título de tabla (.timing-table
+       caption): mismo tono, tamaño y alineación a la izquierda. */
+    #lista-vueltas caption {
+      display: block;
+      inline-size: auto;
+      text-align: start;
+      white-space: normal;
+    }
+
+    #lista-vueltas thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    #lista-vueltas tbody,
+    #lista-vueltas tr,
+    #lista-vueltas td {
+      display: block;
+    }
+
+    #lista-vueltas tr {
+      margin-block-end: var(--space-s);
+      padding: var(--space-xs);
+      border: var(--border-hairline);
+      border-radius: var(--radius-s);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    #lista-vueltas td {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3xs);
+      padding-block: var(--space-3xs);
+      padding-inline: 0;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #lista-vueltas td::before {
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+    }
+
+    /* La etiqueta visible es decorativa: el encabezado de la tabla sigue en el
+       árbol para los lectores, así que el texto alternativo generado va vacío. */
+    #lista-vueltas td:nth-child(1)::before {
+      content: "Circuito" / "";
+    }
+
+    #lista-vueltas td:nth-child(2)::before {
+      content: "Coche" / "";
+    }
+
+    #lista-vueltas td:nth-child(3)::before {
+      content: "Tiempo" / "";
+    }
+
+    #lista-vueltas td:nth-child(4)::before {
+      content: "Fecha" / "";
+    }
+
+    #lista-vueltas td:nth-child(5)::before {
+      content: "Nota" / "";
+    }
+
+    #lista-vueltas td:nth-child(6)::before {
+      content: "Acciones" / "";
+    }
+
+    #lista-vueltas td.time {
+      text-align: start;
+      white-space: normal;
+    }
+
+    #lista-vueltas tbody tr:nth-child(even) {
+      background-color: var(--color-surface);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Utilidades                                                                  */
+/* -------------------------------------------------------------------------- */
+
+@layer utilities {
+  /* #estado vacío conserva su línea de HUD en el flujo (M-4): no se le aplica
+     el ocultado visual, que lo sacaría de la maquetación. */
+  .visually-hidden:where(:not(:focus-within, :active)):not(#estado:empty) {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transform: translateY(calc(-100% - var(--space-xl)));
+  }
+
+  .skip-link:focus-visible {
+    color: var(--color-on-accent);
+    transform: translateY(0);
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .mt-m {
+    margin-block-start: var(--space-m);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Transiciones entre páginas                                                  */
+/* -------------------------------------------------------------------------- */
+
+/* La cabecera se comparte entre páginas (view-transition-name en .site-header)
+   para que no parpadee al navegar. El resto de la página entra y sale con un
+   desplazamiento mínimo y opacidad, solo transform y opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Cabecera y menú en pantallas estrechas                                      */
+/* -------------------------------------------------------------------------- */
+
+/* Entre tableta y escritorio pequeño el menú se aprieta para caber en una fila. */
+@media (min-width: 48.01rem) and (max-width: 60rem) {
+  .site-nav a {
+    padding-inline: 0.5rem;
+    font-size: var(--text-s);
+  }
+
+  .site-nav a::after {
+    inset-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    /* Cabecera de una sola fila: marca, menú y botón de tema. El offset real
+       (48 px de objetivo + borde y franja) queda en 3.25rem. */
+    --size-header-offset: 3.25rem;
+  }
+
+  /* Menos aire arriba para que el mapa y la fila de curvas suban. */
+  main {
+    padding-block-start: var(--space-s);
+  }
+
+  .page-intro {
+    padding-block-end: var(--space-s);
+  }
+
+  .circuit-stage {
+    gap: var(--space-s);
+    margin-block-start: var(--space-s);
+  }
+
+  /* Una sola fila: marca a la izquierda, menú en el centro y tema a la
+     derecha. El orden del DOM (marca, menú, tema) coincide con el visual,
+     lo que cierra el B9 de ux-5. */
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 3rem;
+    padding-block: 0;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-nav {
+    grid-column: 2;
+    grid-row: 1;
+    min-inline-size: 0;
+  }
+
+  /* El menú no se parte: una sola fila con desplazamiento horizontal y sin
+     barra visible. Cada enlace conserva sus 44 px de objetivo. El relleno de
+     scroll y el ajuste por enlace evitan que el activo quede cortado a media
+     palabra al llevarlo a la vista (prueba 16, D5). */
+  .site-nav ul {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--space-2xs);
+    scroll-snap-type: x proximity;
+  }
+
+  .site-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav li {
+    flex: none;
+    scroll-snap-align: center;
+  }
+
+  .site-nav a {
+    padding-inline: var(--space-2xs);
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .site-nav a::after {
+    inset-inline: var(--space-2xs);
+  }
+
+  .brand__name {
+    font-size: var(--text-m);
+  }
+
+  /* Botón de tema solo con icono a la vista; el texto sigue en el árbol y da
+     el nombre accesible «Modo claro» (CONTRATO §4). */
+  .theme-toggle {
+    position: relative;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    inline-size: 3rem;
+    padding-inline: 0;
+    justify-content: center;
+  }
+
+  .theme-toggle__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Los cuatro anclas de circuito.html en una sola fila; si no caben, se
+     deslizan en horizontal sin barra visible. */
+  .page-nav ul {
+    flex-wrap: nowrap;
+    gap: var(--space-3xs);
+    margin-block-start: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .page-nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-nav li {
+    flex: none;
+  }
+
+  .page-nav a {
+    padding-inline: var(--space-2xs);
+    white-space: nowrap;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Movimiento: solo si no se pide reducir                                      */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* El cambio de tema y los cambios de estado de color se suavizan, sin mover
+     nada de sitio. */
+  body,
+  .site-header::before,
+  .site-footer,
+  .panel,
+  .card,
+  .theme-toggle,
+  .timing-table th,
+  .timing-table td {
+    transition: background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .site-nav a {
+    transition: color var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .site-nav a::after {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .button {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .hero__map-link .track-map-figure {
+    transition: border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .page-nav a {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  /* Analizador: el arrastre y la fila elegida responden con color y borde,
+     sin mover nada de sitio. */
+  .drop-zone {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  #tabla-curvas tbody tr {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .lap-list > li {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .lap-swatch,
+  .lap-control,
+  #tabla-curvas .corner-link,
+  #tabla-curvas .th-sort {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  #tabla-curvas .th-sort::after {
+    transition: opacity var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  #glosario-indice a {
+    transition: background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  #glosario dt {
+    transition: background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .term-link {
+    transition: text-decoration-thickness var(--duration-fast) var(--ease-out);
+  }
+
+  .corner-marker circle:not(.corner-hit),
+  .corner-marker .corner-disc,
+  .corner-marker .corner-badge {
+    transition: fill var(--duration-fast) var(--ease-out),
+      stroke var(--duration-fast) var(--ease-out);
+  }
+
+  .skip-link {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  /* Microinteracciones de pulsación: respuesta clara a la acción, solo
+     transform y opacidad. */
+  .button:active:not(:disabled):not([aria-disabled="true"]),
+  .theme-toggle:active,
+  .page-nav a:active,
+  #glosario-indice a:active {
+    transform: scale(0.97);
+  }
+
+  .site-nav a:active {
+    opacity: 0.7;
+  }
+
+  .state-loading::before {
+    animation: spin 900ms linear infinite;
+  }
+
+  dialog[open] {
+    animation: dialog-in var(--duration-base) var(--ease-out) both;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 180ms var(--ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 260ms var(--ease-out) both;
+  }
+
+  /* La cabecera es la misma en todas las páginas: se queda quieta mientras el
+     resto entra y sale. */
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  /* Duración común para el morph de tarjeta a cabecera cuando la lógica
+     asigne los nombres compartidos. */
+  ::view-transition-group(.circuit-card),
+  ::view-transition-group(.car-card) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-out);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Movimiento: entrada orquestada y revelados con el scroll                    */
+/* -------------------------------------------------------------------------- */
+
+/* Una sola secuencia de entrada en la portada: el titular y el mapa. El
+   momento memorable es la trazada que se dibuja en el mapa; el resto de la
+   página se queda quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  .hero__title {
+    animation: hero-rise 620ms var(--ease-out) both;
+  }
+
+  .hero__map-link {
+    animation: hero-rise 700ms var(--ease-out) 100ms both;
+  }
+}
+
+/* Revelados y parallax ligados al scroll. Sin soporte, todo queda visible y
+   estático; con soporte, el contenido nunca empieza invisible. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes hero-recede {
+      to {
+        opacity: 0.35;
+        transform: translateY(-2rem);
+      }
+    }
+
+    @keyframes hero-map-recede {
+      to {
+        opacity: 0.6;
+        transform: translateY(-1rem) scale(0.98);
+      }
+    }
+
+    @keyframes card-reveal {
+      from {
+        opacity: 0.75;
+        transform: translateY(1rem);
+      }
+    }
+
+    .hero__copy {
+      animation: hero-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+
+    .hero__map {
+      animation: hero-map-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+
+    .feature-section .card {
+      animation: card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Cabecera que se encoge y se aclara al bajar, y barra de progreso de lectura.
+   La cabecera reduce su alto (padding y alto mínimo), no escala el contenido:
+   la retícula horizontal se mantiene y los objetivos siguen en 48 px. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes header-shrink {
+      to {
+        min-block-size: 3.5rem;
+        padding-block: 0.25rem;
+      }
+    }
+
+    @keyframes header-frost {
+      to {
+        opacity: 0.55;
+      }
+    }
+
+    @keyframes progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes map-scan {
+      from {
+        transform: translateX(-110%);
+      }
+      to {
+        transform: translateX(110%);
+      }
+    }
+
+    @media (min-width: 48.01rem) {
+      .site-header__inner {
+        animation: header-shrink linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 120px;
+      }
+    }
+
+    .site-header::before {
+      animation: header-frost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 120px;
+    }
+
+    .scroll-progress {
+      display: block;
+      animation: progress-grow auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Barrido tenue sobre el mapa de la portada mientras se baja por el hero:
+       es una capa CSS, el canvas y sus tokens no se tocan. */
+    .hero__map .track-map-figure:has(.track-overlay)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background-image: linear-gradient(90deg,
+        transparent 0 40%,
+        color-mix(in srgb, var(--color-text) 9%, transparent) 50%,
+        transparent 60%);
+      transform: translateX(-110%);
+      animation: map-scan linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60vh;
+      pointer-events: none;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Preferencias del sistema                                                    */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: light-dark(#000000, #d0d0d0);
+    --color-field-border: light-dark(#333333, #e0e0e0);
+    --color-text-muted: light-dark(#1f1f1f, #e0e0e0);
+    --map-edge: light-dark(#333333, #e0e0e0);
+    --map-grid: light-dark(#9a9a9a, #4a4a4a);
+  }
+
+  .card,
+  .panel,
+  .timing-table td,
+  .timing-table th {
+    border-color: var(--color-border);
+  }
+}
+
+@media (forced-colors: active) {
+  .track-map-figure {
+    background-color: Canvas;
+  }
+
+  /* El canvas no participa en forced-colors y conserva la paleta del tema;
+     los marcadores del SVG sí se adaptan a los colores del sistema. */
+  .corner-marker circle:not(.corner-hit),
+  .corner-marker .corner-disc,
+  .corner-marker .corner-badge {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .corner-marker .corner-number,
+  .corner-marker .corner-label-text,
+  .corner-badge__name {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .corner-marker .corner-label-text,
+  .corner-badge__name {
+    stroke: none;
+  }
+
+  .corner-marker.is-selected circle:not(.corner-hit),
+  .corner-marker.is-selected .corner-disc,
+  .corner-marker.is-selected .corner-badge {
+    fill: Highlight;
+    stroke: HighlightText;
+  }
+
+  .corner-marker.is-selected .corner-number,
+  .corner-marker.is-selected .corner-label-text,
+  .corner-marker.is-selected .corner-badge__name {
+    fill: HighlightText;
+    stroke: Highlight;
+  }
+
+  .corner-marker.is-selected .corner-label-text,
+  .corner-marker.is-selected .corner-badge__name {
+    stroke: none;
+  }
+
+  .corner-hit {
+    forced-color-adjust: none;
+    fill: transparent;
+  }
+
+  /* Las muestras de la leyenda y las de las vueltas son datos: conservan el
+     color del canvas, que no participa en forced-colors. */
+  .map-legend__sample,
+  .lap-swatch {
+    forced-color-adjust: none;
+  }
+
+  .corner-marker.is-selected,
+  .corner-marker:focus-visible {
+    filter: none;
+  }
+
+  .button,
+  .page-nav a,
+  .card,
+  .panel,
+  .analysis-panel,
+  .drop-zone,
+  .map-zoom button {
+    border: 1px solid ButtonText;
+  }
+
+  /* El arrastre sigue distinguiéndose del reposo con el color de resalte del
+     sistema, sin depender del color propio del tema. */
+  .drop-zone:is(.is-dragover, .is-dragging, [data-dragover]) {
+    border: 2px solid Highlight;
+    background-color: Canvas;
+  }
+
+  .drop-zone__icon,
+  .privacy-note__icon {
+    color: CanvasText;
+  }
+
+  #glosario dt:target {
+    border: 2px solid Highlight;
+    background-color: Canvas;
+  }
+}

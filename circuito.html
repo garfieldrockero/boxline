@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Circuito · Box Line</title>
+<meta name="description" content="Mapa interactivo del circuito con la trazada, las zonas de frenada, el detalle de cada curva y los tiempos de referencia.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/pages/circuito.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 3v18M6 4h12l-2.5 4L18 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__name">Box Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="circuitos.html" aria-current="page">Circuitos</a></li>
+        <li><a href="coches.html">Coches</a></li>
+        <li><a href="mis-tiempos.html">Mis tiempos</a></li>
+        <li><a href="analizador.html">Analizador</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+        <li><a href="acerca.html">Acerca de</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="tema" class="theme-toggle" aria-pressed="false">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="theme-toggle__label">Modo claro</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <header class="page-intro">
+    <p class="breadcrumb"><a href="circuitos.html">Todos los circuitos</a></p>
+    <h1 id="circuito-titulo">Circuito</h1>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p id="circuito-resumen" class="lede"></p>
+    <nav class="page-nav" aria-label="En esta página">
+      <ul role="list">
+        <li><a href="#trazada">Trazada</a></li>
+        <li><a href="#curvas">Curvas</a></li>
+        <li><a href="#tiempos">Tiempos</a></li>
+        <li><a href="#comparar">Comparar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <noscript>
+    <p class="state-empty">Sin JavaScript no se pueden cargar el mapa, las curvas ni los tiempos de referencia. Activa JavaScript y recarga la página.</p>
+  </noscript>
+
+  <div class="circuit-stage">
+    <div class="circuit-map-column" id="trazada">
+      <figure id="mapa" class="track-map-figure">
+        <canvas class="track-canvas track-canvas--base" aria-hidden="true"></canvas>
+        <canvas class="track-canvas track-canvas--anim" aria-hidden="true"></canvas>
+        <div class="map-zoom" role="group" aria-label="Zoom del mapa">
+          <button type="button" data-zoom="in" aria-label="Acercar" title="Acercar">
+            <svg class="map-zoom__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M15.2 15.2 21 21M7.5 10.5h6M10.5 7.5v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" data-zoom="out" aria-label="Alejar" title="Alejar">
+            <svg class="map-zoom__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M15.2 15.2 21 21M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" data-zoom="reset" aria-label="Ver todo" title="Ver todo">
+            <svg class="map-zoom__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="track-map-figure__status"></p>
+      </figure>
+      <p class="track-attribution">© colaboradores de <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a></p>
+      <div class="map-legend">
+        <div class="map-legend__row">
+          <p class="map-legend__title" id="leyenda-trazada">Color de la trazada</p>
+          <ul role="list" aria-labelledby="leyenda-trazada">
+            <li><span class="map-legend__sample map-legend__sample--brake-heavy" aria-hidden="true"></span>Frenada fuerte</li>
+            <li><span class="map-legend__sample map-legend__sample--brake-medium" aria-hidden="true"></span>Frenada media</li>
+            <li><span class="map-legend__sample map-legend__sample--brake-light" aria-hidden="true"></span>Frenada ligera</li>
+            <li><span class="map-legend__sample map-legend__sample--lift" aria-hidden="true"></span>Solo levantar</li>
+            <li><span class="map-legend__sample map-legend__sample--relief" aria-hidden="true"></span>Alivio</li>
+            <li><span class="map-legend__sample map-legend__sample--no-zone" aria-hidden="true"></span>A fondo o sin zona</li>
+          </ul>
+        </div>
+        <div class="map-legend__row">
+          <p class="map-legend__title" id="leyenda-referencias">Referencias</p>
+          <ul role="list" aria-labelledby="leyenda-referencias">
+            <li><span class="map-legend__sample map-legend__sample--selected" aria-hidden="true"></span>Curva seleccionada</li>
+            <li><span class="map-legend__sample map-legend__sample--car" aria-hidden="true"></span>Coche</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="circuit-detail-column" id="curvas">
+      <h2 class="section-title">Curvas</h2>
+      <p id="curva-anuncio" class="visually-hidden" aria-live="polite"></p>
+      <section id="curva-detalle" class="corner-detail"></section>
+    </div>
+    <div class="circuit-controls">
+      <fieldset id="capas" class="layers">
+        <legend>Capas del mapa</legend>
+        <label for="capa-racing-line"><input type="checkbox" id="capa-racing-line" name="capa" data-layer="racing-line" checked> Trazada</label>
+        <label for="capa-brake-zones"><input type="checkbox" id="capa-brake-zones" name="capa" data-layer="brake-zones" checked> Colores de la trazada</label>
+        <label for="capa-corner-numbers"><input type="checkbox" id="capa-corner-numbers" name="capa" data-layer="corner-numbers" checked> Número de curva</label>
+        <label for="capa-car"><input type="checkbox" id="capa-car" name="capa" data-layer="car" checked> Coche en movimiento</label>
+        <label for="capa-zoom-curva"><input type="checkbox" id="capa-zoom-curva" name="capa" data-layer="zoom-curva" checked> Acercar a la curva elegida</label>
+      </fieldset>
+      <p class="hint">Pulsa o enfoca una curva del mapa para ver su detalle; con el teclado, recórrelas con las flechas.</p>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="tips-titulo">
+    <h2 class="section-title" id="tips-titulo">Consejos generales</h2>
+    <ul id="tips-generales" class="tip-list" role="list"></ul>
+  </section>
+
+  <section class="panel" id="tiempos" aria-labelledby="ref-titulo">
+    <h2 class="section-title" id="ref-titulo">Tiempos de referencia</h2>
+    <p class="field">
+      <label for="ref-coche">Coche de referencia</label>
+      <select id="ref-coche" name="ref-coche"></select>
+    </p>
+    <p id="ref-fuente" class="hint"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tabla-ref-caption">
+      <table id="tabla-ref" class="timing-table">
+        <caption id="tabla-ref-caption">Tiempos de referencia por licencia y división</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nivel</th>
+            <th scope="col" class="time">Mediana</th>
+            <th scope="col" class="time">P25</th>
+            <th scope="col" class="pos">Muestras</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint table-legend">En morado, la vuelta más rápida: la mejor referencia o tu mejor vuelta.</p>
+  </section>
+
+  <section class="panel" id="comparar" aria-labelledby="comparar-titulo">
+    <h2 class="section-title" id="comparar-titulo">Compara tu vuelta</h2>
+    <p>Escribe tu mejor tiempo con el coche elegido y mira dónde te sitúas frente a cada licencia y división.</p>
+    <form id="form-comparar" class="inline-form" aria-labelledby="comparar-titulo">
+      <fieldset class="field field--time">
+        <legend>Tu tiempo</legend>
+        <p id="cmp-ayuda" class="hint">Minutos y segundos; por ejemplo, 2 : 18.452.</p>
+        <div class="time-row">
+          <label class="time-label" for="cmp-min">Minutos</label>
+          <input id="cmp-min" name="cmp-min" class="time-input time-input--min" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" placeholder="2" autocomplete="off" aria-describedby="cmp-ayuda" aria-invalid="false">
+          <span class="time-sep" aria-hidden="true">:</span>
+          <label class="time-label" for="cmp-seg">Segundos</label>
+          <input id="cmp-seg" name="cmp-seg" class="time-input time-input--seg" type="text" inputmode="decimal" pattern="[0-5]?[0-9]([.,][0-9]{1,3})?" placeholder="18.452" autocomplete="off" aria-describedby="cmp-ayuda" aria-invalid="false" required>
+        </div>
+      </fieldset>
+      <div class="field field--check">
+        <input type="checkbox" id="cmp-guardar" name="cmp-guardar">
+        <label for="cmp-guardar">Guardar esta vuelta en Mis tiempos</label>
+      </div>
+      <button type="submit" class="button button--primary">Comparar</button>
+    </form>
+    <div id="resultado-comparar" class="compare-result" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">Box Line</p>
+    <p class="site-footer__notice">Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    <p class="site-footer__meta">© <span id="anio" data-year>2026</span> Box Line. Hecho por y para pilotos de simracing.</p>
+  </div>
+</footer>
+</body>
+</html>

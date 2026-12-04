@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "mx5",
+      "name": "Global MX-5 Cup",
+      "category": "sports",
+      "license": "R",
+      "drivetrain": "RWD",
+      "powerHp": 181,
+      "weightKg": 1065,
+      "aero": "low",
+      "abs": false,
+      "tc": false,
+      "summary": "El coche-escuela por excelencia: sin ayudas y sin [[alerón|aleron]], enseña a pilotar con el [[momentum|momentum]].",
+      "traits": [
+        "Pesa poco y perdona poco: cada error se nota",
+        "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+        "Motor atmosférico que pide llevarlo alto de vueltas",
+        "Reparto equilibrado y noble",
+        "Ideal para aprender la [[frenada degresiva|trail-braking]]"
+      ],
+      "tips": {
+        "driving": [
+          "Coche de [[momentum|momentum]]: la vuelta se hace manteniendo la velocidad, no frenando tarde y acelerando fuerte.",
+          "Mantén un punto de gas en la entrada: ayuda a girar el coche sin perder el [[tren trasero|tren-trasero]].",
+          "Prepara los adelantamientos una curva antes: sal mejor que el rival y cruza pronto hacia el interior.",
+          "El [[rebufo|rebufo]] cuenta en las rectas largas: acércate en la última curva antes de la zona de ataque."
+        ],
+        "braking": [
+          "No lleva [[ABS|abs]]: modula el pedal y suelta presión a medida que el coche carga en la entrada de la curva.",
+          "Practica la [[frenada degresiva|trail-braking]]: retrasa el [[punto de giro|punto-de-giro]] y suelta el freno poco a poco, sin tirones.",
+          "Cuida las bajadas de [[marcha|marcha]]: un cambio brusco bloquea la trasera y es el error clásico de las primeras carreras.",
+          "Frena un poco antes de lo que dicta la intuición: provocar un [[bloqueo de rueda|bloqueo-de-rueda]] cuesta más que los dos metros que ahorras."
+        ],
+        "tyres": [
+          "En frío, la primera vuelta traiciona: entra con margen en las [[curvas rápidas|curva-rapida]] hasta que los neumáticos alcancen temperatura y aparezca el [[agarre|agarre]].",
+          "El exceso de [[derrape|derrape]] calienta la trasera: si se suelta al acelerar, suaviza las salidas de las [[curvas lentas|curva-lenta]].",
+          "Con [[presiones|presion-de-neumaticos]] estables puedes hacer un [[stint|stint]] entero: no castigues los neumáticos en las primeras vueltas."
+        ],
+        "setup": [
+          "Empieza con el [[setup|setup]] fijo y toca solo la [[barra estabilizadora|barra-estabilizadora]] trasera para ajustar cuánto gira el coche.",
+          "El [[reparto de frenada|reparto-de-frenada]] es tu mejor herramienta: muévelo hacia atrás poco a poco si el [[morro|morro]] se abre al girar.",
+          "Haz cambios pequeños: en un coche tan ligero un ajuste grande desequilibra todo el conjunto."
+        ],
+        "fuel": [
+          "El peso extra apenas penaliza: arranca con depósito cómodo y olvídate de ahorrar gasolina.",
+          "En las [[tandas|tanda]] de práctica, llena el depósito para aprender [[trazadas|trazada]] con el coche en su peor condición."
+        ]
+      }
+    },
+    {
+      "id": "gr86",
+      "name": "Toyota GR86",
+      "category": "sports",
+      "license": "R",
+      "drivetrain": "RWD",
+      "powerHp": 234,
+      "weightKg": 1270,
+      "aero": "low",
+      "abs": true,
+      "tc": false,
+      "summary": "Coupé de tracción trasera con [[ABS|abs]]: más empuje que el MX-5 y carácter juguetón en las [[curvas lentas|curva-lenta]].",
+      "traits": [
+        "Motor boxer con buen empuje en el rango medio de vueltas",
+        "Con [[ABS|abs]] y sin [[control de tracción|control-de-traccion]]",
+        "Tracción trasera juguetona",
+        "Frenada estable y fácil de dosificar",
+        "Buen siguiente paso desde el MX-5"
+      ],
+      "tips": {
+        "driving": [
+          "Tiene más empuje que el MX-5: dosifica el acelerador en la salida de las [[curvas lentas|curva-lenta]] para no encender la trasera.",
+          "Con poco [[alerón|aleron]], la entrada limpia manda igual que en el MX-5: no copies las [[trazadas|trazada]] de un GT3.",
+          "El coche tolera ángulos pequeños de [[derrape|derrape]]: deja trabajar a la trasera en las [[curvas medias|curva-media]].",
+          "Busca el [[rebufo|rebufo]] en las rectas: la velocidad extra vale un adelantamiento en la siguiente frenada."
+        ],
+        "braking": [
+          "El [[ABS|abs]] perdona, pero no lo uses como red de seguridad: frena fuerte y termina la frenada con progresión.",
+          "Suelta el freno mientras giras: responde muy bien a la [[frenada degresiva|trail-braking]] suave y gana tiempo en las curvas lentas.",
+          "Baja de [[marcha|marcha]] con cuidado: la trasera es liviana y un cambio brusco te gira el coche."
+        ],
+        "tyres": [
+          "Neumáticos de competencia: dan su mejor vuelta cuando entran en la [[ventana de temperatura|ventana-de-temperatura]], no en la primera vuelta.",
+          "Si el [[morro|morro]] se abre en las [[curvas rápidas|curva-rapida]], castigas el neumático interior delantero durante toda la [[tanda|tanda]]."
+        ],
+        "setup": [
+          "Ajusta primero la [[presión de neumáticos|presion-de-neumaticos]]: es el cambio más rentable y el que antes notas en el asiento.",
+          "Un poco más de [[alerón|aleron]] trasero ayuda en circuitos rápidos sin castigar demasiado la [[punta de velocidad|punta-de-velocidad]]."
+        ],
+        "fuel": [
+          "El peso extra apenas se nota: llena el depósito y compite sin cálculos en carreras cortas."
+        ]
+      }
+    },
+    {
+      "id": "m4-gt3",
+      "name": "BMW M4 GT3",
+      "category": "gt3",
+      "license": "D",
+      "drivetrain": "RWD",
+      "powerHp": 590,
+      "weightKg": 1300,
+      "aero": "high",
+      "abs": true,
+      "tc": true,
+      "summary": "El GT3 de referencia en iRacing: rápido, estable y con ayudas bien integradas en el pilotaje.",
+      "traits": [
+        "Gran [[carga aerodinámica|carga-aerodinamica]]",
+        "[[ABS|abs]] y [[control de tracción|control-de-traccion]] ajustables",
+        "Motor V8 con buen empuje a bajas vueltas",
+        "[[Freno motor|freno-motor]] fuerte",
+        "Muy noble en [[curva rápida|curva-rapida]]"
+      ],
+      "tips": {
+        "driving": [
+          "Confía en las [[curvas rápidas|curva-rapida]]: la [[carga aerodinámica|carga-aerodinamica]] crece con la velocidad y pega el coche al asfalto.",
+          "Usa el [[control de tracción|control-de-traccion]] como límite, no como muleta: dosifica el acelerador con tu pie y deja que corte solo lo justo.",
+          "Con poco combustible gira mejor: aprovecha las [[tandas|tanda]] cortas para buscar el límite.",
+          "En [[stint|stint]] largo el coche se vuelve perezoso en las [[curvas lentas|curva-lenta]]: sé paciente con el volante en la salida."
+        ],
+        "braking": [
+          "Frena recto y fuerte: con el [[ABS|abs]] bien ajustado puedes retrasar el [[punto de frenada|punto-de-frenada]] más de lo que dicta la intuición.",
+          "Ajusta el [[reparto de frenada|reparto-de-frenada]] a tu estilo: hacia delante si el [[morro|morro]] se abre, hacia atrás si la trasera se adelanta.",
+          "Termina la frenada dentro de la curva: la [[frenada degresiva|trail-braking]] carga el [[morro|morro]] y ayuda al coche a girar.",
+          "En [[tandas|tanda]] largas los frenos se recalientan: deja que se enfríen en las rectas y no robes tiempo frenando demasiado tarde."
+        ],
+        "tyres": [
+          "La mejor vuelta llega entre la segunda y la quinta: calienta con una [[vuelta de calentamiento|vuelta-de-calentamiento]] suave y ataca entonces.",
+          "La [[presión de neumáticos|presion-de-neumaticos]] manda en GT3: revisa el equilibrio tras cada cambio de [[setup|setup]] antes de tocar [[alerones|aleron]].",
+          "El desgaste delantero decide el [[stint|stint]]: alarga la entrada y acelera poco a poco en las salidas."
+        ],
+        "setup": [
+          "Empieza con el [[setup|setup]] fijo y toca solo [[alerón|aleron]] y [[reparto de frenada|reparto-de-frenada]] hasta dominar el coche.",
+          "Baja el [[mapa motor|mapa-motor]] en carreras largas: ahorra combustible y descansa los frenos.",
+          "Con depósito lleno el coche se asienta: prueba la [[barra estabilizadora|barra-estabilizadora]] trasera para recuperar giro."
+        ],
+        "fuel": [
+          "El combustible cambia el coche: en [[clasificación|clasificacion]] sal con lo justo y nota la diferencia en las [[curvas lentas|curva-lenta]].",
+          "Anota el consumo por vuelta en práctica y planifica la [[parada en boxes|parada-en-boxes]] con margen de una vuelta."
+        ]
+      }
+    },
+    {
+      "id": "gt4",
+      "name": "Porsche 718 Cayman GT4 Clubsport",
+      "category": "gt4",
+      "license": "D",
+      "drivetrain": "RWD",
+      "powerHp": 425,
+      "weightKg": 1350,
+      "aero": "medium",
+      "abs": true,
+      "tc": true,
+      "summary": "El punto medio entre un deportivo y un GT3: motor central, noble y muy didáctico.",
+      "traits": [
+        "Motor central y muy equilibrado",
+        "Menos [[carga aerodinámica|carga-aerodinamica]] que un GT3",
+        "[[ABS|abs]] y [[control de tracción|control-de-traccion]] de serie",
+        "Frenada larga y estable",
+        "Ideal antes de pasar a un GT3"
+      ],
+      "tips": {
+        "driving": [
+          "Con menos [[alerón|aleron]] que un GT3, la entrada limpia vuelve a mandar: no imites las [[trazadas|trazada]] del GT3 en las [[curvas rápidas|curva-rapida]].",
+          "El motor central gira con gusto: usa el acelerador en el centro de la curva para cerrar la [[trazada|trazada]].",
+          "Al seguir de cerca pierdes [[carga aerodinámica|carga-aerodinamica]]: deja algo de aire en las [[curvas rápidas|curva-rapida]] y acércate solo al frenar."
+        ],
+        "braking": [
+          "Frena antes que un GT3 y termina la frenada con más suavidad: la carga del [[morro|morro]] cambia muy rápido.",
+          "El [[ABS|abs]] permite abusar, pero las ruedas delanteras se cansan: dos o tres frenadas demasiado tarde ya se notan."
+        ],
+        "tyres": [
+          "Muy sensible a la [[presión de neumáticos|presion-de-neumaticos]]: busca el punto en el que el coche gira plano.",
+          "Con carga de combustible el [[tren trasero|tren-trasero]] gana [[agarre|agarre]]: las salidas mejoran a mitad de carrera."
+        ],
+        "setup": [
+          "Pocas opciones de [[setup|setup]]: toca [[presiones|presion-de-neumaticos]] y [[alerón|aleron]], y deja los muelles para cuando domines el coche.",
+          "El [[reparto de frenada|reparto-de-frenada]] de serie es conservador: puedes llevarlo atrás si dominas la [[frenada degresiva|trail-braking]]."
+        ],
+        "fuel": [
+          "El coche perdona el peso: llena el depósito y compite sin cálculos en carreras cortas."
+        ]
+      }
+    },
+    {
+      "id": "ff1600",
+      "name": "Ray FF1600",
+      "category": "formula",
+      "license": "R",
+      "drivetrain": "RWD",
+      "powerHp": 118,
+      "weightKg": 495,
+      "aero": "low",
+      "abs": false,
+      "tc": false,
+      "summary": "Monoplaza sin alas y sin ayudas: [[rebufo|rebufo]] decisivo, frenadas largas y pilotaje de precisión.",
+      "traits": [
+        "Pesa menos de 500 kg",
+        "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+        "[[Alerón|aleron]] mínimo: el aire apenas ayuda",
+        "[[Rebufo|rebufo]] enorme por su poca [[punta de velocidad|punta-de-velocidad]]",
+        "Caja de cambios que exige tacto en las bajadas de [[marcha|marcha]]"
+      ],
+      "tips": {
+        "driving": [
+          "El [[rebufo|rebufo]] lo es todo: pegado a otro coche ganas [[punta de velocidad|punta-de-velocidad]] que luego no hay forma de recuperar.",
+          "Sin [[alerón|aleron]], la velocidad en curva depende del [[agarre|agarre]] de los neumáticos: si el coche se abre, la salida te penaliza mucho.",
+          "Defiende con la [[trazada|trazada]] y ataca solo con [[rebufo|rebufo]]: las ruedas de fuera pierden aire limpio y agarre."
+        ],
+        "braking": [
+          "Sin [[ABS|abs]] y con neumáticos estrechos: frena fuerte pero con tacto, el [[bloqueo de rueda|bloqueo-de-rueda]] llega sin avisar.",
+          "Las frenadas son largas: empieza antes de lo que dicta la intuición y suelta el pedal con progresión.",
+          "Baja de [[marcha|marcha]] con suavidad y [[empareja revoluciones|emparejar-revoluciones]] para no bloquear las ruedas traseras."
+        ],
+        "tyres": [
+          "Los neumáticos duran mucho si no los deslizas: la [[vuelta rápida|vuelta-rapida]] se hace con precisión, no con fuerza.",
+          "En frío el coche patina en la entrada: las dos primeras vueltas, gira siempre con margen."
+        ],
+        "setup": [
+          "Poco que ajustar: [[presiones|presion-de-neumaticos]], [[reparto de frenada|reparto-de-frenada]] y un pequeño cambio en la [[barra estabilizadora|barra-estabilizadora]]. El resto es conducción.",
+          "No persigas el [[setup|setup]]: con este coche el tiempo está en la constancia con el acelerador."
+        ],
+        "fuel": [
+          "El consumo es minúsculo y el depósito apenas pesa: la carga no cambia el comportamiento."
+        ]
+      }
+    }
+  ]
+}

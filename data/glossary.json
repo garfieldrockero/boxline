@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "id": "abs",
+      "term": "ABS",
+      "short": "Ayuda que evita que las ruedas se bloqueen al frenar fuerte: el coche sigue respondiendo al volante aunque pises el pedal a fondo.",
+      "long": [
+        "Algunos coches de iRacing no lo llevan, como el MX-5 o el FF1600. Sin ABS conviene frenar con menos fuerza y soltar el pedal poco a poco al acercarte a la curva."
+      ],
+      "see": ["bloqueo-de-rueda", "reparto-de-frenada"]
+    },
+    {
+      "id": "agarre",
+      "term": "Agarre",
+      "short": "Capacidad de los neumáticos para morder el asfalto: con más agarre puedes girar más rápido sin deslizarte.",
+      "long": [
+        "En iRacing se oye decir grip. El agarre cambia con la temperatura y la presión de los neumáticos, y también con la carga aerodinámica."
+      ],
+      "see": ["derrape", "presion-de-neumaticos"]
+    },
+    {
+      "id": "aleron",
+      "term": "Alerón",
+      "short": "Aleta que usa el aire para empujar el coche contra el asfalto: a más velocidad, más agarre.",
+      "long": [
+        "Un alerón más grande da más agarre en curva pero frena en las rectas. En coches con poca aerodinámica, como el MX-5, casi no ayuda."
+      ],
+      "see": ["carga-aerodinamica"]
+    },
+    {
+      "id": "barra-estabilizadora",
+      "term": "Barra estabilizadora",
+      "short": "Pieza del setup que controla cuánto se inclina el coche en la curva: endurecer la de un eje le quita agarre al otro.",
+      "long": [
+        "Ejemplo práctico: si el coche no gira lo suficiente y se abre hacia fuera, una barra trasera más blanda ayuda a que gire más la zaga."
+      ],
+      "see": ["setup"]
+    },
+    {
+      "id": "bloqueo-de-rueda",
+      "term": "Bloqueo de rueda",
+      "short": "Una rueda frena del todo y deja de girar: el coche frena peor y tira hacia ese lado.",
+      "long": [
+        "Es el error clásico sin ABS: frena con tacto y suelta presión justo antes de girar para evitarlo."
+      ],
+      "see": ["abs", "emparejar-revoluciones"]
+    },
+    {
+      "id": "boxes",
+      "term": "Boxes",
+      "short": "Zona junto a la pista donde se aparca, se reparan los coches y se cargan combustible y neumáticos.",
+      "see": ["parada-en-boxes"]
+    },
+    {
+      "id": "cambio-de-rasante",
+      "term": "Cambio de rasante",
+      "short": "Punto en que la pista pasa de subir a bajar o al revés: el coche se aligera un instante y pierde agarre.",
+      "long": [
+        "Ejemplo: en la bajada de Eau Rouge el coche flota un momento justo donde más agarre necesitas."
+      ],
+      "see": ["cresta", "transferencia-de-peso"]
+    },
+    {
+      "id": "carga-aerodinamica",
+      "term": "Carga aerodinámica",
+      "short": "Empuje del aire sobre los alerones que pega el coche al asfalto y crece con la velocidad.",
+      "long": [
+        "Por eso en las curvas rápidas un GT3 aguanta mucho más de lo que parece, y por eso pierdes agarre cuando vas pegado a otro coche."
+      ],
+      "see": ["aleron", "curva-rapida"]
+    },
+    {
+      "id": "chicane",
+      "term": "Chicane",
+      "short": "Curva en forma de Z que obliga a girar a un lado y al otro seguidos, casi sin tiempo recto entre medias.",
+      "see": ["curva-lenta", "horquilla"]
+    },
+    {
+      "id": "clasificacion",
+      "term": "Clasificación",
+      "short": "Sesión corta de una o dos vueltas rápidas para decidir el orden de salida de la carrera.",
+      "long": [
+        "Se conduce al límite y sin otros coches cerca. Muchas carreras de iRacing la hacen en una sola vuelta lanzada."
+      ],
+      "see": ["vuelta-rapida", "tanda"]
+    },
+    {
+      "id": "control-de-traccion",
+      "term": "Control de tracción",
+      "short": "Ayuda que reduce la potencia cuando las ruedas traseras patinan al acelerar, para que la zaga no se pierda.",
+      "long": [
+        "Como el ABS, se puede ajustar por niveles. Úsalo como red de seguridad y sigue dosificando el acelerador con tu pie."
+      ],
+      "see": ["abs", "sobreviraje"]
+    },
+    {
+      "id": "cresta",
+      "term": "Cresta",
+      "short": "Punto alto de una subida donde la pista se nivela: el coche se aligera y el volante manda menos durante un instante.",
+      "see": ["cambio-de-rasante"]
+    },
+    {
+      "id": "curva-ciega",
+      "term": "Curva ciega",
+      "short": "Curva cuya salida no se ve desde la entrada porque una loma o un muro la tapan: hay que aprender de memoria dónde gira.",
+      "see": ["cambio-de-rasante"]
+    },
+    {
+      "id": "curva-lenta",
+      "term": "Curva lenta",
+      "short": "Curva que se toma a menos de unos 120 km/h: manda la trazada limpia y la paciencia al acelerar.",
+      "long": [
+        "Ejemplo: en una horquilla gana más quien sale bien que quien entra arriesgado, porque la velocidad de entrada apenas se aprovecha."
+      ],
+      "see": ["horquilla", "curva-rapida", "punto-de-frenada"]
+    },
+    {
+      "id": "curva-media",
+      "term": "Curva media",
+      "short": "Curva de radio intermedio que se toma con el gas a medio abrir: sostiene el ritmo de la vuelta.",
+      "see": ["curva-lenta", "curva-rapida"]
+    },
+    {
+      "id": "curva-rapida",
+      "term": "Curva rápida",
+      "short": "Curva que se toma casi a fondo: el coche aprieta contra el asfalto y lo importante es no soltar el gas.",
+      "long": [
+        "En un GT3 te sostiene la carga aerodinámica; en un coche sin alas, como el FF1600, manda el agarre de los neumáticos."
+      ],
+      "see": ["carga-aerodinamica", "curva-lenta"]
+    },
+    {
+      "id": "delta",
+      "term": "Delta",
+      "short": "Diferencia en segundos entre tu vuelta y una referencia: se muestra en vivo, en verde si vas más rápido.",
+      "see": ["tiempo-de-referencia", "vuelta-rapida"]
+    },
+    {
+      "id": "derrape",
+      "term": "Derrape",
+      "short": "Deslizamiento del coche sobre el asfalto con las ruedas girando pero sin agarre completo: gasta neumáticos y suele costar tiempo.",
+      "see": ["agarre", "subviraje", "sobreviraje"]
+    },
+    {
+      "id": "division",
+      "term": "División",
+      "short": "Grupo de nivel dentro de una carrera: la división 1 es la más rápida y la 10 la más lenta.",
+      "long": [
+        "Se usa para compararte con pilotos de tu nivel: si tu tiempo iguala la mediana de una división, sabes dónde estás."
+      ],
+      "see": ["irating", "tiempo-de-referencia"]
+    },
+    {
+      "id": "emparejar-revoluciones",
+      "term": "Emparejar revoluciones",
+      "short": "Dar un toque de gas al bajar de marcha para que el motor gire a las mismas vueltas que la rueda y el cambio no dé un tirón.",
+      "long": [
+        "Sin hacerlo, la rueda trasera puede bloquearse un instante y el coche se mueve de atrás, sobre todo sin ABS."
+      ],
+      "see": ["marcha", "freno-motor"]
+    },
+    {
+      "id": "trail-braking",
+      "term": "Frenada degresiva",
+      "short": "Terminar la frenada dentro de la curva, soltando el pedal poco a poco mientras giras: carga el morro y ayuda a girar.",
+      "long": [
+        "En inglés se llama trail braking. Empieza a girar con el freno todavía pisado y suéltalo con progresión hasta el vértice, sin tirones."
+      ],
+      "see": ["punto-de-frenada", "vertice", "subviraje"]
+    },
+    {
+      "id": "freno-motor",
+      "term": "Freno motor",
+      "short": "Resistencia del motor que ayuda a frenar cuando bajas de marcha: con marchas más cortas frena más.",
+      "see": ["marcha", "emparejar-revoluciones"]
+    },
+    {
+      "id": "horquilla",
+      "term": "Horquilla",
+      "short": "Curva de 180 grados, la más cerrada del circuito: se toma en primera o segunda y concentra muchos adelantamientos.",
+      "see": ["curva-lenta", "vertice"]
+    },
+    {
+      "id": "irating",
+      "term": "iRating",
+      "short": "Número que mide lo rápido que eres en iRacing: sube al terminar por delante y baja al quedar detrás.",
+      "long": [
+        "iRacing lo usa para agrupar carreras de nivel parecido, junto con la licencia y la división."
+      ],
+      "see": ["licencia", "division"]
+    },
+    {
+      "id": "licencia",
+      "term": "Licencia",
+      "short": "Nivel de piloto en iRacing, de R (novato) a Pro: se sube corriendo limpio y acumulando vueltas.",
+      "see": ["safety-rating", "division"]
+    },
+    {
+      "id": "mapa-motor",
+      "term": "Mapa motor",
+      "short": "Ajuste que cambia la potencia del motor a cambio de consumo: el mapa bajo rinde menos pero ahorra combustible.",
+      "long": [
+        "En carreras largas conviene bajarlo para llegar a la parada en boxes sin quedarte sin combustible."
+      ],
+      "see": ["stint", "parada-en-boxes"]
+    },
+    {
+      "id": "marcha",
+      "term": "Marcha",
+      "short": "Cada velocidad de la caja de cambios: la marcha justa es la que permite acelerar en la salida sin forzar el motor.",
+      "see": ["freno-motor", "emparejar-revoluciones"]
+    },
+    {
+      "id": "mediana",
+      "term": "Mediana",
+      "short": "Tiempo que deja la mitad de los pilotos por delante y la mitad por detrás: mejor referencia que la media.",
+      "long": [
+        "Un solo piloto rapidísimo no la mueve, así que refleja mejor el nivel real de un grupo."
+      ],
+      "see": ["percentil-25", "tiempo-de-referencia"]
+    },
+    {
+      "id": "momentum",
+      "term": "Momentum",
+      "short": "La velocidad acumulada del coche: en coches sin mucha potencia se gana más manteniéndola que frenando tarde.",
+      "long": [
+        "Ejemplo: con el MX-5, salir de una curva lenta con algo más de velocidad vale más que frenar muchos metros más tarde."
+      ],
+      "see": ["curva-rapida", "vuelta-rapida"]
+    },
+    {
+      "id": "morro",
+      "term": "Morro",
+      "short": "La parte delantera del coche: cuando se abre hacia fuera en vez de girar, las ruedas delanteras están derrapando.",
+      "see": ["subviraje", "tren-trasero"]
+    },
+    {
+      "id": "parada-en-boxes",
+      "term": "Parada en boxes",
+      "short": "Visita al box para cambiar neumáticos, cargar combustible o reparar: se planifica con margen de una vuelta.",
+      "see": ["boxes", "stint", "mapa-motor"]
+    },
+    {
+      "id": "percentil-25",
+      "term": "Percentil 25",
+      "short": "Tiempo que el 25 por ciento más rápido de los pilotos iguala o mejora: marca a qué nivel apuntar.",
+      "see": ["mediana", "division"]
+    },
+    {
+      "id": "piano",
+      "term": "Piano",
+      "short": "Bordillo pintado en el borde de la pista: se pisa para ganar metros, pero los altos sacuden el coche.",
+      "long": [
+        "Regla práctica: los pianos bajos se pueden usar en la trazada; los altos, solo rozarlos con dos ruedas."
+      ],
+      "see": ["vertice"]
+    },
+    {
+      "id": "presion-de-neumaticos",
+      "term": "Presión de neumáticos",
+      "short": "Cuánto aire llevan los neumáticos: poca presión ablanda el coche y mucha hace que derrape y se desgaste antes.",
+      "long": [
+        "Es el primer ajuste que conviene tocar: cambia el equilibrio más que casi ningún otro."
+      ],
+      "see": ["ventana-de-temperatura", "setup"]
+    },
+    {
+      "id": "punta-de-velocidad",
+      "term": "Punta de velocidad",
+      "short": "Velocidad máxima que alcanza el coche al final de la recta: decide los adelantamientos en circuitos rápidos.",
+      "see": ["rebufo", "curva-rapida"]
+    },
+    {
+      "id": "punto-de-frenada",
+      "term": "Punto de frenada",
+      "short": "Lugar exacto donde empiezas a frenar, marcado por algo fácil de ver: un cartel, un piano o un cambio de asfalto.",
+      "long": [
+        "Elige referencias que se vean a alta velocidad y ajústalas al coche: un GT3 frena mucho más tarde que un MX-5."
+      ],
+      "see": ["trail-braking", "vertice"]
+    },
+    {
+      "id": "punto-de-giro",
+      "term": "Punto de giro",
+      "short": "Lugar donde empiezas a girar el volante: girar pronto te deja estrecho y girar tarde te saca de la pista.",
+      "see": ["vertice", "trazada"]
+    },
+    {
+      "id": "rebufo",
+      "term": "Rebufo",
+      "short": "Aire que deja el coche de delante: pegado a él tu coche pierde resistencia y gana velocidad en la recta.",
+      "long": [
+        "En las curvas el aire sucio te quita agarre, así que acércate solo al final de la recta, justo para frenar."
+      ],
+      "see": ["punta-de-velocidad", "carga-aerodinamica"]
+    },
+    {
+      "id": "reparto-de-frenada",
+      "term": "Reparto de frenada",
+      "short": "Reparto de la fuerza de freno entre eje delantero y trasero: hacia delante estabiliza y hacia atrás ayuda a girar.",
+      "long": [
+        "Si el coche se abre al frenar, reparte más hacia delante; si la trasera se mueve demasiado, haz lo contrario."
+      ],
+      "see": ["abs", "subviraje"]
+    },
+    {
+      "id": "safety-rating",
+      "term": "Safety rating",
+      "short": "Medida de lo limpio que corres en iRacing: se pierde con incidentes y se recupera con vueltas sin tocarse.",
+      "see": ["licencia"]
+    },
+    {
+      "id": "sector",
+      "term": "Sector",
+      "short": "Cada parte en que se divide una vuelta para cronometrarla por separado: iRacing la divide en tres.",
+      "see": ["delta", "vuelta-rapida"]
+    },
+    {
+      "id": "setup",
+      "term": "Setup",
+      "short": "Ajustes del coche (presiones, alerones, barras, reparto de frenada) que cambian su comportamiento pista a pista.",
+      "see": ["presion-de-neumaticos", "barra-estabilizadora", "reparto-de-frenada"]
+    },
+    {
+      "id": "sobreviraje",
+      "term": "Sobreviraje",
+      "short": "El coche gira más de lo que pides: la trasera se abre y el morro apunta hacia dentro.",
+      "long": [
+        "Se corrige levantando el gas con suavidad o girando el volante al lado contrario. Un poco ayuda a girar; mucho, te saca de pista."
+      ],
+      "see": ["subviraje", "tren-trasero", "morro"]
+    },
+    {
+      "id": "stint",
+      "term": "Stint",
+      "short": "Tramo de carrera que haces seguido con el mismo juego de neumáticos y combustible, entre dos paradas.",
+      "see": ["parada-en-boxes", "tanda"]
+    },
+    {
+      "id": "subviraje",
+      "term": "Subviraje",
+      "short": "El coche gira menos de lo que pides: las ruedas delanteras derrapan y el morro se abre hacia el exterior.",
+      "long": [
+        "Se nota porque giras más el volante y el coche no obedece. La cura rápida: entra con menos velocidad o frena un poco antes."
+      ],
+      "see": ["sobreviraje", "morro"]
+    },
+    {
+      "id": "tanda",
+      "term": "Tanda",
+      "short": "Bloque de práctica en pista para probar el setup y aprender el circuito antes de clasificar o correr.",
+      "see": ["clasificacion", "setup"]
+    },
+    {
+      "id": "tiempo-de-referencia",
+      "term": "Tiempo de referencia",
+      "short": "Vuelta típica de un nivel concreto de pilotos, por licencia o por división: te dice si tu tiempo es bueno.",
+      "see": ["mediana", "percentil-25", "licencia"]
+    },
+    {
+      "id": "transferencia-de-peso",
+      "term": "Transferencia de peso",
+      "short": "El peso del coche se mueve de un eje al otro al frenar, acelerar o girar: frenando carga el morro y las delanteras agarran más.",
+      "see": ["morro", "tren-trasero", "trail-braking"]
+    },
+    {
+      "id": "trazada",
+      "term": "Trazada",
+      "short": "Línea que sigue el coche por la pista: la óptima abre la entrada, toca el vértice y abre la salida.",
+      "long": [
+        "Casi siempre se gana más cuidando la salida que robando metros en la entrada, porque la salida alimenta la recta siguiente."
+      ],
+      "see": ["vertice", "punto-de-giro"]
+    },
+    {
+      "id": "tren-trasero",
+      "term": "Tren trasero",
+      "short": "El eje de las ruedas traseras: si se suelta al acelerar, el coche entra en sobreviraje.",
+      "see": ["sobreviraje", "morro"]
+    },
+    {
+      "id": "ventana-de-temperatura",
+      "term": "Ventana de temperatura",
+      "short": "Rango de temperatura en que el neumático da su mejor agarre: por debajo derrapa y por encima se gasta antes.",
+      "long": [
+        "Los neumáticos de competición necesitan una vuelta de calentamiento para entrar en la ventana."
+      ],
+      "see": ["presion-de-neumaticos", "vuelta-de-calentamiento"]
+    },
+    {
+      "id": "vertice",
+      "term": "Vértice",
+      "short": "Punto interior de la curva donde el coche pasa más cerca del borde de la pista.",
+      "long": [
+        "En inglés se oye ápice: es exactamente lo mismo. Se toca con la rueda interior y enlaza la entrada abierta con la salida abierta."
+      ],
+      "see": ["trazada", "punto-de-giro", "piano"]
+    },
+    {
+      "id": "vuelta-de-calentamiento",
+      "term": "Vuelta de calentamiento",
+      "short": "Vuelta tranquila del inicio para que neumáticos, frenos y motor alcancen temperatura antes de atacar.",
+      "see": ["ventana-de-temperatura", "vuelta-rapida"]
+    },
+    {
+      "id": "vuelta-rapida",
+      "term": "Vuelta rápida",
+      "short": "La mejor vuelta de tu tanda o carrera: se guarda y se compara con tus tiempos de referencia.",
+      "see": ["vuelta-de-calentamiento", "delta", "clasificacion"]
+    }
+  ]
+}

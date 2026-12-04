@@ -1,0 +1,65 @@
+{
+  "version": 3,
+  "circuits": [
+    {
+      "id": "spa",
+      "name": "Circuit de Spa-Francorchamps",
+      "country": "Bélgica",
+      "layout": "Grand Prix",
+      "lengthKm": 7.004,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/spa.json"
+    },
+    {
+      "id": "monza",
+      "name": "Autodromo Nazionale Monza",
+      "country": "Italia",
+      "layout": "Grand Prix",
+      "lengthKm": 5.793,
+      "turns": 7,
+      "direction": "cw",
+      "file": "circuits/monza.json"
+    },
+    {
+      "id": "silverstone",
+      "name": "Silverstone Circuit",
+      "country": "Reino Unido",
+      "layout": "Grand Prix",
+      "lengthKm": 5.891,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/silverstone.json"
+    },
+    {
+      "id": "laguna-seca",
+      "name": "WeatherTech Raceway Laguna Seca",
+      "country": "Estados Unidos",
+      "layout": "Completo",
+      "lengthKm": 3.602,
+      "turns": 10,
+      "direction": "ccw",
+      "file": "circuits/laguna-seca.json"
+    },
+    {
+      "id": "suzuka",
+      "name": "Suzuka International Racing Course",
+      "country": "Japón",
+      "layout": "Grand Prix",
+      "lengthKm": 5.807,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/suzuka.json"
+    },
+    {
+      "id": "road-atlanta",
+      "name": "Michelin Raceway Road Atlanta",
+      "country": "Estados Unidos",
+      "layout": "Completo",
+      "lengthKm": 4.088,
+      "turns": 8,
+      "direction": "cw",
+      "file": "circuits/road-atlanta.json"
+    }
+  ]
+}

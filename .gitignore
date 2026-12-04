@@ -1,0 +1,44 @@
+# Sistema
+.DS_Store
+Thumbs.db
+*~
+
+# Todo lo de IA que no hace falta para ejecutar la web no se publica (regla de la persona, 03-12-2026):
+# instrucciones, memoria, contrato entre agentes, informes, panel de fases y guía de commits
+CLAUDE.md
+AGENTS.md
+opencode.json
+.claude/
+.opencode/
+docs/
+
+# Informes de revisión entre agentes
+revisiones/
+tareas/
+
+# Panel de progreso local (lo lee Herdr)
+FASES.md
+
+# Guía de formato de commits: solo local
+conventionalCommits.md
+
+# Secretos y credenciales: nunca en el repositorio
+.env
+.env.*
+*.token
+token.txt
+tools/*.local.json
+tools/cache/
+# Respuestas crudas de Overpass: solo para diagnosticar el montaje, no se publican
+tools/osm/raw/
+
+# Python
+__pycache__/
+*.pyc
+
+# Telemetría de la persona (.ibt): nunca al repo
+telemetria/
+*.ibt
+
+# Scripts locales (no hacen falta para la web; decidido por la persona el 04-12-2026)
+tools/

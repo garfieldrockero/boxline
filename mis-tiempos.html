@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Mis tiempos · Box Line</title>
+<meta name="description" content="Guarda tus vueltas de iRacing en este navegador y compáralas con los tiempos de referencia. Sin cuenta y sin subir nada a ningún servidor.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/pages/mis-tiempos.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6 3v18M6 4h12l-2.5 4L18 12H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__name">Box Line</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="circuitos.html">Circuitos</a></li>
+        <li><a href="coches.html">Coches</a></li>
+        <li><a href="mis-tiempos.html" aria-current="page">Mis tiempos</a></li>
+        <li><a href="analizador.html">Analizador</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+        <li><a href="acerca.html">Acerca de</a></li>
+      </ul>
+    </nav>
+    <button type="button" id="tema" class="theme-toggle" aria-pressed="false">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="theme-toggle__label">Modo claro</span>
+    </button>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+  <header class="page-intro">
+    <h1>Mis tiempos</h1>
+    <p id="estado" role="status" aria-live="polite"></p>
+    <p class="lede">Apunta tus vueltas y compáralas con las referencias. Todo se guarda solo en el almacenamiento local de este navegador: no hay cuenta, no hay cookies y nada sale de tu dispositivo.</p>
+  </header>
+
+  <noscript>
+    <p class="state-empty">Sin JavaScript no se pueden guardar ni consultar tus vueltas, porque viven en el almacenamiento local de este navegador. Activa JavaScript y recarga la página.</p>
+  </noscript>
+
+  <section class="panel" aria-labelledby="nueva-titulo">
+    <h2 class="section-title" id="nueva-titulo">Añadir una vuelta</h2>
+    <form id="form-vuelta" class="form-grid" aria-labelledby="nueva-titulo">
+      <div class="field">
+        <label for="v-circuito">Circuito</label>
+        <select id="v-circuito" name="v-circuito" aria-invalid="false" required></select>
+      </div>
+      <div class="field">
+        <label for="v-coche">Coche</label>
+        <select id="v-coche" name="v-coche" aria-invalid="false" required></select>
+      </div>
+      <fieldset class="field field--time">
+        <legend>Tu tiempo</legend>
+        <p id="v-tiempo-ayuda" class="hint">Minutos y segundos; por ejemplo, 1 : 42.350.</p>
+        <div class="time-row">
+          <label class="time-label" for="v-min">Minutos</label>
+          <input id="v-min" name="v-min" class="time-input time-input--min" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" placeholder="1" autocomplete="off" aria-describedby="v-tiempo-ayuda" aria-invalid="false">
+          <span class="time-sep" aria-hidden="true">:</span>
+          <label class="time-label" for="v-seg">Segundos</label>
+          <input id="v-seg" name="v-seg" class="time-input time-input--seg" type="text" inputmode="decimal" pattern="[0-5]?[0-9]([.,][0-9]{1,3})?" placeholder="42.350" autocomplete="off" aria-describedby="v-tiempo-ayuda" aria-invalid="false" required>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="v-fecha">Fecha</label>
+        <input id="v-fecha" name="v-fecha" type="date" aria-invalid="false" required>
+      </div>
+      <div class="field">
+        <label for="v-nota">Nota</label>
+        <input id="v-nota" name="v-nota" type="text" maxlength="120" autocomplete="off" placeholder="Setup, neumáticos, sensaciones…" aria-describedby="v-nota-ayuda">
+        <p id="v-nota-ayuda" class="hint">La nota admite hasta 120 caracteres.</p>
+      </div>
+      <button type="submit" class="button button--primary">Guardar vuelta</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="vueltas-titulo">
+    <h2 class="section-title" id="vueltas-titulo">Vueltas guardadas</h2>
+    <section class="alias-block" aria-labelledby="alias-titulo">
+      <h3 id="alias-titulo">Tu alias</h3>
+      <p class="hint">Es opcional. Sirve para reconocer tus vueltas en este dispositivo.</p>
+      <form id="form-alias" class="inline-form" aria-labelledby="alias-titulo">
+        <div class="field">
+          <label for="alias">Alias</label>
+          <input id="alias" name="alias" type="text" maxlength="32" autocomplete="nickname" placeholder="Cómo quieres aparecer">
+        </div>
+        <button type="submit" class="button">Guardar alias</button>
+      </form>
+    </section>
+    <div class="table-scroll table-scroll--laps" tabindex="0" role="region" aria-labelledby="lista-vueltas-caption">
+      <table id="lista-vueltas" class="timing-table">
+        <caption id="lista-vueltas-caption">Vueltas guardadas en este navegador</caption>
+        <thead>
+          <tr>
+            <th scope="col">Circuito</th>
+            <th scope="col">Coche</th>
+            <th scope="col" class="time">Tiempo</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Nota</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint table-legend">En morado, la vuelta más rápida: la mejor referencia o tu mejor vuelta.</p>
+    <button id="borrar-todo" class="button button--danger" type="button" command="show-modal" commandfor="confirmar-borrado" aria-haspopup="dialog">Borrar todas las vueltas</button>
+  </section>
+
+  <section class="panel" aria-labelledby="resumen-titulo">
+    <h2 class="section-title" id="resumen-titulo">Resumen</h2>
+    <div id="resumen-nivel"></div>
+  </section>
+
+  <dialog id="confirmar-borrado" aria-labelledby="borrado-titulo" aria-describedby="borrado-desc">
+    <h2 id="borrado-titulo">¿Borrar todas tus vueltas?</h2>
+    <p id="borrado-desc">Se eliminarán las vueltas guardadas en este navegador. Esta acción no se puede deshacer.</p>
+    <form method="dialog" class="dialog-actions">
+      <button class="button" value="cancel" autofocus>Cancelar</button>
+      <button class="button button--danger" value="confirm">Borrar todo</button>
+    </form>
+  </dialog>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">Box Line</p>
+    <p class="site-footer__notice">Sitio de aficionados no oficial. No está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1.</p>
+    <p class="site-footer__meta">© <span id="anio" data-year>2026</span> Box Line. Hecho por y para pilotos de simracing.</p>
+  </div>
+</footer>
+</body>
+</html>

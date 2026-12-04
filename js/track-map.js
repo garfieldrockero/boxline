@@ -1,0 +1,1779 @@
+// Mapa del circuito v2 (híbrido Canvas + SVG): los dos canvas estáticos los
+// pone el HTML dentro de #mapa (.track-canvas--base y --anim); aquí se leen,
+// se pinta la base y el coche en Canvas y se crea encima un único SVG con los
+// marcadores de curva (coordenadas en px reales, sin viewBox, sin <title>).
+// La API pública del mapa sigue siendo { select, setLayer }; además exporta
+// los ayudantes puros de la insignia, del toque, de la proporción de la
+// figura y de la vista con zoom para tests.html.
+//
+// Zoom (vista con escala z y desplazamiento): z de 1 a 8. La vista se guarda
+// como { z, ox, oy } sobre el encaje sin zoom: un punto de pantalla q del
+// encaje base se pinta en C + z·(q − C) + (ox, oy), con C el centro del
+// canvas. Así el zoom y el arrastre se aplican igual al Canvas, al SVG y al
+// coche, y las funciones puras de abajo no necesitan conocer el ángulo.
+
+import { s } from './dom.js';
+import { showStatus } from './ui.js';
+import { buildTrack, fitTransform, pointAtS, edgePointAtS, linePointAtS, toScreen } from './track-geometry.js';
+import { readPalette, paintBase, paintCar, rgba, DURACION_DIBUJO_MS } from './track-canvas.js';
+
+const DURACION_VUELTA = 24000; // ms de animación por vuelta
+const PAD_VISTA = 48; // px: cubre media insignia ancha (25) más PX_FUERA
+const PX_FUERA = 18; // desplazamiento del marcador hacia fuera del borde
+// Proporción ancho/alto de la figura (--map-ratio). El recuadro fijo 4:3
+// dejaba media caja vacía en circuitos anchos como Suzuka: se acota para no
+// pasar de un mapa muy apaisado (los marcadores quedarían apiñados) ni a una
+// caja más alta que ancha (el trazado ya se gira para quedar horizontal).
+const RATIO_MIN = 1.1;
+const RATIO_MAX = 2.2;
+
+// Zoom del mapa: z en [1, 8]. La vista normalizada { z, ox, oy } desplaza el
+// centro del encaje sin zoom (ox, oy en px) y escala alrededor del centro del
+// canvas. Al menos una fracción del recuadro del trazado queda siempre dentro
+// de la vista (limitarVista): no se puede perder la pista del todo.
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 8;
+const ZOOM_PASO = 1.25; // cada pulsación de + o −, y cada muesca de rueda
+const FRACCION_VISTA_MINIMA = 0.25; // parte del recuadro base que sigue visible
+const DURACION_ZOOM_MS = 250; // transición al acercar a una curva o al resetear
+const MARGEN_ZOOM_CURVA = 36; // px alrededor de la ventana de la curva
+const UMBRAL_ARRASTRE = 4; // px de movimiento antes de considerar que se arrastra
+
+// Insignia del número de curva (A1 de ux-5): un rectángulo redondeado que
+// crece con el rótulo en vez de un disco fijo. El alto es fijo y el rx es la
+// mitad del alto, así que un solo dígito sigue pareciendo un círculo.
+const ALTO_INSIGNIA = 22;
+const RADIO_INSIGNIA = ALTO_INSIGNIA / 2;
+const ANCHO_MINIMO_INSIGNIA = 22;
+const RELLENO_INSIGNIA = 6; // px de relleno a cada lado del texto
+const PX_POR_CARACTER = 7.5; // estimación si getComputedTextLength no sirve
+const PX_MIN_PAR = 30; // suelo de separación entre centros de insignias
+const UMBRAL_TOQUE = 30; // px de pantalla para elegir la curva más cercana
+// Etiqueta con el nombre junto al número (cambio de la persona del 04-12-2026):
+// se recorta a 22 caracteres con «…», va separada 4 px del número y comparte
+// el sistema anticolisión de las insignias. El nombre completo queda en la
+// aria-label y en el title del marcador.
+const MAX_NOMBRE_INSIGNIA = 22;
+const GAP_ETIQUETA = 4;
+// D1: margen mínimo entre la insignia y el borde del área del mapa. La figura
+// recorta lo que se sale, así que el número y el nombre tienen que caber
+// siempre dentro (se acota la x y, si el nombre no cabe, se queda el número).
+const MARGEN_INSIGNIA = 6;
+
+function apiVacia() {
+  return {
+    select() {},
+    setLayer() {},
+    setCursors() {},
+    setDeltaTrace() {},
+    zoomTo() {},
+    resetZoom() {}
+  };
+}
+
+// UX A1: el aviso del mapa no puede quedarse solo en #estado (en el analizador
+// queda a media página). Si la figura trae su propio párrafo de estado, se
+// escribe ahí también. Se oculta cuando el mapa se monta bien para no dejar
+// un mensaje de espera sobre un mapa que ya está dibujado.
+function escribirAvisoFigura(container, mensaje) {
+  if (!(container instanceof Element)) return;
+  const aviso = container.querySelector('.track-map-figure__status');
+  if (!(aviso instanceof HTMLElement)) return;
+  aviso.textContent = mensaje;
+  aviso.hidden = false;
+}
+
+function limpiarAvisoFigura(container) {
+  if (!(container instanceof Element)) return;
+  const aviso = container.querySelector('.track-map-figure__status');
+  if (!(aviso instanceof HTMLElement)) return;
+  aviso.textContent = '';
+  aviso.hidden = true;
+}
+
+function falloMapa(container, mensaje) {
+  showStatus(mensaje, 'error');
+  escribirAvisoFigura(container, mensaje);
+}
+
+// Lista de números: array normal o Float32Array/Float64Array del encaje.
+// (Array.isArray no reconoce las vistas tipadas que devuelve track-match.)
+function esListaNumeros(valor) {
+  if (Array.isArray(valor)) return true;
+  return typeof ArrayBuffer !== 'undefined' && ArrayBuffer.isView(valor)
+    && !(typeof DataView !== 'undefined' && valor instanceof DataView);
+}
+
+// Estilo de cada cursor de vuelta (analizador). La forma (trazo del halo) y
+// el color de datos distinguen las vueltas; el número va en la lista HTML.
+const ESTILOS_CURSOR = {
+  ref: { clase: 'ref', color: 'car', radio: 4, dash: [] },
+  a: { clase: 'a', color: 'brakeMid', radio: 3.5, dash: [5, 3] },
+  b: { clase: 'b', color: 'gas', radio: 3.5, dash: [2, 3] },
+  c: { clase: 'c', color: 'brakeHard', radio: 3.5, dash: [8, 3, 2, 3] }
+};
+
+// Todos los puntos que encaja el mapa: la línea central y los dos bordes.
+// Es la misma lista que ve fitTransform, para que la proporción de la figura
+// y el encaje hablen del mismo bbox.
+function puntosDelTrazado(track) {
+  const todos = [];
+  for (const arr of [track.pts, track.left, track.right]) {
+    for (const p of arr) todos.push(p);
+  }
+  return todos;
+}
+
+// Proporción ancho/alto del recuadro que necesita el trazado: bbox del
+// trazado girado con el mismo ángulo que usa el encaje (eje principal por
+// PCA; el giro de π de la tangente de meta no cambia el bbox) más el mismo
+// margen a cada lado (PAD_VISTA en la web). Función pura: sin DOM, sin
+// estado, y devuelve el valor ya acotado a [RATIO_MIN, RATIO_MAX]. Sin dos
+// puntos válidos devuelve 1 (sin información).
+export function proporcionMapa(pts, pad = 0) {
+  const lista = [];
+  if (Array.isArray(pts)) {
+    for (const p of pts) {
+      if (Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])) {
+        lista.push([p[0], p[1]]);
+      }
+    }
+  }
+  if (lista.length < 2) return 1;
+
+  let mx = 0;
+  let my = 0;
+  for (const p of lista) {
+    mx += p[0];
+    my += p[1];
+  }
+  mx /= lista.length;
+  my /= lista.length;
+  let sxx = 0;
+  let syy = 0;
+  let sxy = 0;
+  for (const p of lista) {
+    const dx = p[0] - mx;
+    const dy = p[1] - my;
+    sxx += dx * dx;
+    syy += dy * dy;
+    sxy += dx * dy;
+  }
+  // Mismo ángulo inicial que fitTransform; allí solo se le suma π según la
+  // tangente de meta, y eso deja el bbox igual.
+  const theta = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+  const c = Math.cos(theta);
+  const sn = Math.sin(theta);
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const p of lista) {
+    const qx = p[0] * c + p[1] * sn;
+    const qy = -p[0] * sn + p[1] * c;
+    if (qx < minX) minX = qx;
+    if (qx > maxX) maxX = qx;
+    if (qy < minY) minY = qy;
+    if (qy > maxY) maxY = qy;
+  }
+  const ancho = maxX - minX;
+  const alto = maxY - minY;
+  const margen = Number.isFinite(pad) && pad > 0 ? pad : 0;
+  // El encaje deja `margen` a cada lado, así que el recuadro completo mide
+  // bbox + 2·margen en los dos ejes.
+  const anchoCaja = ancho + 2 * margen;
+  const altoCaja = alto + 2 * margen;
+  if (!(anchoCaja > 0) || !(altoCaja > 0)) return 1;
+  const r = anchoCaja / altoCaja;
+  if (!Number.isFinite(r)) return 1;
+  return Math.min(RATIO_MAX, Math.max(RATIO_MIN, r));
+}
+
+// ---------- vista con zoom (funciones puras) ----------
+
+// Vista normalizada del zoom: { z, ox, oy }. El encaje sin zoom pinta un
+// punto q en C + z·(q − C) + (ox, oy), con C el centro del canvas. limitarVista
+// acota z a [1, 8] y el desplazamiento para que al menos una fracción del
+// recuadro base (el que ocupa el trazado entero) siga dentro de la vista: la
+// pista no puede desaparecer del todo por arrastrar. Función pura.
+export function limitarVista(vista, ancho, alto) {
+  const W = Number(ancho);
+  const H = Number(alto);
+  const anchoV = Number.isFinite(W) && W > 0 ? W : 1;
+  const altoV = Number.isFinite(H) && H > 0 ? H : 1;
+  const v = vista && typeof vista === 'object' ? vista : {};
+  const zNum = Number(v.z);
+  const z = Number.isFinite(zNum)
+    ? Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zNum))
+    : ZOOM_MIN;
+  // El recuadro base transformado mide z·W × z·H y queda centrado en
+  // C + (ox, oy). Se permite desplazarlo hasta dejar visible la fracción
+  // mínima en cada eje: |ox| ≤ z·W/2 + W·(1/2 − fracción).
+  const extraW = anchoV * (0.5 - FRACCION_VISTA_MINIMA);
+  const extraH = altoV * (0.5 - FRACCION_VISTA_MINIMA);
+  const maxOx = (z * anchoV) / 2 + extraW;
+  const maxOy = (z * altoV) / 2 + extraH;
+  const oxNum = Number(v.ox);
+  const oyNum = Number(v.oy);
+  const ox = Number.isFinite(oxNum) ? Math.max(-maxOx, Math.min(maxOx, oxNum)) : 0;
+  const oy = Number.isFinite(oyNum) ? Math.max(-maxOy, Math.min(maxOy, oyNum)) : 0;
+  return { z, ox, oy };
+}
+
+// Lee un punto del rango: acepta { s, x, y } y también [x, y, s].
+function puntoDeRango(p) {
+  if (Array.isArray(p)) {
+    return { s: Number(p[2]), x: Number(p[0]), y: Number(p[1]) };
+  }
+  if (p && typeof p === 'object') {
+    return { s: Number(p.s), x: Number(p.x), y: Number(p.y) };
+  }
+  return null;
+}
+
+// Vista que encuadra el tramo [sFrom, sTo] con margen. `puntos` son puntos
+// del encaje SIN zoom (px de pantalla) con su s: {s, x, y} (o [x, y, s]).
+// Devuelve una vista normalizada { z, ox, oy } ya acotada por limitarVista:
+// z en [1, 8] y el centro del tramo en el centro del canvas cuando cabe. Sin
+// puntos válidos en el rango devuelve la vista entera (z = 1).
+export function vistaParaRango(puntos, sFrom, sTo, ancho, alto, margen) {
+  const base = { z: 1, ox: 0, oy: 0 };
+  const W = Number(ancho);
+  const H = Number(alto);
+  const anchoV = Number.isFinite(W) && W > 0 ? W : 1;
+  const altoV = Number.isFinite(H) && H > 0 ? H : 1;
+  const desde = Number(sFrom);
+  const hasta = Number(sTo);
+  if (!(Number.isFinite(desde) && Number.isFinite(hasta) && hasta > desde)) return base;
+  const m = Number(margen);
+  const margenV = Number.isFinite(m) && m > 0 ? m : 0;
+  const disponibleW = Math.max(1, anchoV - 2 * margenV);
+  const disponibleH = Math.max(1, altoV - 2 * margenV);
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  let encontrados = 0;
+  for (const crudo of Array.isArray(puntos) ? puntos : []) {
+    const p = puntoDeRango(crudo);
+    if (!p) continue;
+    if (!Number.isFinite(p.s) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    if (p.s < desde || p.s > hasta) continue;
+    encontrados += 1;
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
+  if (encontrados === 0) return base;
+  const anchoTramo = Math.max(1, maxX - minX);
+  const altoTramo = Math.max(1, maxY - minY);
+  const zBruto = Math.min(disponibleW / anchoTramo, disponibleH / altoTramo, ZOOM_MAX);
+  const z = Math.max(ZOOM_MIN, zBruto);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  return limitarVista({
+    z,
+    ox: -z * (cx - anchoV / 2),
+    oy: -z * (cy - altoV / 2)
+  }, anchoV, altoV);
+}
+
+// Escribe en la figura la proporción del trazado (--map-ratio) para que el
+// CSS dimensione el recuadro antes del primer encaje. Se hace con CSSOM
+// (style.setProperty), que la CSP permite: no se pone ningún atributo de
+// estilo en el marcado.
+function fijarProporcion(container, track) {
+  if (!(container instanceof Element)) return;
+  const r = proporcionMapa(puntosDelTrazado(track), PAD_VISTA);
+  container.style.setProperty('--map-ratio', String(r));
+}
+
+// Ancho de la insignia a partir del rótulo. `medir` es una función que
+// devuelve la longitud real del texto (getComputedTextLength) o cualquier
+// cosa; si no existe, falla o da 0, se estima a 7,5 px por carácter. El
+// ancho nunca baja de 22 px (un dígito) y suma 12 px de relleno.
+export function anchoInsignia(texto, medir) {
+  const etiqueta = texto === null || texto === undefined ? '' : String(texto);
+  let largo = 0;
+  if (typeof medir === 'function') {
+    try {
+      const valor = Number(medir());
+      if (Number.isFinite(valor) && valor > 0) largo = valor;
+    } catch {
+      largo = 0;
+    }
+  }
+  if (!(largo > 0)) largo = etiqueta.length * PX_POR_CARACTER;
+  return Math.max(ANCHO_MINIMO_INSIGNIA, Math.ceil(largo + 2 * RELLENO_INSIGNIA));
+}
+
+// Nombre visible de la insignia: recortado a ~22 caracteres, contando puntos
+// de código (no parte un carácter compuesto) y con «…» si no cabe. El nombre
+// completo sigue en la aria-label y en el title del marcador. Función pura.
+export function nombreInsignia(nombre) {
+  const texto = typeof nombre === 'string' ? nombre.trim() : '';
+  const caracteres = Array.from(texto);
+  if (caracteres.length <= MAX_NOMBRE_INSIGNIA) return texto;
+  return `${caracteres.slice(0, MAX_NOMBRE_INSIGNIA - 1).join('').trimEnd()}…`;
+}
+
+// Separación mínima entre dos insignias: semiancho A + semiancho B + 4 px.
+// Se mantiene el suelo de 30 px para no apretar más que antes las curvas de
+// un solo dígito.
+export function separacionMinima(anchoA, anchoB) {
+  const a = Number.isFinite(anchoA) && anchoA > 0 ? anchoA : ANCHO_MINIMO_INSIGNIA;
+  const b = Number.isFinite(anchoB) && anchoB > 0 ? anchoB : ANCHO_MINIMO_INSIGNIA;
+  return Math.max(PX_MIN_PAR, a / 2 + b / 2 + 4);
+}
+
+// Curva cuyo marcador está más cerca de `punto` ([x, y] en px del SVG, que
+// coinciden con px CSS) dentro del umbral de toque. Devuelve el id o null.
+export function curvaMasCercana(punto, marcadores, umbral) {
+  const px = Array.isArray(punto) ? Number(punto[0]) : NaN;
+  const py = Array.isArray(punto) ? Number(punto[1]) : NaN;
+  if (!Number.isFinite(px) || !Number.isFinite(py)) return null;
+  const limite = Number.isFinite(umbral) && umbral >= 0 ? umbral : UMBRAL_TOQUE;
+  let mejorId = null;
+  let mejorDist = Infinity;
+  const lista = Array.isArray(marcadores) ? marcadores : [];
+  for (const marcador of lista) {
+    if (!marcador || typeof marcador.id !== 'string') continue;
+    const x = Number(marcador.x);
+    const y = Number(marcador.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const d = Math.hypot(x - px, y - py);
+    if (d < mejorDist) {
+      mejorDist = d;
+      mejorId = marcador.id;
+    }
+  }
+  return mejorId !== null && mejorDist <= limite ? mejorId : null;
+}
+
+// Distancia s de la línea central más cercana a un punto del mundo (metros
+// locales, no px). Recorre los segmentos del anillo y proyecta sobre cada uno:
+// sirve para el clic o toque en la pista del analizador. Devuelve null si el
+// trazado no tiene puntos.
+export function sCercana(track, x, y) {
+  if (!track || !Array.isArray(track.pts) || track.pts.length < 3) return null;
+  const px = Number(x);
+  const py = Number(y);
+  const L = Number(track.lengthM);
+  if (!Number.isFinite(px) || !Number.isFinite(py) || !(L > 0)) return null;
+  const pts = track.pts;
+  const n = pts.length;
+  const paso = L / n;
+  let mejorS = null;
+  let mejorD = Infinity;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % n];
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const largo2 = dx * dx + dy * dy;
+    let t = largo2 > 0 ? ((px - a[0]) * dx + (py - a[1]) * dy) / largo2 : 0;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    const qx = a[0] + dx * t;
+    const qy = a[1] + dy * t;
+    const ex = px - qx;
+    const ey = py - qy;
+    const d = ex * ex + ey * ey;
+    if (d < mejorD) {
+      mejorD = d;
+      mejorS = (i + t) * paso;
+    }
+  }
+  if (mejorS === null) return null;
+  if (mejorS >= L) mejorS -= L;
+  if (mejorS < 0) mejorS += L;
+  return mejorS;
+}
+
+// Vista previa de portada (MAPA-V2 A4): pinta solo el canvas (asfalto,
+// pianos y la trazada coloreada, todas las capas a la vista), sin SVG de
+// marcadores ni teclado. El coche se dibuja una sola vez, quieto en la meta,
+// en cuanto termina el revelado de la trazada: no hay bucle ni animación que
+// pausar (M-7 de ux-6). Devuelve una API vacía.
+function renderPreview(container, circuit) {
+  const api = apiVacia();
+  if (!(container instanceof Element)) return api;
+  container.classList.remove('is-loading');
+  limpiarAvisoFigura(container);
+  if (!circuit || !Array.isArray(circuit.corners)) return api;
+  const canvasBase = container.querySelector('canvas.track-canvas--base');
+  const canvasAnim = container.querySelector('canvas.track-canvas--anim');
+  if (!(canvasBase instanceof HTMLCanvasElement) || !(canvasAnim instanceof HTMLCanvasElement)) {
+    return api;
+  }
+  const ctxBase = canvasBase.getContext('2d');
+  const ctxAnim = canvasAnim.getContext('2d');
+  if (!ctxBase || !ctxAnim) return api;
+
+  let track = null;
+  try {
+    track = buildTrack(circuit);
+  } catch {
+    // La figura queda vacía pero el enlace de la portada sigue funcionando.
+    escribirAvisoFigura(container, 'La geometría del circuito no se puede procesar.');
+    return api;
+  }
+  const model = {
+    ...track,
+    corners: circuit.corners,
+    zones: Array.isArray(circuit.zones) ? circuit.zones : [],
+    crossing: circuit.crossing === undefined ? null : circuit.crossing
+  };
+
+  // La figura adopta la proporción del trazado antes de medir nada: el
+  // primer encaje ya ve el recuadro bueno y no una caja 4:3 con bandas.
+  fijarProporcion(container, track);
+
+  let view = null;
+  let cssW = 0;
+  let cssH = 0;
+  let palette = readPalette();
+  const capas = { 'racing-line': true, 'brake-zones': true };
+  const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let rafPintado = false;
+  function pedirRepintadoBase() {
+    if (rafPintado) return;
+    rafPintado = true;
+    requestAnimationFrame(() => {
+      rafPintado = false;
+      if (view) paintBase(ctxBase, model, view, capas, palette, null);
+    });
+  }
+
+  function redimensionar() {
+    // La figura tiene borde de 1 px (box-sizing: border-box), así que su
+    // getBoundingClientRect() mide 2 px más que la caja que ocupan el canvas y
+    // el SVG (inset: 0 sobre la caja de contenido). Se mide el propio canvas:
+    // el encaje y el pintado comparten entonces el mismo recuadro y los
+    // márgenes de arriba y abajo salen iguales.
+    const rect = canvasBase.getBoundingClientRect();
+    const ancho = Math.max(1, Math.round(rect.width));
+    const alto = Math.max(1, Math.round(rect.height));
+    if (ancho === cssW && alto === cssH) return;
+    cssW = ancho;
+    cssH = alto;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasBase.width = Math.max(1, Math.round(ancho * dpr));
+    canvasBase.height = Math.max(1, Math.round(alto * dpr));
+    canvasAnim.width = Math.max(1, Math.round(ancho * dpr));
+    canvasAnim.height = Math.max(1, Math.round(alto * dpr));
+    ctxBase.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctxAnim.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const todos = puntosDelTrazado(track);
+    try {
+      view = fitTransform(todos, [1, 0], ancho, alto, PAD_VISTA);
+    } catch {
+      return; // figura sin tamaño aún: el ResizeObserver traerá uno de verdad
+    }
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const p of todos) {
+      const q = toScreen(view, p[0], p[1]);
+      if (q[0] < minX) minX = q[0];
+      if (q[0] > maxX) maxX = q[0];
+      if (q[1] < minY) minY = q[1];
+      if (q[1] > maxY) maxY = q[1];
+    }
+    const horizontal = maxX - minX >= maxY - minY;
+    container.classList.toggle('track-map-figure--wide', horizontal);
+    container.classList.toggle('track-map-figure--tall', !horizontal);
+
+    pedirRepintadoBase();
+    refrescarCoche();
+  }
+
+  // ----- coche quieto en la meta -----
+
+  const sCoche = track.startFinishS;
+  let cocheVisible = false;
+  let temporizadorCoche = 0;
+
+  function refrescarCoche() {
+    if (!cocheVisible || !view) return;
+    ctxAnim.clearRect(0, 0, cssW, cssH);
+    paintCar(ctxAnim, model, view, palette, sCoche);
+  }
+
+  function pintarCocheQuieto() {
+    cocheVisible = true;
+    if (temporizadorCoche) {
+      clearTimeout(temporizadorCoche);
+      temporizadorCoche = 0;
+    }
+    refrescarCoche();
+  }
+
+  // El coche aparece al terminar el revelado de la trazada (dura lo mismo que
+  // DURACION_DIBUJO_MS en track-canvas.js). Con menos movimiento se pinta de
+  // inmediato y sin espera: no hay animación que detener.
+  function programarCoche() {
+    if (cocheVisible || temporizadorCoche) return;
+    if (mqReduced.matches) {
+      pintarCocheQuieto();
+      return;
+    }
+    temporizadorCoche = setTimeout(pintarCocheQuieto, DURACION_DIBUJO_MS);
+  }
+
+  // ----- observadores -----
+
+  if (typeof ResizeObserver === 'function') {
+    const observadorTam = new ResizeObserver(redimensionar);
+    observadorTam.observe(container);
+  } else {
+    window.addEventListener('resize', redimensionar);
+  }
+
+  if (typeof MutationObserver === 'function') {
+    const observadorTema = new MutationObserver((registros) => {
+      for (const registro of registros) {
+        if (registro.attributeName !== 'data-theme') continue;
+        palette = readPalette();
+        pedirRepintadoBase();
+        refrescarCoche();
+      }
+    });
+    observadorTema.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
+  // Si la preferencia de movimiento cambia a «reducido» antes de que llegue el
+  // temporizador, el coche se pinta en el acto (sin animación que respetar).
+  if (typeof mqReduced.addEventListener === 'function') {
+    mqReduced.addEventListener('change', () => {
+      if (mqReduced.matches) programarCoche();
+    });
+  }
+
+  // ----- arranque -----
+
+  redimensionar();
+  // El coche se programa cuando la figura entra en la vista, igual que el
+  // revelado de la trazada: así aparece al terminar el trazo y no antes.
+  if (typeof IntersectionObserver === 'function') {
+    const observadorVista = new IntersectionObserver((entradas) => {
+      for (const entrada of entradas) {
+        if (!entrada.isIntersecting) continue;
+        observadorVista.disconnect();
+        programarCoche();
+      }
+    });
+    observadorVista.observe(container);
+  } else {
+    programarCoche();
+  }
+
+  return api;
+}
+
+// renderTrackMap(container, circuit, { onSelect, preview, onZoomChange }) →
+// { select(cornerId, opciones), setLayer(name, visible), zoomTo(sFrom, sTo),
+// resetZoom() }. select() selecciona sin acercar (preselección); con
+// { acercar: true } encuadra la curva, como las elecciones de la persona.
+// Capas: racing-line, brake-zones (colorea la trazada), corner-numbers y car.
+// Con preview: true pinta la vista previa de portada (A4) y devuelve la
+// API vacía.
+export function renderTrackMap(container, circuit, options = {}) {
+  if (options && options.preview === true) {
+    return renderPreview(container, circuit);
+  }
+  const onSelect = options && typeof options.onSelect === 'function' ? options.onSelect : null;
+  const onScrub = options && typeof options.onScrub === 'function' ? options.onScrub : null;
+  const onZoomChange = options && typeof options.onZoomChange === 'function' ? options.onZoomChange : null;
+  if (!(container instanceof Element) || !circuit || !Array.isArray(circuit.corners)) {
+    falloMapa(container, 'El mapa no se puede dibujar con estos datos.');
+    return apiVacia();
+  }
+  const canvasBase = container.querySelector('canvas.track-canvas--base');
+  const canvasAnim = container.querySelector('canvas.track-canvas--anim');
+  if (!(canvasBase instanceof HTMLCanvasElement) || !(canvasAnim instanceof HTMLCanvasElement)) {
+    falloMapa(container, 'El mapa necesita sus dos canvas y no los encuentra en la página.');
+    return apiVacia();
+  }
+  const ctxBase = canvasBase.getContext('2d');
+  const ctxAnim = canvasAnim.getContext('2d');
+  if (!ctxBase || !ctxAnim) {
+    falloMapa(container, 'Este navegador no soporta el dibujo del mapa (Canvas 2D).');
+    return apiVacia();
+  }
+
+  // Capa SVG nueva: fuera cualquier resto de una llamada anterior.
+  const previa = container.querySelector('.track-overlay');
+  if (previa) previa.remove();
+  container.classList.remove('is-loading');
+
+  let track = null;
+  try {
+    track = buildTrack(circuit);
+  } catch {
+    falloMapa(container, 'La geometría del circuito no se puede procesar.');
+    return apiVacia();
+  }
+  limpiarAvisoFigura(container);
+  const model = {
+    ...track,
+    corners: circuit.corners,
+    zones: Array.isArray(circuit.zones) ? circuit.zones : [],
+    crossing: circuit.crossing === undefined ? null : circuit.crossing,
+    // Lo rellena setDeltaTrace() desde el analizador; null = sin delta.
+    deltaTrace: null
+  };
+
+  // Proporción de la figura antes del primer encaje: canvas y SVG se
+  // dimensionan ya con el recuadro bueno (en un circuito ancho, sin la
+  // media caja vacía que dejaba el 4:3 fijo).
+  fijarProporcion(container, track);
+
+  // vistaBase es el encaje sin zoom (fitTransform). La vista que se pinta y
+  // se usa para los marcadores es vistaAhora(): el encaje base transformado
+  // por el zoom normalizado { z, ox, oy }.
+  let vistaBase = null;
+  let zoom = { z: 1, ox: 0, oy: 0 };
+  let ultimoZoomAvisado = 1;
+  let focoPendienteId = null;
+  let cssW = 0;
+  let cssH = 0;
+  let palette = readPalette();
+  let seleccion = null;
+  const capas = { 'racing-line': true, 'brake-zones': true };
+  const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // UX M5: por debajo de 48rem elegir una curva en el mapa no acerca la vista;
+  // el acercamiento se queda en los botones de zoom. Así no hay que volver a
+  // «Ver todo» por cada curva en pantallas estrechas.
+  const mqEstrecha = window.matchMedia('(max-width: 48rem)');
+
+  // Vista efectiva: el encaje sin zoom escala z alrededor del centro del
+  // canvas y se desplaza (ox, oy). Devuelve null mientras no haya tamaño.
+  function vistaAhora() {
+    if (!vistaBase) return null;
+    const z = zoom.z;
+    const cx = cssW / 2;
+    const cy = cssH / 2;
+    return {
+      angle: vistaBase.angle,
+      scale: vistaBase.scale * z,
+      dx: cx + z * (vistaBase.dx - cx) + zoom.ox,
+      dy: cy + z * (vistaBase.dy - cy) + zoom.oy,
+      z
+    };
+  }
+
+  // ----- marcadores (SVG) -----
+
+  const cornerById = new Map();
+  const markerById = new Map();
+  const partes = []; // { corner, hit, vis, num, etiqueta, pos, ancho, ... }
+
+  // Selección comprometida: solo cambia con clic, toque, foco o teclado, y
+  // siempre avisa a la página para que detalle y anuncio queden
+  // sincronizados. No hay previsualización por hover (A-1 de ux-6): el mapa y
+  // el detalle no pueden contradecirse.
+  //
+  // `acercar` solo es true cuando la elección la hace la persona (clic, toque o
+  // teclado). La preselección de carga y la de la URL llaman a select() sin
+  // opciones: se selecciona la curva pero se sigue viendo el circuito completo.
+  function aplicarSeleccion(cornerId, acercar) {
+    const id = typeof cornerId === 'string' ? cornerId : null;
+    if (focoPendienteId !== null && focoPendienteId !== id) focoPendienteId = null;
+    seleccion = id;
+    for (const [marcadorId, marker] of markerById) {
+      const activo = marcadorId === seleccion;
+      marker.classList.toggle('is-selected', activo);
+      marker.setAttribute('aria-pressed', activo ? 'true' : 'false');
+      // Tabindex móvil y visibilidad: solo el marcador activo entra en el
+      // orden de tabulación, y los que quedan fuera del área visible con el
+      // zoom tampoco son enfocables.
+      const fuera = marker.classList.contains('is-hidden');
+      marker.setAttribute('tabindex', activo && !fuera ? '0' : '-1');
+    }
+    // La curva seleccionada muestra siempre su nombre: se recalcula la
+    // etiqueta de cada insignia con la selección nueva.
+    reposicionarMarcadores();
+    pedirRepintadoBase();
+    const corner = cornerById.get(seleccion) || null;
+    if (corner !== null) {
+      // Acercar a la ventana de la curva (de su frenada a su salida) si la
+      // casilla data-layer="zoom-curva" está marcada. Sin casilla se asume
+      // que sí: es el comportamiento por defecto del mapa.
+      if (acercar === true) {
+        const casilla = container.querySelector('input[data-layer="zoom-curva"]')
+          || document.querySelector('input[data-layer="zoom-curva"]');
+        const quiereZoom = !(casilla instanceof HTMLInputElement) || casilla.checked;
+        if (quiereZoom) zoomACurva(corner);
+      }
+      if (onSelect !== null) onSelect(corner);
+    }
+  }
+
+  // Elección hecha por la persona desde el propio mapa: además de seleccionar,
+  // acerca a la curva como antes, salvo en pantallas estrechas (UX M5).
+  function seleccionarDesdeMapa(cornerId) {
+    aplicarSeleccion(cornerId, !mqEstrecha.matches);
+  }
+
+  function select(cornerId, opciones) {
+    const acercar = Boolean(opciones && opciones.acercar === true);
+    aplicarSeleccion(cornerId, acercar);
+  }
+
+  const markers = circuit.corners.map((corner, i) => {
+    const hit = s('circle', { class: 'corner-hit', cx: '0', cy: '0', r: '22' });
+    // Insignia del tamaño del texto (A1). B8: el número del mapa va fijado a
+    // 12 px y no escala con el zoom de texto a propósito: el dato completo
+    // está también en el detalle, que sí escala, y agrandar el rótulo
+    // rompería la geometría del mapa.
+    // El fondo es un solo rect (número + nombre) que hereda fill/stroke de
+    // .corner-badge, como pide el CSS del HUD.
+    const vis = s('rect',
+      {
+        class: 'corner-badge__bg',
+        x: '0',
+        y: '0',
+        width: String(ANCHO_MINIMO_INSIGNIA),
+        height: String(ALTO_INSIGNIA)
+      });
+    // rx/ry no están en la lista blanca de s() (docs/CONTRATO.md §2): se
+    // fijan aquí con una constante, sin datos externos.
+    vis.setAttribute('rx', String(RADIO_INSIGNIA));
+    vis.setAttribute('ry', String(RADIO_INSIGNIA));
+    const num = s('text',
+      {
+        class: 'corner-number',
+        x: '0',
+        y: '0',
+        'text-anchor': 'middle',
+        'font-size': '12'
+      },
+      corner.number);
+    // Etiqueta HUD con el nombre, dentro de la misma insignia y con la clase
+    // que estiliza el CSS (.corner-badge__name). Se crea siempre y se mide
+    // aunque esté oculta (visibility, no display) para el anticolisión; el
+    // nombre accesible completo vive en la aria-label del marcador.
+    const nombreCorto = nombreInsignia(corner.name);
+    const nombreTxt = s('text',
+      {
+        class: 'corner-badge__name',
+        x: '0',
+        y: '0',
+        'text-anchor': 'start',
+        'font-size': '11'
+      },
+      nombreCorto);
+    nombreTxt.setAttribute('visibility', 'hidden');
+    const badge = s('g', { class: 'corner-badge', 'aria-hidden': 'true' }, vis, num, nombreTxt);
+    const marker = s('g',
+      {
+        class: 'corner-marker',
+        role: 'button',
+        tabindex: i === 0 ? '0' : '-1',
+        'aria-pressed': 'false',
+        'aria-label': `Curva ${corner.number}, ${corner.name}`,
+        'data-corner-id': corner.id
+      },
+      hit, badge);
+    marker.setAttribute('title', `Curva ${corner.number}: ${corner.name}`);
+    partes.push({
+      corner,
+      hit,
+      vis,
+      num,
+      nombreCorto,
+      nombreTxt,
+      badge,
+      pos: [0, 0],
+      centroNumero: [0, 0],
+      ancho: anchoInsignia(corner.number, null),
+      anchoNombre: 0,
+      mostrarNombre: false
+    });
+    cornerById.set(corner.id, corner);
+    markerById.set(corner.id, marker);
+    marker.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        seleccionarDesdeMapa(corner.id);
+        return;
+      }
+      // Flechas: recorren las curvas en orden (con vuelta alrededor).
+      let delta = 0;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') delta = 1;
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') delta = -1;
+      if (delta === 0) return;
+      ev.preventDefault();
+      const total = markers.length;
+      const destino = total > 0 ? markers[(i + delta + total) % total] : null;
+      if (destino) {
+        if (destino.classList.contains('is-hidden')) {
+          // Oculto por el zoom: se selecciona (la vista lo trae) y el foco
+          // llega al terminar la transición, cuando ya es enfocable.
+          focoPendienteId = destino.getAttribute('data-corner-id');
+          seleccionarDesdeMapa(focoPendienteId);
+        } else {
+          destino.focus();
+        }
+      }
+    });
+    // UX M2: enfocar un marcador solo lo selecciona y muestra su detalle; no
+    // acerca la vista (WCAG 3.2.1, On Focus). Solo acerca una activación
+    // explícita: clic, toque, Intro/Espacio o la lista/tabla.
+    marker.addEventListener('focus', () => aplicarSeleccion(corner.id, false));
+    return marker;
+  });
+
+  const grupoMarcadores = s('g', { class: 'corner-markers' }, markers);
+
+  // El SVG es un grupo con nombre (nunca role="img": dejaría los marcadores
+  // sin nombre) y no lleva <title>: el nombre accesible va en aria-label y el
+  // nombre completo de cada curva, en el title del marcador.
+  const etiquetaMapa = `${circuit.name}: selecciona una curva; recorre los marcadores con las flechas`;
+  const svg = s('svg',
+    {
+      class: 'track-overlay',
+      role: 'group',
+      'aria-label': etiquetaMapa
+    },
+    grupoMarcadores);
+  container.appendChild(svg);
+  // El CSS deja el SVG transparente al puntero (solo los marcadores lo
+  // reciben). Con onScrub, el analizador necesita clics en toda la pista:
+  // se activa aquí, sin tocar el CSS ni el resto de páginas.
+  if (onScrub !== null) {
+    svg.style.pointerEvents = 'auto';
+    svg.style.cursor = 'crosshair';
+  }
+
+  // ----- zoom (vista con z y desplazamiento) -----
+
+  let puntosBaseCache = null;
+  let rafZoomAnim = 0;
+  const punteros = new Map();
+  let arrastre = null;
+  let pinza = null;
+  let arrastrado = false;
+
+  // Puntos del encaje SIN zoom con su s: { s, x, y }. Se cachean hasta el
+  // siguiente redimensionado; los usa vistaParaRango para encuadrar curvas.
+  function puntosBase() {
+    if (puntosBaseCache) return puntosBaseCache;
+    if (!vistaBase || !Array.isArray(track.s) || !Array.isArray(track.pts)) {
+      puntosBaseCache = [];
+      return puntosBaseCache;
+    }
+    const lista = new Array(track.pts.length);
+    for (let i = 0; i < track.pts.length; i++) {
+      const q = toScreen(vistaBase, track.pts[i][0], track.pts[i][1]);
+      lista[i] = { s: track.s[i], x: q[0], y: q[1] };
+    }
+    puntosBaseCache = lista;
+    return puntosBaseCache;
+  }
+
+  // Punto del evento en px CSS del canvas/SVG (1 unidad = 1 px).
+  function puntoPantalla(ev) {
+    if (!ev) return null;
+    const rect = canvasBase.getBoundingClientRect();
+    const x = Number(ev.clientX) - rect.left;
+    const y = Number(ev.clientY) - rect.top;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    return [x, y];
+  }
+
+  function tocarAction() {
+    // En z = 1 un dedo sigue haciendo scroll de la página (pan-y); con zoom
+    // el mapa se queda los gestos para arrastrar y pellizcar.
+    container.style.touchAction = zoom.z > 1 ? 'none' : 'pan-y';
+    // UX B2: el CSS usa .is-zoomed para mostrar que se puede arrastrar
+    // (cursor grab y touch-action). La clase sigue al zoom real.
+    container.classList.toggle('is-zoomed', zoom.z > ZOOM_MIN);
+  }
+
+  // Aplica una vista (se acota antes), actualiza canvas, SVG y coche y avisa.
+  function aplicarZoom(nueva) {
+    if (!(cssW > 0) || !(cssH > 0)) return;
+    zoom = limitarVista(nueva, cssW, cssH);
+    tocarAction();
+    actualizarVistaZoom();
+  }
+
+  function actualizarVistaZoom() {
+    if (!vistaBase) return;
+    reposicionarMarcadores();
+    pintarCursores();
+    pedirRepintadoBase();
+    if (!animando) pintarCoche(sCoche);
+    if (onZoomChange !== null) {
+      const z = Number(zoom.z.toFixed(3));
+      if (z !== ultimoZoomAvisado) {
+        ultimoZoomAvisado = z;
+        onZoomChange(z);
+      }
+    }
+  }
+
+  // Transición de 250 ms con rAF; con prefers-reduced-motion, salto directo.
+  function enfocarPendiente() {
+    if (focoPendienteId === null) return;
+    const id = focoPendienteId;
+    focoPendienteId = null;
+    const marcador = markerById.get(id);
+    if (marcador && !marcador.classList.contains('is-hidden')
+      && typeof marcador.focus === 'function') {
+      marcador.focus();
+    }
+  }
+
+  function animarZoomA(destino) {
+    if (!(cssW > 0) || !(cssH > 0)) return;
+    const objetivo = limitarVista(destino, cssW, cssH);
+    if (rafZoomAnim) {
+      cancelAnimationFrame(rafZoomAnim);
+      rafZoomAnim = 0;
+    }
+    if (mqReduced.matches || typeof requestAnimationFrame !== 'function') {
+      aplicarZoom(objetivo);
+      enfocarPendiente();
+      return;
+    }
+    const inicio = { z: zoom.z, ox: zoom.ox, oy: zoom.oy };
+    const t0 = performance.now();
+    function paso(t) {
+      const f = Math.max(0, Math.min(1, (t - t0) / DURACION_ZOOM_MS));
+      const e = 1 - (1 - f) * (1 - f); // easeOutQuad
+      aplicarZoom({
+        z: inicio.z + (objetivo.z - inicio.z) * e,
+        ox: inicio.ox + (objetivo.ox - inicio.ox) * e,
+        oy: inicio.oy + (objetivo.oy - inicio.oy) * e
+      });
+      if (f < 1) {
+        rafZoomAnim = requestAnimationFrame(paso);
+      } else {
+        rafZoomAnim = 0;
+        aplicarZoom(objetivo);
+        enfocarPendiente();
+      }
+    }
+    rafZoomAnim = requestAnimationFrame(paso);
+  }
+
+  // Zoom inmediato manteniendo quieto el punto de pantalla `p` (rueda,
+  // pellizco o botones). p0 es el punto del encaje base bajo p.
+  function zoomConAncla(nuevoZ, p) {
+    if (!p) return;
+    const z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Number(nuevoZ)));
+    if (!Number.isFinite(z)) return;
+    const cx = cssW / 2;
+    const cy = cssH / 2;
+    const p0x = cx + (p[0] - cx - zoom.ox) / zoom.z;
+    const p0y = cy + (p[1] - cy - zoom.oy) / zoom.z;
+    aplicarZoom({
+      z,
+      ox: p[0] - cx - z * (p0x - cx),
+      oy: p[1] - cy - z * (p0y - cy)
+    });
+  }
+
+  function zoomACurva(corner) {
+    if (!corner || !vistaBase || !(cssW > 0)) return;
+    const frena = corner.brake && corner.brake.intensity !== 'none';
+    const frenada = frena ? Number(corner.brake.sFrom) : NaN;
+    const apex = Number(corner.sApex);
+    const desde = Number.isFinite(frenada) && (!Number.isFinite(apex) || frenada < apex)
+      ? frenada
+      : Number(corner.sStart);
+    const hasta = Number(corner.sEnd);
+    if (!Number.isFinite(desde) || !Number.isFinite(hasta) || !(hasta > desde)) return;
+    encuadrarRango(desde, hasta);
+  }
+
+  function volverAVistaEntera() {
+    animarZoomA({ z: 1, ox: 0, oy: 0 });
+  }
+
+  // zoomTo encuadra el tramo [sFrom, sTo] de la pista con un margen para que
+  // las insignias no queden pegadas al borde. La API pública conserva el
+  // nombre zoomTo.
+  function encuadrarRango(sFrom, sTo) {
+    const desde = Number(sFrom);
+    const hasta = Number(sTo);
+    if (!Number.isFinite(desde) || !Number.isFinite(hasta) || !(hasta > desde)) return;
+    if (!vistaBase || !(cssW > 0)) return;
+    const destino = vistaParaRango(puntosBase(), desde, hasta, cssW, cssH, MARGEN_ZOOM_CURVA);
+    animarZoomA(destino);
+  }
+
+  tocarAction();
+
+  // Rueda: con Ctrl (o pellizco de trackpad) siempre; sin Ctrl, solo cuando
+  // ya hay zoom. Sin zoom se deja el scroll normal de la página.
+  container.addEventListener('wheel', (ev) => {
+    if (ev.target instanceof Element && ev.target.closest('.map-zoom')) return;
+    if (!ev.ctrlKey && zoom.z <= ZOOM_MIN) return;
+    if (ev.deltaY === 0) return;
+    ev.preventDefault();
+    const punto = puntoPantalla(ev);
+    if (!punto) return;
+    const factor = ev.deltaY < 0 ? ZOOM_PASO : 1 / ZOOM_PASO;
+    zoomConAncla(zoom.z * factor, punto);
+  }, { passive: false });
+
+  function distanciaPinza() {
+    const lista = [...punteros.values()];
+    if (lista.length < 2) return 0;
+    return Math.hypot(lista[0].x - lista[1].x, lista[0].y - lista[1].y);
+  }
+
+  function centroPinza() {
+    const lista = [...punteros.values()];
+    if (lista.length < 2) return null;
+    return [(lista[0].x + lista[1].x) / 2, (lista[0].y + lista[1].y) / 2];
+  }
+
+  function empezarPinza() {
+    if (punteros.size < 2) return;
+    const d = distanciaPinza();
+    const p = centroPinza();
+    if (!(d > 0) || !p) return;
+    arrastre = null;
+    const cx = cssW / 2;
+    const cy = cssH / 2;
+    pinza = {
+      d0: d,
+      z0: zoom.z,
+      p0: [cx + (p[0] - cx - zoom.ox) / zoom.z, cy + (p[1] - cy - zoom.oy) / zoom.z]
+    };
+  }
+
+  container.addEventListener('pointerdown', (ev) => {
+    if (ev.target instanceof Element && ev.target.closest('.map-zoom')) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    // Un arrastre que empieza en una insignia no debe comerse su clic.
+    if (ev.target instanceof Element && ev.target.closest('.corner-marker')) return;
+    const punto = puntoPantalla(ev);
+    if (!punto) return;
+    arrastrado = false;
+    punteros.set(ev.pointerId, { x: punto[0], y: punto[1] });
+    // Solo se captura el puntero cuando hay algo que arrastrar o pellizcar:
+    // en z = 1, un dedo debe seguir haciendo scroll de la página.
+    if ((zoom.z > ZOOM_MIN || punteros.size >= 2)
+      && typeof container.setPointerCapture === 'function') {
+      try {
+        container.setPointerCapture(ev.pointerId);
+        if (punteros.size >= 2) {
+          for (const id of punteros.keys()) {
+            if (id !== ev.pointerId) container.setPointerCapture(id);
+          }
+        }
+      } catch {
+        // Sin captura el gesto sigue funcionando mientras el puntero siga encima.
+      }
+    }
+    if (punteros.size >= 2) {
+      empezarPinza();
+      return;
+    }
+    if (zoom.z > ZOOM_MIN) {
+      arrastre = {
+        id: ev.pointerId,
+        x: punto[0],
+        y: punto[1],
+        ox: zoom.ox,
+        oy: zoom.oy
+      };
+    }
+  });
+
+  container.addEventListener('pointermove', (ev) => {
+    if (!punteros.has(ev.pointerId)) return;
+    const punto = puntoPantalla(ev);
+    if (!punto) return;
+    punteros.set(ev.pointerId, { x: punto[0], y: punto[1] });
+    if (punteros.size >= 2) {
+      if (!pinza) empezarPinza();
+      if (!pinza || !(pinza.d0 > 0)) return;
+      const d = distanciaPinza();
+      const p = centroPinza();
+      if (!(d > 0) || !p) return;
+      const z = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, pinza.z0 * (d / pinza.d0)));
+      const cx = cssW / 2;
+      const cy = cssH / 2;
+      arrastrado = true;
+      aplicarZoom({
+        z,
+        ox: p[0] - cx - z * (pinza.p0[0] - cx),
+        oy: p[1] - cy - z * (pinza.p0[1] - cy)
+      });
+      return;
+    }
+    if (!arrastre || arrastre.id !== ev.pointerId) return;
+    const dx = punto[0] - arrastre.x;
+    const dy = punto[1] - arrastre.y;
+    if (Math.hypot(dx, dy) > UMBRAL_ARRASTRE) arrastrado = true;
+    aplicarZoom({ z: zoom.z, ox: arrastre.ox + dx, oy: arrastre.oy + dy });
+  });
+
+  function terminarPuntero(ev) {
+    punteros.delete(ev.pointerId);
+    if (arrastre && arrastre.id === ev.pointerId) arrastre = null;
+    if (punteros.size < 2) pinza = null;
+    // El clic posterior a un arrastre no debe mover el cursor del analizador.
+    // Se limpia en el siguiente turno por si ese clic no llega (captura).
+    if (arrastrado) {
+      setTimeout(() => {
+        arrastrado = false;
+      }, 0);
+    }
+  }
+
+  container.addEventListener('pointerup', terminarPuntero);
+  container.addEventListener('pointercancel', terminarPuntero);
+
+  // Teclado con el foco en el mapa (o en uno de sus marcadores): + y −
+  // acercan y alejan, 0 vuelve a verlo entero.
+  container.addEventListener('keydown', (ev) => {
+    if (ev.target instanceof Element && ev.target.closest('.map-zoom')) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const centro = [cssW / 2, cssH / 2];
+    if (ev.key === '+' || ev.key === '=') {
+      ev.preventDefault();
+      zoomConAncla(zoom.z * ZOOM_PASO, centro);
+    } else if (ev.key === '-' || ev.key === '_') {
+      ev.preventDefault();
+      zoomConAncla(zoom.z / ZOOM_PASO, centro);
+    } else if (ev.key === '0') {
+      ev.preventDefault();
+      volverAVistaEntera();
+    }
+  });
+
+  // Botones .map-zoom (los pone web-ui dentro de #mapa). Se conectan solo si
+  // existen; sus clics no llegan a la selección ni al arrastre del mapa.
+  const cajaZoom = container.querySelector('.map-zoom');
+  if (cajaZoom) {
+    cajaZoom.addEventListener('click', (ev) => {
+      const boton = ev.target instanceof Element
+        ? ev.target.closest('button[data-zoom]')
+        : null;
+      if (!boton || !cajaZoom.contains(boton)) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      const accion = boton.getAttribute('data-zoom');
+      const centro = [cssW / 2, cssH / 2];
+      if (accion === 'in') zoomConAncla(zoom.z * ZOOM_PASO, centro);
+      else if (accion === 'out') zoomConAncla(zoom.z / ZOOM_PASO, centro);
+      else if (accion === 'reset') volverAVistaEntera();
+    });
+  }
+
+  // El mapa entero se puede enfocar para usar +, − y 0; los marcadores
+  // conservan su propio orden de tabulación dentro del SVG.
+  if (!container.hasAttribute('tabindex')) container.setAttribute('tabindex', '0');
+  if (!container.hasAttribute('aria-label')) {
+    container.setAttribute('aria-label',
+      'Mapa del circuito. Con + y − acercas o alejas; con 0 vuelves a verlo entero.');
+  }
+
+  // Cursores del analizador: un punto por vuelta en la posición del cursor.
+  // Van por encima de los marcadores, no reciben toques y no se anuncian
+  // (la lectura accesible vive en HTML en #trazas-lectura).
+  const grupoCursores = s('g', { class: 'map-cursors', 'aria-hidden': 'true' });
+  grupoCursores.setAttribute('pointer-events', 'none');
+  svg.appendChild(grupoCursores);
+  let cursores = [];
+
+  // M2: un único manejador en el SVG resuelve el toque por proximidad. Los
+  // marcadores no llevan click propio, así que dos zonas de 44 px solapadas
+  // ya no hacen ganar siempre a la curva posterior en el DOM.
+  svg.addEventListener('click', (ev) => {
+    if (ev.target instanceof Element && ev.target.closest('.map-zoom')) return;
+    if (arrastrado) {
+      arrastrado = false;
+      return;
+    }
+    // Un clic sintético (teclado o producto de apoyo) llega sin coordenadas
+    // útiles: se resuelve por el marcador que lo emitió.
+    if (ev.detail === 0) {
+      const origen = ev.target instanceof Element ? ev.target.closest('.corner-marker') : null;
+      const id = origen ? origen.getAttribute('data-corner-id') : null;
+      if (typeof id === 'string' && id !== '') {
+        seleccionarDesdeMapa(id);
+        return;
+      }
+      // Clic sintético sin marcador: no hay coordenadas de puntero fiables.
+      return;
+    }
+    // El fondo de la insignia (número + nombre) se extiende más allá del
+    // umbral de proximidad: pulsarlo selecciona su propia curva. El círculo de
+    // toque invisible sigue resolviéndose por cercanía para no romper el toque
+    // de zonas solapadas.
+    const badgePulsado = ev.target instanceof Element
+      ? ev.target.closest('.corner-badge')
+      : null;
+    if (badgePulsado) {
+      const marcador = badgePulsado.closest('.corner-marker');
+      const idBadge = marcador ? marcador.getAttribute('data-corner-id') : null;
+      if (typeof idBadge === 'string' && idBadge !== '') {
+        seleccionarDesdeMapa(idBadge);
+        return;
+      }
+    }
+    const punto = puntoDeEvento(ev);
+    if (punto === null) return;
+    const id = curvaMasCercana(punto, partes.map((parte) => ({
+      id: parte.corner.id,
+      x: parte.centroNumero[0],
+      y: parte.centroNumero[1]
+    })), UMBRAL_TOQUE);
+    if (id !== null) {
+      seleccionarDesdeMapa(id);
+      return;
+    }
+    // Clic o toque en la pista (fuera de los marcadores): mueve el cursor del
+    // analizador a la s más cercana. Solo si la página lo ha pedido.
+    if (onScrub !== null && vistaBase !== null) {
+      const mundo = mundoDeEvento(ev);
+      if (mundo !== null) {
+        const s = sCercana(track, mundo[0], mundo[1]);
+        if (s !== null) onScrub(s);
+      }
+    }
+  });
+
+  // Con captura de puntero, un clic corto en el mapa puede llegar al
+  // contenedor en vez de al SVG: se resuelve ahí el mismo scrub del analizador
+  // (sin duplicarlo cuando el clic sí nace en el SVG).
+  container.addEventListener('click', (ev) => {
+    if (onScrub === null || arrastrado) return;
+    if (ev.target instanceof Element
+      && (ev.target.closest('.track-overlay') || ev.target.closest('.corner-marker')
+        || ev.target.closest('.map-zoom'))) return;
+    if (ev.detail === 0) return;
+    const mundo = mundoDeEvento(ev);
+    if (mundo === null) return;
+    const s = sCercana(track, mundo[0], mundo[1]);
+    if (s !== null) onScrub(s);
+  });
+
+  // ----- posición de los marcadores -----
+
+  // Convierte las coordenadas de pantalla de un evento a px del SVG (sin
+  // viewBox: 1 unidad = 1 px CSS). Devuelve null si el navegador no expone
+  // createSVGPoint / getScreenCTM.
+  function puntoDeEvento(ev) {
+    if (!ev || typeof svg.createSVGPoint !== 'function' || typeof svg.getScreenCTM !== 'function') {
+      return null;
+    }
+    const ctm = svg.getScreenCTM();
+    if (!ctm || typeof ctm.inverse !== 'function') return null;
+    const x = Number(ev.clientX);
+    const y = Number(ev.clientY);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    try {
+      const p = svg.createSVGPoint();
+      p.x = x;
+      p.y = y;
+      const local = p.matrixTransform(ctm.inverse());
+      if (!Number.isFinite(local.x) || !Number.isFinite(local.y)) return null;
+      return [local.x, local.y];
+    } catch {
+      return null;
+    }
+  }
+
+  // Inversa de toScreen: de px del SVG a metros locales del mundo. Se usa
+  // para convertir el clic en la pista a una s de la línea central.
+  function mundoDeEvento(ev) {
+    const punto = puntoDeEvento(ev);
+    const vista = vistaAhora();
+    if (punto === null || vista === null) return null;
+    const escala = Number(vista.scale);
+    if (!(escala > 0)) return null;
+    const rx = (punto[0] - vista.dx) / escala;
+    const ry = (punto[1] - vista.dy) / escala;
+    const c = Math.cos(vista.angle);
+    const sn = Math.sin(vista.angle);
+    return [rx * c - ry * sn, rx * sn + ry * c];
+  }
+
+  // Redibuja un punto por vuelta en la s del cursor, sobre la trazada. El
+  // halo lleva el guion de cada vuelta (continua, discontinua, punteada) y el
+  // centro su color de datos, para no depender solo del color.
+  function pintarCursores() {
+    grupoCursores.replaceChildren();
+    const vista = vistaAhora();
+    if (vista === null || cursores.length === 0) return;
+    for (const cursor of cursores) {
+      const s = Number(cursor.s);
+      if (!Number.isFinite(s)) continue;
+      const estilo = cursor && typeof cursor.estilo === 'string' ? cursor.estilo : 'ref';
+      const def = ESTILOS_CURSOR[estilo] || ESTILOS_CURSOR.ref;
+      const punto = linePointAtS(track, s);
+      const q = toScreen(vista, punto[0], punto[1]);
+      const cx = q[0].toFixed(1);
+      const cy = q[1].toFixed(1);
+      const g = s('g', { class: `map-cursor map-cursor--${def.clase}` });
+      const halo = s('circle', {
+        class: 'map-cursor-halo',
+        cx,
+        cy,
+        r: '8'
+      });
+      halo.setAttribute('fill', rgba(palette.asphalt, 0.9));
+      halo.setAttribute('stroke', rgba(palette.line, 0.95));
+      halo.setAttribute('stroke-width', '1.5');
+      halo.setAttribute('stroke-dasharray', def.dash.join(' '));
+      const centro = s('circle', {
+        class: 'map-cursor-dot',
+        cx,
+        cy,
+        r: String(def.radio)
+      });
+      centro.setAttribute('fill', rgba(palette[def.color], 1));
+      centro.setAttribute('stroke', rgba(palette.asphalt, 1));
+      centro.setAttribute('stroke-width', '1');
+      g.append(halo, centro);
+      grupoCursores.appendChild(g);
+    }
+  }
+
+  // Sobre el borde exterior del vértice y 18 px más hacia fuera; los pares
+  // demasiado juntos se separan a lo largo de la recta que los une. La
+  // separación depende del ancho de cada insignia (A1), que ahora incluye la
+  // etiqueta con el nombre cuando se muestra: semiancho A + semiancho B + 4 px,
+  // con el suelo de PX_MIN_PAR.
+  function anchoConNombre(parte) {
+    return parte.mostrarNombre && parte.anchoNombre > 0
+      ? parte.ancho + GAP_ETIQUETA + parte.anchoNombre
+      : parte.ancho;
+  }
+
+  function reposicionarMarcadores() {
+    const vista = vistaAhora();
+    if (!vista) return;
+    // El ancho se mide con el texto ya creado; si no hay medida fiable (grupo
+    // oculto, SVG sin maquetar), anchoInsignia estima 7,5 px por carácter.
+    // La etiqueta del nombre se mide siempre, aunque esté con visibility
+    // hidden: así el anticolisión ve su ancho real.
+    for (const parte of partes) {
+      parte.ancho = anchoInsignia(parte.corner.number, () => parte.num.getComputedTextLength());
+      parte.anchoNombre = parte.nombreCorto.length > 0
+        ? anchoInsignia(parte.nombreCorto, () => parte.nombreTxt.getComputedTextLength())
+        : 0;
+    }
+    for (const parte of partes) {
+      const sApex = Number(parte.corner.sApex);
+      if (!Number.isFinite(sApex)) {
+        parte.pos = [0, 0];
+        continue;
+      }
+      const ladoFuera = parte.corner.side === 'left' ? 'right' : 'left';
+      const pBorde = edgePointAtS(track, sApex, ladoFuera);
+      const pEje = pointAtS(track, sApex);
+      const pB = toScreen(vista, pBorde[0], pBorde[1]);
+      const pE = toScreen(vista, pEje[0], pEje[1]);
+      let dx = pB[0] - pE[0];
+      let dy = pB[1] - pE[1];
+      const d = Math.hypot(dx, dy);
+      if (d > 1e-6) {
+        dx /= d;
+        dy /= d;
+      } else {
+        dx = 1;
+        dy = 0;
+      }
+      parte.pos = [pB[0] + dx * PX_FUERA, pB[1] + dy * PX_FUERA];
+    }
+
+    // Nombre visible: se decide con las posiciones sin separar. Si dos
+    // insignias no caben con su etiqueta, las no seleccionadas se quedan en
+    // solo el número; así el mapa estrecho no se llena de etiquetas pisadas.
+    // Con zoom, esas distancias crecen y los nombres reaparecen. La curva
+    // seleccionada muestra siempre su nombre.
+    const seleccionId = typeof seleccion === 'string' ? seleccion : null;
+    for (const parte of partes) parte.mostrarNombre = parte.nombreCorto.length > 0;
+    for (let i = 0; i < partes.length; i++) {
+      for (let j = i + 1; j < partes.length; j++) {
+        const a = partes[i];
+        const b = partes[j];
+        const d = Math.hypot(b.pos[0] - a.pos[0], b.pos[1] - a.pos[1]);
+        if (d >= separacionMinima(anchoConNombre(a), anchoConNombre(b))) continue;
+        for (const parte of [a, b]) {
+          if (parte.mostrarNombre && parte.corner.id !== seleccionId) {
+            parte.mostrarNombre = false;
+          }
+        }
+      }
+    }
+    const elegida = seleccionId === null
+      ? null
+      : partes.find((parte) => parte.corner.id === seleccionId) || null;
+    if (elegida && elegida.nombreCorto.length > 0) elegida.mostrarNombre = true;
+
+    for (let pasada = 0; pasada < 2; pasada++) {
+      for (let i = 0; i < partes.length; i++) {
+        for (let j = i + 1; j < partes.length; j++) {
+          const a = partes[i].pos;
+          const b = partes[j].pos;
+          let dx = b[0] - a[0];
+          let dy = b[1] - a[1];
+          const d = Math.hypot(dx, dy);
+          const min = separacionMinima(anchoConNombre(partes[i]), anchoConNombre(partes[j]));
+          if (d >= min) continue;
+          if (d < 1e-6) {
+            dx = 1;
+            dy = 0;
+          } else {
+            dx /= d;
+            dy /= d;
+          }
+          const empuje = (min - d) / 2;
+          a[0] -= dx * empuje;
+          a[1] -= dy * empuje;
+          b[0] += dx * empuje;
+          b[1] += dy * empuje;
+        }
+      }
+    }
+    for (const parte of partes) {
+      // El número + nombre se centra en la posición anticolisión; el círculo
+      // de toque se queda sobre el número, que es donde está el objetivo real.
+      let anchoTotal = anchoConNombre(parte);
+      // D1/B1: si la insignia con nombre no cabe en el ancho del mapa, se
+      // queda solo el número (el nombre completo sigue en la aria-label).
+      if (cssW > 0 && parte.mostrarNombre && anchoTotal > cssW - 2 * MARGEN_INSIGNIA) {
+        parte.mostrarNombre = false;
+        anchoTotal = parte.ancho;
+      }
+      const centrada = parte.pos[0] - anchoTotal / 2;
+      // Si el nombre se saldría por el borde derecho (el SVG se recorta en la
+      // figura), pasa al lado izquierdo del número sin cambiar el conjunto:
+      // así el número queda más cerca de su vértice.
+      const nombreALaIzquierda = parte.mostrarNombre && parte.anchoNombre > 0
+        && cssW > 0 && centrada + anchoTotal > cssW - MARGEN_INSIGNIA;
+      // D1: la insignia nunca se sale del área del mapa por ningún lado. La x
+      // se acota a [margen, ancho − ancho de la insignia − margen] antes de
+      // colocar el fondo y los textos; con el zoom, el margen de 26 px de la
+      // visibilidad sigue siendo el que decide si el marcador se oculta.
+      let izquierda = centrada;
+      if (cssW > 0) {
+        const maximo = Math.max(MARGEN_INSIGNIA, cssW - MARGEN_INSIGNIA - anchoTotal);
+        izquierda = Math.min(Math.max(izquierda, MARGEN_INSIGNIA), maximo);
+      }
+      const xNumero = nombreALaIzquierda
+        ? izquierda + parte.anchoNombre + GAP_ETIQUETA
+        : izquierda;
+      const centroNumeroX = xNumero + parte.ancho / 2;
+      const cx = centroNumeroX.toFixed(1);
+      const cy = parte.pos[1].toFixed(1);
+      parte.centroNumero = [centroNumeroX, parte.pos[1]];
+      parte.hit.setAttribute('cx', cx);
+      parte.hit.setAttribute('cy', cy);
+      // Un único fondo para número y nombre: hereda fill/stroke de
+      // .corner-badge, así el seleccionado se pinta con --map-selected.
+      parte.vis.setAttribute('x', izquierda.toFixed(1));
+      parte.vis.setAttribute('y', (parte.pos[1] - ALTO_INSIGNIA / 2).toFixed(1));
+      parte.vis.setAttribute('width', String(anchoTotal));
+      parte.vis.setAttribute('height', String(ALTO_INSIGNIA));
+      parte.num.setAttribute('x', cx);
+      parte.num.setAttribute('y', (parte.pos[1] + 4.2).toFixed(1));
+      if (parte.mostrarNombre && parte.anchoNombre > 0) {
+        const xNombre = nombreALaIzquierda
+          ? izquierda + RELLENO_INSIGNIA
+          : izquierda + parte.ancho + GAP_ETIQUETA + RELLENO_INSIGNIA;
+        parte.nombreTxt.setAttribute('x', xNombre.toFixed(1));
+        parte.nombreTxt.setAttribute('y', (parte.pos[1] + 4).toFixed(1));
+        parte.nombreTxt.setAttribute('visibility', 'visible');
+      } else {
+        parte.nombreTxt.setAttribute('visibility', 'hidden');
+      }
+      // .corner-badge.is-selected destaca el nombre de la curva elegida.
+      parte.badge.classList.toggle('is-selected', seleccion === parte.corner.id);
+      // Los que caen fuera del área visible con el zoom se ocultan y salen del
+      // orden de tabulación. Incluye un margen para que una insignia medio
+      // asomada no desaparezca antes de tiempo.
+      const marcador = markerById.get(parte.corner.id);
+      if (marcador) {
+        const visible = parte.pos[0] >= -26 && parte.pos[0] <= cssW + 26
+          && parte.pos[1] >= -26 && parte.pos[1] <= cssH + 26;
+        const numerosVisibles = !grupoMarcadores.classList.contains('is-hidden');
+        const activo = seleccion !== null
+          ? seleccion
+          : (partes.length > 0 ? partes[0].corner.id : null);
+        marcador.classList.toggle('is-hidden', !visible);
+        marcador.setAttribute('tabindex',
+          visible && numerosVisibles && activo === parte.corner.id ? '0' : '-1');
+      }
+    }
+  }
+
+  // ----- repintado agrupado por rAF -----
+
+  let rafPintado = false;
+  function pedirRepintadoBase() {
+    if (rafPintado) return;
+    rafPintado = true;
+    requestAnimationFrame(() => {
+      rafPintado = false;
+      const vista = vistaAhora();
+      if (vista) paintBase(ctxBase, model, vista, capas, palette, seleccion);
+    });
+  }
+
+  // ----- tamaño, dpr y vista -----
+
+  function tangenteMeta() {
+    const eps = Math.min(1, track.lengthM / 1000);
+    const a = pointAtS(track, track.startFinishS - eps);
+    const b = pointAtS(track, track.startFinishS + eps);
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const d = Math.hypot(dx, dy);
+    return d > 1e-9 ? [dx / d, dy / d] : [1, 0];
+  }
+
+  function redimensionar() {
+    // La figura tiene borde de 1 px (box-sizing: border-box), así que su
+    // getBoundingClientRect() mide 2 px más que la caja que ocupan el canvas y
+    // el SVG (inset: 0 sobre la caja de contenido). Se mide el propio canvas:
+    // el encaje y el pintado comparten entonces el mismo recuadro y los
+    // márgenes de arriba y abajo salen iguales.
+    const rect = canvasBase.getBoundingClientRect();
+    const ancho = Math.max(1, Math.round(rect.width));
+    const alto = Math.max(1, Math.round(rect.height));
+    if (ancho === cssW && alto === cssH) return;
+    cssW = ancho;
+    cssH = alto;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvasBase.width = Math.max(1, Math.round(ancho * dpr));
+    canvasBase.height = Math.max(1, Math.round(alto * dpr));
+    canvasAnim.width = Math.max(1, Math.round(ancho * dpr));
+    canvasAnim.height = Math.max(1, Math.round(alto * dpr));
+    ctxBase.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctxAnim.setTransform(dpr, 0, 0, dpr, 0, 0);
+    svg.setAttribute('width', String(ancho));
+    svg.setAttribute('height', String(alto));
+
+    // Encaje sobre todos los puntos (bordes incluidos) con la misma vista
+    // para canvas y SVG. El zoom se guarda aparte (vistaAhora lo aplica).
+    const todos = puntosDelTrazado(track);
+    try {
+      vistaBase = fitTransform(todos, tangenteMeta(), ancho, alto, PAD_VISTA);
+    } catch {
+      // Cuadro demasiado pequeño (figura escondida o sin CSS): se
+      // recalculará en cuanto el ResizeObserver traiga un tamaño de verdad.
+      return;
+    }
+    puntosBaseCache = null;
+    zoom = limitarVista(zoom, ancho, alto);
+    tocarAction();
+
+    // Aspecto de la figura según el bbox girado: el eje largo, horizontal.
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const p of todos) {
+      const q = toScreen(vistaBase, p[0], p[1]);
+      if (q[0] < minX) minX = q[0];
+      if (q[0] > maxX) maxX = q[0];
+      if (q[1] < minY) minY = q[1];
+      if (q[1] > maxY) maxY = q[1];
+    }
+    const horizontal = maxX - minX >= maxY - minY;
+    container.classList.toggle('track-map-figure--wide', horizontal);
+    container.classList.toggle('track-map-figure--tall', !horizontal);
+
+    reposicionarMarcadores();
+    pintarCursores();
+    pedirRepintadoBase();
+    if (!animando) pintarCoche(sCoche);
+  }
+
+  // ----- coche -----
+
+  let animando = false;
+  let rafCoche = 0;
+  let tCoche = 0;
+  let cocheActivo = true;
+  let mapaVisible = true;
+  let sCoche = track.startFinishS;
+
+  function pintarCoche(valorS) {
+    const vista = vistaAhora();
+    if (!vista) return;
+    ctxAnim.clearRect(0, 0, cssW, cssH);
+    if (cocheActivo) paintCar(ctxAnim, model, vista, palette, valorS);
+  }
+
+  function frameCoche(t) {
+    const avance = (((t - tCoche) / DURACION_VUELTA) * track.lengthM) % track.lengthM;
+    sCoche = avance < 0 ? avance + track.lengthM : avance;
+    pintarCoche(sCoche);
+    rafCoche = requestAnimationFrame(frameCoche);
+  }
+
+  function startCoche() {
+    if (animando || !cocheActivo || !mapaVisible || document.hidden || mqReduced.matches) return;
+    animando = true;
+    // Al reanudar, el coche sigue donde estaba: no vuelve a la meta.
+    tCoche = performance.now() - (sCoche / track.lengthM) * DURACION_VUELTA;
+    rafCoche = requestAnimationFrame(frameCoche);
+  }
+
+  function stopCoche() {
+    animando = false;
+    if (rafCoche) cancelAnimationFrame(rafCoche);
+    rafCoche = 0;
+  }
+
+  // ----- observadores -----
+
+  // Tamaño: el ResizeObserver avisa nada más empezar a observar, así que
+  // también corrige un primer cálculo hecho con el contenedor a medias.
+  if (typeof ResizeObserver === 'function') {
+    const observadorTam = new ResizeObserver(redimensionar);
+    observadorTam.observe(container);
+  } else {
+    window.addEventListener('resize', redimensionar);
+  }
+
+  // Tema: repintar la base cuando cambia data-theme en <html>.
+  if (typeof MutationObserver === 'function') {
+    const observadorTema = new MutationObserver((registros) => {
+      for (const registro of registros) {
+        if (registro.attributeName !== 'data-theme') continue;
+        palette = readPalette();
+        pintarCursores();
+        pedirRepintadoBase();
+        if (!animando) pintarCoche(sCoche);
+      }
+    });
+    observadorTema.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopCoche();
+    else startCoche();
+  });
+
+  // El coche se pausa cuando el mapa no está a la vista.
+  if (typeof IntersectionObserver === 'function') {
+    const observadorVista = new IntersectionObserver((entradas) => {
+      for (const entrada of entradas) mapaVisible = entrada.isIntersecting;
+      if (mapaVisible) startCoche();
+      else stopCoche();
+    });
+    observadorVista.observe(container);
+  }
+
+  if (typeof mqReduced.addEventListener === 'function') {
+    mqReduced.addEventListener('change', () => {
+      if (mqReduced.matches) {
+        // Menos movimiento: el coche se queda parado en la meta.
+        stopCoche();
+        sCoche = track.startFinishS;
+        pintarCoche(sCoche);
+      } else {
+        startCoche();
+      }
+    });
+  }
+
+  // ----- arranque -----
+
+  redimensionar();
+  pintarCoche(sCoche);
+  startCoche();
+
+  // ----- API -----
+
+  return {
+    // select(cornerId): selecciona sin mover la vista (preselección de carga o
+    // de la URL). select(cornerId, { acercar: true }): además acerca a la
+    // curva, como cuando la persona la elige en el mapa. Es una opción
+    // compatible: la firma de siempre, select(cornerId), sigue valiendo.
+    select(cornerId, opciones) {
+      select(cornerId, opciones);
+    },
+    setLayer(name, visible) {
+      const visto = Boolean(visible);
+      if (name === 'racing-line' || name === 'brake-zones') {
+        capas[name] = visto;
+        pedirRepintadoBase();
+      } else if (name === 'corner-numbers') {
+        grupoMarcadores.classList.toggle('is-hidden', !visto);
+        // B6: sin números no queda un grupo con nombre y nada que enfocar:
+        // se oculta a la tecnología de apoyo y el SVG pasa a una etiqueta
+        // neutra. Al volver a marcarlo se restaura todo.
+        if (visto) {
+          grupoMarcadores.removeAttribute('aria-hidden');
+          svg.setAttribute('aria-label', etiquetaMapa);
+          // Al volver a la vista, el texto ya se puede medir: se ajusta la
+          // insignia al rótulo real.
+          reposicionarMarcadores();
+        } else {
+          grupoMarcadores.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('aria-label', 'Mapa del circuito');
+          for (const marker of markerById.values()) marker.setAttribute('tabindex', '-1');
+        }
+      } else if (name === 'car') {
+        cocheActivo = visto;
+        if (visto) {
+          startCoche();
+        } else {
+          stopCoche();
+          ctxAnim.clearRect(0, 0, cssW, cssH);
+        }
+      }
+    },
+    // Un cursor por vuelta: [{s, estilo}], estilo 'ref' | 'a' | 'b' | 'c'.
+    setCursors(lista) {
+      const permitidos = new Set(['ref', 'a', 'b', 'c']);
+      const limpia = [];
+      if (Array.isArray(lista)) {
+        for (const cursor of lista.slice(0, 4)) {
+          if (!cursor || !Number.isFinite(Number(cursor.s))) continue;
+          const estilo = permitidos.has(cursor.estilo) ? cursor.estilo : 'ref';
+          limpia.push({ s: Number(cursor.s), estilo });
+        }
+      }
+      cursores = limpia;
+      pintarCursores();
+    },
+    // Colorea la trazada con el delta de la vuelta comparada (segundos:
+    // positivo = pierdes). Sin arrays válidos se quita el color.
+    setDeltaTrace(sArr, deltaArr) {
+      if (esListaNumeros(sArr) && esListaNumeros(deltaArr) && sArr.length > 0
+          && deltaArr.length > 0) {
+        model.deltaTrace = { s: sArr, delta: deltaArr };
+      } else {
+        model.deltaTrace = null;
+      }
+      pedirRepintadoBase();
+    },
+    // Encuadra un tramo de la pista (por s, en metros) con una transición de
+    // 250 ms; con prefers-reduced-motion, salto directo. Sigue la API del
+    // módulo: { select, setLayer, zoomTo, resetZoom, ... }.
+    zoomTo(sFrom, sTo) {
+      encuadrarRango(sFrom, sTo);
+    },
+    resetZoom() {
+      volverAVistaEntera();
+    }
+  };
+}
