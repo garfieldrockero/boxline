@@ -11,7 +11,16 @@ import { lapTimeFromParts, formatLapTime, formatDelta, splitLapTimeFields } from
 import { richText } from '../glossary.js';
 import { addLap, bestLap, lapsFor } from '../storage.js';
 import { compareLap } from '../compare.js';
+import { decodificarTitulo } from '../effects.js';
 import * as ui from '../ui.js';
+
+// El h1 de esta ficha lo pinta main() con el nombre real del circuito: se
+// marca para que initEffects() no anime el texto provisional («Circuito»).
+// decodificarTitulo() se llama después de escribir el nombre, en pintar().
+const tituloPagina = document.getElementById('circuito-titulo');
+if (tituloPagina instanceof HTMLElement) {
+  tituloPagina.setAttribute('data-titulo-dinamico', '');
+}
 
 ui.init();
 ui.initMorphCabecera(document.getElementById('circuito-titulo'), 'circuitos.html');
@@ -26,6 +35,13 @@ const INTENSIDAD = {
   lift: 'Solo levantando el pie',
   none: 'Sin frenar'
 };
+
+// Cifra que js/effects.js cuenta desde 0 al entrar en la vista. El span lleva
+// solo el número (data-count guarda el valor sin formato) y conserva el texto
+// ya formateado por la página.
+function cifra(valor, texto = String(valor)) {
+  return h('span', { 'data-count': String(valor) }, texto);
+}
 
 // Los mismos patrones que traen los campos en el HTML.
 const MIN_RE = /^[0-9]?$/;
@@ -535,7 +551,9 @@ function prepararFormulario() {
 
 function pintar() {
   document.title = `${circuit.name} · Box Line`;
-  document.getElementById('circuito-titulo').textContent = circuit.name;
+  const titulo = document.getElementById('circuito-titulo');
+  titulo.textContent = circuit.name;
+  decodificarTitulo(titulo);
   const resumen = document.getElementById('circuito-resumen');
   clear(resumen);
   resumen.append(richText(circuit.summary, glossary));
@@ -547,9 +565,11 @@ function pintar() {
     h('span', { class: 'chip' }, circuit.layout),
     ' ',
     h('span', { class: 'chip' },
-      `${circuit.lengthKm.toLocaleString('es-ES', { maximumFractionDigits: 3 })} km`),
+      h('span', {},
+        cifra(circuit.lengthKm, circuit.lengthKm.toLocaleString('es-ES', { maximumFractionDigits: 3 })),
+        ' km')),
     ' ',
-    h('span', { class: 'chip' }, `${circuit.corners.length} curvas`),
+    h('span', { class: 'chip' }, h('span', {}, cifra(circuit.corners.length), ' curvas')),
     ' ',
     h('span', { class: 'chip' },
       circuit.direction === 'cw' ? 'Sentido horario' : 'Sentido antihorario')));

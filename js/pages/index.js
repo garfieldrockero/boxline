@@ -55,17 +55,28 @@ async function main() {
 
   ui.showStatus('');
   const totalCurvas = circuits.circuits.reduce((n, c) => n + c.turns, 0);
-  const texto = `Ya hay ${circuits.circuits.length} circuitos, ${cars.cars.length} coches `
-    + `y ${totalCurvas} curvas fichadas: marcha, frenada y consejos en cada una.`;
+  // Cada cifra va en su propio span con data-count: js/effects.js la cuenta
+  // desde 0 la primera vez que entra en la vista. El span solo lleva el
+  // número, sin sufijo, para que el efecto pueda leer su formato.
+  const cifra = (valor) => h('span', { 'data-count': String(valor) }, String(valor));
+  const recuento = () => [
+    'Ya hay ',
+    cifra(circuits.circuits.length),
+    ' circuitos, ',
+    cifra(cars.cars.length),
+    ' coches y ',
+    cifra(totalCurvas),
+    ' curvas fichadas: marcha, frenada y consejos en cada una.'
+  ];
   const cont = document.getElementById('recuentos');
   if (cont) {
     clear(cont);
-    cont.append(h('p', { class: 'lede' }, texto));
+    cont.append(h('p', { class: 'lede' }, ...recuento()));
   } else {
     // Respaldo por si faltara el contenedor #recuentos en el HTML: se usa
     // la zona del héroe como alternativa.
     const acciones = document.querySelector('.hero__actions');
-    if (acciones) acciones.after(h('p', { class: 'card-meta' }, texto));
+    if (acciones) acciones.after(h('p', { class: 'card-meta' }, ...recuento()));
   }
 
   // A4: vista previa de Spa. Solo pinta los canvas; los marcadores y el

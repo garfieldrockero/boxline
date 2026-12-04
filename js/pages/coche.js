@@ -3,7 +3,15 @@
 import { h, clear } from '../dom.js';
 import { loadCars, loadGlossary, idFromUrl, DataError } from '../data.js';
 import { richText } from '../glossary.js';
+import { decodificarTitulo } from '../effects.js';
 import * as ui from '../ui.js';
+
+// El h1 de la ficha lo pinta main() con el nombre real del coche: se marca
+// para que initEffects() no anime el texto provisional («Coche»).
+const tituloPagina = document.getElementById('coche-titulo');
+if (tituloPagina instanceof HTMLElement) {
+  tituloPagina.setAttribute('data-titulo-dinamico', '');
+}
 
 ui.init();
 ui.initMorphCabecera(document.getElementById('coche-titulo'), 'coches.html');
@@ -39,6 +47,11 @@ function par(termo, valor) {
   return h('div', {}, h('dt', {}, termo), h('dd', {}, valor));
 }
 
+// Cifra que js/effects.js cuenta desde 0 al entrar en la vista.
+function cifra(valor) {
+  return h('span', { 'data-count': String(valor) }, String(valor));
+}
+
 function noEncontrado() {
   document.title = 'Coche no encontrado · Box Line';
   document.getElementById('coche-titulo').textContent = 'Coche no encontrado';
@@ -54,7 +67,9 @@ function noEncontrado() {
 
 function pintar(car, glossary) {
   document.title = `${car.name} · Box Line`;
-  document.getElementById('coche-titulo').textContent = car.name;
+  const titulo = document.getElementById('coche-titulo');
+  titulo.textContent = car.name;
+  decodificarTitulo(titulo);
   const resumen = document.getElementById('coche-resumen');
   clear(resumen);
   resumen.append(richText(car.summary, glossary));
@@ -68,8 +83,8 @@ function pintar(car, glossary) {
     par('Categoría', CATEGORIA[car.category]),
     par('Licencia mínima', car.license),
     par('Tracción', `${TRACCION[car.drivetrain]} (${car.drivetrain})`),
-    par('Potencia', `${car.powerHp} cv`),
-    par('Peso', `${car.weightKg} kg`),
+    par('Potencia', [cifra(car.powerHp), ' cv']),
+    par('Peso', [cifra(car.weightKg), ' kg']),
     par('Carga aerodinámica', AERO[car.aero]),
     par('ABS', car.abs ? 'Sí' : 'No'),
     par('Control de tracción', car.tc ? 'Sí' : 'No'));

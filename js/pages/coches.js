@@ -21,6 +21,11 @@ const TRACCION = {
   AWD: 'Tracción integral'
 };
 
+// Cifra que js/effects.js cuenta desde 0 al entrar en la vista.
+function cifra(valor) {
+  return h('span', { 'data-count': String(valor) }, String(valor));
+}
+
 function tarjeta(car, glossary) {
   return h('li', { class: 'card card--car' },
     h('h3', {}, car.name),
@@ -30,9 +35,9 @@ function tarjeta(car, glossary) {
     h('p', {},
       h('span', { class: 'chip' }, `Licencia mínima ${car.license}`),
       ' ',
-      h('span', { class: 'chip' }, `${car.powerHp} cv`),
+      h('span', { class: 'chip' }, h('span', {}, cifra(car.powerHp), ' cv')),
       ' ',
-      h('span', { class: 'chip' }, `${car.weightKg} kg`),
+      h('span', { class: 'chip' }, h('span', {}, cifra(car.weightKg), ' kg')),
       ' ',
       h('span', { class: 'chip' }, TRACCION[car.drivetrain])),
     // El CTA dice su destino: cinco «Ver ficha y consejos» iguales no se

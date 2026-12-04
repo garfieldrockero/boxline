@@ -1,8 +1,10 @@
 // Cosas compartidas por todas las páginas: menú activo, estado en #estado,
 // aviso junto al formulario, tema claro/oscuro, altura real de la cabecera,
-// año del pie y la fecha de hoy en formato AAAA-MM-DD.
+// año del pie y la fecha de hoy en formato AAAA-MM-DD. También arranca los
+// efectos de js/effects.js.
 
 import { h } from './dom.js';
+import { initEffects } from './effects.js';
 
 // Marca el enlace del menú que apunta a la página actual.
 // En las páginas de detalle (circuito.html, coche.html) se respeta el
@@ -198,6 +200,8 @@ function medirCabecera() {
 
 // Arranque común de página.
 export function init() {
+  // Los efectos van primero: el titular «decodificado» empieza cuanto antes.
+  initEffects();
   markActiveNav();
   initTheme();
   setFooterYear();

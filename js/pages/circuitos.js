@@ -11,19 +11,31 @@ function km(n) {
   return n.toLocaleString('es-ES', { maximumFractionDigits: 3 });
 }
 
+// Cifra que js/effects.js cuenta desde 0 al entrar en la vista. El span lleva
+// solo el número (data-count guarda el valor sin formato) y conserva el texto
+// ya formateado por la página.
+function cifra(valor, texto = String(valor)) {
+  return h('span', { 'data-count': String(valor) }, texto);
+}
+
 function tarjeta(circuit) {
   // Solo los datos del índice (id, nombre, país, trazado, longitud, curvas y
   // sentido): la lista no descarga los ficheros de cada circuito.
   return h('li', { class: 'card card--circuit' },
     h('h3', {}, circuit.name),
     // Un solo dato, en frase; el resto va en chips (diseno-1 §5.4).
-    h('p', { class: 'card-meta' }, `${circuit.country}, ${km(circuit.lengthKm)} km`),
+    h('p', { class: 'card-meta' },
+      `${circuit.country}, `,
+      cifra(circuit.lengthKm, km(circuit.lengthKm)),
+      ' km'),
     h('p', {},
       h('span', { class: 'chip' }, circuit.layout),
       ' ',
       h('span', { class: 'chip' }, circuit.direction === 'cw' ? 'Sentido horario' : 'Sentido antihorario'),
       ' ',
-      h('span', { class: 'chip' }, `${circuit.turns} curvas`)),
+      // El chip es un solo elemento flex: número y sufijo van juntos dentro
+      // del mismo span para no meter un hueco extra entre ambos.
+      h('span', { class: 'chip' }, h('span', {}, cifra(circuit.turns), ' curvas'))),
     // El CTA dice su destino: seis «Ver trazada y curvas» iguales no se
     // distinguen en la lista de enlaces de un lector de pantalla.
     h('a',

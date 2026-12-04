@@ -39,6 +39,34 @@
   font-display: swap;
 }
 
+/* Variables que escribe js/effects.js en las tarjetas. Se registran con su
+   tipo para que un valor inesperado caiga al inicial en vez de romper el
+   transform entero: --tilt-x/--tilt-y son ángulos (4deg) y --glow-x/--glow-y
+   porcentajes (50%). */
+@property --tilt-x {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --tilt-y {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --glow-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+@property --glow-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Tokens                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -215,8 +243,20 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 120ms;
   --duration-base: 220ms;
+  --duration-page: 300ms;
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 3px;
+
+  /* Efectos de interfaz. La línea de lectura se pega al borde inferior de la
+     cabecera (que se encoge con el scroll) y las tarjetas se inclinan con las
+     variables que escribe js/effects.js (ángulos y porcentajes). */
+  --progress-offset: calc(var(--size-header-offset) + 0.25rem);
+  --progress-end: var(--progress-offset);
+  --card-tilt-perspective: 60rem;
+  --card-lift: -0.15rem;
+  --card-glow: color-mix(in srgb, var(--color-paper) 55%, transparent);
+  --card-glow-opacity: 0.32;
+  --cursor-blink: 900ms;
 
   accent-color: var(--color-cyan);
   scrollbar-color: color-mix(in srgb, var(--color-text) 35%, transparent) transparent;
@@ -734,11 +774,12 @@
   }
 
   /* Barra fina de progreso de lectura: solo aparece con animaciones de scroll
-     y en las páginas largas que la incluyen en el HTML. */
+     y en las páginas largas que la incluyen en el HTML. Va pegada al borde
+     inferior de la cabecera fija. */
   .scroll-progress {
     display: none;
     position: fixed;
-    inset-block-start: 0;
+    inset-block-start: var(--progress-offset);
     inset-inline: 0;
     z-index: 60;
     block-size: 2px;
@@ -1402,7 +1443,7 @@
     pointer-events: all;
   }
 
-  .corner-marker circle:not(.corner-hit),
+  .corner-marker circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker .corner-disc,
   .corner-marker .corner-badge {
     fill: var(--color-surface);
@@ -1453,10 +1494,45 @@
     stroke-width: 1;
   }
 
-  .corner-marker:hover circle:not(.corner-hit),
+  /* Línea guía de la insignia: une la etiqueta con su punto en la pista.
+     Lleva el mismo borde que la caja, algo más tenue que ella, y el trazo
+     no engorda con el zoom (vector-effect). Al seleccionar toma el color de
+     selección del mapa, que se lee sobre el asfalto en los dos temas. */
+  .corner-badge__leader {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 1;
+    opacity: 0.65;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  .corner-badge.is-selected .corner-badge__leader {
+    stroke: var(--map-selected);
+    opacity: 0.85;
+  }
+
+  /* Punto de la curva cuando la etiqueta va apartada: lleva el mismo relleno
+     que el borde de la insignia y de la guía, y 1 px del asfalto alrededor
+     para separarlo de la trazada. Al seleccionar toma el color de selección
+     del mapa, como la guía. El borde no engorda con el zoom. */
+  .corner-marker .corner-badge__dot {
+    fill: var(--color-text-muted);
+    stroke: var(--map-asphalt);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  .corner-badge.is-selected .corner-badge__dot,
+  .corner-marker.is-selected .corner-badge__dot {
+    fill: var(--map-selected);
+  }
+
+  .corner-marker:hover circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker:hover .corner-disc,
   .corner-marker:hover .corner-badge,
-  .corner-marker:focus-visible circle:not(.corner-hit),
+  .corner-marker:focus-visible circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker:focus-visible .corner-disc,
   .corner-marker:focus-visible .corner-badge {
     fill: var(--color-cyan);
@@ -1490,7 +1566,7 @@
     stroke-dasharray: 3 3;
   }
 
-  .corner-marker.is-selected circle:not(.corner-hit),
+  .corner-marker.is-selected circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker.is-selected .corner-disc,
   .corner-marker.is-selected .corner-badge {
     fill: var(--map-selected);
@@ -3862,6 +3938,10 @@
     /* Cabecera de una sola fila: marca, menú y botón de tema. El offset real
        (48 px de objetivo + borde y franja) queda en 3.25rem. */
     --size-header-offset: 3.25rem;
+    /* En móvil la cabecera mide justo el offset: la barra de lectura se pega
+       a su borde inferior sin sumar el margen de escritorio. */
+    --progress-offset: var(--size-header-offset);
+    --progress-end: var(--progress-offset);
   }
 
   /* Menos aire arriba para que el mapa y la fila de curvas suban. */
@@ -4096,11 +4176,16 @@
     transition: text-decoration-thickness var(--duration-fast) var(--ease-out);
   }
 
-  .corner-marker circle:not(.corner-hit),
+  .corner-marker circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker .corner-disc,
   .corner-marker .corner-badge {
     transition: fill var(--duration-fast) var(--ease-out),
       stroke var(--duration-fast) var(--ease-out);
+  }
+
+  .corner-badge__leader {
+    transition: stroke var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
   }
 
   .skip-link {
@@ -4129,11 +4214,11 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-out 180ms var(--ease-out) both;
+    animation: page-out var(--duration-page) var(--ease-out) both;
   }
 
   ::view-transition-new(root) {
-    animation: page-in 260ms var(--ease-out) both;
+    animation: page-in var(--duration-page) var(--ease-out) both;
   }
 
   /* La cabecera es la misma en todas las páginas: se queda quieta mientras el
@@ -4197,7 +4282,7 @@
     @keyframes card-reveal {
       from {
         opacity: 0.75;
-        transform: translateY(1rem);
+        translate: 0 1rem;
       }
     }
 
@@ -4248,6 +4333,14 @@
       }
     }
 
+    /* La cabecera se encoge al bajar: la barra de lectura la sigue para no
+       quedar flotando sobre el contenido. */
+    @keyframes progress-track {
+      to {
+        inset-block-start: var(--progress-end);
+      }
+    }
+
     @keyframes map-scan {
       from {
         transform: translateX(-110%);
@@ -4258,6 +4351,11 @@
     }
 
     @media (min-width: 48.01rem) {
+      :root {
+        /* Cabecera encogida: 3.5rem de alto mínimo + borde y franja. */
+        --progress-end: 3.75rem;
+      }
+
       .site-header__inner {
         animation: header-shrink linear both;
         animation-timeline: scroll(root);
@@ -4273,8 +4371,11 @@
 
     .scroll-progress {
       display: block;
-      animation: progress-grow auto linear both;
-      animation-timeline: scroll(root);
+      animation: progress-grow auto linear both, progress-track auto linear both;
+      animation-timeline: scroll(root), scroll(root);
+      /* La segunda animación (la que sigue a la cabecera) solo dura el tramo
+         en el que la cabecera se encoge; la primera va con el scroll entero. */
+      animation-range: 0% 100%, 0 120px;
     }
 
     /* Barrido tenue sobre el mapa de la portada mientras se baja por el hero:
@@ -4337,7 +4438,7 @@
 
   /* El canvas no participa en forced-colors y conserva la paleta del tema;
      los marcadores del SVG sí se adaptan a los colores del sistema. */
-  .corner-marker circle:not(.corner-hit),
+  .corner-marker circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker .corner-disc,
   .corner-marker .corner-badge {
     fill: Canvas;
@@ -4356,7 +4457,28 @@
     stroke: none;
   }
 
-  .corner-marker.is-selected circle:not(.corner-hit),
+  .corner-badge__leader {
+    stroke: CanvasText;
+  }
+
+  .corner-badge.is-selected .corner-badge__leader {
+    stroke: Highlight;
+  }
+
+  /* El punto de la curva sigue el mismo criterio que la insignia: texto y
+     resalte del sistema, con el borde en el color del lienzo. */
+  .corner-marker .corner-badge__dot {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+
+  .corner-badge.is-selected .corner-badge__dot,
+  .corner-marker.is-selected .corner-badge__dot {
+    fill: Highlight;
+    stroke: HighlightText;
+  }
+
+  .corner-marker.is-selected circle:not(.corner-hit, .corner-badge__dot),
   .corner-marker.is-selected .corner-disc,
   .corner-marker.is-selected .corner-badge {
     fill: Highlight;
@@ -4417,5 +4539,214 @@
   #glosario dt:target {
     border: 2px solid Highlight;
     background-color: Canvas;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Efectos de interfaz: títulos, tarjetas, enlaces, tabla y navegación         */
+/* -------------------------------------------------------------------------- */
+
+/* Todo el movimiento nuevo se apaga con prefers-reduced-motion. Lo que depende
+   de animation-timeline va además dentro de @supports para que, sin soporte,
+   el contenido quede visible y quieto. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 6. Barrido HUD al cambiar de página: una línea roja cruza la pantalla
+     mientras el root hace el crossfade de 300 ms. La línea es el fondo de la
+     capa de transición; los snapshots de la página van por encima y dejan
+     verla mientras se desvanecen. */
+  @keyframes hud-sweep {
+    from {
+      background-position: 100% 50%;
+    }
+    to {
+      background-position: 0% 50%;
+    }
+  }
+
+  ::view-transition {
+    background-image: linear-gradient(90deg,
+      transparent calc(50% - 1px),
+      var(--color-accent) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px));
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: hud-sweep var(--duration-page) var(--ease-out) both;
+  }
+
+  /* 7. Titular decodificándose: mientras js/effects.js mantiene el aria-label,
+     el h1 lleva un cursor de bloque parpadeante detrás del texto. Al quitar el
+     atributo, el cursor desaparece. Es el único bucle permitido. */
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  h1[aria-label]::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 0.9em;
+    margin-inline-start: 0.12em;
+    background-color: currentColor;
+    vertical-align: -0.04em;
+    animation: cursor-blink var(--cursor-blink) step-end infinite;
+  }
+
+  /* 3. Tarjetas de circuitos y coches: se inclinan con las variables del
+     puntero y encienden un brillo radial blanco muy leve solo en hover. El
+     foco se eleva igual, pero sin brillo. */
+  .card--circuit,
+  .card--car {
+    isolation: isolate;
+    transition: transform var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .card--circuit::after,
+  .card--car::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%),
+      var(--card-glow), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .card--circuit:hover::after,
+  .card--car:hover::after {
+    opacity: var(--card-glow-opacity);
+  }
+
+  .card--circuit:is(:hover, :focus-within),
+  .card--car:is(:hover, :focus-within) {
+    transform: perspective(var(--card-tilt-perspective))
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      translateY(var(--card-lift));
+  }
+
+  /* 4. Enlaces dentro de un texto: una línea fina queda siempre para que el
+     enlace se reconozca sin depender del color, y al pasar el subrayado se
+     barre de 0 a 100 % en el color del texto. El rojo se reserva al activo. */
+  :where(.prose, .lede, .hint, .callout) a,
+  .term-link,
+  #glosario dd a {
+    --link-underline: currentColor;
+    --link-sweep: var(--link-underline);
+    text-decoration: none;
+    background-image:
+      linear-gradient(var(--link-underline), var(--link-underline)),
+      linear-gradient(var(--link-sweep), var(--link-sweep));
+    background-repeat: no-repeat, no-repeat;
+    background-position: 0 100%, 0 100%;
+    background-size: 100% 1px, 0% 2px;
+    transition: background-size var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  :where(.prose, .lede, .hint, .callout) a:is(:hover, :focus-visible),
+  .term-link:is(:hover, :focus-visible),
+  #glosario dd a:is(:hover, :focus-visible) {
+    background-size: 100% 1px, 100% 2px;
+  }
+
+  :where(.prose, .lede, .hint, .callout) a[aria-current="page"],
+  .term-link[aria-current="page"],
+  #glosario dd a[aria-current="page"] {
+    --link-underline: var(--color-accent);
+    --link-sweep: var(--color-accent);
+    background-size: 100% 1px, 100% 2px;
+  }
+
+  /* 2. Títulos de sección: un barrido de máscara de izquierda a derecha y la
+     esquina HUD que se dibuja al entrar en la vista. Una sola animación por
+     título, corta. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes title-sweep {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    @keyframes corner-draw {
+      from {
+        opacity: 0;
+        transform: scale(0.2);
+      }
+    }
+
+    main h2:not(dialog h2) {
+      animation: title-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    main h2.section-title::before {
+      transform-origin: 0 0;
+      animation: corner-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 55%;
+    }
+  }
+
+  /* 5. Filas de las tablas de tiempos: entran escalonadas, con un rango de
+     view() distinto por fila y un máximo de ocho escalones. */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes row-in {
+      from {
+        opacity: 0.35;
+        translate: 0 0.5rem;
+      }
+    }
+
+    .timing-table tbody tr {
+      animation: row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+
+    .timing-table tbody tr:nth-child(1) {
+      animation-range: entry 0% entry 55%;
+    }
+
+    .timing-table tbody tr:nth-child(2) {
+      animation-range: entry 5% entry 60%;
+    }
+
+    .timing-table tbody tr:nth-child(3) {
+      animation-range: entry 10% entry 65%;
+    }
+
+    .timing-table tbody tr:nth-child(4) {
+      animation-range: entry 15% entry 70%;
+    }
+
+    .timing-table tbody tr:nth-child(5) {
+      animation-range: entry 20% entry 75%;
+    }
+
+    .timing-table tbody tr:nth-child(6) {
+      animation-range: entry 25% entry 80%;
+    }
+
+    .timing-table tbody tr:nth-child(7) {
+      animation-range: entry 30% entry 85%;
+    }
+
+    .timing-table tbody tr:nth-child(8),
+    .timing-table tbody tr:nth-child(n + 8) {
+      animation-range: entry 35% entry 90%;
+    }
   }
 }

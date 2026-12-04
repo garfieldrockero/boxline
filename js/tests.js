@@ -1,7 +1,7 @@
 // Tests nativos de Box Line: laptime.js, dom.js, data.js, glossary.js,
 // track-geometry.js, track-canvas.js, track-map.js (vista previa y zoom),
-// storage.js y compare.js. Pinta el resultado con textContent (sin
-// innerHTML).
+// storage.js, compare.js y las funciones puras de effects.js. Pinta el
+// resultado con textContent (sin innerHTML).
 
 import { h, s, clear } from './dom.js';
 import { parseLapTime, lapTimeFromParts, splitLapTimeFields, formatLapTime, formatDelta } from './laptime.js';
@@ -20,10 +20,11 @@ import {
 } from './track-canvas.js';
 import {
   renderTrackMap, proporcionMapa, anchoInsignia, separacionMinima, curvaMasCercana,
-  limitarVista, vistaParaRango, nombreInsignia
+  limitarVista, vistaParaRango, nombreInsignia, colocarEtiquetas
 } from './track-map.js';
 import { loadUserData, setAlias, addLap, deleteLap, clearAll, bestLap, lapsFor } from './storage.js';
 import { compareLap } from './compare.js';
+import { siguienteGlifo, formatoCuenta } from './effects.js';
 import * as ui from './ui.js';
 
 ui.init();
@@ -2508,6 +2509,111 @@ test('mapa: el nombre de la insignia se recorta a 22 caracteres con «…»', ()
   eq(nombreInsignia(''), '', 'sin nombre no hay etiqueta');
 });
 
+// 10 curvas apiñadas dentro de 340×210: la regla del 04-12-2026 es que TODAS
+// muestran «número + nombre», nunca se solapan ni se salen del mapa y las que
+// se alejan de su curva llevan línea guía.
+function curvasJuntas() {
+  const lista = [];
+  for (let i = 1; i <= 10; i++) {
+    lista.push({
+      id: `c${i}`,
+      number: String(i),
+      name: `Curva ${i}`,
+      x: 148 + (i % 4) * 12,
+      y: 95 + Math.floor(i / 4) * 9,
+      fuera: i <= 5 ? [1, 0] : [-1, 0]
+    });
+  }
+  return lista;
+}
+
+function curvasSolapan(a, b) {
+  return a.izquierda < b.izquierda + b.ancho
+    && b.izquierda < a.izquierda + a.ancho
+    && a.arriba < b.arriba + b.alto
+    && b.arriba < a.arriba + a.alto;
+}
+
+test('mapa: las etiquetas apiñadas caben todas, sin solaparse ni salirse', () => {
+  const curvas = curvasJuntas();
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const colocadas = colocarEtiquetas(curvas, 340, 210, medir);
+  eq(colocadas.length, 10, 'todas las curvas tienen etiqueta');
+  for (const colocada of colocadas) {
+    ok(colocada.izquierda >= 0 && colocada.arriba >= 0
+      && colocada.izquierda + colocada.ancho <= 340
+      && colocada.arriba + colocada.alto <= 210,
+    `${colocada.id} no se sale del mapa`);
+    ok(colocada.ancho >= 22 + 4 + 22,
+      `${colocada.id} incluye el nombre, no solo el número`);
+    ok(colocada.alto === 22, `${colocada.id} mantiene el alto de la insignia`);
+  }
+  for (let i = 0; i < colocadas.length; i++) {
+    for (let j = i + 1; j < colocadas.length; j++) {
+      ok(!curvasSolapan(colocadas[i], colocadas[j]),
+        `${colocadas[i].id} y ${colocadas[j].id} no se solapan`);
+    }
+  }
+});
+
+test('mapa: las etiquetas desplazadas llevan línea guía hasta su curva', () => {
+  // Diez curvas en el mismo punto: a la distancia base solo caben unas pocas
+  // direcciones, así que las últimas tienen que alejarse y llevar guía.
+  const curvas = [];
+  for (let i = 1; i <= 10; i++) {
+    curvas.push({
+      id: `g${i}`,
+      number: String(i),
+      name: `Curva ${i}`,
+      x: 170,
+      y: 105,
+      fuera: [0, -1]
+    });
+  }
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const colocadas = colocarEtiquetas(curvas, 340, 210, medir);
+  const porId = new Map(curvas.map((curva) => [curva.id, curva]));
+  let conGuia = 0;
+  for (const colocada of colocadas) {
+    const curva = porId.get(colocada.id);
+    if (!colocada.guia) continue;
+    conGuia += 1;
+    ok(Math.abs(colocada.guia.x1 - curva.x) < 1e-9
+      && Math.abs(colocada.guia.y1 - curva.y) < 1e-9,
+    `${colocada.id}: la guía empieza en el punto de la curva`);
+    const enBordeX = Math.abs(colocada.guia.x2 - colocada.izquierda) < 1e-6
+      || Math.abs(colocada.guia.x2 - (colocada.izquierda + colocada.ancho)) < 1e-6;
+    const enBordeY = Math.abs(colocada.guia.y2 - colocada.arriba) < 1e-6
+      || Math.abs(colocada.guia.y2 - (colocada.arriba + colocada.alto)) < 1e-6;
+    ok(enBordeX || enBordeY, `${colocada.id}: la guía termina en el borde de la etiqueta`);
+  }
+  ok(conGuia > 0, 'las etiquetas que se alejan llevan guía');
+});
+
+test('mapa: la colocación es determinista y coloca primero la seleccionada', () => {
+  const curvas = curvasJuntas();
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const primera = colocarEtiquetas(curvas, 340, 210, medir);
+  const segunda = colocarEtiquetas(curvas, 340, 210, medir);
+  eq(primera.length, segunda.length, 'mismo número de etiquetas');
+  for (let i = 0; i < primera.length; i++) {
+    eq(primera[i].id, segunda[i].id, 'mismo orden de colocación');
+    ok(Math.abs(primera[i].izquierda - segunda[i].izquierda) < 1e-9
+      && Math.abs(primera[i].arriba - segunda[i].arriba) < 1e-9,
+    'misma posición');
+  }
+  const conSeleccion = colocarEtiquetas(curvas, 340, 210, medir, 'c7');
+  eq(conSeleccion[0].id, 'c7', 'la curva seleccionada se coloca primero');
+  ok(conSeleccion.length === curvas.length, 'la selección no descarta ninguna etiqueta');
+});
+
+test('mapa: sin curvas válidas la colocación devuelve una lista vacía', () => {
+  eq(colocarEtiquetas(null, 340, 210, () => 0).length, 0, 'sin lista');
+  eq(colocarEtiquetas([], 340, 210, () => 0).length, 0, 'lista vacía');
+  eq(colocarEtiquetas([{ id: 'x', number: '1', name: 'X', x: NaN, y: 3 }], 340, 210, () => 0).length,
+    0, 'punto no numérico');
+});
+
 test('mapa: el toque elige la curva más cercana, no la posterior del DOM (M2)', () => {
   const marcadores = [
     { id: 't1', x: 10, y: 10 },
@@ -2812,6 +2918,43 @@ testAsync('carga v2: el circuits.json de hoy sigue funcionando', async () => {
     const err = await rechaza(() => loadCircuit('otro'), 'id fuera del documento v2');
     ok(err instanceof DataError, 'es DataError');
   });
+});
+
+// ---------- effects.js: funciones puras ----------
+
+test('effects: formatoCuenta deja los enteros sin separador de miles', () => {
+  eq(formatoCuenta(0), '0', 'cero');
+  eq(formatoCuenta(200), '200', 'doscientas');
+  eq(formatoCuenta(1065), '1065', 'mil sesenta y cinco');
+});
+
+test('effects: formatoCuenta usa coma decimal y respeta los decimales', () => {
+  eq(formatoCuenta(7.004, 3), '7,004', 'tres decimales');
+  eq(formatoCuenta(7, 1), '7,0', 'un decimal fijo');
+  eq(formatoCuenta(7.06, 1), '7,1', 'redondeo');
+});
+
+test('effects: formatoCuenta acota decimales y no muestra negativos', () => {
+  eq(formatoCuenta(-3), '0', 'negativo');
+  eq(formatoCuenta(NaN), '0', 'NaN');
+  eq(formatoCuenta(1, 99), '1,0000', 'decimales acotados a cuatro');
+  eq(formatoCuenta(1, -2), '1', 'decimales negativos');
+});
+
+test('effects: siguienteGlifo es determinista y de un solo carácter', () => {
+  eq(siguienteGlifo(0, 0), siguienteGlifo(0, 0), 'misma entrada, mismo glifo');
+  eq(siguienteGlifo(3, 5), siguienteGlifo(3, 5), 'misma pareja');
+  const glifo = siguienteGlifo(2, 4);
+  eq(typeof glifo, 'string', 'tipo');
+  eq(glifo.length, 1, 'un solo carácter');
+  ok(!/\s/.test(glifo), 'sin espacios');
+  ok(/^[0-9#%&*+\-/<>\[\]{}=]$/.test(glifo), 'glifo HUD permitido');
+});
+
+test('effects: siguienteGlifo admite entradas raras sin romperse', () => {
+  const glifo = siguienteGlifo(NaN, Infinity);
+  eq(glifo.length, 1, 'un carácter');
+  ok(!/\s/.test(glifo), 'sin espacios');
 });
 
 // ---------- pintar resultados ----------
