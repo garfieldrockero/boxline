@@ -6,6 +6,7 @@
 import { h } from '../dom.js';
 import { loadCircuitIndex, loadGlossary, DataError } from '../data.js';
 import { normaliza, coincide, crearAnunciador } from '../list-tools.js';
+import { sufijoCurvas } from '../corner-label.js';
 import * as ui from '../ui.js';
 
 ui.init();
@@ -69,16 +70,18 @@ function tarjeta(circuit) {
       ' ',
       // El chip es un solo elemento flex: número y sufijo van juntos dentro
       // del mismo span para no meter un hueco extra entre ambos. «turns» es
-      // el número de curvas documentadas en la guía, no el oficial (ux-9, M-4).
+      // el número de curvas documentadas en la guía, no el oficial (ux-9, M-4);
+      // en los óvalos son zonas de curva (ux-12, B-7).
       h('span', { class: 'chip' },
-        h('span', {}, cifra(circuit.turns), circuit.turns === 1 ? ' curva en la guía' : ' curvas en la guía'))),
+        h('span', {}, cifra(circuit.turns), sufijoCurvas(circuit.turns, circuit.layout)))),
     // El CTA dice su destino: decenas de «Ver trazada y curvas» iguales no se
-    // distinguen en la lista de enlaces de un lector de pantalla.
+    // distinguen en la lista de enlaces de un lector de pantalla. El trazado
+    // desambigua los circuitos que comparten nombre (ux-12, M-6).
     h('a',
       {
         class: 'card-cta',
         href: `circuito.html?id=${circuit.id}`,
-        'aria-label': `Ver trazada y curvas de ${circuit.name}`
+        'aria-label': `Ver trazada y curvas de ${circuit.name} (${circuit.layout})`
       },
       'Ver trazada y curvas'));
 }

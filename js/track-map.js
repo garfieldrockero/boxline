@@ -13,6 +13,7 @@
 // coche, y las funciones puras de abajo no necesitan conocer el ángulo.
 
 import { s } from './dom.js';
+import { etiquetaCurva, nombreConNumero } from './corner-label.js';
 import { showStatus } from './ui.js';
 import { buildTrack, fitTransform, pointAtS, edgePointAtS, linePointAtS, toScreen } from './track-geometry.js';
 import { readPalette, paintBase, paintCar, rgba, DURACION_DIBUJO_MS } from './track-canvas.js';
@@ -341,6 +342,15 @@ export function nombreInsignia(nombre) {
   return `${caracteres.slice(0, MAX_NOMBRE_INSIGNIA - 1).join('').trimEnd()}…`;
 }
 
+// Nombre visible de la insignia, sin repetir el número: en los óvalos el
+// nombre ya es «Curva 1» o «Curvas 1 y 2» y la insignia ya pinta el número
+// delante, así que solo se muestra ese número (ux-13, N-2). El nombre
+// accesible completo sigue en la aria-label y en el title del marcador.
+function nombreEnInsignia(nombre) {
+  if (nombreConNumero(nombre)) return '';
+  return nombreInsignia(nombre);
+}
+
 // Separación mínima entre dos insignias: semiancho A + semiancho B + 4 px.
 // Se mantiene el suelo de 30 px para no apretar más que antes las curvas de
 // un solo dígito.
@@ -506,7 +516,7 @@ export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null)
     const numero = corner.number === null || corner.number === undefined
       ? ''
       : String(corner.number);
-    const nombre = nombreInsignia(corner.name);
+    const nombre = nombreEnInsignia(corner.name);
     const anchoNumero = anchoInsignia(numero, () => medirAncho(numero, medida));
     const anchoNombre = nombre.length > 0
       ? anchoInsignia(nombre, () => medirAncho(nombre, medida))
@@ -1030,7 +1040,7 @@ export function renderTrackMap(container, circuit, options = {}) {
     // que estiliza el CSS (.corner-badge__name). Se crea siempre y se mide
     // aunque esté oculta (visibility, no display) al colocar; el nombre
     // accesible completo vive en la aria-label del marcador.
-    const nombreCorto = nombreInsignia(corner.name);
+    const nombreCorto = nombreEnInsignia(corner.name);
     const nombreTxt = s('text',
       {
         class: 'corner-badge__name',
@@ -1080,17 +1090,20 @@ export function renderTrackMap(container, circuit, options = {}) {
     dot.setAttribute('stroke', rgba(palette.asphalt, 1));
     dot.setAttribute('stroke-width', '1');
     const badge = s('g', { class: 'corner-badge', 'aria-hidden': 'true' }, vis, num, nombreTxt);
+    // Nombre accesible sin repetir el número cuando el nombre ya lo trae
+    // («Curva 1» en los óvalos): ux-12, A-2.
+    const etiqueta = etiquetaCurva(corner);
     const marker = s('g',
       {
         class: 'corner-marker',
         role: 'button',
         tabindex: i === 0 ? '0' : '-1',
         'aria-pressed': 'false',
-        'aria-label': `Curva ${corner.number}, ${corner.name}`,
+        'aria-label': etiqueta,
         'data-corner-id': corner.id
       },
       hit, guia, dot, badge);
-    marker.setAttribute('title', `Curva ${corner.number}: ${corner.name}`);
+    marker.setAttribute('title', etiqueta);
     partes.push({
       corner,
       hit,

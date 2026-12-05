@@ -1,7 +1,7 @@
-// Tests nativos de Box Line: laptime.js, dom.js, data.js, glossary.js,
-// track-geometry.js, track-canvas.js, track-map.js (vista previa y zoom),
-// storage.js, compare.js y las funciones puras de effects.js. Pinta el
-// resultado con textContent (sin innerHTML).
+// Tests nativos de Box Line: laptime.js, dom.js, corner-label.js, data.js,
+// glossary.js, track-geometry.js, track-canvas.js, track-map.js (vista previa
+// y zoom), storage.js, compare.js y las funciones puras de effects.js. Pinta
+// el resultado con textContent (sin innerHTML).
 
 import { h, s, clear } from './dom.js';
 import { parseLapTime, lapTimeFromParts, splitLapTimeFields, formatLapTime, formatDelta } from './laptime.js';
@@ -10,6 +10,7 @@ import {
   validateReference, validateGlossary, CAR_CATEGORIES, CAR_SILHOUETTES,
   loadCircuits, loadCircuit, loadCircuitIndex, loadCars, loadCar, clearDataCache, DataError, byteLength
 } from './data.js';
+import { etiquetaCurva, sufijoCurvas } from './corner-label.js';
 import { richText } from './glossary.js';
 import {
   cleanCenterline, chaikin, resampleByDistance, leftNormals, offsetMax, offsetPoints,
@@ -454,6 +455,56 @@ test('dom: select con option se construye y sigue rechazando style y on*', () =>
   lanza(() => h('select', { onchange: 'x' }), 'on* en select');
   lanza(() => h('option', { style: 'color: red' }, 'x'), 'style en option');
   lanza(() => h('option', { onclick: 'x' }, 'x'), 'on* en option');
+});
+
+// ---------- corner-label.js ----------
+
+test('etiquetaCurva: «Curva 1» se deja tal cual (óvalos)', () => {
+  eq(etiquetaCurva({ number: '1', name: 'Curva 1' }), 'Curva 1', 'no repite el número');
+});
+
+test('etiquetaCurva: «Curvas 1 y 2» se deja tal cual', () => {
+  eq(etiquetaCurva({ number: '1-2', name: 'Curvas 1 y 2' }), 'Curvas 1 y 2', 'zona doble');
+  eq(etiquetaCurva({ number: '1-2', name: 'Curvas 1 y 2 (First Curve)' }),
+    'Curvas 1 y 2 (First Curve)', 'con apodo');
+});
+
+test('etiquetaCurva: «Curva Grande» y «Curva do Sol» sí llevan el número (ux-13, N-1)', () => {
+  eq(etiquetaCurva({ number: '3', name: 'Curva Grande' }), 'Curva 3: Curva Grande', 'nombre propio');
+  eq(etiquetaCurva({ number: '3', name: 'Curva do Sol' }), 'Curva 3: Curva do Sol', 'nombre propio en portugués');
+});
+
+test('etiquetaCurva: nombre vacío usa solo el número', () => {
+  eq(etiquetaCurva({ number: '7', name: '' }), 'Curva 7', 'sin nombre');
+  eq(etiquetaCurva({ number: 7, name: '   ' }), 'Curva 7', 'solo espacios y número numérico');
+});
+
+test('etiquetaCurva: número vacío usa solo el nombre', () => {
+  eq(etiquetaCurva({ number: '', name: 'La Source' }), 'La Source', 'sin número');
+  eq(etiquetaCurva({ name: 'La Source' }), 'La Source', 'sin la clave number');
+});
+
+test('etiquetaCurva: sin nombre ni número devuelve cadena vacía', () => {
+  eq(etiquetaCurva({ number: '', name: '' }), '', 'los dos vacíos');
+  eq(etiquetaCurva(null), '', 'sin curva');
+  eq(etiquetaCurva('Curva 1'), '', 'un valor que no es objeto');
+});
+
+test('sufijoCurvas: circuitos normales, plural y singular', () => {
+  eq(sufijoCurvas(12, 'Circuito'), ' curvas en la guía', 'plural con espacio inicial');
+  eq(sufijoCurvas(1, 'Club'), ' curva en la guía', 'singular');
+});
+
+test('sufijoCurvas: óvalos y tri-óvalos hablan de zonas de curva', () => {
+  eq(sufijoCurvas(3, 'Óvalo'), ' zonas de curva en la guía', 'óvalo');
+  eq(sufijoCurvas(3, 'Tri-óvalo'), ' zonas de curva en la guía', 'tri-óvalo');
+  eq(sufijoCurvas(1, 'ovalo'), ' zona de curva en la guía', 'minúsculas y singular');
+});
+
+test('sufijoCurvas: cantidad inválida cae al plural y sin layout no es óvalo', () => {
+  eq(sufijoCurvas(0, 'Circuito'), ' curvas en la guía', 'cero');
+  eq(sufijoCurvas('x', 'Circuito'), ' curvas en la guía', 'no numérico');
+  eq(sufijoCurvas(3, null), ' curvas en la guía', 'sin layout');
 });
 
 // ---------- data.js / track-geometry.js: fixtures ----------
@@ -2813,6 +2864,26 @@ test('mapa: el nombre de la insignia se recorta a 22 caracteres con «…»', ()
   eq(nombreInsignia(''), '', 'sin nombre no hay etiqueta');
 });
 
+test('mapa: la insignia de un óvalo no repite «Curva N» junto al número (N-2)', () => {
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const conNombre = colocarEtiquetas(
+    [{ id: 'o1', number: '1', name: 'Curva 1', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+  const sinNombre = colocarEtiquetas(
+    [{ id: 'o1', number: '1', name: '', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+  eq(conNombre.length, 1, 'una etiqueta');
+  eq(conNombre[0].ancho, sinNombre[0].ancho, 'solo cuenta el número, no «Curva 1»');
+  // «Curvas 1 y 2» también se reconoce como nombre ya numerado.
+  const doble = colocarEtiquetas(
+    [{ id: 'o2', number: '1-2', name: 'Curvas 1 y 2', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+  const soloNumero = colocarEtiquetas(
+    [{ id: 'o2', number: '1-2', name: '', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+  eq(doble[0].ancho, soloNumero[0].ancho, 'tampoco repite «Curvas 1 y 2»');
+  // Un nombre propio que empieza por «Curva» sí se pinta (ux-13, N-1).
+  const propia = colocarEtiquetas(
+    [{ id: 'o3', number: '3', name: 'Curva Grande', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+  ok(propia[0].ancho > soloNumero[0].ancho, '«Curva Grande» se sigue viendo');
+});
+
 // 10 curvas apiñadas dentro de 340×210: la regla del 04-12-2026 es que TODAS
 // muestran «número + nombre», nunca se solapan ni se salen del mapa y las que
 // se alejan de su curva llevan línea guía.
@@ -2822,7 +2893,9 @@ function curvasJuntas() {
     lista.push({
       id: `c${i}`,
       number: String(i),
-      name: `Curva ${i}`,
+      // Nombres sin número: la insignia de un óvalo con «Curva N» muestra
+      // solo el número (ux-13, N-2) y aquí se prueba que el nombre cuenta.
+      name: `Ese ${i}`,
       x: 148 + (i % 4) * 12,
       y: 95 + Math.floor(i / 4) * 9,
       fuera: i <= 5 ? [1, 0] : [-1, 0]
@@ -2868,7 +2941,7 @@ test('mapa: las etiquetas desplazadas llevan línea guía hasta su curva', () =>
     curvas.push({
       id: `g${i}`,
       number: String(i),
-      name: `Curva ${i}`,
+      name: `Ese ${i}`,
       x: 170,
       y: 105,
       fuera: [0, -1]

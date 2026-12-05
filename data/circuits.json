@@ -109,6 +109,20 @@
       ]
     },
     {
+      "id": "charlotte-oval",
+      "name": "Charlotte Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.414,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/charlotte-oval.json",
+      "aliases": [
+        "CMS",
+        "Concord"
+      ]
+    },
+    {
       "id": "charlotte-roval",
       "name": "Charlotte Motor Speedway",
       "country": "Estados Unidos",
@@ -119,6 +133,19 @@
       "file": "circuits/charlotte-roval.json",
       "aliases": [
         "Charlotte Roval"
+      ]
+    },
+    {
+      "id": "chicagoland-speedway",
+      "name": "Chicagoland Speedway",
+      "country": "Estados Unidos",
+      "layout": "Tri-óvalo",
+      "lengthKm": 2.414,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/chicagoland-speedway.json",
+      "aliases": [
+        "Joliet"
       ]
     },
     {
@@ -192,6 +219,34 @@
       "file": "circuits/zolder.json"
     },
     {
+      "id": "darlington-raceway",
+      "name": "Darlington Raceway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.198,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/darlington-raceway.json",
+      "aliases": [
+        "The Lady in Black",
+        "Too Tough to Tame"
+      ]
+    },
+    {
+      "id": "daytona-oval",
+      "name": "Daytona International Speedway",
+      "country": "Estados Unidos",
+      "layout": "Tri-óvalo",
+      "lengthKm": 4.023,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/daytona-oval.json",
+      "aliases": [
+        "World Center of Racing",
+        "Daytona 500"
+      ]
+    },
+    {
       "id": "daytona-road-course",
       "name": "Daytona International Speedway",
       "country": "Estados Unidos",
@@ -202,6 +257,34 @@
       "file": "circuits/daytona-road-course.json",
       "aliases": [
         "Daytona RC"
+      ]
+    },
+    {
+      "id": "dover-motor-speedway",
+      "name": "Dover Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.609,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/dover-motor-speedway.json",
+      "aliases": [
+        "Monster Mile",
+        "The Monster Mile"
+      ]
+    },
+    {
+      "id": "echopark-speedway",
+      "name": "EchoPark Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.478,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/echopark-speedway.json",
+      "aliases": [
+        "Atlanta",
+        "Atlanta Motor Speedway"
       ]
     },
     {
@@ -218,6 +301,16 @@
       ]
     },
     {
+      "id": "homestead-miami",
+      "name": "Homestead-Miami Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.414,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/homestead-miami.json"
+    },
+    {
       "id": "hungaroring",
       "name": "Hungaroring",
       "country": "Hungría",
@@ -228,6 +321,21 @@
       "file": "circuits/hungaroring.json",
       "aliases": [
         "Mogyorod"
+      ]
+    },
+    {
+      "id": "indianapolis-oval",
+      "name": "Indianapolis Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 4.023,
+      "turns": 4,
+      "direction": "ccw",
+      "file": "circuits/indianapolis-oval.json",
+      "aliases": [
+        "Indy",
+        "Brickyard",
+        "Indy 500"
       ]
     },
     {
@@ -243,6 +351,59 @@
         "Indy Road Course",
         "Indy",
         "IMS"
+      ]
+    },
+    {
+      "id": "iowa-speedway",
+      "name": "Iowa Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.408,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/iowa-speedway.json",
+      "aliases": [
+        "Newton"
+      ]
+    },
+    {
+      "id": "kansas-speedway",
+      "name": "Kansas Speedway",
+      "country": "Estados Unidos",
+      "layout": "Tri-óvalo",
+      "lengthKm": 2.414,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/kansas-speedway.json",
+      "aliases": [
+        "Kansas City"
+      ]
+    },
+    {
+      "id": "kentucky-speedway",
+      "name": "Kentucky Speedway",
+      "country": "Estados Unidos",
+      "layout": "Tri-óvalo",
+      "lengthKm": 2.414,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/kentucky-speedway.json",
+      "aliases": [
+        "Sparta"
+      ]
+    },
+    {
+      "id": "las-vegas-motor-speedway",
+      "name": "Las Vegas Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.414,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/las-vegas-motor-speedway.json",
+      "aliases": [
+        "LVMS",
+        "Vegas"
       ]
     },
     {
@@ -267,6 +428,20 @@
       "turns": 8,
       "direction": "cw",
       "file": "circuits/road-atlanta.json"
+    },
+    {
+      "id": "michigan-international",
+      "name": "Michigan International Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 3.219,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/michigan-international.json",
+      "aliases": [
+        "MIS",
+        "Brooklyn"
+      ]
     },
     {
       "id": "mid-ohio",
@@ -344,6 +519,33 @@
       ]
     },
     {
+      "id": "nashville-superspeedway",
+      "name": "Nashville Superspeedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.109,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/nashville-superspeedway.json",
+      "aliases": [
+        "Lebanon"
+      ]
+    },
+    {
+      "id": "new-hampshire-motor-speedway",
+      "name": "New Hampshire Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.685,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/new-hampshire-motor-speedway.json",
+      "aliases": [
+        "Loudon",
+        "Magic Mile"
+      ]
+    },
+    {
       "id": "okayama",
       "name": "Okayama International Circuit",
       "country": "Japón",
@@ -366,6 +568,20 @@
       "turns": 9,
       "direction": "cw",
       "file": "circuits/phillip-island.json"
+    },
+    {
+      "id": "pocono-raceway",
+      "name": "Pocono Raceway",
+      "country": "Estados Unidos",
+      "layout": "Tri-óvalo",
+      "lengthKm": 4.023,
+      "turns": 3,
+      "direction": "ccw",
+      "file": "circuits/pocono-raceway.json",
+      "aliases": [
+        "Tricky Triangle",
+        "Long Pond"
+      ]
     },
     {
       "id": "portland",
@@ -395,6 +611,19 @@
       ]
     },
     {
+      "id": "richmond-raceway",
+      "name": "Richmond Raceway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.177,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/richmond-raceway.json",
+      "aliases": [
+        "Richmond International Raceway"
+      ]
+    },
+    {
       "id": "road-america",
       "name": "Road America",
       "country": "Estados Unidos",
@@ -405,6 +634,20 @@
       "file": "circuits/road-america.json",
       "aliases": [
         "Elkhart Lake"
+      ]
+    },
+    {
+      "id": "rockingham-speedway",
+      "name": "Rockingham Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.637,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/rockingham-speedway.json",
+      "aliases": [
+        "The Rock",
+        "North Carolina Speedway"
       ]
     },
     {
@@ -491,6 +734,32 @@
       "file": "circuits/suzuka.json"
     },
     {
+      "id": "talladega-superspeedway",
+      "name": "Talladega Superspeedway",
+      "country": "Estados Unidos",
+      "layout": "Tri-óvalo",
+      "lengthKm": 4.293,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/talladega-superspeedway.json",
+      "aliases": [
+        "Dega"
+      ]
+    },
+    {
+      "id": "texas-motor-speedway",
+      "name": "Texas Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.375,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/texas-motor-speedway.json",
+      "aliases": [
+        "TMS"
+      ]
+    },
+    {
       "id": "the-bend-gt",
       "name": "The Bend Motorsport Park",
       "country": "Australia",
@@ -503,6 +772,16 @@
         "Tailem Bend",
         "The Bend GT"
       ]
+    },
+    {
+      "id": "milwaukee-mile",
+      "name": "The Milwaukee Mile",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.656,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/milwaukee-mile.json"
     },
     {
       "id": "thruxton",
@@ -563,6 +842,20 @@
       "file": "circuits/winton-motor-raceway.json",
       "aliases": [
         "Winton National"
+      ]
+    },
+    {
+      "id": "wwt-raceway",
+      "name": "World Wide Technology Raceway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 2.035,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/wwt-raceway.json",
+      "aliases": [
+        "Gateway",
+        "Gateway Motorsports Park"
       ]
     }
   ]

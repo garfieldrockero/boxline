@@ -1,0 +1,637 @@
+{
+  "id": "texas-motor-speedway",
+  "name": "Texas Motor Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 2.375,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 33.0406181,
+    "originLon": -97.2800552,
+    "widthM": 12,
+    "lengthM": 2374.5,
+    "points": [
+      [
+        -343.7484423659163,
+        225.62861250665327
+      ],
+      [
+        -345.1,
+        227.5
+      ],
+      [
+        -350.2,
+        235.9
+      ],
+      [
+        -357.2,
+        249.6
+      ],
+      [
+        -363.5,
+        268.5
+      ],
+      [
+        -418.5,
+        460.1
+      ],
+      [
+        -424.1,
+        482.8
+      ],
+      [
+        -426.2,
+        501.4
+      ],
+      [
+        -426.1,
+        510.5
+      ],
+      [
+        -414.1,
+        688.3
+      ],
+      [
+        -410.2,
+        715.5
+      ],
+      [
+        -403.2,
+        742.9
+      ],
+      [
+        -394.4,
+        766.6
+      ],
+      [
+        -382.3,
+        788.7
+      ],
+      [
+        -370.1,
+        807.1
+      ],
+      [
+        -354.6,
+        824.8
+      ],
+      [
+        -339.8,
+        838.9
+      ],
+      [
+        -324.4,
+        851.0
+      ],
+      [
+        -308.3,
+        862.3
+      ],
+      [
+        -290.0,
+        871.5
+      ],
+      [
+        -269.9,
+        880.6
+      ],
+      [
+        -248.3,
+        887.8
+      ],
+      [
+        -234.0,
+        891.4
+      ],
+      [
+        -203.8,
+        894.8
+      ],
+      [
+        -175.7,
+        894.9
+      ],
+      [
+        -159.1,
+        893.3
+      ],
+      [
+        -142.2,
+        890.2
+      ],
+      [
+        -124.0,
+        884.9
+      ],
+      [
+        -107.9,
+        879.2
+      ],
+      [
+        -77.1,
+        863.7
+      ],
+      [
+        -47.6,
+        844.1
+      ],
+      [
+        -27.0,
+        824.4
+      ],
+      [
+        -4.3,
+        795.9
+      ],
+      [
+        7.3,
+        776.8
+      ],
+      [
+        20.6,
+        749.1
+      ],
+      [
+        30.8,
+        721.4
+      ],
+      [
+        151.1,
+        302.6
+      ],
+      [
+        158.1,
+        268.2
+      ],
+      [
+        160.6,
+        249.5
+      ],
+      [
+        162.3,
+        227.6
+      ],
+      [
+        162.6,
+        209.4
+      ],
+      [
+        161.4,
+        192.4
+      ],
+      [
+        156.3,
+        159.9
+      ],
+      [
+        152.5,
+        146.9
+      ],
+      [
+        146.0,
+        128.3
+      ],
+      [
+        140.2,
+        114.6
+      ],
+      [
+        133.3,
+        101.6
+      ],
+      [
+        123.3,
+        86.4
+      ],
+      [
+        113.0,
+        73.5
+      ],
+      [
+        101.3,
+        60.5
+      ],
+      [
+        91.6,
+        51.1
+      ],
+      [
+        80.5,
+        41.6
+      ],
+      [
+        67.2,
+        31.4
+      ],
+      [
+        53.5,
+        22.4
+      ],
+      [
+        41.5,
+        15.7
+      ],
+      [
+        26.8,
+        8.5
+      ],
+      [
+        14.3,
+        3.7
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -18.5,
+        -4.7
+      ],
+      [
+        -33.8,
+        -7.1
+      ],
+      [
+        -48.1,
+        -8.2
+      ],
+      [
+        -63.8,
+        -8.2
+      ],
+      [
+        -79.5,
+        -7.2
+      ],
+      [
+        -93.1,
+        -5.4
+      ],
+      [
+        -117.1,
+        -0.7
+      ],
+      [
+        -127.9,
+        2.4
+      ],
+      [
+        -147.8,
+        10.1
+      ],
+      [
+        -169.0,
+        20.2
+      ],
+      [
+        -193.7,
+        36.2
+      ],
+      [
+        -211.7,
+        51.2
+      ],
+      [
+        -223.4,
+        62.6
+      ],
+      [
+        -238.5,
+        79.9
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Óvalo de 1,5 millas con forma de cuádruple óvalo: se corre a fondo y se adelanta con rebufo y salida.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). Con el [[peralte|peralte]] alto, el coche se apoya y se puede mantener el gas casi a fondo.",
+    "La línea es alta: se entra junto al muro, se baja al centro y se vuelve arriba con el gas abierto.",
+    "El [[rebufo|rebufo]] se nota mucho en las rectas. Sigue a un coche hasta el final y sal de la curva pegado.",
+    "El [[apron|apron]], la banda interior, es amplio pero está sucio: úsalo solo para corregir y vuelve arriba enseguida."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 495.3,
+      "sApex": 795.8,
+      "sEnd": 1106.4,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 270,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 755.8,
+        "sTo": 795.8,
+        "marker": "Referencia: la entrada de la curva, junto al muro. La curva se hace a fondo; el alivio del mapa es por seguridad."
+      },
+      "apex": "[[Vértice|vertice]] alto en el centro: el [[peralte|peralte]] aguanta el coche y el interior no se toca.",
+      "exit": "Deja que el coche suba al muro con el gas a fondo; la recta que sigue a la curva 2 premia la salida.",
+      "push": "Se puede mantener el gas si el coche está centrado; apura en la salida para coger [[rebufo|rebufo]].",
+      "mistakes": "Entrar bajo y quedarte sin peralte: el coche se abre al muro y pierdes la salida.",
+      "kerbs": "No hay pianos. La banda de abajo es más sucia y lenta: si bajas, pierdes el agarre del peralte."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 1587.3,
+      "sApex": 1897.9,
+      "sEnd": 2208.5,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 270,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 1857.9,
+        "sTo": 1897.9,
+        "marker": "Referencia: el muro que marca la entrada de la 3. Se pasa a fondo; si el coche no va centrado, suelta un instante."
+      },
+      "apex": "[[Vértice|vertice]] alto: pasa junto al muro en el centro de la curva y no busques el interior.",
+      "exit": "Abre el gas del todo y sal pegado al muro; la recta que sigue a la curva 4 es la mejor zona de adelantamiento.",
+      "push": "En clasificación se puede hacer a fondo; en carrera, aguanta el gas y usa el [[rebufo|rebufo]] del de delante.",
+      "mistakes": "Levantar de más y perder el rebufo; también tocar el muro con el lateral.",
+      "kerbs": "Sin pianos. Si te vas abajo, vuelve por la línea de dentro y no cruces el [[apron|apron]] para defender."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.053,
+      0.388,
+      0.734,
+      0.747,
+      0.412,
+      0.066,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.048,
+      -0.414,
+      -0.812,
+      -0.852,
+      -0.486,
+      -0.088,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.024,
+      0.258,
+      0.53,
+      0.576,
+      0.342,
+      0.07,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.018,
+      0.309,
+      0.681,
+      0.782,
+      0.491,
+      0.119,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.013,
+      -0.321,
+      -0.746,
+      -0.887,
+      -0.579,
+      -0.154,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.004,
+      0.197,
+      0.483,
+      0.596,
+      0.403,
+      0.117,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 495.3,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 495.3,
+      "sTo": 535.3,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1106.4,
+      "sTo": 1587.3,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1587.3,
+      "sTo": 1627.3,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 2208.5,
+      "sTo": 2374.5,
+      "intensity": "medium"
+    }
+  ]
+}

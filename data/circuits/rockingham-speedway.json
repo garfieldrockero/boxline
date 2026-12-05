@@ -1,0 +1,523 @@
+{
+  "id": "rockingham-speedway",
+  "name": "Rockingham Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 1.637,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 34.9758518,
+    "originLon": -79.6112422,
+    "widthM": 12,
+    "lengthM": 1637.0,
+    "points": [
+      [
+        84.65417088620703,
+        311.3030476303823
+      ],
+      [
+        194.3,
+        309.2
+      ],
+      [
+        219.8,
+        309.0
+      ],
+      [
+        259.8,
+        307.9
+      ],
+      [
+        272.9,
+        307.1
+      ],
+      [
+        288.0,
+        305.3
+      ],
+      [
+        301.3,
+        301.6
+      ],
+      [
+        316.7,
+        295.2
+      ],
+      [
+        328.2,
+        287.7
+      ],
+      [
+        340.9,
+        278.5
+      ],
+      [
+        354.0,
+        267.4
+      ],
+      [
+        367.0,
+        251.0
+      ],
+      [
+        376.3,
+        237.9
+      ],
+      [
+        387.6,
+        213.6
+      ],
+      [
+        392.3,
+        198.4
+      ],
+      [
+        395.9,
+        181.2
+      ],
+      [
+        396.2,
+        168.3
+      ],
+      [
+        395.6,
+        154.9
+      ],
+      [
+        393.6,
+        140.0
+      ],
+      [
+        390.5,
+        128.2
+      ],
+      [
+        381.1,
+        104.7
+      ],
+      [
+        374.1,
+        91.8
+      ],
+      [
+        364.7,
+        77.7
+      ],
+      [
+        354.7,
+        65.9
+      ],
+      [
+        341.0,
+        53.5
+      ],
+      [
+        328.8,
+        44.3
+      ],
+      [
+        315.4,
+        36.7
+      ],
+      [
+        300.9,
+        30.3
+      ],
+      [
+        286.7,
+        25.5
+      ],
+      [
+        233.2,
+        12.2
+      ],
+      [
+        210.2,
+        7.2
+      ],
+      [
+        198.7,
+        4.8
+      ],
+      [
+        171.7,
+        0.8
+      ],
+      [
+        148.8,
+        -1.6
+      ],
+      [
+        130.0,
+        -2.3
+      ],
+      [
+        81.1,
+        -2.3
+      ],
+      [
+        33.3,
+        -1.9
+      ],
+      [
+        18.2,
+        -1.6
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -29.8,
+        4.6
+      ],
+      [
+        -131.9,
+        32.5
+      ],
+      [
+        -153.0,
+        39.3
+      ],
+      [
+        -173.5,
+        47.9
+      ],
+      [
+        -192.9,
+        59.4
+      ],
+      [
+        -213.5,
+        75.1
+      ],
+      [
+        -232.0,
+        95.2
+      ],
+      [
+        -243.1,
+        115.4
+      ],
+      [
+        -251.8,
+        137.0
+      ],
+      [
+        -257.2,
+        163.4
+      ],
+      [
+        -257.2,
+        190.2
+      ],
+      [
+        -253.9,
+        212.9
+      ],
+      [
+        -246.1,
+        231.8
+      ],
+      [
+        -236.4,
+        251.6
+      ],
+      [
+        -225.1,
+        265.5
+      ],
+      [
+        -211.2,
+        278.7
+      ],
+      [
+        -195.2,
+        290.0
+      ],
+      [
+        -182.7,
+        297.8
+      ],
+      [
+        -169.5,
+        303.9
+      ],
+      [
+        -153.0,
+        310.8
+      ],
+      [
+        -137.8,
+        314.0
+      ],
+      [
+        -123.4,
+        315.3
+      ],
+      [
+        -106.6,
+        315.3
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Óvalo de una milla con asfalto viejo y muy abrasivo: el neumático manda y la salida pesa más que la entrada.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). El asfalto es duro con el neumático: cada derrape se paga al final del [[stint|stint]].",
+    "La pista tiene agarre de sobra al principio y se va apagando: la [[trazada|trazada]] suave protege el neumático mejor que buscar el límite en cada curva.",
+    "El [[rebufo|rebufo]] se nota en la recta. Cuida el [[tren trasero|tren-trasero]] al abrir el gas: la salida es delicada.",
+    "El [[apron|apron]], la banda interior, está sucio y sin goma: úsalo solo para corregir y vuelve a la pista por la línea de dentro."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 184.7,
+      "sApex": 384.3,
+      "sEnd": 603.9,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 185,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 277.0,
+        "sTo": 384.3,
+        "marker": "Referencia: el muro que se cierra en la entrada. Suelta el gas; la curva llega rápida y con [[peralte|peralte]]."
+      },
+      "apex": "[[Vértice|vertice]] en el centro: baja desde arriba hasta la línea de dentro sin tocar el [[apron|apron]].",
+      "exit": "Abre el gas con el volante casi recto; la salida lanza la recta que sigue a la curva 2.",
+      "push": "Se puede aguantar el gas hasta el centro si el coche está centrado; en carrera, cuida el neumático.",
+      "mistakes": "Entrar bajo y salir abierto al muro; también derrapar de más y gastar el neumático trasero.",
+      "kerbs": "No hay pianos. La banda de abajo está sucia: písala solo para corregir y no la cruces en la salida."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 1043.1,
+      "sApex": 1242.7,
+      "sEnd": 1452.3,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 185,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 1135.4,
+        "sTo": 1242.7,
+        "marker": "Referencia: el muro del otro extremo. Levanta el pie; aquí no se frena, se deja caer el coche."
+      },
+      "apex": "[[Vértice|vertice]] tardío y bajo: llega alto y baja al interior con suavidad, sin cortar el arco.",
+      "exit": "Sube hacia el muro con el gas progresivo; la recta que sigue a la curva 4 no perdona una salida sucia.",
+      "push": "En clasificación se puede entrar más alto; en carrera, piensa en el neumático y no fuerces el centro.",
+      "mistakes": "Entrar pegado al interior y quedarte sin [[peralte|peralte]]: el coche se abre al muro a la salida.",
+      "kerbs": "Sin pianos. Si te vas abajo, no cruces el [[apron|apron]]: vuelve a la pista por la línea de dentro."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.066,
+      0.412,
+      0.747,
+      0.734,
+      0.388,
+      0.053,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.085,
+      -0.481,
+      -0.85,
+      -0.815,
+      -0.419,
+      -0.05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.064,
+      0.333,
+      0.572,
+      0.536,
+      0.267,
+      0.028,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.107,
+      0.476,
+      0.776,
+      0.693,
+      0.324,
+      0.024,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.134,
+      -0.553,
+      -0.879,
+      -0.766,
+      -0.347,
+      -0.021,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.098,
+      0.38,
+      0.59,
+      0.502,
+      0.22,
+      0.01,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 237.0,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 237.0,
+      "sTo": 277.0,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 603.9,
+      "sTo": 1095.4,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1095.4,
+      "sTo": 1135.4,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1452.3,
+      "sTo": 1637.0,
+      "intensity": "medium"
+    }
+  ]
+}

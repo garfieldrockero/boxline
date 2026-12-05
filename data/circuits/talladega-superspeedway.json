@@ -1,0 +1,786 @@
+{
+  "id": "talladega-superspeedway",
+  "name": "Talladega Superspeedway",
+  "layout": "Tri-óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 4.293,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 33.5696732,
+    "originLon": -86.0709309,
+    "widthM": 12,
+    "lengthM": 4293.1,
+    "points": [
+      [
+        -26.783670746326628,
+        348.2889514607997
+      ],
+      [
+        -19.2,
+        389.6
+      ],
+      [
+        -1.3,
+        447.8
+      ],
+      [
+        17.8,
+        496.9
+      ],
+      [
+        40.1,
+        538.8
+      ],
+      [
+        83.1,
+        607.6
+      ],
+      [
+        364.0,
+        990.7
+      ],
+      [
+        392.9,
+        1018.8
+      ],
+      [
+        424.2,
+        1046.0
+      ],
+      [
+        453.2,
+        1066.4
+      ],
+      [
+        480.5,
+        1082.2
+      ],
+      [
+        508.1,
+        1094.9
+      ],
+      [
+        537.1,
+        1104.7
+      ],
+      [
+        561.0,
+        1110.6
+      ],
+      [
+        591.6,
+        1116.2
+      ],
+      [
+        622.8,
+        1117.7
+      ],
+      [
+        645.9,
+        1116.9
+      ],
+      [
+        676.2,
+        1113.7
+      ],
+      [
+        699.3,
+        1109.8
+      ],
+      [
+        752.1,
+        1092.7
+      ],
+      [
+        776.2,
+        1082.2
+      ],
+      [
+        817.7,
+        1057.1
+      ],
+      [
+        834.6,
+        1044.1
+      ],
+      [
+        859.3,
+        1019.6
+      ],
+      [
+        895.9,
+        973.7
+      ],
+      [
+        911.0,
+        950.8
+      ],
+      [
+        922.7,
+        925.1
+      ],
+      [
+        930.8,
+        903.6
+      ],
+      [
+        944.2,
+        857.0
+      ],
+      [
+        948.1,
+        828.1
+      ],
+      [
+        950.4,
+        798.5
+      ],
+      [
+        949.7,
+        761.3
+      ],
+      [
+        947.2,
+        725.8
+      ],
+      [
+        940.1,
+        679.9
+      ],
+      [
+        722.4,
+        -271.8
+      ],
+      [
+        704.0,
+        -336.6
+      ],
+      [
+        689.7,
+        -376.1
+      ],
+      [
+        671.4,
+        -412.5
+      ],
+      [
+        643.9,
+        -453.9
+      ],
+      [
+        606.9,
+        -496.3
+      ],
+      [
+        583.0,
+        -516.9
+      ],
+      [
+        557.6,
+        -534.3
+      ],
+      [
+        535.3,
+        -546.9
+      ],
+      [
+        485.9,
+        -568.3
+      ],
+      [
+        458.8,
+        -575.4
+      ],
+      [
+        423.0,
+        -580.9
+      ],
+      [
+        383.2,
+        -584.1
+      ],
+      [
+        337.3,
+        -583.2
+      ],
+      [
+        290.9,
+        -572.2
+      ],
+      [
+        236.7,
+        -551.7
+      ],
+      [
+        179.4,
+        -516.9
+      ],
+      [
+        142.0,
+        -482.1
+      ],
+      [
+        112.3,
+        -446.5
+      ],
+      [
+        79.9,
+        -391.2
+      ],
+      [
+        63.2,
+        -342.1
+      ],
+      [
+        51.2,
+        -282.8
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -24.4,
+        134.7
+      ],
+      [
+        -33.2,
+        194.8
+      ],
+      [
+        -35.5,
+        241.4
+      ],
+      [
+        -33.2,
+        292.8
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Superspeedway de 2,66 millas: se corre a fondo en grupo, pegado al muro, y se gana con el [[rebufo|rebufo]] del tri-óvalo.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). Aquí casi no se frena: se levanta el pie para colocar el coche y se vuelve al gas.",
+    "La [[trazada|trazada]] va alta, junto al muro. Abajo hay menos [[peralte|peralte]] y el coche se arrastra.",
+    "El [[rebufo|rebufo]] es la clave: dos coches en línea van más rápido que uno solo. Elige bien a quién sigues.",
+    "No bloquees en grupo: un toque aquí manda a varios coches al muro. Levanta antes de entrar en el pelotón.",
+    "El [[apron|apron]], la banda interior, no es pista: si bajas, pierdes el rebufo y el grupo te deja atrás."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 739.2,
+      "sApex": 1199.5,
+      "sEnd": 1679.9,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 300,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 1159.5,
+        "sTo": 1199.5,
+        "marker": "Referencia: la entrada alta, pegada al muro. Se pasa a fondo; si el grupo va apretado, suelta un instante."
+      },
+      "apex": "[[Vértice|vertice]] alto, casi en el muro: el [[peralte|peralte]] sostiene el coche y no hace falta tocar el interior.",
+      "exit": "Mantén el gas a fondo y deja que el coche suba solo; el muro exterior marca el límite.",
+      "push": "Se puede hacer a fondo con el coche centrado. En carrera, deja margen si llevas un coche delante.",
+      "mistakes": "Levantar de más y perder el [[rebufo|rebufo]]; también abrirte al muro con el coche suelto.",
+      "kerbs": "No hay pianos. La banda de abajo está muy sucia: si bajas, el coche pierde [[agarre|agarre]] y velocidad."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 2710.6,
+      "sApex": 3180.9,
+      "sEnd": 3641.3,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 300,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 3140.9,
+        "sTo": 3180.9,
+        "marker": "Referencia: la entrada de la 3, junto al muro. Aquí se va a fondo; el mapa marca el alivio para el tráfico."
+      },
+      "apex": "[[Vértice|vertice]] alto y limpio: el coche va pegado al muro y el interior queda lejos.",
+      "exit": "No cierres el volante; deja el coche alto y aprovecha el [[rebufo|rebufo]] de la recta.",
+      "push": "En clasificación se hace a fondo; en carrera, levanta si entras en un grupo de tres o más.",
+      "mistakes": "Bajar al interior para buscar hueco y quedarte sin [[peralte|peralte]], con el coche fuera de la línea.",
+      "kerbs": "Sin pianos. El [[apron|apron]] de abajo es más lento: úsalo solo para esquivar un toque."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002,
+      0.236,
+      0.62,
+      0.798,
+      0.564,
+      0.18,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.001,
+      -0.254,
+      -0.686,
+      -0.899,
+      -0.646,
+      -0.214,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.158,
+      0.447,
+      0.6,
+      0.442,
+      0.153,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.186,
+      0.571,
+      0.799,
+      0.614,
+      0.229,
+      0.001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.198,
+      -0.63,
+      -0.898,
+      -0.702,
+      -0.27,
+      -0.002,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.122,
+      0.409,
+      0.597,
+      0.478,
+      0.191,
+      0.003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 739.2,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 739.2,
+      "sTo": 779.2,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1679.9,
+      "sTo": 2710.6,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 2710.6,
+      "sTo": 2750.6,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 3641.3,
+      "sTo": 4293.1,
+      "intensity": "strong"
+    }
+  ]
+}

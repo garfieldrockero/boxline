@@ -29,6 +29,16 @@
       "see": ["carga-aerodinamica"]
     },
     {
+      "id": "apron",
+      "term": "Apron",
+      "short": "Banda plana del interior de un óvalo, justo por debajo de la pista peraltada: da menos agarre que la parte alta y conviene pisarla lo justo.",
+      "long": [
+        "Cuando el coche baja de la zona peraltada, el peso deja de apretar el neumático contra el asfalto y la rueda interior puede patinar. Por eso el apron sirve para abrir la trazada, no para hacer la curva entera por ahí.",
+        "En algunas series pisar el apron se considera salirse de la pista y puede costar una sanción, así que mira las reglas de la carrera antes de usarlo para adelantar por dentro."
+      ],
+      "see": ["peralte", "agarre"]
+    },
+    {
       "id": "barra-estabilizadora",
       "term": "Barra estabilizadora",
       "short": "Pieza del setup que controla cuánto se inclina el coche en la curva: endurecer la de un eje le quita agarre al otro.",
@@ -236,10 +246,30 @@
       "see": ["subviraje", "tren-trasero"]
     },
     {
+      "id": "next-gen",
+      "term": "Next Gen",
+      "short": "El coche actual de la NASCAR Cup y la referencia de Box Line para los tiempos de los óvalos: pesado, con mucha potencia y sin ayudas electrónicas.",
+      "long": [
+        "Se conduce sobre todo con el gas y el volante: en las rectas se gana velocidad con el rebufo y en las curvas se aprovecha el peralte. Como no lleva ABS ni control de tracción, hay que frenar con tacto y no dar gas de golpe al salir de la curva.",
+        "Los tiempos de referencia de Box Line para los óvalos están pensados para este coche. Si pruebas el mismo óvalo con un coche más ligero o con más carga aerodinámica, tus tiempos no serán comparables con estas cifras."
+      ],
+      "see": ["apron", "peralte", "rebufo"]
+    },
+    {
       "id": "parada-en-boxes",
       "term": "Parada en boxes",
       "short": "Visita al box para cambiar neumáticos, cargar combustible o reparar: se planifica con margen de una vuelta.",
       "see": ["boxes", "stint", "mapa-motor"]
+    },
+    {
+      "id": "peralte",
+      "term": "Peralte",
+      "short": "Inclinación transversal de la pista en las curvas, que empuja el coche hacia dentro y le deja pasar más rápido sin salirse.",
+      "long": [
+        "Cuanto más peralte tiene una curva, más peso aguanta el neumático exterior y menos manda el agarre mecánico. En un óvalo con mucho peralte se puede mantener el gas casi todo el giro; en uno plano hay que levantar y frenar como en un circuito normal.",
+        "El peralte cambia las referencias: el coche se siente más pesado al volante en la parte alta y en la salida tiende a irse hacia el muro exterior, así que conviene abrir la trazada con calma."
+      ],
+      "see": ["apron", "agarre", "curva-rapida"]
     },
     {
       "id": "percentil-25",

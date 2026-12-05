@@ -1,0 +1,574 @@
+{
+  "id": "iowa-speedway",
+  "name": "Iowa Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 1.408,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 41.6737734,
+    "originLon": -93.0147762,
+    "widthM": 12,
+    "lengthM": 1427.1,
+    "points": [
+      [
+        13.322179660209088,
+        14.917088492769333
+      ],
+      [
+        14.2,
+        15.9
+      ],
+      [
+        28.5,
+        31.9
+      ],
+      [
+        41.5,
+        45.5
+      ],
+      [
+        54.4,
+        59.1
+      ],
+      [
+        67.4,
+        72.7
+      ],
+      [
+        82.6,
+        84.4
+      ],
+      [
+        97.7,
+        96.1
+      ],
+      [
+        115.7,
+        107.2
+      ],
+      [
+        133.7,
+        118.3
+      ],
+      [
+        151.7,
+        129.4
+      ],
+      [
+        169.8,
+        136.7
+      ],
+      [
+        187.8,
+        144.0
+      ],
+      [
+        209.2,
+        146.7
+      ],
+      [
+        223.1,
+        145.8
+      ],
+      [
+        236.9,
+        144.9
+      ],
+      [
+        250.1,
+        142.0
+      ],
+      [
+        263.2,
+        139.1
+      ],
+      [
+        274.2,
+        134.6
+      ],
+      [
+        285.2,
+        130.0
+      ],
+      [
+        300.6,
+        119.2
+      ],
+      [
+        317.6,
+        105.4
+      ],
+      [
+        329.6,
+        92.2
+      ],
+      [
+        341.7,
+        74.4
+      ],
+      [
+        348.8,
+        58.0
+      ],
+      [
+        353.9,
+        42.2
+      ],
+      [
+        356.6,
+        25.9
+      ],
+      [
+        356.8,
+        6.6
+      ],
+      [
+        356.6,
+        -6.5
+      ],
+      [
+        352.6,
+        -23.8
+      ],
+      [
+        344.9,
+        -41.6
+      ],
+      [
+        337.2,
+        -59.4
+      ],
+      [
+        330.4,
+        -70.8
+      ],
+      [
+        323.6,
+        -82.3
+      ],
+      [
+        310.2,
+        -99.5
+      ],
+      [
+        296.7,
+        -116.7
+      ],
+      [
+        283.3,
+        -133.9
+      ],
+      [
+        269.8,
+        -151.1
+      ],
+      [
+        256.4,
+        -168.2
+      ],
+      [
+        242.9,
+        -185.4
+      ],
+      [
+        229.5,
+        -202.6
+      ],
+      [
+        216.0,
+        -219.8
+      ],
+      [
+        202.6,
+        -237.0
+      ],
+      [
+        189.8,
+        -253.3
+      ],
+      [
+        176.9,
+        -269.5
+      ],
+      [
+        164.1,
+        -285.8
+      ],
+      [
+        152.2,
+        -296.8
+      ],
+      [
+        140.3,
+        -307.8
+      ],
+      [
+        128.2,
+        -316.2
+      ],
+      [
+        116.2,
+        -324.6
+      ],
+      [
+        104.3,
+        -330.8
+      ],
+      [
+        92.5,
+        -337.0
+      ],
+      [
+        70.0,
+        -342.0
+      ],
+      [
+        54.2,
+        -344.5
+      ],
+      [
+        36.3,
+        -344.5
+      ],
+      [
+        23.0,
+        -342.4
+      ],
+      [
+        9.8,
+        -340.3
+      ],
+      [
+        -9.6,
+        -335.2
+      ],
+      [
+        -25.0,
+        -327.9
+      ],
+      [
+        -41.3,
+        -316.2
+      ],
+      [
+        -56.6,
+        -299.5
+      ],
+      [
+        -63.5,
+        -289.3
+      ],
+      [
+        -70.5,
+        -279.1
+      ],
+      [
+        -79.8,
+        -261.0
+      ],
+      [
+        -87.4,
+        -239.7
+      ],
+      [
+        -89.2,
+        -223.7
+      ],
+      [
+        -90.1,
+        -203.4
+      ],
+      [
+        -88.8,
+        -180.8
+      ],
+      [
+        -85.2,
+        -163.0
+      ],
+      [
+        -80.8,
+        -149.8
+      ],
+      [
+        -76.3,
+        -136.5
+      ],
+      [
+        -68.5,
+        -117.0
+      ],
+      [
+        -60.7,
+        -97.5
+      ],
+      [
+        -52.7,
+        -83.2
+      ],
+      [
+        -44.8,
+        -68.9
+      ],
+      [
+        -36.8,
+        -54.6
+      ],
+      [
+        -30.8,
+        -43.9
+      ],
+      [
+        -21.0,
+        -29.0
+      ],
+      [
+        -11.2,
+        -14.2
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Óvalo corto de 0,875 millas con peralte alto: se frena poco y la salida de la curva 4 vale la vuelta.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). Iowa es corto: la vuelta se pierde en la salida de la curva, no en la frenada.",
+    "Hay dos líneas por el [[peralte|peralte]] alto: abajo hay [[agarre|agarre]]; arriba, velocidad. En carrera, la de arriba aguanta mejor el neumático.",
+    "El [[rebufo|rebufo]] no es tan grande como en un superspeedway, pero en grupo se nota en las rectas cortas.",
+    "El [[apron|apron]], la banda interior, es estrecho: no lo uses para trazar. El muro exterior está cerca a la salida de la curva 4."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 179.6,
+      "sApex": 369.2,
+      "sEnd": 558.8,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 220,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 307.5,
+        "sTo": 369.2,
+        "marker": "Frena al final de la recta que sigue a la curva 4, cuando el muro exterior empieza a girar hacia dentro."
+      },
+      "apex": "Curva de [[peralte|peralte]] alto: entra por el centro, toca el interior con el morro y deja que el coche suba hacia el muro.",
+      "exit": "La salida abre a la recta que sigue a la curva 2. Acelera pronto; el neumático delantero derecho sufre si arrastras el coche.",
+      "push": "Se puede apurar la entrada por abajo; la salida por arriba es la que da velocidad.",
+      "mistakes": "Frenar tarde, pasarte del [[vértice|vertice]] y tocar el muro exterior a la salida.",
+      "kerbs": "No hay pianos. La pista buena es el asfalto hasta la línea blanca; el [[apron|apron]] se pisa solo para salvar un error."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 848.2,
+      "sApex": 1037.8,
+      "sEnd": 1247.4,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 225,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 983.2,
+        "sTo": 1037.8,
+        "marker": "Frena al final de la recta que sigue a la curva 2, con el muro exterior como referencia; la 3 y la 4 se enlazan."
+      },
+      "apex": "Doble curva: toca la 3 arriba y enlaza la 4 sin bajar al centro. Un solo arco vale más que dos [[vértices|vertice]].",
+      "exit": "La salida de la curva 4 lanza la recta que llega a la curva 1. Abre el gas y deja que el coche suba al muro.",
+      "push": "En [[clasificación|clasificacion]] se apura la curva 4 por fuera; en carrera, cuida el neumático y no la fuerces.",
+      "mistakes": "Cerrar la curva 4 y tocar el muro exterior; también salir patinando y perder la recta.",
+      "kerbs": "Sin pianos. El [[apron|apron]] es más lento y desgasta el neumático; la pista buena acaba en la línea blanca."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.222,
+      0.607,
+      0.8,
+      0.578,
+      0.193,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.002,
+      -0.266,
+      -0.698,
+      -0.898,
+      -0.634,
+      -0.202,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.003,
+      0.188,
+      0.475,
+      0.597,
+      0.412,
+      0.125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.008,
+      0.274,
+      0.653,
+      0.792,
+      0.526,
+      0.147,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.014,
+      -0.325,
+      -0.749,
+      -0.886,
+      -0.575,
+      -0.151,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.013,
+      0.229,
+      0.508,
+      0.587,
+      0.371,
+      0.092,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 267.5,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 267.5,
+      "sTo": 307.5,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 558.8,
+      "sTo": 943.2,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 943.2,
+      "sTo": 983.2,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1247.4,
+      "sTo": 1427.1,
+      "intensity": "medium"
+    }
+  ]
+}

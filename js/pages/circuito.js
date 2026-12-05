@@ -7,6 +7,7 @@ import {
   loadCircuitIndex, loadCircuit, loadCars, loadReferenceTimes, loadGlossary, idFromUrl, findEntry, DataError
 } from '../data.js';
 import { renderTrackMap } from '../track-map.js';
+import { etiquetaCurva, sufijoCurvas } from '../corner-label.js';
 import { lapTimeFromParts, formatLapTime, formatDelta, splitLapTimeFields } from '../laptime.js';
 import { richText } from '../glossary.js';
 import { addLap, bestLap, lapsFor } from '../storage.js';
@@ -35,6 +36,10 @@ const INTENSIDAD = {
   lift: 'Solo levantando el pie',
   none: 'Sin frenar'
 };
+
+// Intensidades con frenada real: con el resto (lift, none) la referencia se
+// anuncia como «Referencia», no como «Referencia de frenada» (ux-12, M-2).
+const CON_FRENADA = new Set(['heavy', 'medium', 'light']);
 
 // Cifra que js/effects.js cuenta desde 0 al entrar en la vista. El span lleva
 // solo el número (data-count guarda el valor sin formato) y conserva el texto
@@ -139,18 +144,22 @@ function renderDetalle(corner) {
         'Enfoca o pulsa una curva del mapa para ver la marcha, el punto de frenada y los consejos.'));
     return;
   }
-  detalle.append(h('h3', { class: 'section-title' }, `Curva ${corner.number}: ${corner.name}`));
+  detalle.append(h('h3', { class: 'section-title' }, etiquetaCurva(corner)));
   // La frenada y su referencia visual son dos datos distintos: cada uno va
   // en su par dt/dd (diseno-1 §5.5), y la referencia solo aparece si existe.
+  const intensidad = corner.brake ? corner.brake.intensity : '';
   const pares = [
     par('Marcha', h('span', { class: 'gear-badge' }, String(corner.gear))),
     par('Velocidad de referencia', `${corner.speedKmh} km/h`),
-    par('Frenada', INTENSIDAD[corner.brake.intensity] || 'Frenada')
+    par('Frenada', INTENSIDAD[intensidad] || 'Frenada')
   ];
-  if (corner.brake.marker) {
+  if (corner.brake && corner.brake.marker) {
     // La referencia de frenada puede traer marcas de glosario (M-2), como
     // el resto de los consejos: se pinta igual, con enlaces al glosario.
-    pares.push(par('Referencia de frenada', richText(corner.brake.marker, glossary)));
+    // Con «lift» o sin frenada el texto aclara que no se frena: el término
+    // «Referencia de frenada» solo vale con heavy, medium o light (ux-12).
+    const tituloRef = CON_FRENADA.has(intensidad) ? 'Referencia de frenada' : 'Referencia';
+    pares.push(par(tituloRef, richText(corner.brake.marker, glossary)));
   }
   pares.push(
     par('Vértice', richText(corner.apex, glossary)),
@@ -166,8 +175,11 @@ function renderDetalle(corner) {
 function anuncioCurva(corner) {
   const anuncio = document.getElementById('curva-anuncio');
   if (!anuncio) return;
-  const intensidad = INTENSIDAD[corner.brake.intensity] || 'Frenada';
-  const texto = `Curva ${corner.number}, ${corner.name}: marcha ${corner.gear}, `
+  // Misma guarda que renderDetalle(): sin brake la curva no rompe el anuncio
+  // y la frenada se dice como «Frenada» (ux-13, N-3).
+  const clave = corner.brake ? corner.brake.intensity : '';
+  const intensidad = INTENSIDAD[clave] || 'Frenada';
+  const texto = `${etiquetaCurva(corner)}. Marcha ${corner.gear}, `
     + `${corner.speedKmh} km/h, ${intensidad.toLowerCase()}.`;
   if (anuncio.textContent !== texto) anuncio.textContent = texto;
 }
@@ -183,11 +195,12 @@ function onCurva(corner) {
 // #curva-detalle, sin depender del SVG.
 function listaRespaldo() {
   const items = circuit.corners.map((corner) => {
+    const etiqueta = etiquetaCurva(corner);
     const boton = h('button', {
       type: 'button',
       class: 'button button--ghost corner-button',
-      'aria-label': `Ver el detalle de la curva ${corner.number}: ${corner.name}`
-    }, `Curva ${corner.number}: ${corner.name}`);
+      'aria-label': `Ver el detalle de ${etiqueta}`
+    }, etiqueta);
     boton.addEventListener('click', () => elegirCurvaSinMapa(corner));
     return h('li', { class: 'corner-item' }, boton);
   });
@@ -608,11 +621,12 @@ function pintar() {
         ' km')),
     ' ',
     // N-3 de ux-10: el recuento es el de las curvas documentadas en la guía,
-    // no el oficial, y la ficha debe decirlo igual que la lista (M-4).
+    // no el oficial, y la ficha debe decirlo igual que la lista (M-4). En los
+    // óvalos son zonas de curva (ux-12, B-7).
     h('span', { class: 'chip' },
       h('span', {},
         cifra(circuit.corners.length),
-        circuit.corners.length === 1 ? ' curva en la guía' : ' curvas en la guía')),
+        sufijoCurvas(circuit.corners.length, circuit.layout))),
     ' ',
     h('span', { class: 'chip' },
       circuit.direction === 'cw' ? 'Sentido horario' : 'Sentido antihorario')));

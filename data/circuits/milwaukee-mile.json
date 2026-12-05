@@ -1,0 +1,593 @@
+{
+  "id": "milwaukee-mile",
+  "name": "The Milwaukee Mile",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 1.656,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 43.0180271,
+    "originLon": -88.0120059,
+    "widthM": 12,
+    "lengthM": 1656.4,
+    "points": [
+      [
+        -73.52718627177045,
+        -304.46806288535333
+      ],
+      [
+        -73.8,
+        -290.5
+      ],
+      [
+        -74.2,
+        -265.0
+      ],
+      [
+        -74.7,
+        -239.4
+      ],
+      [
+        -75.1,
+        -213.8
+      ],
+      [
+        -75.6,
+        -188.2
+      ],
+      [
+        -76.0,
+        -162.6
+      ],
+      [
+        -74.8,
+        -147.3
+      ],
+      [
+        -73.7,
+        -132.1
+      ],
+      [
+        -70.7,
+        -113.6
+      ],
+      [
+        -65.2,
+        -93.2
+      ],
+      [
+        -59.8,
+        -72.9
+      ],
+      [
+        -53.9,
+        -60.3
+      ],
+      [
+        -48.0,
+        -47.7
+      ],
+      [
+        -37.5,
+        -34.6
+      ],
+      [
+        -26.9,
+        -21.5
+      ],
+      [
+        -13.4,
+        -10.8
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        20.1,
+        9.1
+      ],
+      [
+        42.3,
+        16.5
+      ],
+      [
+        62.4,
+        19.1
+      ],
+      [
+        83.4,
+        19.5
+      ],
+      [
+        105.7,
+        16.9
+      ],
+      [
+        128.8,
+        8.7
+      ],
+      [
+        152.4,
+        -3.9
+      ],
+      [
+        172.9,
+        -20.8
+      ],
+      [
+        188.2,
+        -40.8
+      ],
+      [
+        199.5,
+        -65.5
+      ],
+      [
+        207.8,
+        -89.3
+      ],
+      [
+        213.5,
+        -114.9
+      ],
+      [
+        215.3,
+        -142.2
+      ],
+      [
+        215.7,
+        -168.0
+      ],
+      [
+        216.1,
+        -193.8
+      ],
+      [
+        216.4,
+        -219.6
+      ],
+      [
+        216.8,
+        -245.4
+      ],
+      [
+        217.2,
+        -271.1
+      ],
+      [
+        217.6,
+        -296.9
+      ],
+      [
+        217.9,
+        -322.7
+      ],
+      [
+        218.3,
+        -348.5
+      ],
+      [
+        218.7,
+        -374.3
+      ],
+      [
+        218.6,
+        -397.7
+      ],
+      [
+        218.5,
+        -421.1
+      ],
+      [
+        218.5,
+        -444.5
+      ],
+      [
+        218.4,
+        -467.9
+      ],
+      [
+        218.3,
+        -491.3
+      ],
+      [
+        215.9,
+        -507.4
+      ],
+      [
+        213.5,
+        -523.4
+      ],
+      [
+        208.7,
+        -541.8
+      ],
+      [
+        203.9,
+        -560.3
+      ],
+      [
+        196.5,
+        -577.8
+      ],
+      [
+        184.7,
+        -594.6
+      ],
+      [
+        175.3,
+        -605.3
+      ],
+      [
+        165.5,
+        -615.4
+      ],
+      [
+        156.6,
+        -621.3
+      ],
+      [
+        141.5,
+        -630.5
+      ],
+      [
+        117.0,
+        -640.5
+      ],
+      [
+        97.4,
+        -645.6
+      ],
+      [
+        79.4,
+        -648.1
+      ],
+      [
+        67.1,
+        -648.1
+      ],
+      [
+        51.0,
+        -645.6
+      ],
+      [
+        40.1,
+        -644.3
+      ],
+      [
+        26.6,
+        -640.1
+      ],
+      [
+        11.1,
+        -632.1
+      ],
+      [
+        -1.7,
+        -623.6
+      ],
+      [
+        -19.8,
+        -609.8
+      ],
+      [
+        -33.9,
+        -596.3
+      ],
+      [
+        -42.3,
+        -582.9
+      ],
+      [
+        -50.7,
+        -569.5
+      ],
+      [
+        -56.8,
+        -555.5
+      ],
+      [
+        -63.7,
+        -530.8
+      ],
+      [
+        -67.4,
+        -511.9
+      ],
+      [
+        -68.1,
+        -498.7
+      ],
+      [
+        -69.1,
+        -472.2
+      ],
+      [
+        -70.0,
+        -445.8
+      ],
+      [
+        -71.0,
+        -419.3
+      ],
+      [
+        -72.0,
+        -392.9
+      ],
+      [
+        -72.4,
+        -367.3
+      ],
+      [
+        -72.9,
+        -341.7
+      ],
+      [
+        -73.3,
+        -316.1
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Óvalo plano de una milla: manda el centro de la curva. Si entras pasado, el coche se abre y pierdes la salida.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). En un óvalo plano el coche se apoya poco: levanta el pie con suavidad.",
+    "Sin [[peralte|peralte]], el coche no se sujeta solo: gira pronto y suave y deja que ruede hasta el centro sin pelear con el volante.",
+    "El [[rebufo|rebufo]] vale poco aquí: sale más rentable salir limpio de la curva que pegarse al de delante.",
+    "El [[apron|apron]], la banda interior, no es pista: úsalo solo para salir de un error y vuelve arriba cuanto antes."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 189.6,
+      "sApex": 409.1,
+      "sEnd": 628.6,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 175,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 250.6,
+        "sTo": 409.1,
+        "marker": "Referencia: el muro exterior al llegar a la entrada. Suelta el gas con suavidad; un toque de freno si hace falta."
+      },
+      "apex": "[[Vértice|vertice]] tardío y bajo: llega desde la parte alta, toca la línea blanca de dentro en el centro y no cierres el volante.",
+      "exit": "Vuelve a subir hacia el muro con el gas abierto poco a poco; la salida alimenta la recta que sigue a la curva 2.",
+      "push": "Se puede apurar entrando un metro más alto. En carrera, deja el coche centrado para que no te pasen por fuera.",
+      "mistakes": "Bajar demasiado pronto al interior y salir con el coche abierto hacia el muro exterior.",
+      "kerbs": "No hay pianos. La banda de abajo está fuera de la [[trazada|trazada]]: si te sales por ahí, pierdes [[agarre|agarre]]."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 1027.8,
+      "sApex": 1237.3,
+      "sEnd": 1466.8,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 180,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 1086.4,
+        "sTo": 1237.3,
+        "marker": "Referencia: el muro al fondo de la recta. Suelta el gas al verlo; la curva llega con el coche ya lanzado."
+      },
+      "apex": "El arco se parece al de la 1-2: llega alto, deja que el coche caiga al centro y abre el gas hacia el muro.",
+      "exit": "Abre el gas antes que en la 1-2 si el coche va centrado; es la curva que lanza la recta que sigue a la curva 4.",
+      "push": "En clasificación se puede mantener el gas casi a fondo; en carrera, aguanta el [[rebufo|rebufo]] y no levantes antes.",
+      "mistakes": "Entrar bajo y quedarte sin [[peralte|peralte]]: el coche se va al muro y pierdes la salida.",
+      "kerbs": "Sin pianos. Si te vas abajo, vuelve a la pista por la línea de dentro y no cruces el [[apron|apron]] para adelantar."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.222,
+      0.607,
+      0.8,
+      0.578,
+      0.193,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.002,
+      -0.27,
+      -0.702,
+      -0.898,
+      -0.63,
+      -0.198,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.004,
+      0.194,
+      0.48,
+      0.596,
+      0.406,
+      0.12,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.012,
+      0.289,
+      0.666,
+      0.788,
+      0.511,
+      0.134,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.021,
+      -0.347,
+      -0.766,
+      -0.879,
+      -0.553,
+      -0.134,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.019,
+      0.246,
+      0.521,
+      0.581,
+      0.354,
+      0.079,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 210.6,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 210.6,
+      "sTo": 250.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 628.6,
+      "sTo": 1046.4,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1046.4,
+      "sTo": 1086.4,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1466.8,
+      "sTo": 1656.4,
+      "intensity": "medium"
+    }
+  ]
+}
