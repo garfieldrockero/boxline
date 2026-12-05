@@ -3339,6 +3339,31 @@ testAsync('coches v1: loadCar busca el coche en la lista', async () => {
   });
 });
 
+// N-6 de ux-10 (B-5 de ux-9): si falta un SVG de silueta, el CSS pinta un
+// rectángulo gris en cada tarjeta. Esta prueba pide los 10 del contrato al
+// mismo origen (CSP connect-src 'self'); no usa el fetch falso de las pruebas
+// de carga ni sale de la web.
+testAsync('siluetas: los 10 SVG de assets/cars existen y responden', async () => {
+  eq(CAR_SILHOUETTES.length, 10, 'diez siluetas en el contrato');
+  const fallos = [];
+  for (const forma of CAR_SILHOUETTES) {
+    const ruta = `assets/cars/${forma}.svg`;
+    let respuesta = null;
+    try {
+      respuesta = await fetch(ruta, { credentials: 'omit' });
+    } catch (e) {
+      fallos.push(`${ruta} (${e instanceof Error ? e.message : String(e)})`);
+      continue;
+    }
+    if (!respuesta || !respuesta.ok) {
+      fallos.push(`${ruta} (${respuesta ? respuesta.status : 'sin respuesta'})`);
+    }
+  }
+  if (fallos.length > 0) {
+    throw new Error(`faltan SVG de silueta: ${fallos.join(', ')}`);
+  }
+});
+
 // ---------- effects.js: funciones puras ----------
 
 test('effects: formatoCuenta deja los enteros sin separador de miles', () => {

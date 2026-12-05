@@ -951,6 +951,15 @@ function cachear(clave, crear) {
   return cache.get(clave);
 }
 
+// B-6 (revisión de seguridad 9): una carga hecha sin glosario no puede
+// compartir caché con otra que sí lo lleva. Sin este sufijo, una llamada a
+// loadCars()/loadCar() sin glosario dejaría el documento cacheado sin comprobar
+// las marcas [[texto|id]] para el resto de la sesión. ":g" indica que la
+// validación se hizo con glosario (glosarioIds distinto de null).
+function claveDeCarga(clave, glossary) {
+  return glosarioIds(glossary) === null ? clave : `${clave}:g`;
+}
+
 async function fetchModule(name, glossary = null) {
   const { path, validate } = FILES[name];
   const data = await fetchDocument(path);
@@ -1126,7 +1135,7 @@ function validarGlosarioIndiceCoches(indice, glossary) {
 }
 
 export function loadCars(glossary = null) {
-  return cachear('cars-index', async () => {
+  return cachear(claveDeCarga('cars-index', glossary), async () => {
     const raw = await loadCarsDoc();
     if (isObj(raw) && raw.version === 2) {
       try {
@@ -1166,7 +1175,7 @@ async function cargarCocheV2(id, glossary) {
 }
 
 export function loadCar(id, glossary = null) {
-  return cachear(`car:${id}`, async () => {
+  return cachear(claveDeCarga(`car:${id}`, glossary), async () => {
     if (typeof id !== 'string' || !ID_RE.test(id)) {
       const texto = typeof id === 'string' ? id.slice(0, 40) : typeof id;
       throw new DataError(`El id de coche "${texto}" no es válido.`, CARS_FILE);
@@ -1178,7 +1187,10 @@ export function loadCar(id, glossary = null) {
     if (raw.version === 2) {
       let indice = null;
       try {
-        indice = validateCarIndex(raw);
+        // B-6: igual que loadCars, el summary del índice se revalida contra el
+        // glosario cuando se pasa. El coche completo lo valida validateCarFile
+        // en cargarCocheV2(), también con el glosario.
+        indice = validarGlosarioIndiceCoches(validateCarIndex(raw), glossary);
       } catch (err) {
         throw contextoCoches(err);
       }
@@ -1194,6 +1206,8 @@ export function loadCar(id, glossary = null) {
     }
     let v1 = null;
     try {
+      // En la v1, validateCars valida todos los coches completos (summary,
+      // traits y tips) contra el glosario cuando se pasa.
       v1 = validateCars(raw, glossary);
     } catch (err) {
       throw contextoCoches(err);

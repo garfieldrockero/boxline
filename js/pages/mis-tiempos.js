@@ -308,8 +308,10 @@ function renderVueltas() {
     });
     const esMejor = mejores.get(`${lap.circuit}/${lap.car}`) === lap.ms;
     // M-6: atajo a la comparación de ese circuito. El enlace solo se construye
-    // si el id de la vuelta está en el índice ya cargado (lista blanca).
-    const urlRef = ui.hrefReferencias(lap.circuit, idsCircuito);
+    // si el id de la vuelta está en el índice ya cargado (lista blanca) y el
+    // circuito tiene referencias: en la ficha, el comparador se oculta cuando
+    // no las hay (N-1 de ux-10).
+    const urlRef = ui.hrefReferencias(lap.circuit, idsCircuito, ref);
     const acciones = [];
     if (urlRef) acciones.push(h('a', { href: urlRef }, 'Ver referencias'), ' ');
     acciones.push(btn);
@@ -357,7 +359,8 @@ function renderResumen() {
   for (const lap of mejores.values()) {
     const texto = `${nombreCircuito.get(lap.circuit) || lap.circuit}, `
       + `${nombreCoche.get(lap.car) || lap.car}: mejor ${formatLapTime(lap.ms)}, ${textoNivel(lap)}`;
-    const urlRef = ui.hrefReferencias(lap.circuit, idsCircuito);
+    // N-1: sin referencias para el circuito no hay enlace al comparador.
+    const urlRef = ui.hrefReferencias(lap.circuit, idsCircuito, ref);
     items.push(h('li', {},
       texto,
       urlRef ? ' ' : null,

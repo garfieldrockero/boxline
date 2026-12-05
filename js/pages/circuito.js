@@ -294,7 +294,10 @@ function mostrarSinReferencias() {
   if (leyenda instanceof HTMLElement) leyenda.hidden = true;
   const fuente = document.getElementById('ref-fuente');
   if (fuente instanceof HTMLElement) {
-    fuente.className = 'state-empty';
+    // N-9 de ux-10: se cambia solo la clase que sobra y se añade la del
+    // estado, sin pisar (con className) las demás clases del párrafo.
+    fuente.classList.remove('hint');
+    fuente.classList.add('state-empty');
     fuente.textContent = 'Todavía no hay tiempos de referencia para este circuito.';
   }
   const comparar = document.getElementById('comparar');
@@ -604,7 +607,12 @@ function pintar() {
         cifra(circuit.lengthKm, circuit.lengthKm.toLocaleString('es-ES', { maximumFractionDigits: 3 })),
         ' km')),
     ' ',
-    h('span', { class: 'chip' }, h('span', {}, cifra(circuit.corners.length), ' curvas')),
+    // N-3 de ux-10: el recuento es el de las curvas documentadas en la guía,
+    // no el oficial, y la ficha debe decirlo igual que la lista (M-4).
+    h('span', { class: 'chip' },
+      h('span', {},
+        cifra(circuit.corners.length),
+        circuit.corners.length === 1 ? ' curva en la guía' : ' curvas en la guía')),
     ' ',
     h('span', { class: 'chip' },
       circuit.direction === 'cw' ? 'Sentido horario' : 'Sentido antihorario')));

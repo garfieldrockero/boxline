@@ -47,8 +47,8 @@
 <main id="contenido" tabindex="-1">
   <header class="page-intro">
     <h1>Circuitos</h1>
-    <p id="estado" role="status" aria-live="polite"></p>
-    <p class="lede">Todos los circuitos de Box Line, con su país, su longitud y las curvas de la guía a la vista. Busca por nombre, país o nombre corto, ordena la lista a tu gusto y elige uno para ver la trazada, el detalle de cada curva y los tiempos de referencia.</p>
+    <p id="estado" role="status" aria-live="polite" class="visually-hidden"></p>
+    <p class="lede">Todos los circuitos de Box Line, con su país, su longitud y las curvas de la guía a la vista. Busca por nombre, país o nombre corto, ordena la lista a tu gusto y elige uno para ver la trazada, el detalle de cada curva y, cuando los haya, los tiempos de referencia.</p>
   </header>
 
   <noscript>
@@ -69,8 +69,8 @@
           <option value="pais">País</option>
           <option value="longitud">Longitud, de menos a más</option>
           <option value="longitud-desc">Longitud, de más a menos</option>
-          <option value="curvas">Curvas, de menos a más</option>
-          <option value="curvas-desc">Curvas, de más a menos</option>
+          <option value="curvas">Curvas en la guía, de menos a más</option>
+          <option value="curvas-desc">Curvas en la guía, de más a menos</option>
         </select>
       </div>
       <p id="cuenta-circuitos" class="list-tools__count"></p>

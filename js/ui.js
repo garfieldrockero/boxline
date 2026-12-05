@@ -74,13 +74,27 @@ export function idFromHash(hash, allowedIds) {
   return id;
 }
 
+// ¿Hay al menos una entrada de reference-times.json para este circuito? La
+// ficha oculta el comparador (#comparar) cuando no la hay (N-1 de ux-10), así
+// que el enlace no puede prometer una sección que ya no existe. Los datos se
+// tratan como no confiables: si no tienen la forma esperada, no hay enlace.
+function circuitoConReferencias(ref, circuitId) {
+  if (ref === null || typeof ref !== 'object' || !Array.isArray(ref.entries)) return false;
+  return ref.entries.some((entry) => entry !== null && typeof entry === 'object'
+    && entry.circuit === circuitId);
+}
+
 // Enlace directo a la comparación de un circuito, para «Ver referencias» de
 // Mis tiempos (M-6 de ux-6). Solo se construye con un id validado contra la
 // lista blanca del índice y la regex de ids: nunca se pega texto de fuera en
 // la URL. Sin id válido devuelve null y quien llama no pinta el enlace.
-export function hrefReferencias(circuitId, allowedIds) {
+// Con los datos de reference-times (tercer argumento) el enlace solo existe si
+// el circuito tiene referencias: en los demás, la ficha oculta el comparador.
+// Sin ese argumento se mantiene la comprobación de URL sola (js/tests.js).
+export function hrefReferencias(circuitId, allowedIds, ref) {
   if (typeof circuitId !== 'string' || !/^[a-z0-9-]{1,32}$/.test(circuitId)) return null;
   if (!Array.isArray(allowedIds) || !allowedIds.includes(circuitId)) return null;
+  if (ref !== undefined && !circuitoConReferencias(ref, circuitId)) return null;
   return `circuito.html?id=${circuitId}#comparar`;
 }
 

@@ -6,33 +6,17 @@
 import { h } from '../dom.js';
 import { loadCars, loadGlossary, DataError, CAR_CATEGORIES, CAR_SILHOUETTES } from '../data.js';
 import { normaliza, coincide, crearAnunciador } from '../list-tools.js';
+import { categoriaDePantalla, TRACCION } from '../car-labels.js';
 import { richText } from '../glossary.js';
 import * as ui from '../ui.js';
 
 ui.init();
 ui.initMorphTarjeta(document.getElementById('lista-coches'), 'coche.html');
 
-// Nombres de categoría en pantalla (CONTRATO §3, «Coches v2»). Se usa el
-// nombre en castellano, nunca el valor crudo del JSON.
-const CATEGORIA = {
-  sports: 'Deportivos de serie',
-  touring: 'Turismos',
-  gt4: 'GT4',
-  gt3: 'GT3',
-  gte: 'GTE y GT clásicos',
-  prototype: 'Prototipos',
-  formula: 'Fórmulas',
-  oval: 'Óvalo',
-  dirt: 'Tierra',
-  rallycross: 'Rallycross',
-  offroad: 'Todoterreno'
-};
-
-const TRACCION = {
-  RWD: 'Tracción trasera',
-  FWD: 'Tracción delantera',
-  AWD: 'Tracción integral'
-};
+// Listas del contrato normalizadas una sola vez para comprobar valores sin
+// repetir el antiguo «contiene» en cada página (N-5 de ux-10).
+const SILUETAS = new Set(CAR_SILHOUETTES.map(normaliza));
+const CATEGORIAS = new Set(CAR_CATEGORIES.map(normaliza));
 
 // Controles opcionales que añade web-ui encima de la lista. Si alguno falta,
 // la página funciona como antes: sin buscar y sin filtrar.
@@ -57,30 +41,12 @@ let firmaVisible = null;
 // añadido.
 let anunciar = () => {};
 
-// Pertenencia válida tanto si data.js exporta una lista, un Set o un objeto
-// con las claves. Cualquier otra cosa cuenta como «no está».
-function contiene(lista, valor) {
-  if (typeof valor !== 'string' || valor === '') return false;
-  if (Array.isArray(lista)) return lista.includes(valor);
-  if (lista instanceof Set) return lista.has(valor);
-  if (lista !== null && typeof lista === 'object') {
-    return Object.prototype.hasOwnProperty.call(lista, valor);
-  }
-  return false;
-}
-
-// Nombre de la categoría en castellano; si llegara un valor fuera de la tabla,
-// se muestra tal cual (nunca un literal «undefined»).
-function categoriaDePantalla(valor) {
-  if (typeof valor !== 'string' || valor === '') return '';
-  if (Object.prototype.hasOwnProperty.call(CATEGORIA, valor)) return CATEGORIA[valor];
-  return valor;
-}
-
-// Silueta propia del coche: solo si el valor está en la lista del contrato.
+// Silueta propia del coche: solo si el valor (normalizado) está en la lista
+// del contrato. La clase usa el valor normalizado, que es el que valida
+// js/data.js.
 function silueta(car) {
-  const valor = typeof car.silhouette === 'string' ? car.silhouette : '';
-  if (!contiene(CAR_SILHOUETTES, valor)) return null;
+  const valor = normaliza(typeof car.silhouette === 'string' ? car.silhouette : '');
+  if (!SILUETAS.has(valor)) return null;
   return h('span', { class: `car-silhouette car-silhouette--${valor}`, 'aria-hidden': 'true' });
 }
 
@@ -131,11 +97,12 @@ function textoBusqueda() {
 }
 
 // Categoría del filtro: solo un valor de la lista del contrato filtra; «» y
-// cualquier valor desconocido significan «todas».
+// cualquier valor desconocido significan «todas». Los valores del contrato ya
+// son minúsculas y sin tildes, así que el normalizado es el valor del JSON.
 function categoriaFiltro() {
   if (!filtro) return '';
-  const valor = typeof filtro.value === 'string' ? filtro.value : '';
-  return contiene(CAR_CATEGORIES, valor) ? valor : '';
+  const valor = normaliza(typeof filtro.value === 'string' ? filtro.value : '');
+  return CATEGORIAS.has(valor) ? valor : '';
 }
 
 // El buscador compara el nombre y el nombre de la categoría en pantalla.
@@ -184,11 +151,33 @@ function mensajeAnuncio(visibles, texto, categoria) {
   return `${parte}.`;
 }
 
+// Tras «Quitar los filtros» hay que devolver el foco, porque el botón que lo
+// tenía se oculta. Con ratón o trackpad (pointer: fine) vuelve al buscador;
+// con un toque, al título de la lista con tabindex -1, porque enfocar el
+// buscador abriría el teclado y taparía los resultados recién mostrados
+// (N-7 de ux-10). matchMedia puede no existir: entonces se elige el título.
+function enfocarTrasQuitarFiltros() {
+  const punteroFino = typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(pointer: fine)').matches;
+  if (punteroFino && buscador instanceof HTMLElement) {
+    buscador.focus();
+    return;
+  }
+  const lista = document.getElementById('lista-coches');
+  const seccion = lista instanceof Element ? lista.closest('section') : null;
+  const titulo = seccion instanceof Element ? seccion.querySelector('h2') : null;
+  if (titulo instanceof HTMLElement) {
+    titulo.setAttribute('tabindex', '-1');
+    titulo.focus();
+  }
+}
+
 function quitarFiltros() {
   if (buscador) buscador.value = '';
   if (filtro) filtro.value = '';
   pintaLista('limpiar');
-  if (buscador) buscador.focus();
+  enfocarTrasQuitarFiltros();
 }
 
 // Estado vacío del filtro: texto con el criterio activo y una salida por
@@ -289,7 +278,9 @@ async function main() {
       ? `Los datos de coches no son válidos: ${err.message}`
       : 'No se han podido cargar los coches.';
     lista.replaceChildren(h('li', { class: 'state-error' }, `${motivo} Recarga la página o inténtalo más tarde.`));
-    ui.showStatus(motivo, 'error');
+    // El motivo ya se ve en la lista (una sola vez visible): en #estado queda
+    // oculto a la vista y solo lo anuncia el lector de pantalla (N-10 de ux-10).
+    ui.showStatus(motivo, 'error', { oculto: true });
     return;
   }
 

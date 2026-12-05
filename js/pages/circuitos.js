@@ -170,10 +170,32 @@ function mensajeAnuncio(visibles, texto, orden, motivo) {
   return `${partes.join(', ')}.`;
 }
 
+// Tras «Quitar los filtros» hay que devolver el foco, porque el botón que lo
+// tenía se oculta. Con ratón o trackpad (pointer: fine) vuelve al buscador;
+// con un toque, al título de la lista con tabindex -1, porque enfocar el
+// buscador abriría el teclado y taparía los resultados recién mostrados
+// (N-7 de ux-10). matchMedia puede no existir: entonces se elige el título.
+function enfocarTrasQuitarFiltros() {
+  const punteroFino = typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(pointer: fine)').matches;
+  if (punteroFino && buscador instanceof HTMLElement) {
+    buscador.focus();
+    return;
+  }
+  const lista = document.getElementById('lista-circuitos');
+  const seccion = lista instanceof Element ? lista.closest('section') : null;
+  const titulo = seccion instanceof Element ? seccion.querySelector('h2') : null;
+  if (titulo instanceof HTMLElement) {
+    titulo.setAttribute('tabindex', '-1');
+    titulo.focus();
+  }
+}
+
 function quitarFiltros() {
   if (buscador) buscador.value = '';
   pintaLista('limpiar');
-  if (buscador) buscador.focus();
+  enfocarTrasQuitarFiltros();
 }
 
 // Estado vacío del filtro: texto con el criterio activo y una salida por

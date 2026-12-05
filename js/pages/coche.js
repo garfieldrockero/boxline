@@ -4,6 +4,8 @@
 
 import { h, clear } from '../dom.js';
 import { loadCars, loadCar, loadGlossary, idFromUrl, DataError, CAR_SILHOUETTES } from '../data.js';
+import { normaliza } from '../list-tools.js';
+import { categoriaDePantalla, TRACCION, AERO } from '../car-labels.js';
 import { richText } from '../glossary.js';
 import { decodificarTitulo } from '../effects.js';
 import * as ui from '../ui.js';
@@ -18,32 +20,9 @@ if (tituloPagina instanceof HTMLElement) {
 ui.init();
 ui.initMorphCabecera(document.getElementById('coche-titulo'), 'coches.html');
 
-// Nombres de categoría en pantalla (CONTRATO §3, «Coches v2»).
-const CATEGORIA = {
-  sports: 'Deportivos de serie',
-  touring: 'Turismos',
-  gt4: 'GT4',
-  gt3: 'GT3',
-  gte: 'GTE y GT clásicos',
-  prototype: 'Prototipos',
-  formula: 'Fórmulas',
-  oval: 'Óvalo',
-  dirt: 'Tierra',
-  rallycross: 'Rallycross',
-  offroad: 'Todoterreno'
-};
-
-const TRACCION = {
-  RWD: 'Trasera',
-  FWD: 'Delantera',
-  AWD: 'Integral'
-};
-
-const AERO = {
-  low: 'Baja',
-  medium: 'Media',
-  high: 'Alta'
-};
+// Siluetas del contrato normalizadas una sola vez: el valor de la ficha y el
+// del índice se comprueban sin repetir el antiguo «contiene» (N-5 de ux-10).
+const SILUETAS = new Set(CAR_SILHOUETTES.map(normaliza));
 
 const GRUPOS_TIPS = [
   ['driving', 'Conducción'],
@@ -53,29 +32,11 @@ const GRUPOS_TIPS = [
   ['fuel', 'Combustible']
 ];
 
-// Pertenencia válida tanto si data.js exporta una lista, un Set o un objeto
-// con las claves. Cualquier otra cosa cuenta como «no está».
-function contiene(lista, valor) {
-  if (typeof valor !== 'string' || valor === '') return false;
-  if (Array.isArray(lista)) return lista.includes(valor);
-  if (lista instanceof Set) return lista.has(valor);
-  if (lista !== null && typeof lista === 'object') {
-    return Object.prototype.hasOwnProperty.call(lista, valor);
-  }
-  return false;
-}
-
-// Nombre de la categoría en castellano; si llegara un valor fuera de la tabla,
-// se muestra tal cual (nunca un literal «undefined»).
-function categoriaDePantalla(valor) {
-  if (typeof valor !== 'string' || valor === '') return '';
-  if (Object.prototype.hasOwnProperty.call(CATEGORIA, valor)) return CATEGORIA[valor];
-  return valor;
-}
-
-// Silueta propia del coche: solo si el valor está en la lista del contrato.
+// Silueta propia del coche: solo si el valor (normalizado) está en la lista
+// del contrato; la clase usa el valor normalizado, que es el validado.
 function formaSilueta(valor) {
-  return contiene(CAR_SILHOUETTES, valor) ? valor : '';
+  const normalizado = normaliza(typeof valor === 'string' ? valor : '');
+  return SILUETAS.has(normalizado) ? normalizado : '';
 }
 
 // Pinta la silueta dentro de #coche-silueta (si web-ui ya lo ha añadido).
@@ -148,7 +109,9 @@ function mostrarError(err) {
   for (const panel of document.querySelectorAll('main .panel, main .car-layout')) {
     panel.hidden = true;
   }
-  ui.showStatus(`${motivo} Recarga la página o inténtalo más tarde.`, 'error');
+  // El motivo ya se ve en el resumen (una sola vez visible): en #estado queda
+  // oculto a la vista y solo lo anuncia el lector de pantalla (N-10 de ux-10).
+  ui.showStatus(`${motivo} Recarga la página o inténtalo más tarde.`, 'error', { oculto: true });
 }
 
 function pintar(car, glossary, siluetaIndice) {

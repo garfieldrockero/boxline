@@ -1,7 +1,7 @@
 {
   "id": "monza",
   "name": "Autodromo Nazionale Monza",
-  "layout": "Grand Prix",
+  "layout": "Trazado GP",
   "country": "Italia",
   "lengthKm": 5.793,
   "direction": "cw",
