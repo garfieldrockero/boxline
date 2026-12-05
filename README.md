@@ -1,74 +1,80 @@
 # Box Line
 
-Box Line es una web estática de aficionados para pilotos de iRacing. Reúne en un mismo sitio el mapa interactivo de
-cada circuito con la trazada óptima, la marcha y el punto de frenada curva a curva, los tiempos de referencia por
-licencia y división, la comparación con tus propias vueltas, fichas de coche y un glosario de simracing.
+Box Line es una web de aficionados para pilotos de iRacing que quieren preparar una sesión antes de salir a pista.
+Reúne en un mismo sitio el mapa de cada circuito, la trazada curva a curva, los puntos de frenada, el carácter de cada
+coche y una forma sencilla de medir tu progreso.
 
-Es un proyecto **no oficial**: no está afiliado a iRacing.com Motorsport Simulations ni a la Fórmula 1, y no utiliza
-sus marcas, logos ni capturas. No hay servidor, registro, cookies, analítica ni telemetría. Tus tiempos y tu alias se
-guardan únicamente en el almacenamiento local de tu navegador y nunca salen de él.
+La idea es tener a mano lo que normalmente está repartido entre vídeos, apuntes y hojas de cálculo: aprender un
+circuito, saber dónde frenar y dónde apurar, entender qué te pide el coche y comparar tu vuelta con una referencia.
+Puedes usarla en el ordenador de casa o en una segunda pantalla junto al simulador.
 
-## Qué encontrarás
+La web está en <https://garfieldrockero.github.io/boxline/>. Es un proyecto no oficial: no está afiliado a
+iRacing.com Motorsport Simulations ni a la Fórmula 1, y no utiliza sus marcas, logos ni capturas.
 
-- **Circuitos**: mapa con la trazada, los pianos y las zonas de frenada, detalle de cada curva con marcha y punto de
-  frenada, y una tabla de tiempos de referencia por licencia y división.
-- **Tiempos de referencia**: medianas estimadas para orientarte antes de la primera vuelta cronometrada. Cuando se
-  generen desde la API de iRacing se publicarán solo agregados.
-- **Mis tiempos**: guarda tus vueltas en este navegador, bajo la clave `irapp:v1`, y compáralas con las referencias.
-- **Coches**: fichas con rasgos y consejos de uso.
-- **Glosario**: términos de simracing enlazados desde los textos.
+## Qué tiene
 
-## Cómo verla en local
+### Circuitos
 
-No hay build ni dependencias que instalar. Sirve la raíz del proyecto con Python y abre la dirección en el navegador:
+Hay 68 circuitos: 46 de carretera y 22 óvalos. Cada uno tiene un mapa interactivo con zoom en el que la propia
+trazada se colorea según lo que haces: frenada fuerte, media o ligera, levantar el pie, alivio, o a fondo y sin zona.
+Al elegir una curva se abre su ficha con la marcha, la referencia de frenada, el vértice, la salida, dónde apurar, los
+errores típicos y el uso de los pianos. La página se completa con consejos generales del circuito y una tabla de
+tiempos de referencia.
 
-```sh
-python3 -m http.server -d . 8080
-```
+La lista se puede buscar por nombre, país o nombre corto, y ordenar por nombre, país, longitud o número de curvas de
+la guía.
 
-Después, abre <http://localhost:8080>.
+### Coches
 
-### Tests
+Están los 187 coches de iRacing, cada uno con su categoría, potencia y peso orientativos, rasgos y consejos de
+conducción, frenada, neumáticos, reglaje y combustible. Cada tipo de coche tiene su propia silueta, con diez dibujos
+distintos, y la lista se puede buscar por nombre o filtrar por categoría.
 
-- **En el navegador**: con el servidor anterior en marcha, abre <http://localhost:8080/tests.html>. Son asserts
-  nativos que comprueban, entre otras cosas, el formato de los tiempos, el almacenamiento local y la validación de los
-  datos.
-- **En Python**: los tests de las herramientas no necesitan red ni dependencias externas:
+### Tiempos de referencia
 
-```sh
-python3 -I tools/test_osm_tracks.py
-python3 -I tools/test_osm_to_v2.py
-python3 -I tools/test_estima_pista.py
-```
+Las tablas muestran medianas y percentiles por licencia y división para orientarte antes de tu primera vuelta
+cronometrada. Hoy son estimaciones y solo cubren seis circuitos, con cinco coches de referencia. Cuando se generen
+desde la API de iRacing se publicarán únicamente agregados: nunca nombres ni identificadores de otros pilotos.
 
-También se pueden lanzar todos de una vez con `python3 -I tools/test_*.py`.
+### Mis tiempos
 
-## Datos y estimaciones
+Puedes apuntar tus vueltas con circuito, coche, fecha y una nota, y compararlas con las referencias. Todo se guarda
+solo en el almacenamiento local de tu navegador.
 
-La geometría de los circuitos sale de OpenStreetMap:
+### Analizador de telemetría
 
-1. `tools/osm_tracks.py` descarga la geometría una sola vez y de forma manual, en el equipo de la persona, y la
-   guarda en `tools/osm/`. La web nunca lanza esta descarga.
-2. `tools/osm_to_v2.py` proyecta, orienta y simplifica esa geometría al formato que usa la web, sin red.
-3. `tools/estima_pista.py` detecta las curvas candidatas sobre la forma real y la orden `monta` construye
-   `data/circuits.json` en versión 2.
+El analizador abre un fichero `.ibt` de iRacing directamente en el navegador, sin subirlo a ningún sitio. De la sesión
+saca las vueltas completas y te deja elegir una de referencia y hasta tres para comparar, cada una con su color y su
+estilo de línea. Muestra gráficas por distancia de delta, velocidad, acelerador, freno, marcha y, si el fichero lo
+trae, volante; un mapa con el punto de cada vuelta siguiendo al cursor de las gráficas, que también puedes mover
+tocando la pista; y una tabla por curva con la frenada, la velocidad mínima, el gas, la marcha, la pérdida de tiempo y
+un consejo. También puedes abrir un segundo `.ibt` para añadir sus vueltas a la comparación. Además compara la vuelta
+con la referencia de tu licencia y división y guarda un resumen del análisis en el navegador.
 
-Las curvas, la trazada y los puntos de frenada son **estimaciones** propias calculadas sobre esa forma real: no son
-datos oficiales del circuito ni telemetría de iRacing.
+### Glosario
 
-Los tiempos de referencia de `data/reference-times.json` también son estimaciones orientativas en este momento
-(`"source": "estimate"`). Está pendiente el script local que los generará desde la API de iRacing; cuando exista,
-solo se publicarán agregados (medianas y percentiles por circuito, coche, licencia y división), nunca nombres ni
-identificadores de otros pilotos.
+El glosario reúne 57 términos de simracing y se enlaza desde los textos de circuitos y coches, para que una palabra
+técnica no te corte el ritmo de lectura.
+
+## Privacidad y principios
+
+No hay servidor propio, cuentas, cookies, analítica ni telemetría. Tus tiempos, tu alias y los resúmenes del
+analizador se quedan en tu navegador y nada sale de él. La web no carga nada de fuera: ni CDN, ni fuentes remotas, ni
+paquetes de terceros. El código es HTML, CSS y JavaScript nativo, sin compilación ni dependencias.
+
+## De dónde salen los datos
+
+La forma de cada circuito procede de OpenStreetMap. Sobre esa geometría se calculan las curvas, la trazada y los
+puntos de frenada, que son estimaciones propias y no datos oficiales del circuito ni telemetría de iRacing. Las
+cifras de los coches son orientativas, para comparar modelos, y la lista de coches se tomó de la web de iRacing.
 
 ## Licencias
 
 - **Código**: Apache-2.0. El texto completo está en [`LICENSE`](LICENSE).
-- **Datos de los circuitos**: `data/circuits.json` (el índice), los ficheros `data/circuits/<id>.json` (la geometría
-  de cada circuito) y los datos intermedios de `tools/osm/` derivados de OpenStreetMap (`catalogo.json`,
-  `tanda-*.json`, los `*.v2.json`, `*.candidatos.json` y `*.curvas.json`, y el `.json` de cada circuito) se publican
-  bajo la Open Database License (ODbL 1.0). La geometría procede de OpenStreetMap y se cita como «© colaboradores de
-  OpenStreetMap». La atribución y las condiciones están en <https://www.openstreetmap.org/copyright>.
+- **Datos de los circuitos**: `data/circuits.json` (el índice) y los ficheros `data/circuits/<id>.json` (la geometría
+  de cada circuito) se publican bajo la Open Database License (ODbL 1.0). La geometría procede de OpenStreetMap y se
+  cita como «© colaboradores de OpenStreetMap». La atribución y las condiciones están en
+  <https://www.openstreetmap.org/copyright>.
 - **Fuente**: Titillium Web, de la Accademia di Belle Arti di Urbino, bajo la SIL Open Font License 1.1. Los
   archivos están en `assets/fonts/` junto a su licencia (`assets/fonts/OFL.txt`) y proceden del repositorio oficial
   `google/fonts`; no se carga nada desde servicios externos.
@@ -83,10 +89,13 @@ Sumas SHA-256 de los archivos de la fuente:
 | `TitilliumWeb-BoldItalic.ttf` | `744068ee0f1623c61567b0981d51c49edba012d74c5ba73076847c0143284a25` |
 | `OFL.txt` | `c0562e066174197902a4a10606673d189f067970ef89c6013943b9cf182aadbc` |
 
+## Verla en local
+
+Sirve la raíz del proyecto con `python3 -m http.server 8080` y abre <http://localhost:8080>.
+
 ## Despliegue
 
-GitHub Pages publica la rama `main` desde la raíz del repositorio. No hay GitHub Actions, ni proceso de compilación,
-ni paso de generación: los archivos que se ven en el repositorio son los que sirve la web.
+GitHub Pages publica la rama `main` desde la raíz del repositorio, sin GitHub Actions ni proceso de compilación.
 
 ## Seguridad
 
