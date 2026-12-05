@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-911-cup-992-2",
+    "name": "Porsche 911 Cup (992.2)",
+    "category": "sports",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 510,
+    "weightKg": 1260,
+    "aero": "medium",
+    "abs": true,
+    "tc": false,
+    "summary": "La última evolución del Porsche de copa: sin control de tracción y con el motor detrás del eje trasero.",
+    "traits": [
+      "Motor trasero con mucha tracción",
+      "Sin [[control de tracción|control-de-traccion]]",
+      "Neumático delantero que se degrada pronto",
+      "Frenos potentes y constantes",
+      "Coche de copa: idéntico para todos"
+    ],
+    "tips": {
+      "driving": [
+        "Sin ayuda de tracción: dosifica el gas con el pie a la salida o el coche se cruza.",
+        "El peso trasero ayuda: puedes acelerar antes de lo que parece, siempre con el volante recto.",
+        "En frenada el morro se aligera: cuidado al bajar marchas con el coche todavía girando."
+      ],
+      "braking": [
+        "Lleva [[ABS|abs]], pero la trasera no perdona: frena recto y suelta el pedal al girar.",
+        "El [[freno motor|freno-motor]] es fuerte: [[empareja revoluciones|emparejar-revoluciones]] al reducir o bloquearás la trasera."
+      ],
+      "tyres": [
+        "El delantero se degrada antes: alarga la entrada en las curvas de izquierdas.",
+        "Con neumático frío el coche subvira: dale dos vueltas antes de buscar el límite."
+      ],
+      "setup": [
+        "Al ser monomarca, céntrate en [[presiones|presion-de-neumaticos]] y en el [[reparto de frenada|reparto-de-frenada]].",
+        "Si la trasera se mueve al frenar, lleva el reparto hacia delante."
+      ],
+      "fuel": [
+        "Carreras cortas y depósito suficiente: sal siempre con margen de una vuelta.",
+        "Con poco combustible el coche gira un poco mejor: úsalo solo en [[clasificación|clasificacion]]."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

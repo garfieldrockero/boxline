@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "offroad-pro-2-truck",
+    "name": "Lucas Oil Off Road Pro 2 Truck",
+    "category": "offroad",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1800,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Camioneta de short course con dos ruedas motrices: salta, derrapa y pide gas constante.",
+    "traits": [
+      "Tracción trasera y mucha suspensión",
+      "Motor potente para su peso",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Pensada para saltos y baches",
+      "Neumáticos de tierra de tacos"
+    ],
+    "tips": {
+      "driving": [
+        "En los saltos llega recto y con el gas fijo: el coche vuela mejor cuanto menos se corrige.",
+        "La tracción trasera se suelta en las curvas de tierra: abre el gas cuando el coche ya apunta a la salida.",
+        "Aprovecha los peraltes y las zonas lisas para recuperar velocidad; en los baches, levanta un poco."
+      ],
+      "braking": [
+        "Frena antes del bache grande: frenar en pleno salto descoloca el coche en el aire.",
+        "Sin ABS, el bloqueo en tierra es inmediato: pisa con progresión y suelta al girar.",
+        "En las curvas cerradas de short course, frena recto y deja rodar el coche hacia el vértice."
+      ],
+      "tyres": [
+        "Los neumáticos de tierra se calientan y pierden agarre en tandas largas: no derrapes por gusto.",
+        "El desgaste es mayor en el eje trasero por la tracción: cuida las salidas."
+      ],
+      "setup": [
+        "Los muelles y la altura mandan en los saltos: cambia poco y prueba en la misma pista.",
+        "El [[reparto de frenada|reparto-de-frenada]] y las [[presiones|presion-de-neumaticos]] son buenos puntos de partida antes de tocar el motor."
+      ],
+      "fuel": [
+        "El motor gasta mucho: en carreras largas, carga con margen.",
+        "En clasificación, sal con lo justo: la camioneta se siente más ágil en los saltos."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

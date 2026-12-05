@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-corvette-z06-gt3r",
+    "name": "Chevrolet Corvette Z06 GT3.R",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1310,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "El GT3 más potente de la parrilla: V8 grande, frenada enorme y un morro que pide paciencia en las curvas lentas.",
+    "traits": [
+      "V8 atmosférico de gran cilindrada",
+      "Frenos muy potentes y constantes",
+      "Morro pesado en las curvas lentas",
+      "Muy estable a alta velocidad",
+      "Mucho par a bajas vueltas"
+    ],
+    "tips": {
+      "driving": [
+        "El V8 empuja desde muy abajo: dosifica el gas a la salida o el [[control de tracción|control-de-traccion]] corta y te frena.",
+        "Es un coche ancho: en las [[horquillas|horquilla]] abre la entrada y no tengas prisa por acelerar.",
+        "En curva rápida se siente pegado: confía en la [[carga aerodinámica|carga-aerodinamica]] desde la entrada."
+      ],
+      "braking": [
+        "Tiene uno de los mejores frenos de la categoría: retrasa el [[punto de frenada|punto-de-frenada]] poco a poco, no de golpe.",
+        "Con [[ABS|abs]], la [[frenada degresiva|trail-braking]] carga el morro y evita que se abra al girar.",
+        "Cuida los frenos al final del [[stint|stint]]: el peso y la potencia los calientan mucho."
+      ],
+      "tyres": [
+        "Con 600 caballos, la trasera se castiga si abres gas antes del vértice en las curvas lentas.",
+        "Revisa las presiones tras cada cambio de [[setup|setup]]: es muy sensible al neumático."
+      ],
+      "setup": [
+        "Protege el delantero en circuitos de derechas: prueba presiones algo más bajas delante.",
+        "Si el coche subvira en curva lenta, aligera la [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "V8 grande y sediento: en carreras largas baja el [[mapa motor|mapa-motor]] antes de quedarte corto.",
+        "Con el depósito lleno el morro pesa más: prueba las curvas lentas con esa carga."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

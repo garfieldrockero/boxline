@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-919-lmp1",
+    "name": "Porsche 919 LMP1",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "AWD",
+    "powerHp": 900,
+    "weightKg": 875,
+    "aero": "high",
+    "abs": false,
+    "tc": true,
+    "summary": "Híbrido con más de 900 hp: tracción total eléctrica, carga enorme y una conducción muy técnica.",
+    "traits": [
+      "Híbrido con tracción delantera eléctrica",
+      "Más de 900 hp combinados",
+      "[[Control de tracción|control-de-traccion]] y [[freno motor|freno-motor]] muy presentes",
+      "Aerodinámica extrema"
+    ],
+    "tips": {
+      "driving": [
+        "Usa el boost con cabeza: al acelerar sale mucha potencia y la trasera se entera.",
+        "La tracción total ayuda a la salida, pero el coche es muy ligero: no te confíes.",
+        "Cuida la energía: en [[tandas|tanda]] largas el boost puede faltar al final."
+      ],
+      "braking": [
+        "Frena tardísimo y con el coche recto: la carga es enorme.",
+        "Sin [[ABS|abs]], el bloqueo en las frenadas fuertes es el error clásico."
+      ],
+      "tyres": [
+        "Los neumáticos tardan en calentar: dos vueltas con margen.",
+        "La potencia castiga la trasera si sales fuerte de las lentas."
+      ],
+      "setup": [
+        "No toques el [[setup|setup]] sin datos: es un coche muy sensible.",
+        "El [[mapa motor|mapa-motor]] cambia el consumo y la entrega."
+      ],
+      "fuel": [
+        "Consumo alto: la [[parada en boxes|parada-en-boxes]] decide carreras.",
+        "El consumo cambia con el mapa motor: elige el mapa de carrera antes de calcular la parada."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

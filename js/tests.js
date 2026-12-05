@@ -6,8 +6,9 @@
 import { h, s, clear } from './dom.js';
 import { parseLapTime, lapTimeFromParts, splitLapTimeFields, formatLapTime, formatDelta } from './laptime.js';
 import {
-  validateCircuits, validateCircuit, validateCircuitIndex, validateCars, validateReference, validateGlossary,
-  loadCircuits, loadCircuit, loadCircuitIndex, clearDataCache, DataError, byteLength
+  validateCircuits, validateCircuit, validateCircuitIndex, validateCars, validateCarIndex, validateCarFile,
+  validateReference, validateGlossary, CAR_CATEGORIES, CAR_SILHOUETTES,
+  loadCircuits, loadCircuit, loadCircuitIndex, loadCars, loadCar, clearDataCache, DataError, byteLength
 } from './data.js';
 import { richText } from './glossary.js';
 import {
@@ -492,8 +493,9 @@ function puntosOvalo(cx, cy, recta, radio, paso) {
   return pts;
 }
 
-// Circuito sintético v2 sobre cualquier polígono de más de 500 m: las
-// curvas van por fracciones de vuelta, ordenadas y sin envolver s=0.
+// Circuito sintético v2 sobre cualquier polígono de más de 300 m (el mínimo
+// del contrato para los óvalos cortos): las curvas van por fracciones de
+// vuelta, ordenadas y sin envolver s=0.
 function circuitoConPuntos(pts) {
   const P = perimetro(pts);
   const lengthM = Math.round(P * 10) / 10;
@@ -594,6 +596,15 @@ function circuitosV2Ok() {
   return environ(circuitoConPuntos(puntosOvalo(0, 0, 200, 60, 5)));
 }
 
+// Óvalo tipo estadio de perímetro aproximado: rectas y dos semicírculos de
+// radio fijo. Para 350 m salen 70 puntos y una vuelta de ~349,8 m, el caso de
+// un óvalo corto (Slinger ronda los 0,4 km).
+function ovaloDePerimetro(objetivo) {
+  const radio = 30;
+  const recta = objetivo / 2 - Math.PI * radio;
+  return puntosOvalo(0, 0, recta, radio, 5);
+}
+
 // Circuito circular mínimo para buildTrack (sin los campos de texto, que no
 // usa la geometría): offsets fijos en la trazada.
 function puntosCirculo(cx, cy, radio, n) {
@@ -645,6 +656,39 @@ function cochesOk() {
   return { version: 1, cars: [cocheOk()] };
 }
 
+// Coche v2: el mismo de la v1 con la silueta obligatoria.
+function cocheV2Ok() {
+  const coche = cocheOk();
+  coche.silhouette = 'roadster';
+  return coche;
+}
+
+function indiceCochesOk() {
+  const c = cocheV2Ok();
+  return {
+    version: 2,
+    cars: [{
+      id: c.id,
+      name: c.name,
+      category: c.category,
+      license: c.license,
+      drivetrain: c.drivetrain,
+      powerHp: c.powerHp,
+      weightKg: c.weightKg,
+      aero: c.aero,
+      abs: c.abs,
+      tc: c.tc,
+      summary: c.summary,
+      silhouette: c.silhouette,
+      file: `data/cars/${c.id}.json`
+    }]
+  };
+}
+
+function ficheroCocheOk() {
+  return { version: 1, car: cocheV2Ok() };
+}
+
 function celdaOk(median, p25, n) {
   return { median, p25, n };
 }
@@ -673,6 +717,71 @@ test('data v2: un circuito sintético válido pasa', () => {
   const data = validateCircuits(circuitosV2Ok());
   eq(data.circuits.length, 1, 'un circuito');
   eq(data.circuits[0].geometry.points.length, 156, '156 puntos de óvalo');
+});
+
+test('data v2: un circuito con 2 curvas pasa (mínimo del contrato, óvalos)', () => {
+  const dosCurvas = circuitosV2Ok();
+  dosCurvas.circuits[0].corners.splice(1, 1);
+  const data = validateCircuits(dosCurvas);
+  eq(data.circuits[0].corners.length, 2, 'dos curvas');
+
+  // El índice v3 también acepta dos curvas documentadas.
+  const indice = validateCircuitIndex({
+    version: 3,
+    circuits: [{
+      id: data.circuits[0].id,
+      name: data.circuits[0].name,
+      country: data.circuits[0].country,
+      layout: data.circuits[0].layout,
+      lengthKm: data.circuits[0].lengthKm,
+      turns: 2,
+      direction: data.circuits[0].direction,
+      file: `circuits/${data.circuits[0].id}.json`
+    }]
+  });
+  eq(indice.circuits[0].turns, 2, 'dos curvas en el índice');
+});
+
+test('data v2: un circuito con 1 curva lanza', () => {
+  const unaCurva = circuitosV2Ok();
+  unaCurva.circuits[0].corners.splice(1, 2);
+  const err = lanza(() => validateCircuits(unaCurva), 'una sola curva');
+  ok(err instanceof DataError, 'es DataError');
+  ok(err.message.includes('entre 2 y 25'), 'el mensaje pide entre 2 y 25 curvas');
+});
+
+test('data v2: un óvalo corto de 350 m pasa (mínimo lengthM de 300 m)', () => {
+  // Slinger y otros óvalos cortos no llegan a 500 m. El mínimo del contrato
+  // es 300 m: un circuito de ~350 m con sus tres curvas tiene que validar.
+  const data = environ(circuitoConPuntos(ovaloDePerimetro(350)));
+  const validado = validateCircuits(data);
+  const circuito = validado.circuits[0];
+  ok(circuito.geometry.lengthM >= 300 && circuito.geometry.lengthM < 500,
+    `la vuelta mide ${circuito.geometry.lengthM} m (entre 300 y 500)`);
+  eq(circuito.corners.length, 3, 'las tres curvas del fixture');
+  eq(circuito.lengthKm, circuito.geometry.lengthM / 1000, 'lengthKm cuadra con lengthM');
+  // El índice v3 solo exige lengthKm > 0 (y ≤ 100): 0,35 km pasa.
+  const indice = validateCircuitIndex({
+    version: 3,
+    circuits: [{
+      id: circuito.id,
+      name: circuito.name,
+      country: circuito.country,
+      layout: circuito.layout,
+      lengthKm: circuito.lengthKm,
+      turns: circuito.corners.length,
+      direction: circuito.direction,
+      file: `circuits/${circuito.id}.json`
+    }]
+  });
+  eq(indice.circuits[0].lengthKm, circuito.lengthKm, 'el índice acepta 0,35 km');
+});
+
+test('data v2: un óvalo de 250 m se rechaza por lengthM', () => {
+  const mal = environ(circuitoConPuntos(ovaloDePerimetro(250)));
+  const err = lanza(() => validateCircuits(mal), 'óvalo de 250 m');
+  ok(err instanceof DataError, 'es DataError');
+  ok(err.message.includes('lengthM'), 'el mensaje nombra lengthM');
 });
 
 test('data v2: version 1 ya no se acepta', () => {
@@ -907,7 +1016,7 @@ test('índice v3: version 2, 1 o texto lanzan', () => {
 
 test('índice v3: turns, lengthKm y direction fuera de rango lanzan', () => {
   const cases = [
-    ['turns', 2], ['turns', 26], ['turns', '3'], ['turns', 3.5],
+    ['turns', 1], ['turns', 26], ['turns', '3'], ['turns', 3.5],
     ['lengthKm', 0], ['lengthKm', -1], ['lengthKm', 101], ['lengthKm', '7'],
     ['direction', 'up']
   ];
@@ -928,6 +1037,50 @@ test('índice v3: textos con HTML, control o demasiado largos lanzan', () => {
   const largoTxt = indiceOk();
   largoTxt.circuits[0].layout = 'x'.repeat(121);
   lanza(() => validateCircuitIndex(largoTxt), 'layout de 121');
+});
+
+test('índice v3: aliases válidos pasan y el campo es opcional', () => {
+  const conAliases = indiceOk();
+  conAliases.circuits[0].aliases = ['Óvalo', 'Circuito de prueba', 'COTA', 'Anillo'];
+  const validado = validateCircuitIndex(conAliases);
+  eq(validado.circuits[0].aliases.length, 4, 'cuatro alias');
+  const vacio = indiceOk();
+  vacio.circuits[0].aliases = [];
+  validateCircuitIndex(vacio);
+  const sinAliases = indiceOk();
+  ok(!('aliases' in sinAliases.circuits[0]), 'el fixture no lleva aliases');
+  validateCircuitIndex(sinAliases);
+});
+
+test('índice v3: aliases mal formados lanzan', () => {
+  const valores = [
+    ['no es lista', 'Óvalo'],
+    ['null', null],
+    ['más de cuatro', ['a', 'b', 'c', 'd', 'e']],
+    ['vacío', ['']],
+    ['demasiado largo', ['x'.repeat(41)]],
+    ['con marca', ['[[Óvalo|ovalo]]']],
+    ['con corchete suelto', ['Óvalo ]]']],
+    ['con barra', ['Óvalo | Circuito']],
+    ['con HTML', ['<b>Óvalo</b>']],
+    ['con control', ['Óvalo\u0000']],
+    ['no es texto', [7]]
+  ];
+  for (const [nombre, valor] of valores) {
+    const mal = indiceOk();
+    mal.circuits[0].aliases = valor;
+    lanza(() => validateCircuitIndex(mal), `aliases ${nombre}`);
+  }
+  const repetido = indiceOk();
+  repetido.circuits[0].aliases = ['Óvalo', 'Óvalo'];
+  lanza(() => validateCircuitIndex(repetido), 'alias repetido');
+});
+
+test('índice v3: una clave de más junto a aliases sigue lanzando', () => {
+  const mal = indiceOk();
+  mal.circuits[0].aliases = ['Óvalo'];
+  mal.circuits[0].summary = 'texto que no toca en el índice';
+  lanza(() => validateCircuitIndex(mal), 'clave de más con aliases');
 });
 
 test('validateCircuit: una entrada v2 suelta pasa y una inválida lanza', () => {
@@ -984,6 +1137,157 @@ test('data: potencia negativa lanza', () => {
   const mal = cochesOk();
   mal.cars[0].powerHp = -50;
   lanza(() => validateCars(mal), 'potencia negativa');
+});
+
+test('data: la v1 deduce la silueta de cada coche', () => {
+  const data = validateCars(cochesOk());
+  eq(data.cars[0].silhouette, 'roadster', 'sports → roadster');
+  for (const [categoria, silueta] of [
+    ['gt4', 'gt'], ['gt3', 'gt'], ['gte', 'gt'], ['formula', 'formula']
+  ]) {
+    const coches = cochesOk();
+    coches.cars[0].category = categoria;
+    eq(validateCars(coches).cars[0].silhouette, silueta, `${categoria} → ${silueta}`);
+  }
+});
+
+test('data: la v1 acepta una silueta explícita y rechaza una mala', () => {
+  const bien = cochesOk();
+  bien.cars[0].category = 'touring';
+  bien.cars[0].silhouette = 'saloon';
+  eq(validateCars(bien).cars[0].silhouette, 'saloon', 'silueta explícita');
+  const mal = cochesOk();
+  mal.cars[0].silhouette = 'avion';
+  lanza(() => validateCars(mal), 'silueta desconocida');
+});
+
+test('data: la v1 rechaza una categoría sin silueta deducible', () => {
+  const mal = cochesOk();
+  mal.cars[0].category = 'touring';
+  lanza(() => validateCars(mal), 'touring sin silueta');
+});
+
+test('data: CAR_CATEGORIES y CAR_SILHOUETTES tienen los valores del contrato', () => {
+  eq(CAR_CATEGORIES.length, 11, 'once categorías');
+  for (const categoria of ['sports', 'touring', 'gt4', 'gt3', 'gte', 'prototype', 'formula', 'oval', 'dirt', 'rallycross', 'offroad']) {
+    ok(CAR_CATEGORIES.includes(categoria), `categoría ${categoria}`);
+  }
+  eq(CAR_SILHOUETTES.length, 10, 'diez siluetas');
+  for (const silueta of ['roadster', 'hatch', 'saloon', 'gt', 'prototype', 'formula', 'stockcar', 'pickup', 'sprint', 'modified']) {
+    ok(CAR_SILHOUETTES.includes(silueta), `silueta ${silueta}`);
+  }
+});
+
+// ---------- data.js: índice de coches (v2) y fichero de cada coche ----------
+
+test('índice de coches v2: un índice válido pasa', () => {
+  const indice = validateCarIndex(indiceCochesOk());
+  eq(indice.cars.length, 1, 'una entrada');
+  eq(indice.cars[0].id, 'mx5', 'id');
+  eq(indice.cars[0].file, 'data/cars/mx5.json', 'ruta del fichero');
+});
+
+test('índice de coches v2: traits o tips en la entrada lanzan', () => {
+  const conTraits = indiceCochesOk();
+  conTraits.cars[0].traits = ['x'];
+  const err = lanza(() => validateCarIndex(conTraits), 'traits en el índice');
+  ok(err instanceof DataError, 'es DataError');
+  const conTips = indiceCochesOk();
+  conTips.cars[0].tips = { driving: ['x'] };
+  lanza(() => validateCarIndex(conTips), 'tips en el índice');
+  const sinCampo = indiceCochesOk();
+  delete sinCampo.cars[0].silhouette;
+  lanza(() => validateCarIndex(sinCampo), 'sin silueta');
+});
+
+test('índice de coches v2: file con otra ruta lanza', () => {
+  for (const file of [
+    'cars/mx5.json',
+    'data/cars/otro.json',
+    'data/cars/../mx5.json',
+    '/data/cars/mx5.json',
+    'data//cars/mx5.json',
+    'data/cars/mx5.JSON',
+    'data/cars/mx5.json ',
+    ' data/cars/mx5.json',
+    'data/cars/mx5.json?x=1'
+  ]) {
+    const mal = indiceCochesOk();
+    mal.cars[0].file = file;
+    lanza(() => validateCarIndex(mal), `file "${file}"`);
+  }
+});
+
+test('índice de coches v2: ids repetidos, versión o silueta mala lanzan', () => {
+  const repetido = indiceCochesOk();
+  repetido.cars.push({ ...repetido.cars[0] });
+  lanza(() => validateCarIndex(repetido), 'id repetido');
+  for (const version of [1, 3, '2', null]) {
+    const mal = indiceCochesOk();
+    mal.version = version;
+    lanza(() => validateCarIndex(mal), `version ${JSON.stringify(version)}`);
+  }
+  const siluetaMala = indiceCochesOk();
+  siluetaMala.cars[0].silhouette = 'avion';
+  lanza(() => validateCarIndex(siluetaMala), 'silueta desconocida');
+});
+
+test('índice de coches v2: una categoría nueva válida pasa', () => {
+  const indice = indiceCochesOk();
+  indice.cars[0].category = 'touring';
+  indice.cars[0].silhouette = 'saloon';
+  const validado = validateCarIndex(indice);
+  eq(validado.cars[0].category, 'touring', 'touring');
+});
+
+test('fichero de coche v2: un coche completo pasa', () => {
+  const fichero = validateCarFile(ficheroCocheOk(), 'mx5');
+  eq(fichero.car.id, 'mx5', 'id del coche');
+  eq(fichero.car.silhouette, 'roadster', 'silueta');
+});
+
+test('fichero de coche v2: un id distinto lanza', () => {
+  const err = lanza(() => validateCarFile(ficheroCocheOk(), 'otro'), 'id distinto');
+  ok(err instanceof DataError, 'es DataError');
+  ok(err.message.includes('"mx5"') && err.message.includes('"otro"'), 'el mensaje nombra los dos ids');
+});
+
+test('fichero de coche v2: una clave de más o sin silueta lanza', () => {
+  const conExtra = ficheroCocheOk();
+  conExtra.extra = true;
+  lanza(() => validateCarFile(conExtra, 'mx5'), 'clave de más en el sobre');
+  const sinSilueta = ficheroCocheOk();
+  delete sinSilueta.car.silhouette;
+  lanza(() => validateCarFile(sinSilueta, 'mx5'), 'sin silueta');
+  const grupoMalo = ficheroCocheOk();
+  grupoMalo.car.tips.otro = ['x'];
+  lanza(() => validateCarFile(grupoMalo, 'mx5'), 'grupo de tips desconocido');
+});
+
+test('fichero de coche v2: el objeto car lleva exactamente las claves del contrato', () => {
+  // B-4 de la revisión de seguridad 8: las claves son las de la v1 más
+  // silhouette, ni una más ni una menos.
+  const conExtra = ficheroCocheOk();
+  conExtra.car.color = 'rojo';
+  const err = lanza(() => validateCarFile(conExtra, 'mx5'), 'clave de más dentro de car');
+  ok(err instanceof DataError, 'es DataError');
+  for (const clave of ['id', 'name', 'category', 'license', 'drivetrain', 'powerHp',
+    'weightKg', 'aero', 'abs', 'tc', 'summary', 'traits', 'tips', 'silhouette']) {
+    const sinClave = ficheroCocheOk();
+    delete sinClave.car[clave];
+    lanza(() => validateCarFile(sinClave, 'mx5'), `sin ${clave}`);
+  }
+  validateCarFile(ficheroCocheOk(), 'mx5');
+});
+
+test('fichero de coche v2: una silueta mala o una categoría nueva válida', () => {
+  const mala = ficheroCocheOk();
+  mala.car.silhouette = 'avion';
+  lanza(() => validateCarFile(mala, 'mx5'), 'silueta desconocida');
+  const nueva = ficheroCocheOk();
+  nueva.car.category = 'prototype';
+  nueva.car.silhouette = 'prototype';
+  eq(validateCarFile(nueva, 'mx5').car.category, 'prototype', 'prototipo');
 });
 
 // ---------- data.js: validateReference ----------
@@ -2920,6 +3224,121 @@ testAsync('carga v2: el circuits.json de hoy sigue funcionando', async () => {
   });
 });
 
+// ---------- data.js: carga de coches (v1 completa y v2 con índice) ----------
+
+testAsync('coches v1: loadCars valida y añade la silueta deducida', async () => {
+  clearDataCache();
+  await conFetchFalso({ 'data/cars.json': cochesOk() }, async (pedidas) => {
+    const doc = await loadCars();
+    eq(doc.version, 1, 'versión');
+    eq(doc.cars.length, 1, 'un coche');
+    eq(doc.cars[0].silhouette, 'roadster', 'silueta deducida');
+    eq(pedidas[0], 'data/cars.json', 'se pide el documento de coches');
+    eq(pedidas.length, 1, 'la v1 no pide ficheros sueltos');
+  });
+});
+
+testAsync('coches v2: loadCars devuelve el índice validado', async () => {
+  clearDataCache();
+  await conFetchFalso({ 'data/cars.json': indiceCochesOk() }, async (pedidas) => {
+    const doc = await loadCars();
+    eq(doc.version, 2, 'versión');
+    eq(doc.cars.length, 1, 'una entrada');
+    eq(doc.cars[0].file, 'data/cars/mx5.json', 'ruta del fichero');
+    eq(pedidas.length, 1, 'solo se pide el índice');
+  });
+});
+
+testAsync('coches v2: loadCars valida las marcas del summary contra el glosario', async () => {
+  clearDataCache();
+  const glosario = glosarioSintetico();
+  const indice = indiceCochesOk();
+  indice.cars[0].summary = 'Coche que perdona el [[trail-braking|trail-braking]].';
+  await conFetchFalso({ 'data/cars.json': indice }, async () => {
+    const doc = await loadCars(glosario);
+    eq(doc.cars.length, 1, 'una entrada');
+  });
+});
+
+testAsync('coches v2: loadCars rechaza un summary con un id fuera del glosario', async () => {
+  clearDataCache();
+  const glosario = glosarioSintetico();
+  const indice = indiceCochesOk();
+  indice.cars[0].summary = 'Coche con [[subviraje|subviraje]] en las lentas.';
+  await conFetchFalso({ 'data/cars.json': indice }, async () => {
+    const err = await rechaza(() => loadCars(glosario), 'id fuera del glosario');
+    ok(err instanceof DataError, 'es DataError');
+    ok(err.message.includes('subviraje'), 'el mensaje nombra el id que falla');
+  });
+});
+
+testAsync('coches v2: sin glosario, loadCars solo valida la sintaxis de las marcas', async () => {
+  clearDataCache();
+  const indice = indiceCochesOk();
+  indice.cars[0].summary = 'Coche con [[subviraje|subviraje]] en las lentas.';
+  await conFetchFalso({ 'data/cars.json': indice }, async () => {
+    const doc = await loadCars();
+    eq(doc.cars.length, 1, 'una entrada');
+  });
+});
+
+testAsync('coches v2: loadCar pide exactamente data/cars/<id>.json', async () => {
+  clearDataCache();
+  await conFetchFalso(
+    { 'data/cars.json': indiceCochesOk(), 'data/cars/mx5.json': ficheroCocheOk() },
+    async (pedidas) => {
+      const coche = await loadCar('mx5');
+      eq(coche.id, 'mx5', 'id del coche');
+      eq(coche.tips.driving.length, 1, 'tips del coche completo');
+      eq(pedidas.filter((p) => p === 'data/cars/mx5.json').length, 1,
+        'el fichero del coche se pide una sola vez');
+      eq(pedidas[0], 'data/cars.json', 'lo primero es el índice');
+    });
+});
+
+testAsync('coches v2: un id fuera del índice no pide ningún fichero', async () => {
+  clearDataCache();
+  await conFetchFalso({ 'data/cars.json': indiceCochesOk() }, async (pedidas) => {
+    const err = await rechaza(() => loadCar('no-existe'), 'id fuera del índice');
+    ok(err instanceof DataError, 'es DataError');
+    eq(pedidas.length, 1, 'solo se pide el índice');
+  });
+});
+
+testAsync('coches v2: un fichero con otro id se rechaza', async () => {
+  clearDataCache();
+  const otro = ficheroCocheOk();
+  otro.car.id = 'otro';
+  await conFetchFalso(
+    { 'data/cars.json': indiceCochesOk(), 'data/cars/mx5.json': otro },
+    async () => {
+      const err = await rechaza(() => loadCar('mx5'), 'id del fichero distinto');
+      ok(err instanceof DataError, 'es DataError');
+      ok(err.message.includes('"otro"'), 'el mensaje dice qué id trae el fichero');
+    });
+});
+
+testAsync('coches v2: si falta el fichero del coche, el error lo nombra', async () => {
+  clearDataCache();
+  await conFetchFalso({ 'data/cars.json': indiceCochesOk() }, async () => {
+    const err = await rechaza(() => loadCar('mx5'), 'fichero ausente');
+    ok(err instanceof DataError, 'es DataError');
+    ok(err.message.includes('data/cars/mx5.json'), 'el mensaje nombra el fichero');
+  });
+});
+
+testAsync('coches v1: loadCar busca el coche en la lista', async () => {
+  clearDataCache();
+  await conFetchFalso({ 'data/cars.json': cochesOk() }, async (pedidas) => {
+    const coche = await loadCar('mx5');
+    eq(coche.id, 'mx5', 'id');
+    eq(coche.silhouette, 'roadster', 'silueta deducida');
+    eq(pedidas.length, 1, 'solo se pide el documento');
+    const err = await rechaza(() => loadCar('otro'), 'id fuera de la lista');
+    ok(err instanceof DataError, 'es DataError');
+  });
+});
+
 // ---------- effects.js: funciones puras ----------
 
 test('effects: formatoCuenta deja los enteros sin separador de miles', () => {
@@ -2978,8 +3397,10 @@ for (const prueba of pruebasAsync) {
 // a través de la lista compartida #resultados (no exporta nada; se propone en
 // el informe que exporte una función como los otros dos) y tests-chart.js con
 // el evento «tests-resultado». El resumen superior no dice «todo correcto»
-// hasta tener los cinco, y si uno no informa en 10 s se avisa en rojo con su
-// nombre.
+// hasta tener los cinco; mientras falte alguno dice «aún en marcha». Solo
+// cuando vence el plazo de cada módulo (60 s para tests-ibt.js, que construye
+// buffers grandes y publica al final, y 10 s para el resto) se avisa en rojo
+// con su nombre.
 
 const MODULOS_PRUEBAS = [
   { id: 'tests', nombre: 'tests.js' },
@@ -2989,9 +3410,21 @@ const MODULOS_PRUEBAS = [
   { id: 'chart', nombre: 'tests-chart.js' }
 ];
 const ESPERA_INFORME_MS = 10000;
+const ESPERA_IBT_MS = 60000;
 const informes = new Map();
 const sinInforme = new Set();
-let temporizadorInforme = 0;
+const esperasInforme = new Map();
+
+// Plazo de cada módulo. tests-ibt.js solo publica al terminar todas sus
+// pruebas y algunas usan buffers de 260 000 muestras: 10 s se quedaban cortos
+// en equipos lentos (problema 2 de prueba-20).
+function esperaDeModulo(id) {
+  return id === 'ibt' ? ESPERA_IBT_MS : ESPERA_INFORME_MS;
+}
+
+function segundosDeEspera(id) {
+  return Math.round(esperaDeModulo(id) / 1000);
+}
 
 function nombreModulo(id) {
   const modulo = MODULOS_PRUEBAS.find((m) => m.id === id);
@@ -3022,41 +3455,67 @@ function totalesInformes() {
   return { total, fallos: fallosTotales };
 }
 
-// Escribe el resumen superior: espera, parcial con lo que falta o definitivo.
+// Escribe el resumen superior: en marcha, parcial con lo que falta o definitivo.
 function publicarResumen() {
   if (!resumen) return;
   const { total, fallos: fallosTotales } = totalesInformes();
   const perdidos = idsSinInforme();
   const faltan = idsFaltan();
-  if (perdidos.length > 0) {
-    resumen.textContent = `Recibidas ${total} pruebas de ${informes.size} de ${MODULOS_PRUEBAS.length} módulos. `
-      + `Sin resultado de ${nombresDe(perdidos)}.`;
-    return;
-  }
-  if (faltan.length > 0) {
-    resumen.textContent = `Recibidas ${total} pruebas de ${informes.size} de ${MODULOS_PRUEBAS.length} módulos; `
-      + `esperando a ${nombresDe(faltan)}.`;
+  if (perdidos.length > 0 || faltan.length > 0) {
+    const base = `Recibidas ${total} pruebas de ${informes.size} de ${MODULOS_PRUEBAS.length} módulos`;
+    if (perdidos.length > 0 && faltan.length > 0) {
+      resumen.textContent = `${base}. Sin resultado de ${nombresDe(perdidos)}; `
+        + `aún en marcha: ${nombresDe(faltan)}.`;
+    } else if (perdidos.length > 0) {
+      resumen.textContent = `${base}. Sin resultado de ${nombresDe(perdidos)}.`;
+    } else {
+      resumen.textContent = `${base}; aún en marcha: ${nombresDe(faltan)}.`;
+    }
     return;
   }
   resumen.textContent = resumenPruebas(total, fallosTotales);
 }
 
-// Aviso rojo solo cuando ya está el resultado final o algún módulo no informa.
+// Aviso rojo solo cuando ya está el resultado final o algún módulo no informa
+// al vencer su plazo.
 function publicarEstado() {
   const perdidos = idsSinInforme();
   const { fallos: fallosTotales } = totalesInformes();
   if (perdidos.length > 0) {
+    const plazos = perdidos
+      .map((id) => `${nombreModulo(id)}: ${segundosDeEspera(id)} s`)
+      .join(', ');
     const aviso = `No hay resultado de ${nombresDe(perdidos)}. `
-      + 'Revisa que el módulo exista y cargue sin errores (se esperaron 10 s).';
+      + `Revisa que el módulo exista y cargue sin errores (plazo: ${plazos}).`;
     ui.showStatus(fallosTotales > 0 ? `${avisoFallos(fallosTotales)} ${aviso}` : aviso, 'error');
     return;
   }
-  if (idsFaltan().length > 0) return; // todavía esperando: no se toca #estado
+  if (idsFaltan().length > 0) return; // todavía en marcha: no se toca #estado
   if (fallosTotales > 0) ui.showStatus(avisoFallos(fallosTotales), 'error');
 }
 
-// Registra el resultado de un módulo. Si llega después del aviso de 10 s, el
-// módulo deja de contar como ausente.
+// Cancela el plazo de un módulo en cuanto publica su informe.
+function cancelarEsperaInforme(id) {
+  const temporizador = esperasInforme.get(id);
+  if (temporizador) {
+    clearTimeout(temporizador);
+    esperasInforme.delete(id);
+  }
+}
+
+// Cada módulo tiene su propio plazo: si al vencer no ha publicado nada, se
+// marca como ausente y el resumen deja de decir «aún en marcha» para él.
+function programarEsperaInforme(id) {
+  cancelarEsperaInforme(id);
+  const temporizador = setTimeout(() => {
+    esperasInforme.delete(id);
+    if (!informes.has(id)) marcarSinInforme(id);
+  }, esperaDeModulo(id));
+  esperasInforme.set(id, temporizador);
+}
+
+// Registra el resultado de un módulo. Si llega después del aviso, el módulo
+// deja de contar como ausente.
 function registrarInforme(id, total, fallosModulo) {
   if (!MODULOS_PRUEBAS.some((m) => m.id === id)) return;
   const t = Number(total);
@@ -3064,16 +3523,14 @@ function registrarInforme(id, total, fallosModulo) {
   if (!Number.isFinite(t) || !Number.isFinite(f) || t < 0 || f < 0) return;
   informes.set(id, { total: Math.round(t), fallos: Math.round(f) });
   sinInforme.delete(id);
-  if (informes.size === MODULOS_PRUEBAS.length && temporizadorInforme) {
-    clearTimeout(temporizadorInforme);
-    temporizadorInforme = 0;
-  }
+  cancelarEsperaInforme(id);
   publicarResumen();
   publicarEstado();
 }
 
 function marcarSinInforme(id) {
   if (!MODULOS_PRUEBAS.some((m) => m.id === id)) return;
+  cancelarEsperaInforme(id);
   sinInforme.add(id);
   publicarResumen();
   publicarEstado();
@@ -3166,12 +3623,9 @@ Promise.all(esperas).then(() => {
   publicarResumen();
   publicarEstado();
 });
-temporizadorInforme = setTimeout(() => {
-  temporizadorInforme = 0;
-  if (informes.size === MODULOS_PRUEBAS.length) return;
-  for (const modulo of MODULOS_PRUEBAS) {
-    if (!informes.has(modulo.id)) sinInforme.add(modulo.id);
-  }
-  publicarResumen();
-  publicarEstado();
-}, ESPERA_INFORME_MS);
+
+// Plazo de cada módulo que aún no ha publicado: al vencer, si sigue sin
+// informe, se marca como ausente (tests-ibt.js tiene 60 s; el resto, 10 s).
+for (const modulo of MODULOS_PRUEBAS) {
+  if (!informes.has(modulo.id)) programarEsperaInforme(modulo.id);
+}

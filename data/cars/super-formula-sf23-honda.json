@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "super-formula-sf23-honda",
+    "name": "Super Formula SF23 – Honda",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 550,
+    "weightKg": 660,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "La Super Formula moderna con motor Honda: mucha carga y un extra de potencia para las rectas.",
+    "traits": [
+      "Unos 550 CV con el impulso extra de potencia",
+      "[[Carga aerodinámica|carga-aerodinamica]] muy alta y chasis muy rígido",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos que exigen [[ventana de temperatura|ventana-de-temperatura]]",
+      "Muy sensible al [[rebufo|rebufo]] y al aire sucio"
+    ],
+    "tips": {
+      "driving": [
+        "Usa el extra de potencia en las rectas y sé fino al abrir gas en las [[curvas lentas|curva-lenta]].",
+        "La carga es enorme: en las [[curvas rápidas|curva-rapida]] no levantes si no es necesario.",
+        "Pegado a otro coche pierdes [[carga aerodinámica|carga-aerodinamica]]: administra el aire sucio."
+      ],
+      "braking": [
+        "Frenada muy corta y potente: marca bien el [[punto de frenada|punto-de-frenada]] y no bloquees.",
+        "Sin [[ABS|abs]], la [[frenada degresiva|trail-braking]] es obligatoria para girar fuerte."
+      ],
+      "tyres": [
+        "Dos vueltas para entrar en [[ventana de temperatura|ventana-de-temperatura]]: no ataques en la primera.",
+        "El [[derrape|derrape]] destroza la trasera: suaviza la salida de las curvas lentas."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes que nada.",
+        "El [[alerón|aleron]] cambia el equilibrio: prueba un paso cada vez y compara en la misma curva."
+      ],
+      "fuel": [
+        "En carreras largas, baja el [[mapa motor|mapa-motor]] para ahorrar.",
+        "El extra de potencia gasta más: en carrera, decide cuándo usarlo para no quedarte corto."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

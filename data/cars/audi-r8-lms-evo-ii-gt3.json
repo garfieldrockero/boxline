@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "audi-r8-lms-evo-ii-gt3",
+    "name": "Audi R8 LMS EVO II GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 570,
+    "weightKg": 1300,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 con V10 atmosférico: suave, muy fácil de llevar y con una respuesta de gas que no sorprende.",
+    "traits": [
+      "V10 que sube de vueltas sin turbo",
+      "Muy amable al abrir gas",
+      "Motor central equilibrado",
+      "Frena bien y perdona errores",
+      "Neumáticos delanteros sensibles al deslizamiento"
+    ],
+    "tips": {
+      "driving": [
+        "Sin turbo, el gas responde según las vueltas: lleva una [[marcha|marcha]] menos y sal con el motor alto.",
+        "Es de los GT3 más nobles: puedes abrir gas pronto sin que la trasera se asuste.",
+        "Aprovecha la [[carga aerodinámica|carga-aerodinamica]] en curva rápida: no levantes salvo que el morro se abra."
+      ],
+      "braking": [
+        "Frena fuerte y termina con progresión dentro de la curva: es muy estable bajo el [[ABS|abs]].",
+        "Si el morro se va largo al frenar, mueve el [[reparto de frenada|reparto-de-frenada]] hacia atrás.",
+        "Baja marchas sin prisa: el V10 tiene mucho [[freno motor|freno-motor]] y bloquea la trasera si te precipitas."
+      ],
+      "tyres": [
+        "Cuida el delantero izquierdo: el V10 no castiga, pero el peso en curva sí.",
+        "La mejor vuelta llega con los neumáticos calientes: usa una [[vuelta de calentamiento|vuelta-de-calentamiento]]."
+      ],
+      "setup": [
+        "De serie es competitivo: toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]], nada más.",
+        "Si buscas giro en curva lenta, aligera un punto la [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "Consumo alto: en tandas largas prueba el [[mapa motor|mapa-motor]] bajo antes de tocar el depósito.",
+        "Un depósito lleno cambia poco el equilibrio: puedes llenarlo sin miedo en carreras cortas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

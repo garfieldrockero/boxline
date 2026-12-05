@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-corvette-c7-dp",
+    "name": "Chevrolet Corvette C7 Daytona Prototype",
+    "category": "prototype",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Daytona Prototype con V8: potencia bruta, mucha carga y una conducción sencilla pero exigente.",
+    "traits": [
+      "V8 atmosférico con buen par",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta y muy estable",
+      "Frenada potente sin ayudas"
+    ],
+    "tips": {
+      "driving": [
+        "Con tanta carga, las [[curvas rápidas|curva-rapida]] son tu terreno: entra rápido y confía.",
+        "Sin ayudas, el gas en las lentas se abre con progresión.",
+        "Es pesado: cuida el cambio de dirección en las chicanes."
+      ],
+      "braking": [
+        "Frena fuerte y recto: sin [[ABS|abs]] el bloqueo llega con el volante girado.",
+        "La [[frenada degresiva|trail-braking]] ayuda a girar el morro en las horquillas."
+      ],
+      "tyres": [
+        "Neumáticos que aguantan si no los deslizas.",
+        "El peso castiga la delantera en [[tandas|tanda]] largas."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] primero.",
+        "Baja el [[alerón|aleron]] solo si la recta es muy larga."
+      ],
+      "fuel": [
+        "Consumo alto: no apures la última vuelta.",
+        "En tandas largas, el peso del depósito lleno ayuda a la estabilidad: no lo vacíes por completo."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

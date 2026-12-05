@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "gr86",
+    "name": "Toyota GR86",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 234,
+    "weightKg": 1270,
+    "aero": "low",
+    "abs": true,
+    "tc": false,
+    "summary": "Coupé de tracción trasera con [[ABS|abs]]: más empuje que el MX-5 y carácter juguetón en las [[curvas lentas|curva-lenta]].",
+    "traits": [
+      "Motor boxer con buen empuje en el rango medio de vueltas",
+      "Con [[ABS|abs]] y sin [[control de tracción|control-de-traccion]]",
+      "Tracción trasera juguetona",
+      "Frenada estable y fácil de dosificar",
+      "Buen siguiente paso desde el MX-5"
+    ],
+    "tips": {
+      "driving": [
+        "Tiene más empuje que el MX-5: dosifica el acelerador en la salida de las [[curvas lentas|curva-lenta]] para no encender la trasera.",
+        "Con poco [[alerón|aleron]], la entrada limpia manda igual que en el MX-5: no copies las [[trazadas|trazada]] de un GT3.",
+        "El coche tolera ángulos pequeños de [[derrape|derrape]]: deja trabajar a la trasera en las [[curvas medias|curva-media]].",
+        "Busca el [[rebufo|rebufo]] en las rectas: la velocidad extra vale un adelantamiento en la siguiente frenada."
+      ],
+      "braking": [
+        "El [[ABS|abs]] perdona, pero no lo uses como red de seguridad: frena fuerte y termina la frenada con progresión.",
+        "Suelta el freno mientras giras: responde muy bien a la [[frenada degresiva|trail-braking]] suave y gana tiempo en las curvas lentas.",
+        "Baja de [[marcha|marcha]] con cuidado: la trasera es liviana y un cambio brusco te gira el coche."
+      ],
+      "tyres": [
+        "Neumáticos de competencia: dan su mejor vuelta cuando entran en la [[ventana de temperatura|ventana-de-temperatura]], no en la primera vuelta.",
+        "Si el [[morro|morro]] se abre en las [[curvas rápidas|curva-rapida]], castigas el neumático interior delantero durante toda la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Ajusta primero la [[presión de neumáticos|presion-de-neumaticos]]: es el cambio más rentable y el que antes notas en el asiento.",
+        "Un poco más de [[alerón|aleron]] trasero ayuda en circuitos rápidos sin castigar demasiado la [[punta de velocidad|punta-de-velocidad]]."
+      ],
+      "fuel": [
+        "El peso extra apenas se nota: llena el depósito y compite sin cálculos en carreras cortas."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

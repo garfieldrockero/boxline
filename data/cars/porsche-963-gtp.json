@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-963-gtp",
+    "name": "Porsche 963 GTP",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 680,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "LMDh con V8 turbo: rápido, noble y con una gran estabilidad en las frenadas más fuertes.",
+    "traits": [
+      "V8 turbo con buen empuje",
+      "Chasis noble y predecible",
+      "Híbrido en el eje trasero",
+      "Excelente en las [[curvas rápidas|curva-rapida]]"
+    ],
+    "tips": {
+      "driving": [
+        "Es predecible: usa la confianza para atacar las [[curvas rápidas|curva-rapida]] desde la primera vuelta.",
+        "El turbo empuja con fuerza: no abras el gas del todo en la salida de las lentas.",
+        "En tráfico cuida el aire limpio: sin carga se vuelve más torpe."
+      ],
+      "braking": [
+        "Frena muy tarde: el coche aguanta bien las frenadas fuertes y rectas.",
+        "La [[frenada degresiva|trail-braking]] ayuda a girar en las [[horquillas|horquilla]]."
+      ],
+      "tyres": [
+        "Neumáticos consistentes: la [[tanda|tanda]] larga es su terreno.",
+        "Aun así, evita el [[derrape|derrape]] en las lentas para no calentar de más la trasera."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] y la [[presión de neumáticos|presion-de-neumaticos]] son la base.",
+        "No cambies el [[alerón|aleron]] sin probar: el equilibrio de serie es muy bueno."
+      ],
+      "fuel": [
+        "Calcula el consumo en práctica: en carrera el tráfico lo cambia.",
+        "La carga de combustible cambia poco el equilibrio: prioriza el consumo real de la tanda."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

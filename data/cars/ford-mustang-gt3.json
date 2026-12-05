@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-mustang-gt3",
+    "name": "Ford Mustang GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 560,
+    "weightKg": 1300,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de V8 delantero: gran estabilidad y frenada, con un morro que se abre en las curvas más lentas.",
+    "traits": [
+      "V8 atmosférico con sonido y mucho par",
+      "Morro pesado en las curvas lentas",
+      "Muy estable a alta velocidad",
+      "Frenada potente y fácil de dosificar",
+      "Neumático delantero castigado"
+    ],
+    "tips": {
+      "driving": [
+        "En curvas lentas el morro pesa: frena un poco antes y gira con el gas a medio abrir.",
+        "En las rápidas se siente muy plantado: confía en el alerón y no levantes por miedo.",
+        "La trasera aguanta bien el gas: puedes ser decidido a la salida sin perderla."
+      ],
+      "braking": [
+        "Frena tarde y fuerte con el [[ABS|abs]]: el coche frena recto y te deja buscar el límite.",
+        "Termina la frenada girando: la [[frenada degresiva|trail-braking]] ayuda a meter el morro pesado."
+      ],
+      "tyres": [
+        "El delantero izquierdo se castiga: evita girar de más en las curvas de izquierdas.",
+        "Si el coche está perezoso al final del [[stint|stint]], es el neumático delantero: alarga la entrada."
+      ],
+      "setup": [
+        "De serie es muy noble: ajusta [[presiones|presion-de-neumaticos]] y no toques más hasta dominarlo.",
+        "Si buscas giro, prueba un punto menos de alerón trasero solo en circuitos de rectas largas."
+      ],
+      "fuel": [
+        "El V8 gasta mucho: baja el [[mapa motor|mapa-motor]] en carreras largas y anota el consumo.",
+        "Con el depósito a tope la frenada se alarga: corrige la referencia en la primera vuelta."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

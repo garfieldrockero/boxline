@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "cup-ford-mustang",
+    "name": "NASCAR Cup Series Ford Mustang",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 670,
+    "weightKg": 1450,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Cup de Ford en la era Next Gen: 670 hp, sin ayudas y una carrocería con su propia resistencia al aire.",
+    "traits": [
+      "Unos 670 hp y tracción trasera",
+      "Sin ABS ni control de tracción",
+      "Más carga aerodinámica que los Cup antiguos",
+      "Peso alto y frenos de acero potentes",
+      "Carreras de rebufo y estrategia"
+    ],
+    "tips": {
+      "driving": [
+        "En el óvalo rápido, el [[rebufo|rebufo]] es la herramienta: pegado al rival ganas [[punta de velocidad|punta-de-velocidad]] sin gastar más motor.",
+        "El coche pide manos suaves: abre el gas a medida que enderezas el volante y no castigues la trasera.",
+        "Con el depósito lleno se asienta: en las primeras vueltas puedes abrir algo más y luego gestionar."
+      ],
+      "braking": [
+        "Frena en recta y suelta al entrar: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] te cuesta la rueda delantera derecha.",
+        "Dosifica la frenada: dos frenadas largas seguidas calientan el disco y alargan la pedalada.",
+        "Usa el [[freno motor|freno-motor]] al bajar de [[marcha|marcha]] para no bloquear la trasera."
+      ],
+      "tyres": [
+        "Necesita una [[vuelta de calentamiento|vuelta-de-calentamiento]]: en frío la delantera derecha se gasta antes.",
+        "Si la trasera se mueve al abrir, ya has pasado el límite: el [[derrape|derrape]] gasta la goma.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] al volver a boxes: es el dato que mejor explica el desgaste."
+      ],
+      "setup": [
+        "Un poco menos de [[alerón|aleron]] gana [[punta de velocidad|punta-de-velocidad]] en óvalos largos; en los cortos, prioriza el giro.",
+        "El [[reparto de frenada|reparto-de-frenada]] cambia la entrada: muévelo en pasos pequeños.",
+        "Una [[tanda|tanda]] por ajuste y apunta lo que notas: el [[setup|setup]] no se adivina."
+      ],
+      "fuel": [
+        "En carreras largas, practica el consumo por vuelta con el depósito lleno.",
+        "Menos gasolina, mejor giro: en [[clasificación|clasificacion]] sal con lo justo."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

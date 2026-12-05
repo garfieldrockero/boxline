@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ferrari-296-gt3",
+    "name": "Ferrari 296 GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 590,
+    "weightKg": 1260,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de motor central con V6 turbo: rápido en curva rápida y muy sensible al reparto de frenada.",
+    "traits": [
+      "V6 biturbo central con mucho empuje",
+      "Excelente en las curvas rápidas",
+      "Frenada delicada hasta coger confianza",
+      "Neumático trasero sufrido si abres gas pronto",
+      "Cambios de dirección muy rápidos"
+    ],
+    "tips": {
+      "driving": [
+        "El turbo entra con fuerza: mantén el gas estable a la salida para que no golpee y descoloque el coche.",
+        "Motor central: usa el acelerador en el vértice para cerrar la [[trazada|trazada]] y salir recto.",
+        "En curva rápida se pega, pero al seguir a otro coche pierde apoyo: deja aire antes de la frenada."
+      ],
+      "braking": [
+        "Frena fuerte y recto, y suelta con mucha progresión: es donde más tiempo se gana con este coche.",
+        "Si la trasera se mueve al frenar, reparte más frenada hacia delante.",
+        "Anota tu [[punto de frenada|punto-de-frenada]] en cada curva: el coche cambia mucho con el depósito lleno."
+      ],
+      "tyres": [
+        "La trasera se sobrecalienta si abres gas antes del vértice: espera a tener el volante recto.",
+        "Dos vueltas suaves y luego ataca: el 296 rinde mejor en la segunda mitad de la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Empieza por el [[reparto de frenada|reparto-de-frenada]]: es lo que más cambia el paso por curva.",
+        "No toques el alerón hasta tener las [[presiones|presion-de-neumaticos]] en su sitio."
+      ],
+      "fuel": [
+        "El consumo es alto: mide en práctica y planifica la [[parada en boxes|parada-en-boxes]].",
+        "Con poco combustible el coche gira mejor: en [[clasificación|clasificacion]] se nota en las curvas lentas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "caterham-academy",
+    "name": "Caterham Academy",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 125,
+    "weightKg": 535,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Un Seven de poco más de 500 kg: el coche más sencillo para aprender a no perder velocidad en las curvas.",
+    "traits": [
+      "Peso mínimo y motor pequeño",
+      "Sin [[ABS|abs]] ni ayudas de ningún tipo",
+      "Sin apenas [[carga aerodinámica|carga-aerodinamica]]",
+      "Responde a cada movimiento del volante",
+      "Neumáticos estrechos que avisan pronto"
+    ],
+    "tips": {
+      "driving": [
+        "Coche de [[momentum|momentum]] puro: frena poco y mantén la velocidad, porque recuperarla cuesta mucho.",
+        "Con tan poco peso, el gas a fondo a la salida puede cruzar el coche: abre el acelerador con tacto.",
+        "Busca el [[rebufo|rebufo]]: sin potencia, una recta se gana yendo detrás de otro coche."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]] y con ruedas estrechas, el [[bloqueo de rueda|bloqueo-de-rueda]] llega sin avisar: modula el pedal.",
+        "La [[frenada degresiva|trail-braking]] funciona de maravilla: el coche gira con el freno todavía pisado.",
+        "Frena en línea recta y suelta presión al entrar: girar con el pedal a fondo bloquea la rueda delantera interior."
+      ],
+      "tyres": [
+        "Neumáticos de calle: necesitan una vuelta para entrar en [[ventana de temperatura|ventana-de-temperatura]].",
+        "Si deslizas mucho se sobrecalientan y pierden [[agarre|agarre]] para el resto de la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Poco que tocar: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] bastan para empezar.",
+        "Cambia una cosa cada vez y haz tres vueltas: en un coche tan ligero todo se nota mucho."
+      ],
+      "fuel": [
+        "El depósito es pequeño y su peso se nota: en carreras cortas sal con lo justo.",
+        "En las [[tandas|tanda]] de práctica llena el depósito: aprenderás cómo se mueve el coche cargado."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

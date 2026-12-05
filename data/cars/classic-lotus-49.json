@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "classic-lotus-49",
+    "name": "Lotus 49",
+    "category": "formula",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 400,
+    "weightKg": 530,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula clásica de los sesenta: motor V8, neumáticos finos y un chasis que exige manos suaves.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos finos con [[agarre|agarre]] limitado",
+      "Más potencia que chasis: cuida el gas a la salida",
+      "El [[rebufo|rebufo]] decide las rectas"
+    ],
+    "tips": {
+      "driving": [
+        "La potencia manda: abre el gas despacio en la salida de las [[curvas lentas|curva-lenta]] o la trasera se irá.",
+        "Sin [[carga aerodinámica|carga-aerodinamica]], la velocidad en curva sale del neumático: entra limpio y no derrapes.",
+        "Usa el [[rebufo|rebufo]] para adelantar: en solitario cuesta mucho superar a otro coche."
+      ],
+      "braking": [
+        "Frena con tacto y en línea recta: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] llega con el pedal a fondo.",
+        "Baja de [[marcha|marcha]] dando gas para [[emparejar revoluciones|emparejar-revoluciones]] y no bloquear la trasera.",
+        "Las frenadas son largas: marca una referencia clara y empieza un poco antes de lo que pide el cuerpo."
+      ],
+      "tyres": [
+        "Los neumáticos finos se sobrecalientan si los haces derrapar: conduce con las manos y no con el pie.",
+        "Aguanta bien las tandas cortas, pero pierde [[agarre|agarre]] vuelta a vuelta en las [[curvas rápidas|curva-rapida]]."
+      ],
+      "setup": [
+        "Setup sencillo: [[presiones|presion-de-neumaticos]], [[reparto de frenada|reparto-de-frenada]] y poco más.",
+        "Con el depósito lleno cambia mucho el equilibrio: prueba siempre con carga realista."
+      ],
+      "fuel": [
+        "Consumo alto para su época: en carreras largas cuenta el combustible antes de salir."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

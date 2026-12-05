@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-1987-ford-thunderbird",
+    "name": "NASCAR Legends Ford Thunderbird – 1987",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1580,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Thunderbird de 1987: V8 lleno de carácter, sin ayudas y con una trasera que pide manos suaves.",
+    "traits": [
+      "Motor con mucho par y respuesta inmediata",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Chasis pesado y flexible",
+      "Poco apoyo aerodinámico",
+      "Frenada que exige planificación"
+    ],
+    "tips": {
+      "driving": [
+        "El par del motor impone respeto: abre el gas de forma gradual y con el coche recto.",
+        "En las curvas, deja que el coche complete la línea: corregir con volante lo hace más lento.",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas, pero no te acerques tanto como para perder aire al frenar."
+      ],
+      "braking": [
+        "Empieza la frenada antes de lo que pide el instinto y suelta el pedal al girar.",
+        "Sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] es fácil: modula con el pie, no con golpes."
+      ],
+      "tyres": [
+        "La goma es el recurso más limitado: rueda fino y evita deslizar el coche.",
+        "En [[tanda|tanda]] larga, aguanta el ritmo al principio y guarda neumático para el final."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes que nada.",
+        "Prueba una cosa cada vez y compara en la misma [[tanda|tanda]]."
+      ],
+      "fuel": [
+        "Con el depósito lleno el coche se siente más pesado: úsalo para aprender la frenada de carrera.",
+        "En carrera, anota el consumo por vuelta y planifica la parada con margen."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

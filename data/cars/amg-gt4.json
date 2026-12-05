@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "amg-gt4",
+    "name": "Mercedes-AMG GT4",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 470,
+    "weightKg": 1400,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "GT4 con V8 biturbo delantero: potente y estable, con una frenada fuerte y un morro que pide precisión.",
+    "traits": [
+      "V8 biturbo con mucho par a bajas vueltas",
+      "Coche ancho y estable en curva rápida",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]] ajustables",
+      "Peso delantero que castiga las entradas pasadas",
+      "Respuesta y sonido de GT"
+    ],
+    "tips": {
+      "driving": [
+        "Dosifica el gas a la salida: el V8 satura la trasera si abres a fondo con el volante girado.",
+        "Confía en la estabilidad en las [[curvas rápidas|curva-rapida]]: el coche se apoya y no se mueve.",
+        "En las [[horquillas|horquilla]] frena recto y gira tarde para no perder la salida."
+      ],
+      "braking": [
+        "El [[ABS|abs]] aguanta frenadas fuertes, pero el morro pesa: suelta el pedal antes del [[vértice|vertice]].",
+        "Cuida el [[reparto de frenada|reparto-de-frenada]]: hacia atrás ayuda a girar, pero pasado desestabiliza."
+      ],
+      "tyres": [
+        "Los delanteros se castigan en las frenadas largas: alarga la [[tanda|tanda]] sin buscar el límite cada vuelta.",
+        "Con la trasera caliente el coche gana [[agarre|agarre]] y las salidas mejoran."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]; no toques muelles hasta dominar el coche.",
+        "Si el coche subvira en las lentas, prueba un poco más de [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "El peso extra apenas se nota: el V8 tiene par de sobra para mover el depósito lleno.",
+        "En la [[clasificación|clasificacion]], sal con lo justo y aprovecha la agilidad extra en las curvas lentas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

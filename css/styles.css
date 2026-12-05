@@ -2322,10 +2322,24 @@
   }
 
   /* Los estados de carga, vacío y error son un ítem más de la rejilla de
-     tarjetas: ocupan toda la fila y no una sola columna. */
+     tarjetas: ocupan toda la fila y no una sola columna. Cubre también el
+     «Ningún circuito coincide» que pinta el buscador. */
   #lista-circuitos > :is(.state-loading, .state-empty, .state-error),
   #lista-coches > :is(.state-loading, .state-empty, .state-error) {
     grid-column: 1 / -1;
+  }
+
+  /* Salida del estado vacío del buscador: el botón «Quitar los filtros» reutiliza
+     .button.button--ghost (44 px y anillo de foco ya resueltos). Aquí solo se
+     permite que baje a su línea en pantallas estrechas y que no se estire. */
+  #lista-circuitos > .state-empty,
+  #lista-coches > .state-empty {
+    flex-wrap: wrap;
+  }
+
+  #lista-circuitos > .state-empty .button,
+  #lista-coches > .state-empty .button {
+    flex: none;
   }
 
   /* Formularios. */
@@ -2343,22 +2357,22 @@
     gap: var(--space-s);
   }
 
-  .field {
+  :is(.field, .list-tools__field) {
     display: grid;
     gap: var(--space-3xs);
     min-inline-size: 0;
   }
 
-  .field label,
-  .field legend {
+  :is(.field, .list-tools__field) label,
+  :is(.field, .list-tools__field) legend {
     color: var(--color-text);
     font-size: var(--text-s);
     font-weight: var(--weight-semibold);
   }
 
-  .field > input:not([type="checkbox"]):not([type="radio"]),
-  .field > select,
-  .field > textarea {
+  :is(.field, .list-tools__field) > input:not([type="checkbox"]):not([type="radio"]),
+  :is(.field, .list-tools__field) > select,
+  :is(.field, .list-tools__field) > textarea {
     inline-size: 100%;
     min-block-size: 44px;
     padding: var(--space-2xs) var(--space-xs);
@@ -2369,19 +2383,19 @@
     font-size: max(1rem, 1em);
   }
 
-  .field > input:not([type="checkbox"]):not([type="radio"]):hover,
-  .field > select:hover,
-  .field > textarea:hover {
+  :is(.field, .list-tools__field) > input:not([type="checkbox"]):not([type="radio"]):hover,
+  :is(.field, .list-tools__field) > select:hover,
+  :is(.field, .list-tools__field) > textarea:hover {
     border-color: var(--color-text-muted);
   }
 
-  .field > input:not([type="checkbox"]):not([type="radio"]):user-invalid,
-  .field > select:user-invalid,
-  .field > textarea:user-invalid {
+  :is(.field, .list-tools__field) > input:not([type="checkbox"]):not([type="radio"]):user-invalid,
+  :is(.field, .list-tools__field) > select:user-invalid,
+  :is(.field, .list-tools__field) > textarea:user-invalid {
     border-color: var(--color-error);
   }
 
-  .field input::placeholder,
+  :is(.field, .list-tools__field) input::placeholder,
   .field textarea::placeholder,
   .time-row input::placeholder {
     color: var(--color-text-muted);
@@ -2520,6 +2534,48 @@
 
   .field--check label {
     font-weight: var(--weight-regular);
+  }
+
+  /* Buscador y orden de la lista de circuitos. La barra se apoya en una línea
+     fina sobre la rejilla: en escritorio, buscador, orden y recuento van en
+     una fila; en móvil, cada campo ocupa su línea a ancho completo. Los dos
+     campos reutilizan el estilo de .field (etiqueta encima y control de 44 px
+     como mínimo). */
+  .list-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    min-inline-size: 0;
+    margin-block: var(--space-s) var(--space-m);
+    padding-block-end: var(--space-s);
+    border-block-end: var(--border-hairline);
+  }
+
+  .list-tools__count {
+    min-block-size: 1lh;
+    max-inline-size: 100%;
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 48rem) {
+    .list-tools {
+      grid-template-columns: minmax(0, 1.6fr) minmax(10rem, 0.9fr) minmax(9rem, auto);
+      align-items: end;
+    }
+
+    /* El recuento cierra la fila a la derecha, alineado con la base de los
+       controles. Reserva ancho aunque el texto aún no haya llegado, para que la
+       barra no dé un salto cuando la lógica lo escriba. */
+    .list-tools__count {
+      min-inline-size: 9rem;
+      max-inline-size: 16rem;
+      justify-self: end;
+      text-align: end;
+    }
   }
 
   /* Resultado de la comparación. */
@@ -3828,6 +3884,104 @@
     #lista-vueltas tbody tr:nth-child(even) {
       background-color: var(--color-surface);
     }
+  }
+
+  /* Siluetas de coche (CONTRATO, «Coches v2»). El SVG propio va como máscara
+     y se pinta con currentColor: sirve igual en oscuro y en claro, y el color
+     se queda en el texto atenuado, sin añadir tonos decorativos. En la lista
+     de coches manda el tamaño de tarjeta; en la cabecera de coche.html es
+     mayor para que se reconozca la forma. */
+  .car-silhouette {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 9rem;
+    aspect-ratio: 240 / 96;
+    background-color: currentColor;
+    color: var(--color-text-muted);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+  }
+
+  .car-silhouette--roadster {
+    -webkit-mask-image: url("../assets/cars/roadster.svg");
+    mask-image: url("../assets/cars/roadster.svg");
+  }
+
+  .car-silhouette--hatch {
+    -webkit-mask-image: url("../assets/cars/hatch.svg");
+    mask-image: url("../assets/cars/hatch.svg");
+  }
+
+  .car-silhouette--saloon {
+    -webkit-mask-image: url("../assets/cars/saloon.svg");
+    mask-image: url("../assets/cars/saloon.svg");
+  }
+
+  .car-silhouette--gt {
+    -webkit-mask-image: url("../assets/cars/gt.svg");
+    mask-image: url("../assets/cars/gt.svg");
+  }
+
+  .car-silhouette--prototype {
+    -webkit-mask-image: url("../assets/cars/prototype.svg");
+    mask-image: url("../assets/cars/prototype.svg");
+  }
+
+  .car-silhouette--formula {
+    -webkit-mask-image: url("../assets/cars/formula.svg");
+    mask-image: url("../assets/cars/formula.svg");
+  }
+
+  .car-silhouette--stockcar {
+    -webkit-mask-image: url("../assets/cars/stockcar.svg");
+    mask-image: url("../assets/cars/stockcar.svg");
+  }
+
+  .car-silhouette--pickup {
+    -webkit-mask-image: url("../assets/cars/pickup.svg");
+    mask-image: url("../assets/cars/pickup.svg");
+  }
+
+  .car-silhouette--sprint {
+    -webkit-mask-image: url("../assets/cars/sprint.svg");
+    mask-image: url("../assets/cars/sprint.svg");
+  }
+
+  .car-silhouette--modified {
+    -webkit-mask-image: url("../assets/cars/modified.svg");
+    mask-image: url("../assets/cars/modified.svg");
+  }
+
+  /* Dentro de una tarjeta la silueta no añade margen: .card ya separa sus hijos
+     con gap, y un margen extra duplicaría el hueco antes del nombre. En móvil
+     (una tarjeta por fila) se acorta para no alargar la página; a partir de
+     48rem cabe el tamaño completo de la silueta. */
+  .card .car-silhouette {
+    max-inline-size: 6rem;
+  }
+
+  @media (min-width: 48rem) {
+    .card .car-silhouette {
+      max-inline-size: 9rem;
+    }
+  }
+
+  #coche-silueta {
+    min-inline-size: 0;
+  }
+
+  /* Antes de que la lógica inserte su span, el contenedor no debe dejar un
+     hueco vacío en la cabecera. */
+  #coche-silueta:empty {
+    display: none;
+  }
+
+  #coche-silueta .car-silhouette {
+    max-inline-size: 17rem;
   }
 }
 

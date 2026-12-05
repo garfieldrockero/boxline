@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ump-modified",
+    "name": "UMP Modified",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1090,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Chasis tubular y motor enorme sobre tierra: se conduce de lado y el gas hace de volante.",
+    "traits": [
+      "Chasis ligero con motor delantero muy potente",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumático trasero grande y delantero fino",
+      "Se pilota de lado, controlando el [[derrape|derrape]] con el gas",
+      "Suspensión pensada para baches y pista suelta"
+    ],
+    "tips": {
+      "driving": [
+        "En tierra el coche no gira solo con el volante: se mete de lado con el gas y el volante corrige. Aprende a sostener el [[derrape|derrape]] antes de buscar tiempos.",
+        "La pista cambia durante la carrera: al principio suele haber más agarre abajo y, según se limpia, la zona alta gana velocidad. Sigue la que te dé mejor salida.",
+        "Abre el gas con progresión en la salida de las curvas: el motor tiene par de sobra y la trasera se suelta en cuanto pisas de más."
+      ],
+      "braking": [
+        "Frena pronto y recto antes de meter el coche en la curva: las ruedas delanteras finas bloquean con facilidad y pierdes la dirección.",
+        "Sin [[ABS|abs]], el objetivo no es frenar tarde sino llegar con el coche colocado para abrir el gas cuanto antes.",
+        "Antes de un bache grande suelta un poco el freno para no descolocar el chasis."
+      ],
+      "tyres": [
+        "La rueda trasera derecha es la que más sufre: en tandas largas nota cuándo deja de agarrar y baja el ritmo antes de destrozarla.",
+        "No calientes de más dando vueltas de lado: los neumáticos de tierra se sobrecalientan y el coche deja de girar.",
+        "Pisa poco los bordes sucios: la suciedad y los baches no dan velocidad y castigan el coche."
+      ],
+      "setup": [
+        "Toca el [[reparto de frenada|reparto-de-frenada]] y la [[barra estabilizadora|barra-estabilizadora]] para controlar cuánto se tumba el coche, siempre con cambios pequeños.",
+        "Si no gira de entrada, prueba un poco menos de peso delante o el eje trasero más blando; si se pasa de giro, al contrario.",
+        "Antes de tocar nada, corre con el [[setup|setup]] de serie: en tierra el pilotaje cambia mucho más que los reglajes."
+      ],
+      "fuel": [
+        "En carreras cortas llena lo justo y olvídate del consumo.",
+        "En práctica larga lleva el depósito lleno para notar cómo se mueve el chasis con peso."
+      ]
+    },
+    "silhouette": "modified"
+  }
+}

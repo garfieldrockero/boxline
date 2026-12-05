@@ -151,7 +151,12 @@ const ZONE_INTENSITIES = ['strong', 'medium', 'mild'];
 const ATTRIBUTION_V2 = '© colaboradores de OpenStreetMap';
 const CIRCUITS_FILE = 'data/circuits.json';
 // Índice v3 (un fichero por circuito): claves exactas de cada entrada.
+// "aliases" es opcional (ronda ux-9, CONTRATO §3): de 0 a 4 textos de 1 a 40
+// caracteres, sin marcas de glosario ni "|" y sin duplicados.
 const INDEX_KEYS = ['id', 'name', 'country', 'layout', 'lengthKm', 'turns', 'direction', 'file'];
+const INDEX_KEYS_CON_ALIASES = [...INDEX_KEYS, 'aliases'];
+const MAX_ALIASES = 4;
+const MAX_ALIAS = 40;
 const MIN_PUNTOS_GEOMETRIA = 60;
 const MAX_PUNTOS_GEOMETRIA = 1200;
 
@@ -179,7 +184,11 @@ function validarGeometria(g, lengthKm, direction, label, conCruce) {
   reqNumber(g.originLat, -90, 90, `${label}.geometry.originLat`, CIRCUITS_FILE);
   reqNumber(g.originLon, -180, 180, `${label}.geometry.originLon`, CIRCUITS_FILE);
   reqNumber(g.widthM, 6, 30, `${label}.geometry.widthM`, CIRCUITS_FILE);
-  reqNumber(g.lengthM, 500, 30000, `${label}.geometry.lengthM`, CIRCUITS_FILE);
+  // 300 m es el mínimo del contrato para los óvalos cortos (Slinger ronda
+  // 0,4 km; Martinsville y Stafford, 0,8 km). El resto de comprobaciones de
+  // longitud (curvas, zonas y s) son rangos abiertos hasta lengthM y no
+  // impiden validar un circuito de 300-500 m.
+  reqNumber(g.lengthM, 300, 30000, `${label}.geometry.lengthM`, CIRCUITS_FILE);
   if (Math.abs(g.lengthM - lengthKm * 1000) > 50) {
     fail(`${label}: geometry.lengthM no cuadra con lengthKm (máximo 50 m de diferencia).`, CIRCUITS_FILE);
   }
@@ -441,8 +450,8 @@ function validarEntradaCircuito(c, label, ids, idsGlosario) {
     fail(`${label}.generalTips debe tener al menos un consejo.`, CIRCUITS_FILE);
   }
   c.generalTips.forEach((tip, j) => reqMarkedText(tip, `${label}.generalTips[${j}]`, 280, CIRCUITS_FILE, idsGlosario));
-  if (!Array.isArray(c.corners) || c.corners.length < 3 || c.corners.length > 25) {
-    fail(`${label}.corners debe tener entre 3 y 25 curvas.`, CIRCUITS_FILE);
+  if (!Array.isArray(c.corners) || c.corners.length < 2 || c.corners.length > 25) {
+    fail(`${label}.corners debe tener entre 2 y 25 curvas.`, CIRCUITS_FILE);
   }
   const cornerIds = new Set();
   let apexAnterior = null;
@@ -486,6 +495,30 @@ export function validateCircuits(data, glossary = null) {
 // "circuits/<id>.json": nunca se acepta otra ruta (nada de "../", rutas
 // absolutas ni el fichero de otro circuito). El objeto completo se valida
 // aparte con validateCircuit al leer cada fichero.
+// "aliases" (opcional, ronda ux-9): lista de 0 a 4 textos de 1 a 40
+// caracteres, sin marcas de glosario ("[[", "]]"), sin "|" y sin duplicados.
+function validarAliases(aliases, label) {
+  if (!Array.isArray(aliases)) {
+    fail(`${label}.aliases debe ser una lista de textos.`, CIRCUITS_FILE);
+  }
+  if (aliases.length > MAX_ALIASES) {
+    fail(`${label}.aliases no puede pasar de ${MAX_ALIASES} textos.`, CIRCUITS_FILE);
+  }
+  const vistos = new Set();
+  for (let i = 0; i < aliases.length; i++) {
+    const alias = aliases[i];
+    reqString(alias, `${label}.aliases[${i}]`, MAX_ALIAS, CIRCUITS_FILE);
+    if (alias.includes('|')) {
+      fail(`${label}.aliases[${i}] no puede llevar "|".`, CIRCUITS_FILE);
+    }
+    if (vistos.has(alias)) {
+      fail(`${label}.aliases tiene el texto "${alias}" repetido.`, CIRCUITS_FILE);
+    }
+    vistos.add(alias);
+  }
+  return aliases;
+}
+
 export function validateCircuitIndex(data) {
   if (!isObj(data)) fail('El índice de circuitos debe ser un objeto JSON.', CIRCUITS_FILE);
   if (data.version !== 3) fail('"version" del índice debe ser 3.', CIRCUITS_FILE);
@@ -500,8 +533,9 @@ export function validateCircuitIndex(data) {
     const entrada = data.circuits[i];
     const label = `circuits[${i}]`;
     if (!isObj(entrada)) fail(`${label} del índice debe ser un objeto.`, CIRCUITS_FILE);
-    if (!tieneClavesExactas(entrada, INDEX_KEYS)) {
-      fail(`${label} del índice debe tener exactamente las claves ${INDEX_KEYS.join(', ')}.`, CIRCUITS_FILE);
+    if (!tieneClavesExactas(entrada, INDEX_KEYS_CON_ALIASES)
+      && !tieneClavesExactas(entrada, INDEX_KEYS)) {
+      fail(`${label} del índice debe tener exactamente las claves ${INDEX_KEYS.join(', ')} (y, opcionalmente, "aliases").`, CIRCUITS_FILE);
     }
     if (typeof entrada.id !== 'string' || !ID_RE.test(entrada.id)) {
       fail(`${label}.id del índice no es válido.`, CIRCUITS_FILE);
@@ -518,9 +552,12 @@ export function validateCircuitIndex(data) {
     if (!(entrada.lengthKm > 0)) {
       fail(`${etiqueta}.lengthKm debe ser mayor que cero.`, CIRCUITS_FILE);
     }
-    reqInt(entrada.turns, 3, 25, `${etiqueta}.turns`, CIRCUITS_FILE);
+    reqInt(entrada.turns, 2, 25, `${etiqueta}.turns`, CIRCUITS_FILE);
     if (!DIRECTIONS.includes(entrada.direction)) {
       fail(`${etiqueta}.direction debe ser "cw" o "ccw".`, CIRCUITS_FILE);
+    }
+    if (Object.prototype.hasOwnProperty.call(entrada, 'aliases')) {
+      validarAliases(entrada.aliases, etiqueta);
     }
     const esperado = `circuits/${entrada.id}.json`;
     if (entrada.file !== esperado) {
@@ -530,53 +567,180 @@ export function validateCircuitIndex(data) {
   return data;
 }
 
-// ---------- cars.json ----------
+// ---------- cars.json (v1 completa) y coches v2 (índice con un fichero por coche) ----------
 
-const CATEGORIES = ['sports', 'gt4', 'gt3', 'formula'];
+export const CAR_CATEGORIES = [
+  'sports', 'touring', 'gt4', 'gt3', 'gte', 'prototype',
+  'formula', 'oval', 'dirt', 'rallycross', 'offroad'
+];
+export const CAR_SILHOUETTES = [
+  'roadster', 'hatch', 'saloon', 'gt', 'prototype',
+  'formula', 'stockcar', 'pickup', 'sprint', 'modified'
+];
 const CAR_LICENSES = ['R', 'D', 'C', 'B', 'A'];
 const DRIVETRAINS = ['RWD', 'FWD', 'AWD'];
 const AEROS = ['low', 'medium', 'high'];
 const TIP_KEYS = ['driving', 'braking', 'tyres', 'setup', 'fuel'];
 const CARS_FILE = 'data/cars.json';
 
+// Silueta de la v1 (ese formato no lleva el campo): se deduce de la categoría.
+// Las categorías que no están en la tabla solo existen en la v2 y allí la
+// silueta es obligatoria.
+const SILUETAS_V1 = {
+  sports: 'roadster',
+  gt4: 'gt',
+  gt3: 'gt',
+  gte: 'gt',
+  formula: 'formula'
+};
+
+// Claves exactas de una entrada del índice v2: todo menos traits y tips.
+const CAR_INDEX_KEYS = [
+  'id', 'name', 'category', 'license', 'drivetrain', 'powerHp', 'weightKg',
+  'aero', 'abs', 'tc', 'summary', 'silhouette', 'file'
+];
+
+// Claves exactas de un coche completo de la v2: las de la v1 más silhouette.
+const CAR_FILE_KEYS = [
+  'id', 'name', 'category', 'license', 'drivetrain', 'powerHp', 'weightKg',
+  'aero', 'abs', 'tc', 'summary', 'traits', 'tips', 'silhouette'
+];
+
+// Valida un coche completo. En la v1 la silueta es opcional y, si falta, se
+// deduce de la categoría; en la v2 es obligatoria. Devuelve el coche con la
+// silueta ya resuelta (en la v1 se añade al objeto).
+function validarCoche(car, label, ids, idsGlosario, esV1) {
+  if (!isObj(car)) fail(`${label} debe ser un objeto.`, CARS_FILE);
+  // B-4 (revisión de seguridad 8): el coche completo de la v2 no puede llevar
+  // claves fuera del contrato. La v1 mantiene su comportamiento (la silueta
+  // es opcional y se deduce de la categoría).
+  if (!esV1 && !tieneClavesExactas(car, CAR_FILE_KEYS)) {
+    fail(`${label} debe tener exactamente las claves ${CAR_FILE_KEYS.join(', ')}.`, CARS_FILE);
+  }
+  if (typeof car.id !== 'string' || !ID_RE.test(car.id)) fail(`${label}.id no es válido.`, CARS_FILE);
+  if (ids.has(car.id)) fail(`El id de coche "${car.id}" está repetido.`, CARS_FILE);
+  ids.add(car.id);
+  reqString(car.name, `${label}.name`, 120, CARS_FILE);
+  if (!CAR_CATEGORIES.includes(car.category)) fail(`${label}.category no es válido.`, CARS_FILE);
+  if (!CAR_LICENSES.includes(car.license)) fail(`${label}.license no es válido.`, CARS_FILE);
+  if (!DRIVETRAINS.includes(car.drivetrain)) fail(`${label}.drivetrain no es válido.`, CARS_FILE);
+  reqPositiveNumber(car.powerHp, `${label}.powerHp`, CARS_FILE);
+  reqPositiveNumber(car.weightKg, `${label}.weightKg`, CARS_FILE);
+  if (!AEROS.includes(car.aero)) fail(`${label}.aero no es válido.`, CARS_FILE);
+  if (typeof car.abs !== 'boolean') fail(`${label}.abs debe ser booleano.`, CARS_FILE);
+  if (typeof car.tc !== 'boolean') fail(`${label}.tc debe ser booleano.`, CARS_FILE);
+  reqMarkedText(car.summary, `${label}.summary`, 120, CARS_FILE, idsGlosario);
+  if (!Array.isArray(car.traits)) fail(`${label}.traits debe ser una lista.`, CARS_FILE);
+  if (car.traits.length > 16) fail(`${label}.traits no puede pasar de 16 rasgos.`, CARS_FILE);
+  car.traits.forEach((trait, j) => reqMarkedText(trait, `${label}.traits[${j}]`, 120, CARS_FILE, idsGlosario));
+  if (!isObj(car.tips)) fail(`${label}.tips debe ser un objeto.`, CARS_FILE);
+  for (const key of TIP_KEYS) {
+    if (!Array.isArray(car.tips[key]) || car.tips[key].length < 1 || car.tips[key].length > 8) {
+      fail(`${label}.tips.${key} debe tener entre 1 y 8 consejos.`, CARS_FILE);
+    }
+    car.tips[key].forEach((tip, j) => reqMarkedText(tip, `${label}.tips.${key}[${j}]`, 280, CARS_FILE, idsGlosario));
+  }
+  for (const key of Object.keys(car.tips)) {
+    if (!TIP_KEYS.includes(key)) fail(`${label}.tips tiene un grupo desconocido ("${key}").`, CARS_FILE);
+  }
+  if (car.silhouette === undefined) {
+    if (!esV1) {
+      fail(`${label}.silhouette es obligatoria en la v2 (${CAR_SILHOUETTES.join(', ')}).`, CARS_FILE);
+    }
+    const deducida = SILUETAS_V1[car.category];
+    if (deducida === undefined) {
+      fail(`${label}.silhouette falta y no se puede deducir de la categoría "${car.category}".`, CARS_FILE);
+    }
+    car.silhouette = deducida;
+  }
+  if (!CAR_SILHOUETTES.includes(car.silhouette)) {
+    fail(`${label}.silhouette no es válida (${CAR_SILHOUETTES.join(', ')}).`, CARS_FILE);
+  }
+  return car;
+}
+
+// data/cars.json v1: lista completa de coches. Al validarla se añade a cada
+// coche la silueta deducida de su categoría (contrato, «Coches v2»).
 export function validateCars(data, glossary = null) {
-  if (!isObj(data)) fail('El fichero de coches debe ser un objeto JSON.');
-  if (data.version !== 1) fail('"version" debe ser 1.');
+  if (!isObj(data)) fail('El fichero de coches debe ser un objeto JSON.', CARS_FILE);
+  if (data.version !== 1) fail('"version" debe ser 1.', CARS_FILE);
   if (!Array.isArray(data.cars) || data.cars.length === 0) {
-    fail('"cars" debe ser una lista con al menos un coche.');
+    fail('"cars" debe ser una lista con al menos un coche.', CARS_FILE);
   }
   const ids = new Set();
   const idsGlosario = glosarioIds(glossary);
   data.cars.forEach((car, i) => {
-    const label = `cars[${i}]`;
-    if (!isObj(car)) fail(`${label} debe ser un objeto.`, CARS_FILE);
-    if (typeof car.id !== 'string' || !ID_RE.test(car.id)) fail(`${label}.id no es válido.`, CARS_FILE);
-    if (ids.has(car.id)) fail(`El id de coche "${car.id}" está repetido.`, CARS_FILE);
-    ids.add(car.id);
-    reqString(car.name, `${label}.name`, 120, CARS_FILE);
-    if (!CATEGORIES.includes(car.category)) fail(`${label}.category no es válido.`, CARS_FILE);
-    if (!CAR_LICENSES.includes(car.license)) fail(`${label}.license no es válido.`, CARS_FILE);
-    if (!DRIVETRAINS.includes(car.drivetrain)) fail(`${label}.drivetrain no es válido.`, CARS_FILE);
-    reqPositiveNumber(car.powerHp, `${label}.powerHp`, CARS_FILE);
-    reqPositiveNumber(car.weightKg, `${label}.weightKg`, CARS_FILE);
-    if (!AEROS.includes(car.aero)) fail(`${label}.aero no es válido.`, CARS_FILE);
-    if (typeof car.abs !== 'boolean') fail(`${label}.abs debe ser booleano.`, CARS_FILE);
-    if (typeof car.tc !== 'boolean') fail(`${label}.tc debe ser booleano.`, CARS_FILE);
-    reqMarkedText(car.summary, `${label}.summary`, 120, CARS_FILE, idsGlosario);
-    if (!Array.isArray(car.traits)) fail(`${label}.traits debe ser una lista.`, CARS_FILE);
-    if (car.traits.length > 16) fail(`${label}.traits no puede pasar de 16 rasgos.`, CARS_FILE);
-    car.traits.forEach((trait, j) => reqMarkedText(trait, `${label}.traits[${j}]`, 120, CARS_FILE, idsGlosario));
-    if (!isObj(car.tips)) fail(`${label}.tips debe ser un objeto.`, CARS_FILE);
-    for (const key of TIP_KEYS) {
-      if (!Array.isArray(car.tips[key]) || car.tips[key].length < 1 || car.tips[key].length > 8) {
-        fail(`${label}.tips.${key} debe tener entre 1 y 8 consejos.`, CARS_FILE);
-      }
-      car.tips[key].forEach((tip, j) => reqMarkedText(tip, `${label}.tips.${key}[${j}]`, 280, CARS_FILE, idsGlosario));
-    }
-    for (const key of Object.keys(car.tips)) {
-      if (!TIP_KEYS.includes(key)) fail(`${label}.tips tiene un grupo desconocido ("${key}").`, CARS_FILE);
-    }
+    validarCoche(car, `cars[${i}]`, ids, idsGlosario, true);
   });
+  return data;
+}
+
+// data/cars.json v2: índice con una entrada por coche. Cada entrada lleva
+// exactamente las claves del contrato (sin traits ni tips) y file es siempre
+// "data/cars/<id>.json"; nunca se acepta otra ruta.
+export function validateCarIndex(data) {
+  if (!isObj(data)) fail('El índice de coches debe ser un objeto JSON.', CARS_FILE);
+  if (data.version !== 2) fail('"version" del índice de coches debe ser 2.', CARS_FILE);
+  if (!tieneClavesExactas(data, ['version', 'cars'])) {
+    fail('El índice de coches debe tener exactamente "version" y "cars".', CARS_FILE);
+  }
+  if (!Array.isArray(data.cars) || data.cars.length === 0) {
+    fail('"cars" del índice debe ser una lista con al menos un coche.', CARS_FILE);
+  }
+  const ids = new Set();
+  for (let i = 0; i < data.cars.length; i++) {
+    const entrada = data.cars[i];
+    const label = `cars[${i}]`;
+    if (!isObj(entrada)) fail(`${label} del índice debe ser un objeto.`, CARS_FILE);
+    if (!tieneClavesExactas(entrada, CAR_INDEX_KEYS)) {
+      fail(`${label} del índice debe tener exactamente las claves ${CAR_INDEX_KEYS.join(', ')}.`, CARS_FILE);
+    }
+    if (typeof entrada.id !== 'string' || !ID_RE.test(entrada.id)) {
+      fail(`${label}.id del índice no es válido.`, CARS_FILE);
+    }
+    if (ids.has(entrada.id)) {
+      fail(`El id de coche "${entrada.id}" está repetido en el índice.`, CARS_FILE);
+    }
+    ids.add(entrada.id);
+    const etiqueta = `${label} (${entrada.id})`;
+    reqString(entrada.name, `${etiqueta}.name`, 120, CARS_FILE);
+    if (!CAR_CATEGORIES.includes(entrada.category)) fail(`${etiqueta}.category no es válido.`, CARS_FILE);
+    if (!CAR_LICENSES.includes(entrada.license)) fail(`${etiqueta}.license no es válido.`, CARS_FILE);
+    if (!DRIVETRAINS.includes(entrada.drivetrain)) fail(`${etiqueta}.drivetrain no es válido.`, CARS_FILE);
+    reqPositiveNumber(entrada.powerHp, `${etiqueta}.powerHp`, CARS_FILE);
+    reqPositiveNumber(entrada.weightKg, `${etiqueta}.weightKg`, CARS_FILE);
+    if (!AEROS.includes(entrada.aero)) fail(`${etiqueta}.aero no es válido.`, CARS_FILE);
+    if (typeof entrada.abs !== 'boolean') fail(`${etiqueta}.abs debe ser booleano.`, CARS_FILE);
+    if (typeof entrada.tc !== 'boolean') fail(`${etiqueta}.tc debe ser booleano.`, CARS_FILE);
+    reqMarkedText(entrada.summary, `${etiqueta}.summary`, 120, CARS_FILE, null);
+    if (!CAR_SILHOUETTES.includes(entrada.silhouette)) {
+      fail(`${etiqueta}.silhouette no es válida (${CAR_SILHOUETTES.join(', ')}).`, CARS_FILE);
+    }
+    const esperado = `data/cars/${entrada.id}.json`;
+    if (entrada.file !== esperado) {
+      fail(`${etiqueta}.file debe ser exactamente "${esperado}".`, CARS_FILE);
+    }
+  }
+  return data;
+}
+
+// data/cars/<id>.json: {"version": 1, "car": {…coche completo…}}. Se valida el
+// coche entero (con silhouette obligatoria) y se exige que el id coincida con
+// el del fichero pedido.
+export function validateCarFile(data, id, glossary = null) {
+  if (!isObj(data)) fail('El fichero de coche debe ser un objeto JSON.', CARS_FILE);
+  if (!tieneClavesExactas(data, ['version', 'car'])) {
+    fail('El fichero de coche debe tener exactamente "version" y "car".', CARS_FILE);
+  }
+  if (data.version !== 1) fail('"version" del fichero de coche debe ser 1.', CARS_FILE);
+  if (typeof id !== 'string' || !ID_RE.test(id)) {
+    const texto = typeof id === 'string' ? id.slice(0, 40) : typeof id;
+    fail(`El id de coche "${texto}" no es válido.`, CARS_FILE);
+  }
+  const car = validarCoche(data.car, 'car', new Set(), glosarioIds(glossary), false);
+  if (car.id !== id) {
+    fail(`El fichero declara el coche "${car.id}" y se pidió "${id}".`, CARS_FILE);
+  }
   return data;
 }
 
@@ -698,7 +862,6 @@ export function validateGlossary(data) {
 // ---------- carga con caché ----------
 
 const FILES = {
-  cars: { path: 'data/cars.json', validate: validateCars },
   reference: { path: 'data/reference-times.json', validate: validateReference },
   glossary: { path: 'data/glossary.json', validate: validateGlossary }
 };
@@ -927,8 +1090,118 @@ export function loadCircuits(glossary = null) {
   });
 }
 
+// data/cars.json puede ser la v1 (lista completa) o la v2 (índice). Se
+// descarga una sola vez por página; con la v2, cada coche se pide aparte.
+let carsDoc = null;
+
+function loadCarsDoc() {
+  if (carsDoc === null) {
+    carsDoc = fetchDocument(CARS_FILE);
+    // Si falla, se quita de la caché para que un reintento vuelva a intentar.
+    carsDoc.catch(() => { carsDoc = null; });
+  }
+  return carsDoc;
+}
+
+function contextoCoches(err) {
+  if (err instanceof DataError) {
+    return new DataError(`Datos inválidos en ${CARS_FILE}: ${err.message}`, CARS_FILE);
+  }
+  return err;
+}
+
+// B-3 (revisión de seguridad 8): con el índice v2, las marcas [[texto|id]] de
+// cada summary tienen que apuntar a términos del glosario. Se valida en la
+// carga para no cambiar la firma de validateCarIndex: sin glosario solo se
+// comprueba la sintaxis, como antes.
+function validarGlosarioIndiceCoches(indice, glossary) {
+  const idsGlosario = glosarioIds(glossary);
+  if (idsGlosario === null) return indice;
+  for (let i = 0; i < indice.cars.length; i++) {
+    const entrada = indice.cars[i];
+    const etiqueta = `cars[${i}] (${entrada.id})`;
+    reqMarkedText(entrada.summary, `${etiqueta}.summary`, 120, CARS_FILE, idsGlosario);
+  }
+  return indice;
+}
+
 export function loadCars(glossary = null) {
-  return loadModule('cars', glossary);
+  return cachear('cars-index', async () => {
+    const raw = await loadCarsDoc();
+    if (isObj(raw) && raw.version === 2) {
+      try {
+        return validarGlosarioIndiceCoches(validateCarIndex(raw), glossary);
+      } catch (err) {
+        throw contextoCoches(err);
+      }
+    }
+    if (isObj(raw) && raw.version === 1) {
+      try {
+        return validateCars(raw, glossary);
+      } catch (err) {
+        throw contextoCoches(err);
+      }
+    }
+    throw new DataError(
+      `Datos inválidos en ${CARS_FILE}: "version" debe ser 1 (lista completa) o 2 (índice con un fichero por coche).`,
+      CARS_FILE);
+  });
+}
+
+// Carga y valida data/cars/<id>.json. La ruta se construye solo con el id (ya
+// comprobado con ID_RE y con el índice): del campo "file" nunca se toma texto
+// libre.
+async function cargarCocheV2(id, glossary) {
+  const ruta = `data/cars/${id}.json`;
+  const data = await fetchDocument(ruta);
+  try {
+    validateCarFile(data, id, glossary);
+  } catch (err) {
+    if (err instanceof DataError) {
+      throw new DataError(`Datos inválidos en ${ruta}: ${err.message}`, ruta);
+    }
+    throw err;
+  }
+  return data.car;
+}
+
+export function loadCar(id, glossary = null) {
+  return cachear(`car:${id}`, async () => {
+    if (typeof id !== 'string' || !ID_RE.test(id)) {
+      const texto = typeof id === 'string' ? id.slice(0, 40) : typeof id;
+      throw new DataError(`El id de coche "${texto}" no es válido.`, CARS_FILE);
+    }
+    const raw = await loadCarsDoc();
+    if (!isObj(raw) || !Array.isArray(raw.cars)) {
+      throw new DataError(`Datos inválidos en ${CARS_FILE}: no hay una lista de coches.`, CARS_FILE);
+    }
+    if (raw.version === 2) {
+      let indice = null;
+      try {
+        indice = validateCarIndex(raw);
+      } catch (err) {
+        throw contextoCoches(err);
+      }
+      if (!indice.cars.some((e) => e.id === id)) {
+        throw new DataError(`El coche "${id}" no está en el índice.`, CARS_FILE);
+      }
+      return cargarCocheV2(id, glossary);
+    }
+    if (raw.version !== 1) {
+      throw new DataError(
+        `Datos inválidos en ${CARS_FILE}: "version" debe ser 1 (lista completa) o 2 (índice con un fichero por coche).`,
+        CARS_FILE);
+    }
+    let v1 = null;
+    try {
+      v1 = validateCars(raw, glossary);
+    } catch (err) {
+      throw contextoCoches(err);
+    }
+    const coche = v1.cars.find((c) => c.id === id);
+    if (!coche) throw new DataError(`El coche "${id}" no está en la lista.`, CARS_FILE);
+    return coche;
+  });
 }
 
 export function loadReferenceTimes() {
@@ -944,6 +1217,7 @@ export function loadGlossary() {
 export function clearDataCache() {
   cache.clear();
   circuitsDoc = null;
+  carsDoc = null;
 }
 
 // El id de la URL solo si está en la lista blanca.

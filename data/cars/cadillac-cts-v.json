@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "cadillac-cts-v",
+    "name": "Cadillac CTS-V",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 555,
+    "weightKg": 1900,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "Berlina deportiva con V8 sobrealimentado: pesada, cómoda de llevar y con mucha potencia para las curvas lentas.",
+    "traits": [
+      "V8 sobrealimentado de 6.2 litros",
+      "Casi 1900 kg de peso",
+      "Lleva [[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Suspensión blanda y mucho balanceo"
+    ],
+    "tips": {
+      "driving": [
+        "El motor empuja con fuerza desde muy abajo: dosifica el gas en la salida de las [[curvas lentas|curva-lenta]] o la trasera se enciende.",
+        "Es un coche de [[momentum|momentum]]: con tanto peso, mantener la velocidad en las [[curvas medias|curva-media]] vale más que frenar tarde.",
+        "En las [[curvas rápidas|curva-rapida]] el balanceo asusta: entra suave y deja que el coche se asiente antes de pedir gas."
+      ],
+      "braking": [
+        "Con [[ABS|abs]], frena fuerte y recto; el peso alarga las distancias, así que empieza antes de lo que marcan tus referencias de un GT4.",
+        "Suelta el freno poco a poco: con la suspensión blanda, quitar el pedal de golpe descarga el [[morro|morro]] y despierta el [[sobreviraje|sobreviraje]].",
+        "Vigila los frenos en tandas largas: casi dos toneladas pasan factura en circuitos con frenadas fuertes."
+      ],
+      "tyres": [
+        "Neumático de calle deportivo: llega a temperatura rápido, pero se sobrecalienta si deslizas mucho.",
+        "El peso castiga las delanteras en las frenadas: alarga la frenada y no abuses del [[bloqueo de rueda|bloqueo-de-rueda]]."
+      ],
+      "setup": [
+        "Pocas cosas que tocar: empieza por [[presiones|presion-de-neumaticos]] y por el [[control de tracción|control-de-traccion]].",
+        "Con el [[reparto de frenada|reparto-de-frenada]] hacia delante gana estabilidad al frenar cuesta abajo."
+      ],
+      "fuel": [
+        "El V8 sobrealimentado gasta mucho: en tandas largas vigila el nivel y planifica la [[parada en boxes|parada-en-boxes]].",
+        "En tandas cortas, sal con medio depósito: el coche frena mejor y la trasera sufre menos."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

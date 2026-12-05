@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "amg-gt3",
+    "name": "Mercedes-AMG GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 585,
+    "weightKg": 1300,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de morro largo y V8 grande: rapidísimo en recta, con buen freno motor y algo pesado en curvas lentas.",
+    "traits": [
+      "V8 atmosférico de 6.2 litros",
+      "Peso alto para un GT3",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Muy estable en las curvas rápidas"
+    ],
+    "tips": {
+      "driving": [
+        "El morro largo pide precisión: mira lejos y coloca el coche antes de girar, sobre todo en las curvas lentas.",
+        "El V8 tiene par de sobra: sale en una [[marcha|marcha]] larga y deja que el motor trabaje sin patinar.",
+        "En las curvas rápidas la carga sujeta bien el coche, pero el peso se nota al cambiar de dirección."
+      ],
+      "braking": [
+        "Frena fuerte y recto: con el peso que lleva, las distancias son algo más largas que en un GT3 ligero.",
+        "El [[freno motor|freno-motor]] ayuda a retener: usa las bajadas de [[marcha|marcha]] a tu favor en las frenadas largas.",
+        "Revisa el [[reparto de frenada|reparto-de-frenada]] si el morro abre al soltar el pedal."
+      ],
+      "tyres": [
+        "Las delanteras sufren con el peso: alarga la frenada y evita girar con el pedal pisado.",
+        "En tandas largas el coche pierde algo de giro: pide más al volante con suavidad, sin tirones."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]; en circuitos lentos prueba a ganar giro con la [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "Baja el [[mapa motor|mapa-motor]] en carrera: el V8 grande agradece el ahorro y el coche se vuelve más dócil."
+      ],
+      "fuel": [
+        "Es un GT3 tragón: calcula la parada con margen en las carreras largas.",
+        "No apures la última vuelta antes de repostar: el V8 gasta más de lo que parece cuando atacas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

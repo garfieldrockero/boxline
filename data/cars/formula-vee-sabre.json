@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "formula-vee-sabre",
+    "name": "Formula Vee – Sabre",
+    "category": "formula",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 65,
+    "weightKg": 450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Otro chasis de la Fórmula Vee: mismo motor sencillo y la misma filosofía de [[momentum|momentum]] puro.",
+    "traits": [
+      "Chasis alternativo con el motor VW de la Fórmula Vee",
+      "Unos 65 CV y 450 kg: poca [[punta de velocidad|punta-de-velocidad]]",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Sin [[alerón|aleron]]: manda el [[agarre|agarre]] mecánico",
+      "Perfecto para practicar el [[emparejar revoluciones|emparejar-revoluciones]]"
+    ],
+    "tips": {
+      "driving": [
+        "Coche de [[momentum|momentum]] puro: la clave está en no frenar de más en las [[curvas lentas|curva-lenta]].",
+        "Aprovecha cada [[rebufo|rebufo]]: con tan poca potencia, en recta se gana o se pierde la carrera."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], dosifica el pedal: una rueda bloqueada te saca de la [[trazada|trazada]].",
+        "Las frenadas son largas: empieza antes de lo que parece y suelta con progresión."
+      ],
+      "tyres": [
+        "Cuida el calor: si deslizas de más en las primeras vueltas, el neumático se gasta y pierde [[agarre|agarre]].",
+        "Conducción limpia: el coche premia la [[trazada|trazada]] precisa y castiga el [[derrape|derrape]]."
+      ],
+      "setup": [
+        "Poco recorrido de [[setup|setup]]: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Cambia una cosa a la vez y anota sensaciones: aquí los ajustes finos pesan poco."
+      ],
+      "fuel": [
+        "El depósito no cambia el coche: compite sin cálculos en carreras cortas.",
+        "La carga de combustible casi no se nota: en carrera, llena y olvídate de ahorrar."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

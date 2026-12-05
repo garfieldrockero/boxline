@@ -48,7 +48,7 @@
   <header class="page-intro">
     <h1>Coches</h1>
     <p id="estado" role="status" aria-live="polite"></p>
-    <p class="lede">Fichas de los coches que cubrimos: potencia, peso, tracción y consejos de conducción, frenada, neumáticos, puesta a punto y combustible. Elige uno para ver cómo sacarle partido.</p>
+    <p class="lede">Fichas de los coches de iRacing con los que se corre en el simulador, con su potencia, su peso, su tracción y consejos de conducción, frenada, neumáticos, puesta a punto y combustible. Busca por nombre o categoría y elige uno para ver cómo sacarle partido.</p>
   </header>
 
   <noscript>
@@ -57,6 +57,31 @@
 
   <section aria-labelledby="lista-coches-titulo">
     <h2 class="section-title" id="lista-coches-titulo">Elige coche</h2>
+    <search class="list-tools" aria-label="Buscar coches">
+      <div class="list-tools__field">
+        <label for="buscar-coche">Buscar</label>
+        <input type="search" id="buscar-coche" name="q" maxlength="40" autocomplete="off" spellcheck="false" aria-controls="lista-coches" placeholder="Nombre o categoría">
+      </div>
+      <div class="list-tools__field">
+        <label for="filtro-categoria">Categoría</label>
+        <select id="filtro-categoria" name="categoria">
+          <option value="">Todas</option>
+          <option value="sports">Deportivos de serie</option>
+          <option value="touring">Turismos</option>
+          <option value="gt4">GT4</option>
+          <option value="gt3">GT3</option>
+          <option value="gte">GTE y GT clásicos</option>
+          <option value="prototype">Prototipos</option>
+          <option value="formula">Fórmulas</option>
+          <option value="oval">Óvalo</option>
+          <option value="dirt">Tierra</option>
+          <option value="rallycross">Rallycross</option>
+          <option value="offroad">Todoterreno</option>
+        </select>
+      </div>
+      <p id="cuenta-coches" class="list-tools__count"></p>
+    </search>
+    <p id="estado-lista" class="visually-hidden" role="status"></p>
     <ul id="lista-coches" class="card-grid" role="list"></ul>
   </section>
 </main>

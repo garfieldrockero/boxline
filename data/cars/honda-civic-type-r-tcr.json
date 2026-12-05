@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "honda-civic-type-r-tcr",
+    "name": "Honda Civic Type R TCR",
+    "category": "touring",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 340,
+    "weightKg": 1265,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "TCR con carrocería de hatchback: nervioso y eficaz, con una delantera que manda en las curvas lentas.",
+    "traits": [
+      "Hatchback ancho y bajo",
+      "Delantera muy viva en las curvas lentas",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Motor con buen empuje arriba",
+      "Sensible a la [[presión de neumáticos|presion-de-neumaticos]] delantera"
+    ],
+    "tips": {
+      "driving": [
+        "Aprovecha la agilidad en las [[curvas lentas|curva-lenta]]: gira pronto y abre gas con el volante recto.",
+        "En las rápidas no es el más estable: levanta si el coche se mueve.",
+        "El motor empuja arriba: estira las [[marchas|marcha]] antes de la frenada si el circuito lo permite."
+      ],
+      "braking": [
+        "Con el [[ABS|abs]] puedes apurar, pero la trasera se aligera: suelta el freno al girar.",
+        "Baja de [[marcha|marcha]] con cuidado: el [[freno motor|freno-motor]] es fuerte en este motor."
+      ],
+      "tyres": [
+        "Las delanteras mandan: no las deslices en las salidas o perderás la [[tanda|tanda]].",
+        "En frío el coche subvira: espera dos vueltas para atacar de verdad."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes que nada.",
+        "Si subvira en las lentas, suaviza la [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "Consumo contenido: calcula con una vuelta de margen y olvídate del peso.",
+        "En carreras largas, llena y controla el desgaste antes que el consumo."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

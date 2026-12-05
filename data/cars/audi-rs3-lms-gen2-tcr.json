@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "audi-rs3-lms-gen2-tcr",
+    "name": "Audi RS3 LMS Gen2 TCR",
+    "category": "touring",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 340,
+    "weightKg": 1250,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "Turismo TCR de tracción delantera: ligero, con secuencial y ayudas, ideal para aprender a traccionar.",
+    "traits": [
+      "Tracción delantera con [[control de tracción|control-de-traccion]]",
+      "Caja secuencial y [[ABS|abs]]",
+      "Peso ligero y muy ágil en las [[curvas lentas|curva-lenta]]",
+      "Subviraje típico al abrir gas",
+      "Aerodinámica sencilla pero eficaz"
+    ],
+    "tips": {
+      "driving": [
+        "Abre gas pronto pero con el volante recto: la delantera pierde [[agarre|agarre]] si aceleras girando.",
+        "Usa el [[control de tracción|control-de-traccion]] para salir de las lentas sin patinar.",
+        "El coche es ligero: levanta el pie antes de la frenada y deja correr en las [[curvas rápidas|curva-rapida]]."
+      ],
+      "braking": [
+        "Con el [[ABS|abs]] puedes frenar tarde, pero la trasera se aligera: termina la frenada con suavidad.",
+        "Baja de [[marcha|marcha]] con el coche recto y [[empareja revoluciones|emparejar-revoluciones]] para no bloquear."
+      ],
+      "tyres": [
+        "El neumático delantero exterior sufre en circuitos con curvas largas: no lo castigues al inicio.",
+        "Las delanteras se calientan antes: en la primera vuelta deja margen en las frenadas."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: el TCR es sensible a cambios pequeños.",
+        "Si subvira en las lentas, prueba un poco menos de [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "Consumo bajo y depósito pequeño: calcula una vuelta de margen y listo.",
+        "Si la carrera es larga, llena y controla el desgaste en lugar de ahorrar gas."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

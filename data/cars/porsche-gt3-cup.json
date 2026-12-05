@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-gt3-cup",
+    "name": "Porsche 911 GT3 Cup",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 485,
+    "weightKg": 1200,
+    "aero": "high",
+    "abs": true,
+    "tc": false,
+    "summary": "La Copa Porsche: sin control de tracción, frenada con ABS y una trasera que enseña a ser suave.",
+    "traits": [
+      "Motor bóxer trasero",
+      "Sin [[control de tracción|control-de-traccion]]",
+      "[[ABS|abs]] de competición",
+      "Neumático slick de una sola especificación"
+    ],
+    "tips": {
+      "driving": [
+        "Sin control de tracción, el gas es tu responsabilidad: abre el pie en las curvas lentas y espera a que el coche esté recto.",
+        "El motor trasero da una tracción enorme: puedes salir antes de lo que parece, pero con el volante quieto.",
+        "En las curvas rápidas se apoya muy bien: la clave es no levantar el pie a mitad de curva."
+      ],
+      "braking": [
+        "El [[ABS|abs]] permite frenar tarde, pero sin control de tracción la trasera se mueve al reducir: baja de [[marcha|marcha]] con tacto.",
+        "Frena en recta y suelta el pedal al girar: el coche rota mejor sin freno pisado.",
+        "En circuitos de frenadas seguidas, cuida los frenos: el peso del motor los castiga."
+      ],
+      "tyres": [
+        "La [[presión de neumáticos|presion-de-neumaticos]] y la temperatura lo cambian todo con este slick.",
+        "Si deslizas la trasera, el neumático se sobrecalienta y pierdes tracción justo cuando más la necesitas.",
+        "La primera vuelta es la peor: calienta con cabeza y ataca a partir de la segunda."
+      ],
+      "setup": [
+        "Pocos ajustes: empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Si la trasera es nerviosa, un poco más de ala trasera ayuda sin castigar demasiado la recta."
+      ],
+      "fuel": [
+        "Consumo moderado: en carreras de copa, calcula el repostaje con una vuelta de margen.",
+        "Con medio depósito el coche se siente más ágil: útil para buscar la [[vuelta rápida|vuelta-rapida]]."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mclaren-mp4-12c-gt3",
+    "name": "McLaren MP4-12C GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1240,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 ligero y ágil: gira con facilidad y pide tacto con el gas, sobre todo con los neumáticos fríos.",
+    "traits": [
+      "Chasis de fibra de carbono",
+      "Motor V8 biturbo central",
+      "Muy ágil en los cambios de dirección",
+      "Sensible al gas con neumático frío"
+    ],
+    "tips": {
+      "driving": [
+        "El coche gira con mucha facilidad: no fuerces el volante en el vértice, porque la trasera se te puede adelantar.",
+        "En las [[curvas medias|curva-media]] enlazadas el chasis ligero marca la diferencia: entra en [[momentum|momentum]] y no pierdas velocidad.",
+        "Con el turbo lleno, el gas en la salida puede despertar [[sobreviraje|sobreviraje]]: sube el pie de forma progresiva."
+      ],
+      "braking": [
+        "Frena con decisión y suelta el pedal al girar: el [[ABS|abs]] aguanta, pero el coche prefiere una frenada corta y limpia.",
+        "El morro ligero se bloquea con poco: si notas que la dirección se endurece, suelta freno un instante.",
+        "Cuida el [[reparto de frenada|reparto-de-frenada]]: demasiado atrás hace que la trasera adelante en las frenadas cuesta abajo."
+      ],
+      "tyres": [
+        "Es delicado con el neumático frío: las dos primeras vueltas, frena antes y abre las salidas.",
+        "La trasera se calienta rápido si deslizas: en tandas largas, modera el gas en las curvas lentas.",
+        "Vigila las [[presiones|presion-de-neumaticos]]: un cambio pequeño se nota mucho en este chasis."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] base y ajusta solo [[alerón|aleron]] y [[presiones|presion-de-neumaticos]].",
+        "Si la trasera es nerviosa, prueba un poco más de ala trasera antes que tocar muelles."
+      ],
+      "fuel": [
+        "Con poco combustible el coche es aún más ágil: aprovecha la [[clasificación|clasificacion]].",
+        "En carrera, llena lo justo para la parada y usa el [[mapa motor|mapa-motor]] para ahorrar."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

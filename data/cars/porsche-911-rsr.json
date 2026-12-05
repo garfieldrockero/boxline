@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-911-rsr",
+    "name": "Porsche 911 RSR",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 510,
+    "weightKg": 1240,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GTE con motor bóxer trasero: frenada brutal y una trasera que pide respeto al soltar el gas.",
+    "traits": [
+      "Motor bóxer trasero",
+      "Frenada muy potente",
+      "Gran [[carga aerodinámica|carga-aerodinamica]]",
+      "Trasera viva al levantar el pie",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "El peso atrás ayuda a traccionar: abre gas pronto en las salidas.",
+        "No levantes de golpe en las [[curvas rápidas|curva-rapida]]: la trasera se aligera y el coche se gira.",
+        "En las [[curvas lentas|curva-lenta]] frena recto y gira con el gas justo para cerrar."
+      ],
+      "braking": [
+        "Frena muy tarde: el coche aguanta, pero termina la frenada con suavidad.",
+        "El [[reparto de frenada|reparto-de-frenada]] condiciona la entrada: ajústalo a tu estilo."
+      ],
+      "tyres": [
+        "La trasera aguanta si no la deslizas: evita los [[derrapes|derrape]] en las salidas.",
+        "En frío el coche es más nervioso: calienta con una vuelta entera."
+      ],
+      "setup": [
+        "Cambia [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] antes que nada.",
+        "El [[alerón|aleron]] trasero estabiliza la entrada; el delantero, el giro."
+      ],
+      "fuel": [
+        "Consumo alto: calcula las paradas con una vuelta de margen.",
+        "En tandas largas, llena y vigila el desgaste de la trasera."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

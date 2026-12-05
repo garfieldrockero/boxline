@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nextgen-toyota-camry",
+    "name": "Next Gen NASCAR Cup Series Toyota Camry",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 670,
+    "weightKg": 1530,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Camry cierra el trío del Cup: mismo chasis y misma filosofía, con una respuesta de motor suave y predecible.",
+    "traits": [
+      "Chasis Next Gen compartido con Camaro y Mustang",
+      "Entrega de potencia muy lineal",
+      "[[Carga aerodinámica|carga-aerodinamica]] suficiente para confiar en las curvas rápidas",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Noble a la hora de administrar el neumático"
+    ],
+    "tips": {
+      "driving": [
+        "La entrega lineal invita a abrir el gas pronto, pero hazlo con el coche ya encarado para no gastar la trasera.",
+        "En las [[curvas rápidas|curva-rapida]], deja que el apoyo trabaje: levantar el pie de más te cuesta más que confiar.",
+        "Aprovecha el [[rebufo|rebufo]] para atacar, y defiende la línea interior sin movimientos bruscos."
+      ],
+      "braking": [
+        "Frena recto y suelta el pedal de forma progresiva: el [[punto de frenada|punto-de-frenada]] se puede retrasar, el bloqueo no perdona.",
+        "Al bajar de [[marcha|marcha]], deja que el [[freno motor|freno-motor]] estabilice la entrada."
+      ],
+      "tyres": [
+        "Rueda con margen las dos primeras vueltas: el neumático necesita temperatura para dar su mejor [[agarre|agarre]].",
+        "Si notas la trasera suelta en la salida, alarga la entrada y dosifica el gas durante toda la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes de tocar muelles.",
+        "Un cambio pequeño en la [[barra estabilizadora|barra-estabilizadora]] trasera basta para recuperar giro."
+      ],
+      "fuel": [
+        "El combustible cambia el peso del morro: prueba la misma curva con depósito lleno y vacío para aprender la diferencia.",
+        "En carrera, anota el consumo por vuelta y planifica la parada con una vuelta de margen."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

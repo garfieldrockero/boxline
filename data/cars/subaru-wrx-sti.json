@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "subaru-wrx-sti",
+    "name": "Subaru WRX STI",
+    "category": "rallycross",
+    "license": "D",
+    "drivetrain": "AWD",
+    "powerHp": 600,
+    "weightKg": 1300,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El rallycross de siempre: tracción total, turbo y un chasis pesado que pide manos suaves.",
+    "traits": [
+      "Tracción total con turbo",
+      "Chasis pesado comparado con los buggies",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Mucho par a bajas vueltas",
+      "Neumáticos anchos para tierra y asfalto"
+    ],
+    "tips": {
+      "driving": [
+        "El turbo tarda en cargar: abre el gas antes del vértice para que el empuje llegue a la salida.",
+        "Con tracción total puedes abrir antes en tierra, pero el peso hace que el coche siga de largo si entras pasado.",
+        "En las curvas de asfalto del circuito mixto, trata el coche como un turismo: frena recto y gira con suavidad."
+      ],
+      "braking": [
+        "Frena pronto en tierra: el coche pesa y las ruedas tardan en morder.",
+        "Sin ABS, sube y baja el pedal con tacto: el bloqueo en tierra te saca de la línea.",
+        "Usa el [[freno motor|freno-motor]] de las marchas cortas para ayudar sin bloquear."
+      ],
+      "tyres": [
+        "La trasera se calienta mucho con la tracción total: no abuses del derrape en las curvas lentas.",
+        "Los neumáticos de tierra pierden agarre en cuanto se llenan de barro: busca la zona limpia de la pista."
+      ],
+      "setup": [
+        "Con tracción total, el [[reparto de frenada|reparto-de-frenada]] y las [[presiones|presion-de-neumaticos]] son los ajustes que más notas.",
+        "Si el coche no gira en el asfalto, prueba un poco menos de [[alerón|aleron]] delantero o el eje trasero más blando."
+      ],
+      "fuel": [
+        "El turbo gasta: en carreras largas calcula con margen y no vacíes el depósito.",
+        "En práctica, llena el depósito y comprueba cómo cambia el coche con el peso extra."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "sk-modified",
+    "name": "SK Modified Car",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1180,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Modified corto y ligero: menos potencia que el Tour, pero igual de directo y exigente con la colocación.",
+    "traits": [
+      "Coche de óvalo corto y muy ligero",
+      "Rueda ancha con buen agarre mecánico",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Más amable que el Tour Modified",
+      "Premia mantener el [[momentum|momentum]]"
+    ],
+    "tips": {
+      "driving": [
+        "El SK premia la línea limpia: entra sin frenar de más y mantén la velocidad por el centro del óvalo.",
+        "No fuerces el volante: con rueda ancha, el coche gira con suavidad si lo dejas rodar.",
+        "A la salida, dosifica el gas: aunque tiene menos potencia que el Tour, la trasera sigue siendo ligera."
+      ],
+      "braking": [
+        "Frena con decisión y suelta al girar: el coche es ligero y cambia de actitud rápido.",
+        "Sin [[ABS|abs]], modula el pedal para no bloquear; una rueda plana se nota en toda la carrera."
+      ],
+      "tyres": [
+        "El neumático entra en temperatura pronto: aprovéchalo y no lo castigues con derrapes.",
+        "En [[stint|stint]] largo, sé constante: la regularidad vale más que una vuelta aislada."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: son cambios que notas enseguida.",
+        "Haz una modificación cada vez y compárala en varias vueltas."
+      ],
+      "fuel": [
+        "En carreras cortas, llena y olvídate: el peso apenas cambia el comportamiento.",
+        "En carrera, calcula el consumo por vuelta y guarda margen para la última parada."
+      ]
+    },
+    "silhouette": "modified"
+  }
+}

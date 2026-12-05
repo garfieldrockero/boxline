@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-ss",
+    "name": "NASCAR Chevrolet SS Cup Car",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 725,
+    "weightKg": 1500,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Cup de la era Gen 6 con carrocería SS: 725 hp, sin ayudas y una frenada que pide respeto.",
+    "traits": [
+      "Unos 725 hp y mucho par",
+      "Sin ABS ni control de tracción",
+      "Estable en recta y algo pesado de morro",
+      "Frenos potentes que se calientan",
+      "Neumático ancho con desgaste marcado"
+    ],
+    "tips": {
+      "driving": [
+        "El SS es estable en recta: usa el [[rebufo|rebufo]] para ganar [[punta de velocidad|punta-de-velocidad]] antes de la frenada.",
+        "Al abrir el gas, hazlo progresivo: la trasera se suelta si el volante sigue girado.",
+        "Con el depósito lleno el coche se vuelve más noble: aprovecha las primeras vueltas para atacar."
+      ],
+      "braking": [
+        "La frenada es su punto fuerte: frena fuerte y recto, pero suelta al entrar para no bloquear.",
+        "Sin [[ABS|abs]], un [[bloqueo de rueda|bloqueo-de-rueda]] en la delantera derecha se nota toda la [[tanda|tanda]].",
+        "Reparte la frenada hacia delante si el coche se abre al frenar."
+      ],
+      "tyres": [
+        "Neumático ancho y coche pesado: dos vueltas para entrar en la [[ventana de temperatura|ventana-de-temperatura]].",
+        "Cuida el [[derrape|derrape]] en la salida: es lo que más gasta la trasera.",
+        "Controla la [[presión de neumáticos|presion-de-neumaticos]] y el desgaste por rueda."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] manda en la entrada: ajusta en pasos pequeños.",
+        "El [[alerón|aleron]] cambia la [[punta de velocidad|punta-de-velocidad]]: pruébalo según el óvalo.",
+        "Una [[tanda|tanda]] por cambio y apunta sensaciones."
+      ],
+      "fuel": [
+        "Calcula el consumo por vuelta en práctica y deja margen para la parada.",
+        "Menos peso, más giro: en [[clasificación|clasificacion]] con lo justo."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

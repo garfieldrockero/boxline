@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "volkswagen-jetta-tdi",
+    "name": "Volkswagen Jetta TDi",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 170,
+    "weightKg": 1400,
+    "aero": "low",
+    "abs": true,
+    "tc": false,
+    "summary": "Diésel con mucho par y tracción delantera: enseña a dosificar el gas y a no perder [[momentum|momentum]].",
+    "traits": [
+      "Tracción delantera: el morro tira y la zaga solo acompaña",
+      "Par diésel desde muy abajo: sale fuerte de las [[curvas lentas|curva-lenta]]",
+      "Peso alto y poca [[carga aerodinámica|carga-aerodinamica]]",
+      "Caja de doble embrague y frenada sencilla con [[ABS|abs]]"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche de [[momentum|momentum]]: la tracción delantera castiga el exceso de gas a la salida de las [[curvas lentas|curva-lenta]].",
+        "Traza curvas amplias y pisa el [[piano|piano]] con suavidad: el peso alto mueve mucho el coche al cambiar de apoyo.",
+        "Con el par diésel puedes ir una marcha por encima de lo que parece: sal del [[vértice|vertice]] sin patinar."
+      ],
+      "braking": [
+        "Lleva [[ABS|abs]]: frena fuerte en recta y suelta el pedal con progresión al entrar.",
+        "El peso castiga los frenos: en [[tandas|tanda]] largas frena un poco antes y deja que se enfríen."
+      ],
+      "tyres": [
+        "Los neumáticos de calle se calientan pronto, pero se degradan si los deslizas: suaviza el volante.",
+        "La delantera sufre con el [[subviraje|subviraje]]: no la castigues en las [[curvas medias|curva-media]]."
+      ],
+      "setup": [
+        "El [[setup|setup]] es fijo en su serie: céntrate en la conducción y en la [[trazada|trazada]].",
+        "Si puedes tocar [[presiones|presion-de-neumaticos]], busca que el coche gire sin rebotar en los pianos."
+      ],
+      "fuel": [
+        "El depósito lleno apenas cambia el coche: en carreras cortas no te preocupes por ahorrar.",
+        "En tandas largas, llena menos para aligerar el morro: la tracción delantera agradece el peso retirado."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

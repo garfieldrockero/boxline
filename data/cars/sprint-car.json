@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "sprint-car",
+    "name": "Sprint Car",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 850,
+    "weightKg": 650,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza de óvalo con alerón grande y mucha potencia: se conduce con el gas y con reflejos rápidos.",
+    "traits": [
+      "Relación peso-potencia brutal",
+      "Alerón superior que da apoyo en las curvas",
+      "Sin ninguna ayuda electrónica",
+      "Muy corto de batalla: cambia de dirección al instante",
+      "Neumático ancho y blando que se calienta pronto"
+    ],
+    "tips": {
+      "driving": [
+        "En el óvalo vas casi a fondo todo el rato: levanta solo lo necesario para girar y vuelve al gas enseguida.",
+        "La dirección es rapidísima: mueve el volante con suavidad, porque cada corrección se multiplica.",
+        "Aprovecha el aire del coche de delante en las rectas: aquí el [[rebufo|rebufo]] vale mucho."
+      ],
+      "braking": [
+        "Frena poco tiempo y con el coche recto: no lleva [[ABS|abs]] y bloquea con facilidad.",
+        "Suelta el freno antes de girar: si sigues frenando dentro de la curva, el morro se va de largo.",
+        "El [[freno motor|freno-motor]] ayuda, pero bajar de [[marcha|marcha]] a destiempo puede bloquear la trasera."
+      ],
+      "tyres": [
+        "Neumático blando: entra en [[ventana de temperatura|ventana-de-temperatura]] en dos vueltas y luego pierde.",
+        "No deslices el coche por gusto: cada [[derrape|derrape]] se paga al final del [[stint|stint]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; en un coche tan ligero todo lo demás es muy sensible.",
+        "Si el morro se va largo al girar, prueba a darle algo más de apoyo en el alerón delantero."
+      ],
+      "fuel": [
+        "Carreras cortas: sal con lo justo y olvídate de ahorrar gasolina.",
+        "En carreras largas de óvalo vigila el consumo por vuelta: a fondo gasta mucho."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "aston-gt1",
+    "name": "Aston Martin DBR9 GT1",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1100,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "GT1 de la vieja escuela: V12 delantero, mucho peso y nada de ayudas; premia la frenada limpia y la constancia.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "V12 delantero con empuje desde muy abajo",
+      "Pesa más que un GT3 y se nota al frenar",
+      "Caja secuencial que pide bajadas suaves"
+    ],
+    "tips": {
+      "driving": [
+        "Con [[momentum|momentum]] se defiende: mantén velocidad en las [[curvas medias|curva-media]] y no provoques derrapes largos con tanto peso.",
+        "El V12 tira desde muy abajo: sale en una [[marcha|marcha]] larga de las [[curvas lentas|curva-lenta]] y deja que el par haga el trabajo.",
+        "En [[stint|stint]] largo la trasera se calienta: abre la salida de las curvas lentas antes de dar gas a fondo."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena en línea recta y suelta pedal a medida que giras: el [[bloqueo de rueda|bloqueo-de-rueda]] delantero llega pronto con este peso.",
+        "Usa referencias fijas para el [[punto de frenada|punto-de-frenada]]: la primera vuelta con frenos fríos engaña y te hace llegar largo.",
+        "Baja de [[marcha|marcha]] sin prisa: el [[freno motor|freno-motor]] del V12 es fuerte y un cambio brusco bloquea la trasera."
+      ],
+      "tyres": [
+        "Neumático ancho y duro: aguanta bien si no lo deslizas, pero castiga los derrapes en las [[curvas rápidas|curva-rapida]].",
+        "Vigila las delanteras en tandas largas: el peso del motor las castiga en cada frenada fuerte."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: son los ajustes que más notas sin desequilibrar el coche.",
+        "Si la trasera se va al soltar el freno, ablanda un poco la [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "Con poca [[carga aerodinámica|carga-aerodinamica]] para su potencia, no copies el [[setup|setup]] de un GT3: aquí manda el agarre mecánico."
+      ],
+      "fuel": [
+        "El consumo del V12 es alto: en carrera larga calcula la [[parada en boxes|parada-en-boxes]] con una vuelta de margen.",
+        "Con depósito lleno el coche pesa aún más al frenar: practica con carga para no llevarte sorpresas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

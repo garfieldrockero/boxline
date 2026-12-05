@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ligier-js-p320",
+    "name": "Ligier JS P320",
+    "category": "prototype",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 455,
+    "weightKg": 950,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "LMP3 sin ayudas: aerodinámica real, frenada sin [[ABS|abs]] y una conducción que exige precisión.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "[[Carga aerodinámica|carga-aerodinamica]] notable para su potencia",
+      "Ligero y muy ágil en las [[curvas lentas|curva-lenta]]",
+      "El paso natural de un GT a un prototipo"
+    ],
+    "tips": {
+      "driving": [
+        "Sin ayudas: la salida de las lentas se hace con el pie, no con el [[control de tracción|control-de-traccion]].",
+        "En las [[curvas rápidas|curva-rapida]] la carga te ayuda: entra rápido y confía en el coche.",
+        "Es muy bajo: los pianos altos pueden levantarlo, písalos con suavidad."
+      ],
+      "braking": [
+        "Frena fuerte pero en recta: sin [[ABS|abs]] el bloqueo llega con el volante girado.",
+        "La [[frenada degresiva|trail-braking]] es obligatoria para girar en las [[horquillas|horquilla]]."
+      ],
+      "tyres": [
+        "Los neumáticos aguantan si no los deslizas: cuida las salidas.",
+        "En frío la trasera patina: dos vueltas de calma antes de atacar."
+      ],
+      "setup": [
+        "Pocas opciones: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Toca el [[alerón|aleron]] con cuidado: cambia mucho en las curvas rápidas."
+      ],
+      "fuel": [
+        "El depósito cambia poco el coche: planifica las paradas por consumo.",
+        "En carreras largas, el depósito lleno estabiliza la trasera: no lo vacíes del todo."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

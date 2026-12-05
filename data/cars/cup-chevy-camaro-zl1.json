@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "cup-chevy-camaro-zl1",
+    "name": "NASCAR Cup Series Chevrolet Camaro ZL1",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 670,
+    "weightKg": 1450,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Cup actual: 670 hp, carrocería nueva y una plataforma que gira mejor de lo que su tamaño sugiere.",
+    "traits": [
+      "Unos 670 hp y neumático ancho",
+      "Sin ABS ni control de tracción",
+      "Más carga aerodinámica que los Cup antiguos",
+      "Peso alto y frenos potentes",
+      "Carreras de rebufo y estrategia"
+    ],
+    "tips": {
+      "driving": [
+        "En los óvalos rápidos, la clave es no perder el [[rebufo|rebufo]]: pegado al rival ganas [[punta de velocidad|punta-de-velocidad]] sin gastar más motor.",
+        "El coche gira mejor de lo que parece: confía en la [[carga aerodinámica|carga-aerodinamica]] en las curvas largas y no levantes antes de tiempo.",
+        "Con el depósito lleno la trasera se asienta: en las primeras vueltas del [[stint|stint]] puedes abrir algo más."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena en recta y suelta al entrar: el [[bloqueo de rueda|bloqueo-de-rueda]] destroza una rueda delantera en una sola frenada.",
+        "Con frenos potentes, dosifica: una frenada a fondo y larga calienta el disco y alarga la pedalada.",
+        "Usa el [[freno motor|freno-motor]] al bajar de [[marcha|marcha]]: ayuda a girar sin bloquear."
+      ],
+      "tyres": [
+        "La goma tarda una [[vuelta de calentamiento|vuelta-de-calentamiento]]: en las dos primeras no fuerces la delantera derecha.",
+        "No derrapes de más: el [[derrape|derrape]] gasta la rueda y la [[parada en boxes|parada-en-boxes]] llega antes.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] y la temperatura al volver a boxes: son los datos que cuentan."
+      ],
+      "setup": [
+        "En óvalos largos, un poco menos de [[alerón|aleron]] gana [[punta de velocidad|punta-de-velocidad]]; en cortos, prioriza el giro.",
+        "El [[reparto de frenada|reparto-de-frenada]] es tu mejor herramienta para la entrada: muévelo en pasos pequeños.",
+        "No cambies el [[setup|setup]] a ciegas: una [[tanda|tanda]] por ajuste y anota lo que notas."
+      ],
+      "fuel": [
+        "En carreras largas el combustible manda: practica el consumo por vuelta con el depósito lleno.",
+        "Menos gasolina, mejor giro: en [[clasificación|clasificacion]] sal con lo justo y notarás el cambio."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

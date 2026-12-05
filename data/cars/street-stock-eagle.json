@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "street-stock-eagle",
+    "name": "Street Stock – Eagle",
+    "category": "oval",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 300,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Street stock con carrocería Eagle: el mismo coche de entrada al óvalo, con otra forma y el mismo peso.",
+    "traits": [
+      "Unos 300 hp y mucho peso",
+      "Carrocería distinta del Panther, misma base",
+      "Sin ABS ni control de tracción",
+      "Frenos sencillos y neumático duro",
+      "Pensado para aprender a correr en grupo"
+    ],
+    "tips": {
+      "driving": [
+        "La forma de la carrocería cambia poco la resistencia: el aire no ayuda, así que gana con la [[trazada|trazada]].",
+        "Entra ancho y deja que el coche caiga al interior: el peso hace el trabajo si no lo fuerzas con el volante.",
+        "En el grupo, guarda el [[rebufo|rebufo]] para la recta y no te pegues en el viraje, donde el aire sucio quita [[agarre|agarre]]."
+      ],
+      "braking": [
+        "Frena pronto y con tacto: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] en la delantera derecha se nota toda la [[tanda|tanda]].",
+        "Una frenada larga en el óvalo corto te deja sin salida: prioriza la velocidad de paso.",
+        "Baja de [[marcha|marcha]] con el coche recto y usa el [[freno motor|freno-motor]] para no bloquear."
+      ],
+      "tyres": [
+        "Neumático duro: dale una [[vuelta de calentamiento|vuelta-de-calentamiento]] completa antes de buscar el límite.",
+        "El [[derrape|derrape]] gasta la rueda y calienta de más: guía el coche con suavidad.",
+        "Controla la [[presión de neumáticos|presion-de-neumaticos]] y el desgaste al volver a boxes."
+      ],
+      "setup": [
+        "Empieza por el [[reparto de frenada|reparto-de-frenada]]: es el ajuste que más cambia la entrada.",
+        "La [[barra estabilizadora|barra-estabilizadora]] trasera ajusta cuánto gira el coche en el centro.",
+        "Un cambio por [[tanda|tanda]] y apunta lo que notas: el [[setup|setup]] no se adivina."
+      ],
+      "fuel": [
+        "El depósito lleno apenas se nota: carga y corre sin cálculos en carreras cortas.",
+        "Si la carrera es larga, deja una vuelta de margen en el cálculo."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

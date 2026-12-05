@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-impala-xfinity-2011",
+    "name": "NASCAR Xfinity Series Chevrolet Impala SS – Circa 2011",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1475,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Impala del Xfinity de 2011: 700 hp, sin ayudas y una entrada que pide precisión.",
+    "traits": [
+      "Unos 700 hp y tracción trasera",
+      "Sin ABS ni control de tracción",
+      "Carga aerodinámica moderada",
+      "Neumático ancho y frenos potentes",
+      "Buena base para el óvalo rápido"
+    ],
+    "tips": {
+      "driving": [
+        "Con 700 hp, el coche se mueve al abrir: endereza el volante antes de pisar a fondo.",
+        "En el [[rebufo|rebufo]] ganas [[punta de velocidad|punta-de-velocidad]]: úsalo en la recta y no en el viraje.",
+        "La [[carga aerodinámica|carga-aerodinamica]] aparece con la velocidad: confía en ella en las curvas largas."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena recto y suelta al entrar: el [[bloqueo de rueda|bloqueo-de-rueda]] llega con poco aviso.",
+        "Con este peso, una frenada tardía te deja sin salida: prioriza la velocidad de paso.",
+        "Usa el [[freno motor|freno-motor]] al bajar de [[marcha|marcha]]."
+      ],
+      "tyres": [
+        "Neumático ancho que aguanta, pero se calienta: cuida la delantera derecha.",
+        "El [[derrape|derrape]] en la salida gasta la trasera y alarga la [[tanda|tanda]].",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] al volver a boxes."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a girar: pruébalo en pasos pequeños.",
+        "Ajusta el [[alerón|aleron]] para el óvalo, no para la recta sola.",
+        "Una [[tanda|tanda]] por cambio y apunta sensaciones."
+      ],
+      "fuel": [
+        "Menos peso, mejor giro: en [[clasificación|clasificacion]] con lo justo.",
+        "En carrera, apunta el consumo por vuelta y deja margen para la parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

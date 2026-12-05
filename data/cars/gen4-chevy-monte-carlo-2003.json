@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "gen4-chevy-monte-carlo-2003",
+    "name": "Gen 4 Chevrolet Monte Carlo – 2003",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 750,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Gen 4 de 2003: V8 potente, caja manual y una trasera viva que exige frenadas rectas y gas progresivo.",
+    "traits": [
+      "Caja manual que pide [[emparejar revoluciones|emparejar-revoluciones]]",
+      "V8 con mucha potencia y poco filtro electrónico",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Poco apoyo aerodinámico",
+      "Neumático que se degrada con el [[derrape|derrape]]"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche de [[momentum|momentum]]: la velocidad se gana entrando fino y no se recupera con potencia.",
+        "Abre el gas cuando el volante esté recto; si lo haces antes, la trasera se va sin avisar.",
+        "Usa el [[rebufo|rebufo]] en las rectas y sal de la estela antes de la frenada para tener aire limpio."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena recto y con progresión; soltar de golpe desequilibra el coche en el centro.",
+        "Baja de [[marcha|marcha]] con suavidad y empareja revoluciones para no bloquear la trasera.",
+        "Cuida el [[bloqueo de rueda|bloqueo-de-rueda]]: con el coche pesado, una rueda plana arruina la [[tanda|tanda]]."
+      ],
+      "tyres": [
+        "Calienta la goma con dos vueltas limpias y evita atacar en la primera.",
+        "Si la trasera empieza a deslizar, alarga la entrada y suaviza el gas: el neumático te lo agradecerá."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: son los ajustes más útiles.",
+        "Si el coche se abre de [[morro|morro]], prueba pequeños cambios en la [[barra estabilizadora|barra-estabilizadora]]."
+      ],
+      "fuel": [
+        "Con depósito lleno el coche va más pesado: haz tandas largas para aprender cómo cambia la frenada.",
+        "En carrera, anota el consumo por vuelta y no apures la última parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

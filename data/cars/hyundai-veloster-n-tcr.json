@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "hyundai-veloster-n-tcr",
+    "name": "Hyundai Veloster N TCR",
+    "category": "touring",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 340,
+    "weightKg": 1300,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "TCR con carrocería de coupé compacto: ágil y con una delantera que pide tacto al acelerar.",
+    "traits": [
+      "Tracción delantera muy ágil",
+      "Carrocería compacta, fácil de colocar",
+      "Buen [[control de tracción|control-de-traccion]]",
+      "Subviraje en las salidas fuertes",
+      "Frenada corta y estable"
+    ],
+    "tips": {
+      "driving": [
+        "Coloca el coche pronto en la [[trazada|trazada]] y abre gas tarde: la delantera se satura rápido.",
+        "En las [[curvas medias|curva-media]] deja correr el coche y no levantes a mitad de curva.",
+        "Es corto: en las [[chicanes|chicane]] gana tiempo con cambios de dirección rápidos."
+      ],
+      "braking": [
+        "Frena con fuerza y suelta progresivo: el [[ABS|abs]] ayuda pero no lo uses de excusa.",
+        "La trasera se aligera al frenar fuerte: no bajes dos [[marchas|marcha]] de golpe."
+      ],
+      "tyres": [
+        "Las delanteras aguantan si no derrapas: evita los excesos en las [[curvas lentas|curva-lenta]].",
+        "En frío cuesta meter el morro: frena antes durante la [[vuelta de calentamiento|vuelta-de-calentamiento]]."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]]: el coche cambia rápido con pequeños ajustes.",
+        "Menos [[barra estabilizadora|barra-estabilizadora]] delantera ayuda a girar en las lentas."
+      ],
+      "fuel": [
+        "El consumo es bajo y el peso apenas afecta: llena para distancias cortas.",
+        "En la [[clasificación|clasificacion]], sal con lo justo: notarás el coche más ágil."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

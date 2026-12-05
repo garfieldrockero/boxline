@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "gen4-ford-taurus-2003",
+    "name": "Gen 4 Ford Taurus – 2003",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 750,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Taurus de 2003 castiga la impaciencia y premia la suavidad, con potencia bruta y caja manual.",
+    "traits": [
+      "V8 potente con entrega contundente",
+      "Caja manual y sin ayudas electrónicas",
+      "Chasis pesado que necesita anticipación",
+      "Poca [[carga aerodinámica|carga-aerodinamica]]",
+      "Neumático sensible al exceso de gas"
+    ],
+    "tips": {
+      "driving": [
+        "Anticipa la curva: con este peso, el coche tarda en reaccionar y no perdona los cambios bruscos.",
+        "A la salida, abre el gas con paciencia y deja que la trasera se asiente antes de pisar a fondo.",
+        "En grupo, el [[rebufo|rebufo]] te da la punta que necesitas; elige bien cuándo salir de la estela."
+      ],
+      "braking": [
+        "Frena en línea recta y con presión firme: sin [[ABS|abs]], el bloqueo aparece si te precipitas.",
+        "Combina la frenada con las bajadas de [[marcha|marcha]] para estabilizar el coche en la entrada."
+      ],
+      "tyres": [
+        "Las primeras vueltas son las mejores: administra el neumático y no lo deslices en las salidas.",
+        "En [[tanda|tanda]] larga, cuida el delantero derecho: es el que más sufre en los óvalos de curvas a la izquierda."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes que los muelles.",
+        "Si el coche va suelto, un cambio pequeño en la [[barra estabilizadora|barra-estabilizadora]] trasera lo asienta."
+      ],
+      "fuel": [
+        "El combustible añade peso al eje trasero: prueba la misma curva con el depósito lleno y vacío.",
+        "Con el depósito lleno el coche se siente más pesado: úsalo para practicar la frenada de carrera."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-ir01",
+    "name": "Dallara iR-01",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 680,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza de fantasía con V10 y mucha carga: rápido, ruidoso y sin ninguna ayuda electrónica.",
+    "traits": [
+      "V10 atmosférico de unos 700 CV",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta y comportamiento muy físico",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenada muy potente sin ayudas modernas",
+      "Pide un pilotaje agresivo pero limpio"
+    ],
+    "tips": {
+      "driving": [
+        "El V10 responde al instante: abre gas solo con el coche bien recto en la salida.",
+        "Confía en la [[carga aerodinámica|carga-aerodinamica]] en las [[curvas rápidas|curva-rapida]], pero no levantes bruscamente.",
+        "El coche es físico: anticipa el [[punto de giro|punto-de-giro]] y no fuerces el volante."
+      ],
+      "braking": [
+        "Frena muy tarde, pero sin [[ABS|abs]] el [[bloqueo de rueda|bloqueo-de-rueda]] es real: modula.",
+        "Suelta el freno poco a poco al girar: la [[frenada degresiva|trail-braking]] es obligatoria."
+      ],
+      "tyres": [
+        "La potencia castiga la trasera: cuida el [[derrape|derrape]] en las salidas.",
+        "Con una [[vuelta de calentamiento|vuelta-de-calentamiento]] entras en [[ventana de temperatura|ventana-de-temperatura]]."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] primero.",
+        "El [[alerón|aleron]] cambia mucho: prueba un paso cada vez."
+      ],
+      "fuel": [
+        "Bebe mucho: en carreras largas, vigila el consumo y el [[mapa motor|mapa-motor]].",
+        "El V10 gasta mucho: en carrera, baja el [[mapa motor|mapa-motor]] en las vueltas de calma."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

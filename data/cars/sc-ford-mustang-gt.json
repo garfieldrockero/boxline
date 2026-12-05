@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "sc-ford-mustang-gt",
+    "name": "Supercars Ford Mustang GT",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1400,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Supercar con V8 atmosférico: mucha potencia, frenos potentes y una trasera que castiga el gas de más.",
+    "traits": [
+      "V8 atmosférico de más de 600 CV",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Caja secuencial y frenos de competición",
+      "Aerodinámica pensada para circuitos rápidos"
+    ],
+    "tips": {
+      "driving": [
+        "Con tanta potencia y sin ayudas, el gas es un cuchillo: en las curvas lentas abre el pie solo cuando el coche esté recto.",
+        "El coche se apoya muy bien en las curvas rápidas: usa la carga para no perder velocidad.",
+        "En el [[rebufo|rebufo]] ganas mucho en recta: acércate en la última curva y ataca en la siguiente frenada."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena fuerte al principio y libera con tacto: el [[bloqueo de rueda|bloqueo-de-rueda]] es el error más caro.",
+        "Usa el [[reparto de frenada|reparto-de-frenada]] para equilibrar el coche: si la trasera adelanta, mueve el reparto hacia delante.",
+        "Deja enfriar los frenos: en circuitos con frenadas seguidas pierden eficacia a mitad de tanda."
+      ],
+      "tyres": [
+        "El V8 castiga la trasera: cada derrape de salida se paga después con menos [[agarre|agarre]].",
+        "En las primeras vueltas el neumático está frío: frena antes y no pises a fondo al salir."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]; tocar muelles cambia mucho el carácter.",
+        "Un poco menos de ala en circuitos rápidos da [[punta de velocidad|punta-de-velocidad]], pero revisa la estabilidad en las curvas."
+      ],
+      "fuel": [
+        "El V8 gasta mucho: en carreras largas planifica la parada con una vuelta de margen.",
+        "Con el depósito lleno la trasera agarra algo más: no es excusa para abrir gas antes."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

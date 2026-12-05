@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "truck-toyota-tundra",
+    "name": "NASCAR Truck Series Toyota Tundra TRD",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1500,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La Tundra TRD: misma receta de pickup, con una parte trasera que pide gas fino y frenadas muy rectas.",
+    "traits": [
+      "Chasis alto y peso que se nota al frenar",
+      "Entrega de potencia progresiva",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Sensible a la [[transferencia de peso|transferencia-de-peso]]",
+      "Cómoda en superspeedway con [[rebufo|rebufo]]"
+    ],
+    "tips": {
+      "driving": [
+        "Gira con antelación y deja que el coche complete la curva: la altura hace que los cambios bruscos lo desestabilicen.",
+        "Dosifica el gas a la salida y espera a notar la trasera asentada antes de pisar a fondo.",
+        "En superspeedway, mantente cerca en el [[rebufo|rebufo]] y elige el momento de salir para no quedar sin aire."
+      ],
+      "braking": [
+        "Con este peso, frena antes y con presión constante: retrasar el [[punto de frenada|punto-de-frenada]] sale caro.",
+        "Suelta el pedal progresivamente para cargar el [[morro|morro]] sin despertar la trasera."
+      ],
+      "tyres": [
+        "La goma trasera es la que más sufre: evita los derrapes y las salidas a lo bruto.",
+        "En [[tanda|tanda]] larga, baja el ritmo al final para conservar el neumático y no perder la salida de curva."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; son los ajustes más claros.",
+        "Prueba el [[mapa motor|mapa-motor]] en carrera para suavizar la entrega y cuidar la mecánica."
+      ],
+      "fuel": [
+        "El consumo obliga a calcular: en carrera, guarda una vuelta de margen antes de cada parada.",
+        "Con el depósito lleno el pickup se nota más pesado: practica la frenada en condiciones de carrera."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

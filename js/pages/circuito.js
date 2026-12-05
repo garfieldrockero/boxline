@@ -271,6 +271,41 @@ function renderFuente() {
   p.append(ref.note);
 }
 
+// Sin ninguna entrada de referencia para este circuito (problema 3 de
+// prueba-20): se ocultan el selector y la tabla, y también el comparador, que
+// necesita un coche de referencia (sin él no puede comparar ni guardar una
+// vuelta con sentido). Queda un estado vacío claro en #ref-fuente. Nunca se
+// preselecciona un coche que no tenga datos.
+function mostrarSinReferencias() {
+  cocheActual = '';
+  const sel = document.getElementById('ref-coche');
+  if (sel instanceof HTMLElement) {
+    const campo = sel.closest('.field');
+    if (campo instanceof HTMLElement) campo.hidden = true;
+    sel.hidden = true;
+  }
+  const tabla = document.getElementById('tabla-ref');
+  if (tabla instanceof HTMLElement) {
+    const marco = tabla.closest('.table-scroll');
+    if (marco instanceof HTMLElement) marco.hidden = true;
+    tabla.hidden = true;
+  }
+  const leyenda = document.querySelector('#tiempos .table-legend');
+  if (leyenda instanceof HTMLElement) leyenda.hidden = true;
+  const fuente = document.getElementById('ref-fuente');
+  if (fuente instanceof HTMLElement) {
+    fuente.className = 'state-empty';
+    fuente.textContent = 'Todavía no hay tiempos de referencia para este circuito.';
+  }
+  const comparar = document.getElementById('comparar');
+  if (comparar instanceof HTMLElement) comparar.hidden = true;
+  const enlace = document.querySelector('main .page-nav a[href="#comparar"]');
+  if (enlace instanceof Element) {
+    const item = enlace.closest('li');
+    if (item instanceof HTMLElement) item.hidden = true;
+  }
+}
+
 function filaTuya(ms) {
   // En modo comparación: Nivel · Tu tiempo · Mediana · P25 · Diferencia.
   return h('tr', { class: 'is-you' },
@@ -645,24 +680,25 @@ function pintar() {
     }
   });
 
-  // Coche de referencia: los que tienen entrada para este circuito. El
-  // parámetro ?car= (validado contra la lista de coches) manda si existe; si
-  // no, se preselecciona el coche de tu mejor vuelta guardada en este
-  // circuito, y como último recurso el primero con referencias (M-6).
+  // Coche de referencia: solo los que tienen entrada en reference-times.json
+  // para este circuito (problema 3 de prueba-20), en el orden del índice de
+  // coches. El parámetro ?car= (validado contra la lista de coches) manda si
+  // existe y tiene referencias; si no, se preselecciona el coche de tu mejor
+  // vuelta guardada en este circuito, y como último recurso el primero con
+  // referencias (M-6). Sin ningún coche con datos no hay selector ni tabla.
   const sel = document.getElementById('ref-coche');
-  const idsConRef = new Set(ref.entries.filter((e) => e.circuit === circuit.id).map((e) => e.car));
-  const cochesConRef = cars.cars.filter((c) => idsConRef.has(c.id));
-  const listaCoches = (cochesConRef.length > 0 ? cochesConRef : cars.cars).slice();
-  const paramCar = idFromUrl('car', cars.cars.map((c) => c.id));
-  if (paramCar) {
-    const carParam = cars.cars.find((c) => c.id === paramCar);
-    if (carParam && !listaCoches.some((c) => c.id === paramCar)) listaCoches.push(carParam);
+  const cochesConRef = cars.cars.filter((c) => findEntry(ref, circuit.id, c.id) !== null);
+  if (cochesConRef.length === 0) {
+    mostrarSinReferencias();
+    return;
   }
+
+  const paramCar = idFromUrl('car', cars.cars.map((c) => c.id));
   clear(sel);
-  for (const car of listaCoches) sel.append(h('option', { value: car.id }, car.name));
+  for (const car of cochesConRef) sel.append(h('option', { value: car.id }, car.name));
   const vueltasCircuito = lapsFor(circuit.id);
   const carMejor = vueltasCircuito.length > 0 ? vueltasCircuito[0].car : '';
-  cocheActual = ui.elegirCocheInicial(listaCoches.map((c) => c.id), paramCar, carMejor);
+  cocheActual = ui.elegirCocheInicial(cochesConRef.map((c) => c.id), paramCar, carMejor);
   sel.value = cocheActual;
 
   renderFuente();

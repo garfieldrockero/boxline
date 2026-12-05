@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "truck-chevy-silverado-2008",
+    "name": "NASCAR Truck Chevrolet Silverado – 2008",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1545,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Silverado de 2008: 650 hp, más peso y altura, y carreras de rebufo con mucha estrategia.",
+    "traits": [
+      "Unos 650 hp y mucho peso",
+      "Sin ABS ni control de tracción",
+      "Carrocería alta: más resistencia que un Cup",
+      "Más inercia en frenadas y cambios de dirección",
+      "Neumático ancho y frenos potentes"
+    ],
+    "tips": {
+      "driving": [
+        "La camioneta es alta y pesada: el [[rebufo|rebufo]] vale todavía más que la potencia para ganar [[punta de velocidad|punta-de-velocidad]].",
+        "En las curvas largas, mantén el gas: si levantas, el aire frena mucho más que en un Cup.",
+        "Anticipa los movimientos: con este peso, el coche tarda en cambiar de dirección."
+      ],
+      "braking": [
+        "Frena pronto: el peso alarga la frenada y sin [[ABS|abs]] el [[bloqueo de rueda|bloqueo-de-rueda]] llega fácil.",
+        "Con los frenos calientes la pedalada se alarga: dosifica en las tandas largas.",
+        "Baja de [[marcha|marcha]] con el motor alto y usa el [[freno motor|freno-motor]]."
+      ],
+      "tyres": [
+        "El peso castiga la goma: suaviza las salidas y guarda neumático.",
+        "Una [[vuelta de calentamiento|vuelta-de-calentamiento]] antes de atacar, sobre todo en frío.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] y el desgaste por rueda."
+      ],
+      "setup": [
+        "La altura y el [[alerón|aleron]] marcan la [[punta de velocidad|punta-de-velocidad]]: elige según el óvalo.",
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a girar con tanto peso.",
+        "Una [[tanda|tanda]] por cambio y apunta sensaciones."
+      ],
+      "fuel": [
+        "Consumo alto: calcula por vuelta y deja margen para la [[parada en boxes|parada-en-boxes]].",
+        "Menos combustible, más giro: en clasificación sal con lo justo."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

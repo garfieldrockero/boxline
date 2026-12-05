@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "xfinity-toyota-camry",
+    "name": "NASCAR Xfinity Series Toyota Camry 2018",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1475,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Xfinity de 2018: 650 hp, más carga que un late model y carreras de rebufo y estrategia.",
+    "traits": [
+      "Unos 650 hp y tracción trasera",
+      "Sin ABS ni control de tracción",
+      "Más carga aerodinámica que un stock car corto",
+      "Peso contenido para su potencia",
+      "Neumático ancho y frenos potentes"
+    ],
+    "tips": {
+      "driving": [
+        "En los óvalos rápidos, el [[rebufo|rebufo]] manda: pegado ganas [[punta de velocidad|punta-de-velocidad]] y puedes atacar al frenar.",
+        "El coche tiene más giro que un Cup: confía en la [[carga aerodinámica|carga-aerodinamica]] en las curvas largas.",
+        "Al salir de las curvas lentas, dosifica: la trasera se suelta con el gas a fondo."
+      ],
+      "braking": [
+        "Frena recto y suelta al entrar: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] aparece pronto.",
+        "Con menos peso que un Cup, puedes frenar más tarde, pero no todas las vueltas.",
+        "Usa el [[freno motor|freno-motor]] al bajar de [[marcha|marcha]]."
+      ],
+      "tyres": [
+        "Una [[vuelta de calentamiento|vuelta-de-calentamiento]] y ataca: la goma entra rápido en temperatura.",
+        "El [[derrape|derrape]] en la salida gasta la trasera: suaviza el pie.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] al volver a boxes."
+      ],
+      "setup": [
+        "El [[alerón|aleron]] equilibra recta y curva: ajusta según el tipo de óvalo.",
+        "El [[reparto de frenada|reparto-de-frenada]] es la herramienta más rápida para la entrada.",
+        "Una [[tanda|tanda]] por cambio y apunta lo que notas."
+      ],
+      "fuel": [
+        "En carreras largas, anota el consumo y deja margen para la parada.",
+        "En [[clasificación|clasificacion]] sal con lo justo: el coche gira mejor y se nota en la entrada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

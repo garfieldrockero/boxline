@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-oreilly-ford-mustang",
+    "name": "NASCAR O'Reilly Ford Mustang",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1470,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Mustang de la O'Reilly: ágil y potente, con una parte trasera que pide gas fino en las salidas de curva.",
+    "traits": [
+      "Coche ligero con reacciones rápidas",
+      "Menos apoyo que el Cup: la mecánica pesa más",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenada fuerte pero sensible al bloqueo",
+      "Buen equilibrio entre velocidad y desgaste"
+    ],
+    "tips": {
+      "driving": [
+        "No copies la agresividad del Cup: este coche pide entradas limpias y gas progresivo.",
+        "En las [[curvas rápidas|curva-rapida]], confía en la velocidad para generar [[agarre|agarre]], pero no levantes de golpe.",
+        "En el tráfico, el [[rebufo|rebufo]] te da punta; sal de la estela antes de frenar para tener aire limpio."
+      ],
+      "braking": [
+        "Frena en línea recta y evita el [[bloqueo de rueda|bloqueo-de-rueda]]: sin ayudas, una rueda plana se nota toda la tanda.",
+        "Suelta el freno mientras el coche gira: la [[transferencia de peso|transferencia-de-peso]] te ayuda a colocar el [[morro|morro]]."
+      ],
+      "tyres": [
+        "Los neumáticos dan su mejor rendimiento cuando están calientes: no ataques en la primera vuelta.",
+        "Si la trasera se mueve en la salida, suaviza el gas y alarga la entrada durante el resto del [[stint|stint]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] primero, y prueba una cosa cada vez.",
+        "Un poco más de [[barra estabilizadora|barra-estabilizadora]] delantera puede ayudarte si el coche se abre de morro."
+      ],
+      "fuel": [
+        "La carga cambia poco el comportamiento, pero el depósito lleno te da margen para tandas largas.",
+        "En carrera, calcula el consumo por vuelta y no apures la última parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

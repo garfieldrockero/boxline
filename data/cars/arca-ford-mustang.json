@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "arca-ford-mustang",
+    "name": "ARCA Ford Mustang",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Mustang de ARCA tiene potencia generosa y chasis sencillo, ideal para aprender a frenar y a cuidar el neumático.",
+    "traits": [
+      "Coche de escuela con motor potente",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Poco apoyo aerodinámico",
+      "Reacciona bien a la [[frenada degresiva|trail-braking]]",
+      "El desgaste manda en carrera"
+    ],
+    "tips": {
+      "driving": [
+        "Conduce con las manos suaves: el coche no necesita volantazos y castiga el exceso de ángulo.",
+        "Mantén un punto de gas en el centro de la curva para asentar el [[tren trasero|tren-trasero]].",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas, pero deja espacio para frenar con el aire limpio."
+      ],
+      "braking": [
+        "Frena recto y con progresión: sin [[ABS|abs]], el coche tarda en recuperar el [[agarre|agarre]] si bloqueas.",
+        "Termina la frenada girando suave para colocar el [[morro|morro]] en el vértice."
+      ],
+      "tyres": [
+        "La primera vuelta no es la más rápida: calienta la goma y ataca a partir de la segunda.",
+        "Si el coche empieza a deslizar, cambia la [[trazada|trazada]] antes que el reglaje: suele ser el piloto."
+      ],
+      "setup": [
+        "No toques nada hasta que tus vueltas sean constantes; después, empieza por [[presiones|presion-de-neumaticos]].",
+        "El [[reparto de frenada|reparto-de-frenada]] es el ajuste más útil para ganar confianza en la entrada."
+      ],
+      "fuel": [
+        "En carreras cortas, sal con lo justo y aprovecha el peso ligero; en largas, prioriza el margen.",
+        "En carrera, anota el consumo por vuelta y no apures la última parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

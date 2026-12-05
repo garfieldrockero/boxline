@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "audi-rs-3-lms-tcr",
+    "name": "Audi RS 3 LMS TCR",
+    "category": "touring",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 330,
+    "weightKg": 1275,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "El TCR de primera generación del RS 3: más sencillo que el Gen2 y muy noble para empezar en turismos.",
+    "traits": [
+      "Tracción delantera y caja secuencial",
+      "Menos carga aerodinámica que el Gen2",
+      "Muy estable en frenada",
+      "Subviraje al abrir gas",
+      "Con [[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "Es más lento que el Gen2 en las rápidas: frena antes y no compares sus [[trazadas|trazada]].",
+        "Acelera con el volante recto: la delantera se satura con facilidad.",
+        "Aprovecha el [[rebufo|rebufo]]: en las rectas cortas gana más de lo que parece."
+      ],
+      "braking": [
+        "El [[ABS|abs]] está ahí, pero frena como si no: así aprenderás a dosificar.",
+        "La trasera es estable al frenar: puedes apurar algo más que en coches de propulsión."
+      ],
+      "tyres": [
+        "Los neumáticos delanteros duran si no derrapas: cuida las salidas de las [[curvas lentas|curva-lenta]].",
+        "En frío el coche subvira más: haz dos vueltas antes de buscar el límite."
+      ],
+      "setup": [
+        "Cambia solo [[presiones|presion-de-neumaticos]]: el coche de serie ya es competitivo.",
+        "El [[reparto de frenada|reparto-de-frenada]] de serie es seguro para empezar."
+      ],
+      "fuel": [
+        "Gasta poco: llena para la carrera y no te preocupes por el peso.",
+        "En tandas largas, el coche aguanta bien la carga extra: no hace falta ahorrar."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

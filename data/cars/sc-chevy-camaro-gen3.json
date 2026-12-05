@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "sc-chevy-camaro-gen3",
+    "name": "Supercars Chevrolet Camaro Gen 3",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1335,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Supercar con V8 y sin ayudas: mucha potencia, frenos potentes y una trasera que pide tacto a la salida.",
+    "traits": [
+      "V8 de más de 600 caballos",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos potentes pero exigentes",
+      "Aerodinámica moderada",
+      "Muy sensible a los pianos altos"
+    ],
+    "tips": {
+      "driving": [
+        "Sin ayudas: abre el gas de forma progresiva a la salida o la trasera se enciende.",
+        "En curva rápida manda el apoyo del alerón: no levantes a media curva sin necesidad.",
+        "Es un coche de [[momentum|momentum]]: cuida la salida de las curvas lentas, pesa mucho."
+      ],
+      "braking": [
+        "Frena fuerte pero recto: sin [[ABS|abs]] un bloqueo te saca de la pista en un suspiro.",
+        "Las frenadas son cortas y el coche pesa: retrasa el [[punto de frenada|punto-de-frenada]] solo con vueltas.",
+        "Cuida los frenos al final del [[stint|stint]]: con este peso se calientan y el pedal se alarga."
+      ],
+      "tyres": [
+        "La potencia castiga la trasera: dosifica el gas en las curvas de primera y segunda.",
+        "Los pianos altos sacuden el coche: písalos solo con dos ruedas."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Un poco más de alerón trasero estabiliza la salida de curva sin perder demasiado en recta."
+      ],
+      "fuel": [
+        "El V8 gasta mucho: planifica la parada con una vuelta de margen.",
+        "Con el depósito lleno el coche subvira algo más: prueba la tanda larga con esa carga."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

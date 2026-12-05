@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "amg-w13-e",
+    "name": "Mercedes-AMG F1 W13 E Performance",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 1000,
+    "weightKg": 800,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula 1 de la era 2022: efecto suelo, mucha carga y una unidad de potencia híbrida difícil de dosificar.",
+    "traits": [
+      "Cerca de 1000 CV con el sistema híbrido",
+      "Efecto suelo: mucha [[carga aerodinámica|carga-aerodinamica]] también a baja velocidad",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenada brutal y muy corta",
+      "Neumáticos que hay que llevar en [[ventana de temperatura|ventana-de-temperatura]]"
+    ],
+    "tips": {
+      "driving": [
+        "El efecto suelo da [[agarre|agarre]] desde baja velocidad: confía en el coche en las curvas lentas.",
+        "Dosifica la potencia híbrida con el pie: el par llega de golpe y enciende la trasera.",
+        "En el [[rebufo|rebufo]] pierdes carga: no te pegues en las curvas rápidas, hazlo solo en la recta."
+      ],
+      "braking": [
+        "Frena muy tarde y muy fuerte, pero suelta con tacto para no bloquear sin [[ABS|abs]].",
+        "La [[frenada degresiva|trail-braking]] es la clave para girar: el coche frena mejor de lo que parece."
+      ],
+      "tyres": [
+        "Los neumáticos tardan en calentar: usa una [[vuelta de calentamiento|vuelta-de-calentamiento]] de verdad.",
+        "Fuera de la [[ventana de temperatura|ventana-de-temperatura]] se degradan rápido: cuida el [[derrape|derrape]]."
+      ],
+      "setup": [
+        "Empieza con [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "El [[alerón|aleron]] manda en el equilibrio: cambia poco y prueba en la misma curva."
+      ],
+      "fuel": [
+        "La carga de combustible se nota mucho: en [[clasificación|clasificacion]] sal con lo justo.",
+        "Con depósito lleno el coche es más perezoso: compensa con una [[trazada|trazada]] más limpia."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

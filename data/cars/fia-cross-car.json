@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "fia-cross-car",
+    "name": "FIA Cross Car",
+    "category": "rallycross",
+    "license": "R",
+    "drivetrain": "AWD",
+    "powerHp": 180,
+    "weightKg": 520,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Buggy ligero de rallycross: tracción total, mucha aceleración y saltos que se toman con el gas abierto.",
+    "traits": [
+      "Muy ligero y con tracción total",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Suspensión de recorrido largo para los saltos",
+      "Acelera muy fuerte para su potencia",
+      "Se apoya en el gas para girar en tierra"
+    ],
+    "tips": {
+      "driving": [
+        "La tracción total ayuda en la salida, pero no hace milagros: dosifica el gas en las curvas de asfalto o se va de morro.",
+        "En tierra, gira el coche con el volante y un toque de gas a la vez: así colocas la salida sin derrapar de más.",
+        "En los saltos llega con el coche recto y el gas estable; corregir en el aire casi siempre acaba mal."
+      ],
+      "braking": [
+        "Frena antes en tierra que en asfalto: la rueda se hunde y necesitas más metros.",
+        "Sin ABS, modula el pedal: una frenada a fondo en tierra bloquea las ruedas y el coche se va recto.",
+        "Aprovecha el [[freno motor|freno-motor]] bajando marchas antes de la curva para no llegar pasado."
+      ],
+      "tyres": [
+        "En tierra los neumáticos se ensucian y pierden agarre: en la primera curva después del asfalto, entra con margen.",
+        "El [[derrape|derrape]] constante calienta los neumáticos y resta tracción: busca líneas limpias en las zonas rápidas."
+      ],
+      "setup": [
+        "Toca primero las [[presiones|presion-de-neumaticos]]: en rallycross el reparto entre tierra y asfalto manda más que cualquier alerón.",
+        "La altura y los muelles cambian cómo absorbe los saltos: haz cambios pequeños y prueba en la misma tanda."
+      ],
+      "fuel": [
+        "Carreras cortas y consumo alto: llena lo justo para no cargar peso de más.",
+        "En práctica, haz tandas cortas: con el depósito lleno el buggy pierde algo de agilidad en los saltos."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

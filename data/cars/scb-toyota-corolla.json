@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "scb-toyota-corolla",
+    "name": "Stockcar Brasil Toyota Corolla",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1100,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Stock Car brasileño con carrocería de Corolla: potencia alta, tracción trasera y frenada potente.",
+    "traits": [
+      "Chasis tubular con carrocería de sedán",
+      "Mucha potencia y neumático ancho",
+      "Tracción trasera que pide tacto",
+      "Buen apoyo en las curvas rápidas",
+      "Sin ayudas electrónicas"
+    ],
+    "tips": {
+      "driving": [
+        "Sal de las lentas con el volante recto: la potencia despierta la trasera.",
+        "En el [[rebufo|rebufo]] ganas mucho: acércate al rival al final de la recta.",
+        "Mantén el coche estable en las frenadas: es la clave para no perder la [[trazada|trazada]]."
+      ],
+      "braking": [
+        "Frena fuerte y tarde, pero suelta al girar: el morro necesita aligerarse para entrar.",
+        "Busca una referencia visual y respétala: la frenada cambia mucho con el depósito lleno."
+      ],
+      "tyres": [
+        "El delantero exterior sufre en circuitos con curvas largas: no lo castigues al principio.",
+        "Con la trasera caliente el coche aguanta mejor la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera según el circuito.",
+        "El [[reparto de frenada|reparto-de-frenada]] hacia atrás ayuda a girar, pero cuidado con la trasera."
+      ],
+      "fuel": [
+        "El depósito lleno cambia el equilibrio: prueba la [[trazada|trazada]] con carga antes de la carrera.",
+        "En la [[clasificación|clasificacion]], sal con lo justo y busca una vuelta limpia."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "euro-nascar",
+    "name": "Euro NASCAR V8GP",
+    "category": "touring",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 400,
+    "weightKg": 1250,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Stock car europeo con V8 y sin ayudas: pesado, con frenos justos y muy divertido en circuito.",
+    "traits": [
+      "Chasis de tubo con V8 delantero",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos que hay que cuidar",
+      "Caja manual con palanca",
+      "Muy sensible al peso del combustible"
+    ],
+    "tips": {
+      "driving": [
+        "Es pesado: la [[trazada|trazada]] limpia y la salida de curva valen más que frenar tarde.",
+        "Sin ayudas, el gas se abre con el pie: a la salida de curva un pisotón cruza la trasera.",
+        "En recta corre mucho: usa el [[rebufo|rebufo]] y prepárate para frenar antes que el rival."
+      ],
+      "braking": [
+        "Los frenos son el punto débil: frena en recta, suelta pronto y deja que se enfríen en las rectas largas.",
+        "Sin [[ABS|abs]] el [[bloqueo de rueda|bloqueo-de-rueda]] aparece en cuanto te pasas: modula el pedal.",
+        "Baja marchas con calma y [[empareja revoluciones|emparejar-revoluciones]] para no bloquear la trasera."
+      ],
+      "tyres": [
+        "El coche pesa y los neumáticos sufren: no deslices en las curvas lentas.",
+        "En óvalo el neumático derecho se castiga: suaviza la salida para llegar bien al final del [[stint|stint]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto exige mucha experiencia.",
+        "Si el coche subvira, prueba a aligerar los muelles delanteros antes de tocar el alerón."
+      ],
+      "fuel": [
+        "El depósito pesa mucho: en carreras largas una parada bien calculada vale la carrera.",
+        "Con el depósito lleno el coche frena peor: alarga la referencia en las primeras vueltas."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

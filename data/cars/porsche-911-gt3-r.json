@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-911-gt3-r",
+    "name": "Porsche 911 GT3 R",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 550,
+    "weightKg": 1220,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 con motor trasero: frenada muy fuerte, tracción excelente al salir y una trasera que pide respeto.",
+    "traits": [
+      "Motor bóxer trasero",
+      "Tracción al salir muy buena",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Frenada corta y potente"
+    ],
+    "tips": {
+      "driving": [
+        "El peso atrás da tracción al salir, pero también inercia: abre el gas poco a poco para no columpiar la trasera.",
+        "En las curvas lentas el coche gira si levantas el pie con suavidad: es un recurso clásico, pero no lo abuses.",
+        "En las curvas rápidas es muy estable: confía en la carga y no levantes en plena curva."
+      ],
+      "braking": [
+        "Puedes frenar muy tarde: el motor trasero carga las ruedas y la frenada es corta.",
+        "Al soltar el freno el morro se levanta: acompaña el pedal y no lo quites de golpe.",
+        "Cuida el [[bloqueo de rueda|bloqueo-de-rueda]] delantero con frenos fríos: la primera vuelta engaña."
+      ],
+      "tyres": [
+        "Las traseras trabajan mucho: con el gas a fondo en las salidas se sobrecalientan.",
+        "Si no deslizas, el coche mantiene el ritmo en [[stint|stint]] largo: es su gran virtud."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto cambia el equilibrio con facilidad.",
+        "Si la trasera se vuelve inquieta, prueba un poco más de ala trasera antes que tocar muelles."
+      ],
+      "fuel": [
+        "Consumo normal para un GT3: la parada se puede planear con tranquilidad.",
+        "El depósito lleno apenas altera el equilibrio: en carreras cortas, llena y olvídate."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

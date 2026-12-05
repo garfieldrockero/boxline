@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-midget",
+    "name": "Dirt Midget",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 375,
+    "weightKg": 500,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Midget de tierra: pequeño, potente y sin alerón, la escuela clásica para correr en óvalo de tierra.",
+    "traits": [
+      "Motor potente en un chasis muy corto",
+      "Sin ala: agarre solo de neumático",
+      "Muy ágil en curvas cerradas",
+      "Pide tacto con el gas"
+    ],
+    "tips": {
+      "driving": [
+        "Con tanta potencia y tan poco peso, el gas se abre muy despacio.",
+        "Sin ala, entra barrido y usa el gas para girar el coche.",
+        "Mantén el coche estable: los trompos llegan por tirones de volante."
+      ],
+      "braking": [
+        "Frena poco: levantar y bajar una marcha suele bastar en tierra.",
+        "Si frenas, hazlo recto y con suavidad."
+      ],
+      "tyres": [
+        "Los neumáticos aguantan si no derrapas de más.",
+        "En pista seca, cuida el trasero derecho."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "El [[reparto de frenada|reparto-de-frenada]] cambia mucho en tierra."
+      ],
+      "fuel": [
+        "Carreras cortas: depósito lleno."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

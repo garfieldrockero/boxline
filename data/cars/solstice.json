@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "solstice",
+    "name": "Pontiac Solstice Club Sport",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 175,
+    "weightKg": 1300,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Descapotable de propulsión sin ayudas: poco peso, poca potencia y una frenada que pide tacto.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Reparto equilibrado y [[tren trasero|tren-trasero]] noble",
+      "Poca [[carga aerodinámica|carga-aerodinamica]]: manda el [[agarre|agarre]] mecánico",
+      "Ideal para aprender el [[punto de giro|punto-de-giro]]"
+    ],
+    "tips": {
+      "driving": [
+        "Coche de [[momentum|momentum]]: mantén un punto de gas en la entrada para ayudar al coche a girar.",
+        "Sin [[control de tracción|control-de-traccion]], la salida de las [[curvas lentas|curva-lenta]] se hace con el pie muy fino.",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas: con poca [[punta de velocidad|punta-de-velocidad]], cada km/h cuenta."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]]: frena con fuerza decreciente y evita bloquear las ruedas delanteras.",
+        "Practica la [[frenada degresiva|trail-braking]]: el coche gira mejor si sueltas el freno mientras entras."
+      ],
+      "tyres": [
+        "En frío la trasera es nerviosa: las dos primeras vueltas, sal de las curvas con margen.",
+        "No deslices el coche: los neumáticos se sobrecalientan y pierdes [[agarre|agarre]] en la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Pocas opciones: toca [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] en pasos pequeños.",
+        "Ajusta el [[reparto de frenada|reparto-de-frenada]] hacia atrás solo si dominas la frenada."
+      ],
+      "fuel": [
+        "El peso extra se nota poco: llena el depósito sin miedo.",
+        "Con el depósito lleno la trasera agarra algo más: úsalo en las primeras vueltas para ganar confianza."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

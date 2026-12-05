@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "big-block-modified",
+    "name": "Super DIRTcar Big Block Modified",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 625,
+    "weightKg": 1150,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El modified más bruto: bloque grande, mucha potencia y un chasis que pide manos finas en la tierra.",
+    "traits": [
+      "Mucha potencia para un chasis de tierra",
+      "Batalla corta y centro de gravedad bajo",
+      "La trasera se abre con facilidad",
+      "Neumático trasero derecho muy castigado"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche de gas: la clave es no pasarte al abrir. Acelera con progresión desde el vértice.",
+        "En pista seca la trasera se va muy fácil: anticípate y corrige con el volante antes de soltar el gas.",
+        "Aprovecha la inercia en las curvas rápidas de tierra y no derrapes de más a la salida."
+      ],
+      "braking": [
+        "Frena pronto y poco: en tierra conviene levantar antes que clavar el freno.",
+        "Sin [[ABS|abs]], un frenazo brusco bloquea las ruedas y te saca del carril."
+      ],
+      "tyres": [
+        "El trasero derecho sufre mucho: evita los derrapes largos en la salida.",
+        "Con la pista muy gomada el coche agarra y se puede atacar más."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes que nada.",
+        "Un coche más blando ayuda en pista bacheada, pero pierde respuesta."
+      ],
+      "fuel": [
+        "Carreras cortas: no hay que ahorrar combustible."
+      ]
+    },
+    "silhouette": "modified"
+  }
+}

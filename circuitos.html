@@ -48,7 +48,7 @@
   <header class="page-intro">
     <h1>Circuitos</h1>
     <p id="estado" role="status" aria-live="polite"></p>
-    <p class="lede">Seis trazados para preparar la sesión: Spa, Monza, Silverstone, Laguna Seca, Suzuka y Road Atlanta. Elige uno para ver la trazada, el detalle de cada curva y los tiempos de referencia.</p>
+    <p class="lede">Todos los circuitos de Box Line, con su país, su longitud y las curvas de la guía a la vista. Busca por nombre, país o nombre corto, ordena la lista a tu gusto y elige uno para ver la trazada, el detalle de cada curva y los tiempos de referencia.</p>
   </header>
 
   <noscript>
@@ -57,6 +57,25 @@
 
   <section aria-labelledby="lista-titulo">
     <h2 class="section-title" id="lista-titulo">Elige circuito</h2>
+    <search class="list-tools" aria-label="Buscar circuitos">
+      <div class="list-tools__field">
+        <label for="buscar-circuito">Buscar</label>
+        <input type="search" id="buscar-circuito" name="q" autocomplete="off" spellcheck="false" maxlength="40" aria-controls="lista-circuitos" placeholder="Nombre, país o nombre corto">
+      </div>
+      <div class="list-tools__field">
+        <label for="orden-circuitos">Ordenar por</label>
+        <select id="orden-circuitos" name="orden">
+          <option value="nombre">Nombre</option>
+          <option value="pais">País</option>
+          <option value="longitud">Longitud, de menos a más</option>
+          <option value="longitud-desc">Longitud, de más a menos</option>
+          <option value="curvas">Curvas, de menos a más</option>
+          <option value="curvas-desc">Curvas, de más a menos</option>
+        </select>
+      </div>
+      <p id="cuenta-circuitos" class="list-tools__count"></p>
+    </search>
+    <p id="estado-lista" class="visually-hidden" role="status"></p>
     <ul id="lista-circuitos" class="card-grid" role="list"></ul>
   </section>
 

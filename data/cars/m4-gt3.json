@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "car": {
+    "id": "m4-gt3",
+    "name": "BMW M4 GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 590,
+    "weightKg": 1300,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "El GT3 de referencia en iRacing: rápido, estable y con ayudas bien integradas en el pilotaje.",
+    "traits": [
+      "Gran [[carga aerodinámica|carga-aerodinamica]]",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]] ajustables",
+      "Motor V8 con buen empuje a bajas vueltas",
+      "[[Freno motor|freno-motor]] fuerte",
+      "Muy noble en [[curva rápida|curva-rapida]]"
+    ],
+    "tips": {
+      "driving": [
+        "Confía en las [[curvas rápidas|curva-rapida]]: la [[carga aerodinámica|carga-aerodinamica]] crece con la velocidad y pega el coche al asfalto.",
+        "Usa el [[control de tracción|control-de-traccion]] como límite, no como muleta: dosifica el acelerador con tu pie y deja que corte solo lo justo.",
+        "Con poco combustible gira mejor: aprovecha las [[tandas|tanda]] cortas para buscar el límite.",
+        "En [[stint|stint]] largo el coche se vuelve perezoso en las [[curvas lentas|curva-lenta]]: sé paciente con el volante en la salida."
+      ],
+      "braking": [
+        "Frena recto y fuerte: con el [[ABS|abs]] bien ajustado puedes retrasar el [[punto de frenada|punto-de-frenada]] más de lo que dicta la intuición.",
+        "Ajusta el [[reparto de frenada|reparto-de-frenada]] a tu estilo: hacia delante si el [[morro|morro]] se abre, hacia atrás si la trasera se adelanta.",
+        "Termina la frenada dentro de la curva: la [[frenada degresiva|trail-braking]] carga el [[morro|morro]] y ayuda al coche a girar.",
+        "En [[tandas|tanda]] largas los frenos se recalientan: deja que se enfríen en las rectas y no robes tiempo frenando demasiado tarde."
+      ],
+      "tyres": [
+        "La mejor vuelta llega entre la segunda y la quinta: calienta con una [[vuelta de calentamiento|vuelta-de-calentamiento]] suave y ataca entonces.",
+        "La [[presión de neumáticos|presion-de-neumaticos]] manda en GT3: revisa el equilibrio tras cada cambio de [[setup|setup]] antes de tocar [[alerones|aleron]].",
+        "El desgaste delantero decide el [[stint|stint]]: alarga la entrada y acelera poco a poco en las salidas."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] fijo y toca solo [[alerón|aleron]] y [[reparto de frenada|reparto-de-frenada]] hasta dominar el coche.",
+        "Baja el [[mapa motor|mapa-motor]] en carreras largas: ahorra combustible y descansa los frenos.",
+        "Con depósito lleno el coche se asienta: prueba la [[barra estabilizadora|barra-estabilizadora]] trasera para recuperar giro."
+      ],
+      "fuel": [
+        "El combustible cambia el coche: en [[clasificación|clasificacion]] sal con lo justo y nota la diferencia en las [[curvas lentas|curva-lenta]].",
+        "Anota el consumo por vuelta en práctica y planifica la [[parada en boxes|parada-en-boxes]] con margen de una vuelta."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

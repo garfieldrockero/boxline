@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "cadillac-v-series-r-gtp",
+    "name": "Cadillac V-Series.R GTP",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 680,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "LMDh con V8 atmosférico: menos par abajo, mucho sonido y una gran estabilidad en curva rápida.",
+    "traits": [
+      "V8 atmosférico que sube de vueltas",
+      "Menos par abajo que los turbo",
+      "Muy estable en las [[curvas rápidas|curva-rapida]]",
+      "Híbrido en el eje trasero"
+    ],
+    "tips": {
+      "driving": [
+        "Llévalo alto de vueltas: el V8 atmosférico premia estirar las [[marcha|marcha]].",
+        "En las [[curvas lentas|curva-lenta]] le falta el empuje de un turbo: no salgas demasiado pronto.",
+        "La estabilidad es su arma: entra rápido en las rápidas y gana ahí."
+      ],
+      "braking": [
+        "Frena fuerte y recto: el coche es muy estable en las frenadas.",
+        "Dosifica el gas a la salida: sin turbo no hay excusa para patinar."
+      ],
+      "tyres": [
+        "Cuida la trasera: el V8 entrega arriba y castiga las salidas bruscas.",
+        "En [[tanda|tanda]] larga el coche mejora cuando baja el combustible."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a girar el morro en las horquillas.",
+        "Prueba el [[alerón|aleron]] solo si la recta principal es muy larga."
+      ],
+      "fuel": [
+        "El V8 bebe: planifica la parada sin apurar.",
+        "En clasificación, con poco combustible el coche se siente más ágil: aprovéchalo para la vuelta rápida."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

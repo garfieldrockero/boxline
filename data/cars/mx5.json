@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mx5",
+    "name": "Global MX-5 Cup",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 181,
+    "weightKg": 1065,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El coche-escuela por excelencia: sin ayudas y sin [[alerón|aleron]], enseña a pilotar con el [[momentum|momentum]].",
+    "traits": [
+      "Pesa poco y perdona poco: cada error se nota",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Motor atmosférico que pide llevarlo alto de vueltas",
+      "Reparto equilibrado y noble",
+      "Ideal para aprender la [[frenada degresiva|trail-braking]]"
+    ],
+    "tips": {
+      "driving": [
+        "Coche de [[momentum|momentum]]: la vuelta se hace manteniendo la velocidad, no frenando tarde y acelerando fuerte.",
+        "Mantén un punto de gas en la entrada: ayuda a girar el coche sin perder el [[tren trasero|tren-trasero]].",
+        "Prepara los adelantamientos una curva antes: sal mejor que el rival y cruza pronto hacia el interior.",
+        "El [[rebufo|rebufo]] cuenta en las rectas largas: acércate en la última curva antes de la zona de ataque."
+      ],
+      "braking": [
+        "No lleva [[ABS|abs]]: modula el pedal y suelta presión a medida que el coche carga en la entrada de la curva.",
+        "Practica la [[frenada degresiva|trail-braking]]: retrasa el [[punto de giro|punto-de-giro]] y suelta el freno poco a poco, sin tirones.",
+        "Cuida las bajadas de [[marcha|marcha]]: un cambio brusco bloquea la trasera y es el error clásico de las primeras carreras.",
+        "Frena un poco antes de lo que dicta la intuición: provocar un [[bloqueo de rueda|bloqueo-de-rueda]] cuesta más que los dos metros que ahorras."
+      ],
+      "tyres": [
+        "En frío, la primera vuelta traiciona: entra con margen en las [[curvas rápidas|curva-rapida]] hasta que los neumáticos alcancen temperatura y aparezca el [[agarre|agarre]].",
+        "El exceso de [[derrape|derrape]] calienta la trasera: si se suelta al acelerar, suaviza las salidas de las [[curvas lentas|curva-lenta]].",
+        "Con [[presiones|presion-de-neumaticos]] estables puedes hacer un [[stint|stint]] entero: no castigues los neumáticos en las primeras vueltas."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] fijo y toca solo la [[barra estabilizadora|barra-estabilizadora]] trasera para ajustar cuánto gira el coche.",
+        "El [[reparto de frenada|reparto-de-frenada]] es tu mejor herramienta: muévelo hacia atrás poco a poco si el [[morro|morro]] se abre al girar.",
+        "Haz cambios pequeños: en un coche tan ligero un ajuste grande desequilibra todo el conjunto."
+      ],
+      "fuel": [
+        "El peso extra apenas penaliza: arranca con depósito cómodo y olvídate de ahorrar gasolina.",
+        "En las [[tandas|tanda]] de práctica, llena el depósito para aprender [[trazadas|trazada]] con el coche en su peor condición."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

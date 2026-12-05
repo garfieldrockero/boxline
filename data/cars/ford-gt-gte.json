@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-gt-gte",
+    "name": "Ford GT GTE",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1200,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GTE con V6 biturbo y aerodinámica extrema: rapidísimo en recta y muy exigente en curva lenta.",
+    "traits": [
+      "V6 biturbo con mucha punta",
+      "Aerodinámica muy eficaz",
+      "Coche bajo y rígido",
+      "Exigente en las [[curvas lentas|curva-lenta]]",
+      "Frenada potente"
+    ],
+    "tips": {
+      "driving": [
+        "En las rectas es de los más rápidos: aprovecha el [[rebufo|rebufo]] y la [[punta de velocidad|punta-de-velocidad]].",
+        "En las [[curvas lentas|curva-lenta]] el coche es rígido: frena recto y gira con suavidad.",
+        "La carga aerodinámica llega con la velocidad: en las rápidas, cuanto más rápido, mejor se pega."
+      ],
+      "braking": [
+        "Frena fuerte pero sin bloquear: en frío las ruedas se bloquean con facilidad.",
+        "Termina la frenada con el coche recto: la trasera es sensible al giro."
+      ],
+      "tyres": [
+        "Los delanteros sufren en las frenadas: no abuses al principio de la [[tanda|tanda]].",
+        "Con la trasera caliente la salida mejora: ten paciencia las primeras vueltas."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]: el coche es muy sensible.",
+        "El [[reparto de frenada|reparto-de-frenada]] de serie es agresivo: suavízalo si bloqueas."
+      ],
+      "fuel": [
+        "Consumo alto: planifica la [[parada en boxes|parada-en-boxes]] con margen.",
+        "En la [[clasificación|clasificacion]], sal con lo justo para aprovechar la punta."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

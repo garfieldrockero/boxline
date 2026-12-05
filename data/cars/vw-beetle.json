@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "vw-beetle",
+    "name": "VW Beetle",
+    "category": "rallycross",
+    "license": "C",
+    "drivetrain": "AWD",
+    "powerHp": 600,
+    "weightKg": 1300,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Beetle de rallycross: tracción total, mucha potencia y un morro que se levanta al acelerar.",
+    "traits": [
+      "Tracción total con mucha potencia",
+      "Centro de gravedad bajo",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos anchos para tierra y asfalto",
+      "Necesita manos finas con el gas"
+    ],
+    "tips": {
+      "driving": [
+        "Con tanta potencia, la salida manda: abre el gas poco a poco y deja que la tracción total haga el resto.",
+        "El morro se levanta al acelerar fuerte: si notas el volante ligero, suelta un poco y vuelve a abrir.",
+        "En las curvas mixtas prefiere líneas limpias antes que derrapar: reserva el derrape para las curvas lentas."
+      ],
+      "braking": [
+        "Frena fuerte pero recto: el coche es rapidísimo y llegar pasado a la curva te cuesta toda la salida.",
+        "Sin ABS, el bloqueo en tierra es fácil: modula y suelta antes de girar.",
+        "Usa el [[freno motor|freno-motor]] en las frenadas cortas de tierra para no castigar el pedal."
+      ],
+      "tyres": [
+        "El desgaste es alto: en tandas largas cuidar el gas en las salidas y no quemar la rueda.",
+        "Los neumáticos anchos agarran mucho en asfalto: aprovéchalo para frenar más tarde en esa parte del circuito."
+      ],
+      "setup": [
+        "Las [[presiones|presion-de-neumaticos]] y el [[reparto de frenada|reparto-de-frenada]] son los ajustes que más notas en un coche tan potente.",
+        "Si el coche se va de morro en la tierra, suaviza la entrada antes de tocar los muelles."
+      ],
+      "fuel": [
+        "Mucha potencia, mucho gasto: en carrera larga, planifica la carga.",
+        "En práctica, prueba la tanda larga con el depósito lleno para conocer el coche en peso de carrera."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-dw12",
+    "name": "Dallara DW12",
+    "category": "formula",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 690,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "El IndyCar moderno: mucha carga aerodinámica, frenos potentes y una conducción muy física.",
+    "traits": [
+      "[[Carga aerodinámica|carga-aerodinamica]] alta y muy sensible al aire limpio",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frena fuerte y tarde en las rectas",
+      "En óvalo va pegado al suelo"
+    ],
+    "tips": {
+      "driving": [
+        "En circuito, la [[carga aerodinámica|carga-aerodinamica]] sostiene las [[curvas rápidas|curva-rapida]]: confía en el coche y no levantes.",
+        "En óvalo, mantén la línea baja y usa el [[rebufo|rebufo]] para ganar velocidad al final de la recta.",
+        "Al seguir a otro coche pierdes carga: deja medio coche de aire en curva y acércate solo al frenar."
+      ],
+      "braking": [
+        "Frena muy tarde y con fuerza, pero sin [[ABS|abs]]: la primera vuelta de frenada se bloquea con facilidad.",
+        "En óvalo apenas hay frenadas; en circuito, termina la frenada dentro de la curva con suavidad."
+      ],
+      "tyres": [
+        "La [[ventana de temperatura|ventana-de-temperatura]] es estrecha: la primera vuelta es la más lenta y las siguientes mejoran.",
+        "Cuidado con el derrape a la salida: un neumático castigado arruina la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "En óvalo, el [[alerón|aleron]] y la [[presión de neumáticos|presion-de-neumaticos]] deciden la punta.",
+        "En circuito, empieza por el [[reparto de frenada|reparto-de-frenada]] y el alerón delantero."
+      ],
+      "fuel": [
+        "En óvalo el consumo manda: aprende a levantar un instante en las curvas para ahorrar.",
+        "Llena el depósito en práctica para notar cómo cambia el coche con el peso."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

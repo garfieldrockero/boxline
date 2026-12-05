@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ferrari-499p",
+    "name": "Ferrari 499P",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "AWD",
+    "powerHp": 680,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "LMH con V6 turbo e híbrido delantero: tracción total a la salida y muy vivo en los cambios de dirección.",
+    "traits": [
+      "V6 turbo con híbrido en el eje delantero",
+      "Tracción total eléctrica a baja velocidad",
+      "Muy ágil en los cambios de dirección",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "La tracción delantera ayuda a salir de las [[curvas lentas|curva-lenta]]: abre el gas antes sin miedo a patinar.",
+        "En las [[curvas rápidas|curva-rapida]] la carga manda: entra rápido y deja que el coche se apoye.",
+        "Es muy ágil: cuidado al cambiar de dirección rápido, el peso se mueve con fuerza."
+      ],
+      "braking": [
+        "Frena muy tarde y con decisión: el [[ABS|abs]] y la carga aguantan el tipo.",
+        "Termina la frenada dentro de la curva: el morro obedece bien con [[frenada degresiva|trail-braking]]."
+      ],
+      "tyres": [
+        "La vuelta buena llega con los neumáticos en [[ventana de temperatura|ventana-de-temperatura]].",
+        "Cuida la delantera en las [[tandas|tanda]] largas: el híbrido delantero añade carga."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] es la primera herramienta para equilibrar la entrada.",
+        "Prueba el [[alerón|aleron]] con calma: cambia mucho la estabilidad en las curvas rápidas."
+      ],
+      "fuel": [
+        "Consumo alto: la [[parada en boxes|parada-en-boxes]] puede decidir la carrera.",
+        "Con el depósito lleno el morro pesa más: ajusta la frenada de la primera vuelta."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

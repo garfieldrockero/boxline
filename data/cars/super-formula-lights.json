@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "super-formula-lights",
+    "name": "Super Formula Lights",
+    "category": "formula",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 300,
+    "weightKg": 620,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula japonesa de acceso: ligera, con buena [[carga aerodinámica|carga-aerodinamica]] y un motor que sube de vueltas.",
+    "traits": [
+      "Unos 300 CV para poco más de 600 kg",
+      "[[Alerones|aleron]] de verdad: gran [[carga aerodinámica|carga-aerodinamica]] en curva rápida",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Cambio rápido que premia el [[emparejar revoluciones|emparejar-revoluciones]]",
+      "Puerta de entrada a la Super Formula"
+    ],
+    "tips": {
+      "driving": [
+        "Es muy rápido en curva: mantén el gas en las [[curvas rápidas|curva-rapida]] y deja que la carga trabaje.",
+        "En las [[curvas lentas|curva-lenta]] pierde velocidad con facilidad: prioriza salir bien y estirar la recta.",
+        "Con aire sucio delante pierdes [[carga aerodinámica|carga-aerodinamica]]: no te pegues en plena curva."
+      ],
+      "braking": [
+        "Frena fuerte, sin [[ABS|abs]], y suelta con progresión mientras giras.",
+        "Baja de [[marcha|marcha]] con [[emparejar revoluciones|emparejar-revoluciones]]: el motor sube de vueltas muy rápido."
+      ],
+      "tyres": [
+        "Calienta con una vuelta suave: el neumático necesita entrar en [[ventana de temperatura|ventana-de-temperatura]].",
+        "Evita el [[derrape|derrape]] en las salidas: la trasera se calienta y pierde [[agarre|agarre]]."
+      ],
+      "setup": [
+        "Toca primero [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Un cambio pequeño de [[alerón|aleron]] cambia mucho el coche: hazlo de uno en uno."
+      ],
+      "fuel": [
+        "El depósito no pesa demasiado: en carreras cortas, llena y olvídate.",
+        "El consumo sube con las vueltas altas: en carreras largas, vigila cuánto gastas por vuelta."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

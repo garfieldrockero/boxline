@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-outlaw-micro-nw",
+    "name": "Dirt Outlaw Micro Sprint – Non Winged",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 150,
+    "weightKg": 340,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Outlaw micro sin ala: más potencia, menos agarre y un coche que pide manos rápidas en la tierra.",
+    "traits": [
+      "Más potencia que el micro de serie",
+      "Sin alerón: menos carga y más deslizamiento",
+      "Ligero y muy reactivo",
+      "Exigente en la salida de curva"
+    ],
+    "tips": {
+      "driving": [
+        "Abre el gas con calma: sin ala, la trasera se abre enseguida.",
+        "Entra con el coche recto y deja que deslice hacia el vértice.",
+        "Corrige con anticipación: el coche cambia de dirección muy rápido."
+      ],
+      "braking": [
+        "Frena pronto y en recta: sin carga aerodinámica el bloqueo llega fácil.",
+        "Levanta el gas antes de la curva, no dentro."
+      ],
+      "tyres": [
+        "Se sobrecalientan rápido: evita los derrapes largos.",
+        "La pista con goma permite atacar más; en pista virgen, con margen."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Si la trasera se va demasiado, busca más agarre en el eje trasero."
+      ],
+      "fuel": [
+        "Tandas cortas: no hay que ahorrar."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

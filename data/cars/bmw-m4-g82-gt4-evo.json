@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-m4-g82-gt4-evo",
+    "name": "BMW M4 G82 GT4 Evo",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 430,
+    "weightKg": 1450,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "El GT4 más nuevo de BMW: seis en línea con mucho par y una trasera que pide respeto al acelerar.",
+    "traits": [
+      "Seis cilindros en línea con par desde bajas vueltas",
+      "Más ancho y pesado que otros GT4",
+      "[[Control de tracción|control-de-traccion]] muy útil a la salida",
+      "Frenada potente y estable",
+      "Buena base para dar el salto al GT3"
+    ],
+    "tips": {
+      "driving": [
+        "Abre el gas con progresión: el par del seis en línea satura la trasera si pisas a fondo con volante girado.",
+        "Sube el [[control de tracción|control-de-traccion]] con neumáticos fríos y bájalo cuando cojas confianza.",
+        "Es ancho: busca [[trazadas|trazada]] limpias y evita los pianos altos, que desestabilizan el coche."
+      ],
+      "braking": [
+        "El [[ABS|abs]] permite frenar tarde, pero el peso pide soltar el pedal antes del [[vértice|vertice]].",
+        "Baja de [[marcha|marcha]] sin prisas: el [[freno motor|freno-motor]] es fuerte y puede bloquear la trasera."
+      ],
+      "tyres": [
+        "Las delanteras se calientan rápido: vigila la primera vuelta y no las castigues en la [[clasificación|clasificacion]].",
+        "Si la trasera se mueve en las [[curvas medias|curva-media]], suaviza la salida durante dos vueltas."
+      ],
+      "setup": [
+        "Toca primero [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "El [[reparto de frenada|reparto-de-frenada]] de serie es seguro: muévelo solo si controlas la [[frenada degresiva|trail-braking]]."
+      ],
+      "fuel": [
+        "Con el depósito lleno gana estabilidad y pierde algo de agilidad: elige según la longitud de la carrera.",
+        "En la [[clasificación|clasificacion]], sal con lo justo: el coche gira más en las curvas lentas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

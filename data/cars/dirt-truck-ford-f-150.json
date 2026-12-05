@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-truck-ford-f-150",
+    "name": "NASCAR Truck Series Dirt Ford F-150",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La F-150 de tierra: pesada y potente, con una suspensión que pide suavidad en los baches.",
+    "traits": [
+      "V8 de NASCAR sobre chasis de camioneta",
+      "Peso alto y centro de gravedad elevado",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Suspensión blanda que absorbe baches",
+      "Frena poco comparada con un turismo"
+    ],
+    "tips": {
+      "driving": [
+        "Con el centro de gravedad alto, el coche vuelca el peso tarde: entra con suavidad y espera a que se asiente antes de abrir gas.",
+        "En tierra, el volante solo coloca el coche: la velocidad de paso sale de dosificar el acelerador.",
+        "En los tramos bacheados, levanta un poco el pie y deja que la suspensión trabaje sin tirones."
+      ],
+      "braking": [
+        "Empieza a frenar antes de lo que te pide el cuerpo: este peso no perdona las frenadas apuradas.",
+        "Sin [[ABS|abs]], el bloqueo llega fácil: modula y suelta antes de meter el coche en la curva.",
+        "Termina las frenadas con el coche recto y deja rodar hacia el vértice."
+      ],
+      "tyres": [
+        "El desgaste crece con el derrape: si el coche va de lado todo el rato, los neumáticos se sobrecalientan.",
+        "En tandas largas, la rueda trasera derecha es la primera que se queja: escucha el patinaje.",
+        "No pises la suciedad de fuera de la línea: agarra menos y castiga el neumático."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] de serie y toca una cosa por tanda: los cambios de muelles se notan mucho en los baches.",
+        "Si el coche se levanta demasiado de morro al acelerar, reparte la frenada hacia delante para estabilizarlo.",
+        "Las [[presiones|presion-de-neumaticos]] y la altura son los ajustes más directos para la tierra."
+      ],
+      "fuel": [
+        "El V8 no es económico: en carreras largas carga con margen.",
+        "En práctica, llena el depósito para probar el coche con su peso de carrera."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

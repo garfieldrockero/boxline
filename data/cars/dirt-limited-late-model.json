@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-limited-late-model",
+    "name": "DIRTcar Limited Late Model",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 400,
+    "weightKg": 1150,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Late model limitado: la puerta de entrada a los late models, con potencia contenida y mucho que aprender.",
+    "traits": [
+      "Motor limitado y potencia contenida",
+      "El peso se nota en las frenadas",
+      "Coche estable y predecible",
+      "Buena escuela de tierra"
+    ],
+    "tips": {
+      "driving": [
+        "Mantén la velocidad: con poca potencia, el [[momentum|momentum]] vale más que la frenada.",
+        "Entra suave y sal progresivo; no hace falta derrapar para ir rápido.",
+        "Aprende el carril con agarre y síguelo vuelta a vuelta."
+      ],
+      "braking": [
+        "Frena pronto: el peso del coche hace que se vaya largo.",
+        "Con poca potencia, levantar ya frena lo suficiente en la mayoría de curvas."
+      ],
+      "tyres": [
+        "Los neumáticos duran si no derrapas.",
+        "En pista seca, cuida el desgaste en las curvas a la derecha."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Empieza con el setup de serie y cambia una cosa cada vez."
+      ],
+      "fuel": [
+        "Carreras cortas: llena el depósito."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

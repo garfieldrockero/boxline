@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "v8sc-holden-vf-commodore-2014",
+    "name": "V8 Supercar Holden VF Commodore – 2014",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1400,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "El V8 Supercar de 2014: V8 delantero, mucho peso y una conducción que premia la constancia.",
+    "traits": [
+      "V8 atmosférico delantero",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Suspensión y frenos de la época",
+      "Coche pesado que pide frenadas suaves"
+    ],
+    "tips": {
+      "driving": [
+        "Mantén el coche asentado: con la suspensión antigua, los cambios de apoyo bruscos le sientan fatal.",
+        "El V8 da par desde abajo, pero sin control de tracción: abre el gas con el volante recto y luego gira.",
+        "En las curvas enlazadas, prioriza salir bien de la segunda: recuperar velocidad con este peso es difícil."
+      ],
+      "braking": [
+        "Frena antes de lo que parece: los frenos de 2014 no son los de un GT3 actual.",
+        "Baja las [[marcha|marcha]] de una en una para usar el [[freno motor|freno-motor]] sin bloquear la trasera.",
+        "Cuida el [[bloqueo de rueda|bloqueo-de-rueda]] en la primera vuelta: neumáticos y frenos van fríos."
+      ],
+      "tyres": [
+        "Con el coche tan pesado, los neumáticos sufren en las curvas lentas: no los castigues con derrapes.",
+        "En [[tanda|tanda]] larga, vigila el neumático que más trabaja en cada circuito y adapta las salidas."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]]; el coche es sensible al equilibrio.",
+        "El [[reparto de frenada|reparto-de-frenada]] es clave: sin ABS, un reparto mal puesto arruina las frenadas."
+      ],
+      "fuel": [
+        "Es un coche tragón: en carreras largas, la estrategia de combustible cuenta tanto como el ritmo.",
+        "Con depósito lleno el coche frena peor: ajusta las referencias y deja margen."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

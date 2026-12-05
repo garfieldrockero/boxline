@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "indy-pro-2000",
+    "name": "Indy Pro 2000",
+    "category": "formula",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 275,
+    "weightKg": 575,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza del camino a Indy: turbo suave, buena carga y un chasis que perdona más que un Indy Lights.",
+    "traits": [
+      "Turbo de cuatro cilindros con entrega progresiva",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta para su potencia",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Chasis noble y fácil de leer",
+      "Escalón natural desde el USF2000"
+    ],
+    "tips": {
+      "driving": [
+        "Es más noble que un Indy Lights: aprovecha para aprender a sostener el gas en las [[curvas medias|curva-media]].",
+        "El turbo empuja con suavidad: dosifica la salida sin perder el [[tren trasero|tren-trasero]].",
+        "Usa el [[rebufo|rebufo]] en las rectas: su [[punta de velocidad|punta-de-velocidad]] no es enorme."
+      ],
+      "braking": [
+        "Frena fuerte y recto, y termina la frenada dentro de la curva.",
+        "Sin [[ABS|abs]], modula el pedal para no bloquear en las frenadas más largas."
+      ],
+      "tyres": [
+        "Una vuelta de calentamiento basta: luego el neumático da su mejor [[agarre|agarre]].",
+        "Cuida la trasera al acelerar: el [[derrape|derrape]] le cuesta una [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Un poco más de [[alerón|aleron]] ayuda en circuitos rápidos sin castigar demasiado la recta."
+      ],
+      "fuel": [
+        "El peso se nota poco: en carreras cortas, llena el depósito.",
+        "Con el depósito lleno el coche va más asentado: aprovecha para probar el equilibrio de carrera."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

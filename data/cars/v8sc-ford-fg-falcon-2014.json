@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "v8sc-ford-fg-falcon-2014",
+    "name": "V8 Supercar Ford FG Falcon – 2014",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1400,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "V8 Supercar del Falcon: empuje enorme, frenos potentes y una trasera que pide gas progresivo.",
+    "traits": [
+      "V8 atmosférico potente",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Buen agarre mecánico en curvas lentas",
+      "Dirección precisa y chasis comunicativo"
+    ],
+    "tips": {
+      "driving": [
+        "El Falcon gira bien con el gas justo: prueba un toque de acelerador en el vértice de las curvas lentas.",
+        "Sin ayudas, el exceso de gas en la salida se paga con [[sobreviraje|sobreviraje]]: sé el primero en levantar.",
+        "En las curvas rápidas se apoya con confianza: no temas entrar fuerte cuando el neumático está en temperatura."
+      ],
+      "braking": [
+        "Frena fuerte y suelta el pedal con progresión: el coche agradece que no lo desequilibres.",
+        "Con frenos fríos, alarga la frenada una vuelta antes de buscar el límite.",
+        "Si la trasera se mueve al bajar de [[marcha|marcha]], suaviza el cambio y revisa el [[reparto de frenada|reparto-de-frenada]]."
+      ],
+      "tyres": [
+        "La trasera manda en el desgaste: sal suave de las curvas lentas para llegar mejor al final de la [[tanda|tanda]].",
+        "Neumático de competición: tarda una vuelta en dar su mejor [[agarre|agarre]]."
+      ],
+      "setup": [
+        "Prueba [[presiones|presion-de-neumaticos]] y ala trasera; los cambios grandes de suspensión se notan mucho.",
+        "Mueve el [[reparto de frenada|reparto-de-frenada]] hacia atrás solo si dominas el coche con los frenos calientes."
+      ],
+      "fuel": [
+        "Consumo elevado: con repostaje, elige bien el momento de la [[parada en boxes|parada-en-boxes]].",
+        "Si la carrera es corta, sal con lo justo: cada litro de más se nota en las curvas lentas."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

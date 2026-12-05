@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "vw-beetle-lite",
+    "name": "VW Beetle Lite",
+    "category": "rallycross",
+    "license": "R",
+    "drivetrain": "AWD",
+    "powerHp": 310,
+    "weightKg": 1250,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La versión ligera del Beetle: menos potencia, mismo chasis y una forma ideal de aprender rallycross.",
+    "traits": [
+      "Tracción total con potencia contenida",
+      "Mismo chasis que el Beetle de rallycross",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Fácil de llevar al límite",
+      "Neumáticos de tierra asequibles"
+    ],
+    "tips": {
+      "driving": [
+        "Con menos potencia, mantén el [[momentum|momentum]]: frenar de más te cuesta más que a los coches potentes.",
+        "La tracción total perdona en tierra: aprende a abrir el gas pronto y a corregir con el volante.",
+        "En asfalto el coche se siente noble: usa esa parte para practicar frenadas y trazadas limpias."
+      ],
+      "braking": [
+        "Frena con margen: el coche no es tan rápido, pero tampoco frena como un GT.",
+        "Sin ABS, aprende a soltar el pedal al girar: es la base que luego te sirve en cualquier coche."
+      ],
+      "tyres": [
+        "Los neumáticos duran más que en el Beetle potente: aprovecha para hacer tandas largas y aprender.",
+        "Aun así, evita el derrape constante: en tierra los neumáticos se llenan de suciedad y pierden agarre."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] de serie: este coche enseña más con el volante que con los reglajes.",
+        "Si quieres tocarlo, empieza por las [[presiones|presion-de-neumaticos]] y por la [[barra estabilizadora|barra-estabilizadora]]."
+      ],
+      "fuel": [
+        "Consumo moderado: llena el depósito y olvídate del cálculo en carreras cortas.",
+        "En práctica, llena el depósito y haz una tanda larga para aprender con el coche en peso de carrera."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mclaren-720s-gt3-evo",
+    "name": "McLaren 720S GT3 EVO",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 570,
+    "weightKg": 1270,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 ligero con V8 turbo central: rápido en curva y muy sensible al aire sucio de otros coches.",
+    "traits": [
+      "Chasis ligero y muy ágil",
+      "V8 biturbo con empuje contundente",
+      "Frenada muy corta",
+      "Pierde apoyo al seguir a otro coche",
+      "Neumático trasero delicado"
+    ],
+    "tips": {
+      "driving": [
+        "Ligero y con turbo: la salida de las curvas es su fuerte si dosificas el gas con precisión.",
+        "En recta es de los más rápidos: guarda el [[rebufo|rebufo]] para el final y ataca en la frenada.",
+        "Pegado a otro coche pierde apoyo en curva rápida: deja un margen mayor que con otros GT3."
+      ],
+      "braking": [
+        "Frena muy tarde: el [[ABS|abs]] ayuda, pero usa una referencia fija hasta que cojas confianza.",
+        "La [[frenada degresiva|trail-braking]] le sienta bien: suelta el pedal a medida que giras.",
+        "Si bloqueas en la primera frenada, enfría un poco y vuelve a dosificar: el coche se vuelve nervioso."
+      ],
+      "tyres": [
+        "El turbo castiga la trasera: no abras gas en plena curva.",
+        "Cuida el neumático delantero en las curvas de izquierdas, el coche es ligero pero lo desgasta."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]], como en cualquier GT3.",
+        "Si el coche se mueve de atrás a alta velocidad, sube un punto el alerón trasero."
+      ],
+      "fuel": [
+        "El consumo es contenido para un GT3: aun así, calcula una vuelta de margen.",
+        "Con poco combustible gana agilidad: no cambies el [[setup|setup]] por esa sensación."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

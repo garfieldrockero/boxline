@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "offroad-pro-4-truck",
+    "name": "Lucas Oil Off Road Pro 4 Truck",
+    "category": "offroad",
+    "license": "C",
+    "drivetrain": "AWD",
+    "powerHp": 900,
+    "weightKg": 2000,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La versión de cuatro ruedas motrices: tracción brutal para salir de las curvas y saltos largos.",
+    "traits": [
+      "Tracción total y mucha potencia",
+      "Más peso que la Pro 2",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Suspensión de largo recorrido",
+      "Salta muy bien si llega colocada"
+    ],
+    "tips": {
+      "driving": [
+        "La tracción total te deja abrir antes en tierra, pero el peso sigue ahí: entra colocado y no confíes solo en el gas.",
+        "En los saltos necesita más gas que la Pro 2 para no quedarse corta: llega con velocidad constante.",
+        "En las curvas de asfalto del circuito, el coche se siente pesado: frena más pronto y gira con suavidad."
+      ],
+      "braking": [
+        "Frena recto y pronto: el peso extra alarga las frenadas.",
+        "Sin ABS, modula el pedal y suelta antes del bache para no descolocar el chasis.",
+        "Aprovecha el [[freno motor|freno-motor]] en las curvas lentas para no bloquear."
+      ],
+      "tyres": [
+        "La tracción total reparte el desgaste, pero el peso castiga los neumáticos: vigila la tanda larga.",
+        "En tierra, la suciedad en el neumático resta agarre: busca las zonas limpias."
+      ],
+      "setup": [
+        "Con más peso, la [[barra estabilizadora|barra-estabilizadora]] y los muelles cambian mucho el equilibrio: toca de uno en uno.",
+        "Prueba el [[reparto de frenada|reparto-de-frenada]] con el depósito lleno: es cuando más se nota."
+      ],
+      "fuel": [
+        "El consumo es alto: en carreras largas, planifica la carga con margen.",
+        "En clasificación, lleva lo justo: cada kilo se nota al aterrizar de un salto."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

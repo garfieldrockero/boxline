@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "formula-vee",
+    "name": "Formula Vee – Classic",
+    "category": "formula",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 65,
+    "weightKg": 450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La Fórmula Vee original: motor sencillo, cero ayudas y [[rebufo|rebufo]] como única arma en recta.",
+    "traits": [
+      "Motor VW de unos 65 CV",
+      "Unos 450 kg y sin [[alerón|aleron]]",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "El [[rebufo|rebufo]] es enorme en las rectas",
+      "La escuela perfecta para el [[momentum|momentum]]"
+    ],
+    "tips": {
+      "driving": [
+        "No frenes de más: la velocidad que pierdes no la recuperas con 65 CV.",
+        "Pégate al de delante para ganar [[rebufo|rebufo]] y prepara el adelantamiento en la recta.",
+        "Gira con precisión: sin [[alerón|aleron]], abrir la [[trazada|trazada]] mata la salida."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena con tacto y suelta antes de girar.",
+        "Las ruedas estrechas bloquean fácil: evita el [[bloqueo de rueda|bloqueo-de-rueda]]."
+      ],
+      "tyres": [
+        "Conduce limpio: el [[derrape|derrape]] calienta y gasta un neumático que necesitas toda la carrera.",
+        "En frío, margen: las primeras vueltas el coche patina."
+      ],
+      "setup": [
+        "Casi todo es conducción: toca [[presiones|presion-de-neumaticos]] y poco más.",
+        "Si el coche no gira, prueba un pequeño cambio en el [[reparto de frenada|reparto-de-frenada]]."
+      ],
+      "fuel": [
+        "Consumo mínimo: el combustible no cambia la conducción.",
+        "El depósito pesa poco: en carreras cortas, sal lleno sin pensar en el consumo."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

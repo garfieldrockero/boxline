@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-911-gt3-r-992",
+    "name": "Porsche 911 GT3 R (992)",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 565,
+    "weightKg": 1250,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "El GT3 de motor trasero: tracción de sobra a la salida y un morro que se aligera al levantar el gas.",
+    "traits": [
+      "Motor trasero: gran tracción al acelerar",
+      "Frena muy tarde y con mucha potencia",
+      "El morro se aligera al soltar gas",
+      "Neumático trasero caliente en curvas lentas",
+      "Muy estable en frenada recta"
+    ],
+    "tips": {
+      "driving": [
+        "El peso atrás te da tracción: abre gas pronto a la salida sin miedo a quedarte clavado.",
+        "Al levantar el gas en curva el morro se aligera: suelta de forma progresiva, nunca de golpe.",
+        "En curva rápida va muy bien, pero en los cambios de rasante el morro se nota ligero: cuida el volante."
+      ],
+      "braking": [
+        "Es de los que más tarde frenan: usa el [[ABS|abs]] y retrasa el [[punto de frenada|punto-de-frenada]] poco a poco.",
+        "La [[frenada degresiva|trail-braking]] le va muy bien porque carga el morro que le falta al soltar gas."
+      ],
+      "tyres": [
+        "El neumático trasero se calienta en curvas lentas: no deslices el coche a la salida.",
+        "Dos vueltas de calentamiento y luego ataca: el 911 necesita temperatura para agarrar."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]]: cambian el equilibrio del morro más de lo que parece.",
+        "Si la trasera se va al soltar gas, prueba un punto menos de [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "Consumo medio: el motor atmosférico perdona, pero mide siempre en práctica.",
+        "Con el depósito lleno la trasera agarra más: en carreras largas sal con carga real."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

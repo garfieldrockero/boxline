@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-super-late-model",
+    "name": "World of Outlaws Super Late Model",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 750,
+    "weightKg": 1050,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El late model más radical de la tierra: mucha potencia, carrocería baja y conducción de deslizamiento puro.",
+    "traits": [
+      "Motor enorme con mucho par",
+      "Carrocería baja y bastante peso",
+      "Desliza las cuatro ruedas en curva",
+      "Frenos potentes para su peso"
+    ],
+    "tips": {
+      "driving": [
+        "En tierra, abre la entrada y deja que el coche deslice: la [[trazada|trazada]] es ancha.",
+        "Dosifica el gas a la salida: con tanto par la trasera se abre enseguida.",
+        "Usa el gas para girar; levantar del todo te saca de la línea."
+      ],
+      "braking": [
+        "Frena con fuerza pero pronto: el peso castiga los neumáticos si frenas tarde.",
+        "Sin [[ABS|abs]], modula la presión en las curvas lentas."
+      ],
+      "tyres": [
+        "Neumáticos anchos que sufren con el derrape: conduce limpio.",
+        "En pista seca y bacheada, entra con margen."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "El coche es muy sensible a la altura y al reparto de peso."
+      ],
+      "fuel": [
+        "Carreras de tierra cortas: depósito lleno."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

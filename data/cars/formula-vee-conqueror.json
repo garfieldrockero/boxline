@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "formula-vee-conqueror",
+    "name": "Formula Vee – Conqueror",
+    "category": "formula",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 65,
+    "weightKg": 450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza de escuela con motor de escarabajo: sin alas y sin ayudas, todo se basa en el [[momentum|momentum]].",
+    "traits": [
+      "Menos de 70 CV y unos 450 kg: ligero y lento en recta",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Sin [[alerón|aleron]]: el [[agarre|agarre]] depende solo del neumático",
+      "El [[rebufo|rebufo]] manda por su escasa [[punta de velocidad|punta-de-velocidad]]",
+      "Suspensión sencilla y comportamiento muy noble"
+    ],
+    "tips": {
+      "driving": [
+        "El [[rebufo|rebufo]] vale más que cualquier frenada: pégalo en las rectas y no pierdas la velocidad acumulada.",
+        "Sin [[carga aerodinámica|carga-aerodinamica]], abrir la [[trazada|trazada]] te cuesta la salida entera: sé preciso con el volante."
+      ],
+      "braking": [
+        "Frena con tacto y sin [[ABS|abs]]: el [[bloqueo de rueda|bloqueo-de-rueda]] llega sin avisar con ruedas tan estrechas.",
+        "Baja de [[marcha|marcha]] con suavidad y [[empareja revoluciones|emparejar-revoluciones]] para no bloquear la trasera."
+      ],
+      "tyres": [
+        "La [[vuelta rápida|vuelta-rapida]] sale de la precisión, no de la fuerza: deslizar solo calienta el neumático y gasta.",
+        "En frío patina en la entrada: las dos primeras vueltas, gira siempre con margen."
+      ],
+      "setup": [
+        "Ajustes muy limitados: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "No persigas el [[setup|setup]]: en este coche el tiempo está en la constancia."
+      ],
+      "fuel": [
+        "Consumo mínimo y depósito ligero: la carga apenas cambia el comportamiento.",
+        "Con el depósito lleno apenas gana peso: en [[tandas|tanda]] largas puedes rodar sin pensar en el consumo."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

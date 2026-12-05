@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-m2-cs-racing",
+    "name": "BMW M2 CS Racing",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 450,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "Copa de club de BMW: tracción trasera, seis en línea y ayudas suaves para aprender a correr.",
+    "traits": [
+      "Seis en línea con empuje desde abajo",
+      "Tracción trasera noble",
+      "Ayudas electrónicas poco intrusivas",
+      "Peso contenido para un cup",
+      "Frenada fácil de dosificar"
+    ],
+    "tips": {
+      "driving": [
+        "El coche perdona, pero no te acostumbres: en las [[curvas lentas|curva-lenta]] abre gas con tacto.",
+        "Usa el [[control de tracción|control-de-traccion]] solo en las salidas y bájalo cuando cojas ritmo.",
+        "Es un cup de [[momentum|momentum]]: conserva velocidad en las [[curvas medias|curva-media]]."
+      ],
+      "braking": [
+        "El [[ABS|abs]] ayuda, pero frena recto y suelta al girar: el morro pesa.",
+        "Baja de [[marcha|marcha]] sin brusquedad para no desestabilizar la trasera."
+      ],
+      "tyres": [
+        "Neumáticos de competición: dan su mejor vuelta cuando cogen temperatura.",
+        "Evita derrapar en las salidas: el desgaste se nota en la segunda mitad de la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Pocas opciones: [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "El [[reparto de frenada|reparto-de-frenada]] de serie es seguro para empezar."
+      ],
+      "fuel": [
+        "El depósito lleno apenas cambia el equilibrio: compite sin cálculos.",
+        "En tandas largas, llena y usa la primera parte para calentar los neumáticos."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

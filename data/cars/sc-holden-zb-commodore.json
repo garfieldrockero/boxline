@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "sc-holden-zb-commodore",
+    "name": "Supercars Holden ZB Commodore",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1400,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Supercar australiano con V8 delantero: rápido y estable, pero exige frenadas limpias y salidas sin exceso.",
+    "traits": [
+      "V8 atmosférico potente",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Chasis largo y estable a alta velocidad",
+      "Frenos de competición que piden cuidado"
+    ],
+    "tips": {
+      "driving": [
+        "El Commodore es noble en las curvas rápidas: entra con decisión y deja que el chasis trabaje.",
+        "En las curvas lentas es más pesado que su rival: coloca el coche pronto y no pidas giro con el freno.",
+        "En la salida de las curvas lentas dosifica el gas con el pie: cualquier exceso se convierte en [[sobreviraje|sobreviraje]]."
+      ],
+      "braking": [
+        "Frena recto y con fuerza: el coche es pesado y necesita que las ruedas delanteras estén rectas.",
+        "Termina la frenada antes del [[punto de giro|punto-de-giro]]: con este peso, frenar dentro de la curva abre el morro.",
+        "En [[stint|stint]] largo los frenos se calientan: alivia dos o tres frenadas para no perder pedal."
+      ],
+      "tyres": [
+        "La trasera se calienta rápido si sales cruzado: abre las salidas y ganarás tiempo a la larga.",
+        "Neumático duro: aguanta bien las tandas, pero necesita temperatura antes de dar su mejor [[agarre|agarre]]."
+      ],
+      "setup": [
+        "Prueba [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el coche responde claro a los cambios.",
+        "Si la trasera es nerviosa en la salida, prueba un poco más de [[alerón|aleron]] trasero."
+      ],
+      "fuel": [
+        "Consumo alto: en carreras con repostaje, calcula bien la ventana de la [[parada en boxes|parada-en-boxes]].",
+        "Llena el depósito solo si la carrera lo pide: el peso se nota en las frenadas."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

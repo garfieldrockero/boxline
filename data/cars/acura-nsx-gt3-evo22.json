@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "acura-nsx-gt3-evo22",
+    "name": "Acura NSX GT3 EVO 22",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 520,
+    "weightKg": 1250,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de motor central y V6 turbo: muy ágil en los cambios de dirección y algo vivo de atrás al soltar gas.",
+    "traits": [
+      "Motor central: cambio de dirección muy rápido",
+      "V6 biturbo con respuesta inmediata",
+      "La trasera se mueve si levantas el gas en curva",
+      "Frenada fuerte y estable",
+      "Gran apoyo aerodinámico en curva rápida"
+    ],
+    "tips": {
+      "driving": [
+        "El motor central gira el coche con el gas: mantenlo abierto en el vértice y saldrás más recto.",
+        "Al levantar el gas en plena curva la trasera se adelanta: suelta el acelerador de forma suave.",
+        "Con el [[control de tracción|control-de-traccion]] bajo el coche es más rápido pero menos estable: elige según tu experiencia."
+      ],
+      "braking": [
+        "Frena fuerte y recto: el [[ABS|abs]] da margen, pero el equilibrio del coche cambia muy rápido.",
+        "Termina la frenada dentro de la curva: la [[frenada degresiva|trail-braking]] carga el morro y evita que se abra.",
+        "Si la trasera se mueve al frenar, reparte más frenada hacia delante."
+      ],
+      "tyres": [
+        "La trasera se sobrecalienta si abres gas antes del vértice: espera a tener el volante recto.",
+        "El delantero izquierdo se castiga en circuitos de derechas: alarga la entrada."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]]: el motor central es muy sensible a este ajuste.",
+        "Si el coche se mueve de atrás al soltar gas, un punto menos de [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "El consumo es medio para un GT3: mide en práctica y planifica con una vuelta de margen.",
+        "Con el depósito lleno el coche gira algo más lento: prueba las curvas lentas con carga real."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "williams-toyota-fw31",
+    "name": "Williams-Toyota FW31",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 750,
+    "weightKg": 605,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula 1 de 2009: ligera, sin híbrido y con una aerodinámica que castiga cualquier error.",
+    "traits": [
+      "V8 atmosférico de unos 750 CV",
+      "[[Carga aerodinámica|carga-aerodinamica]] muy alta",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Coche muy ligero y reactivo",
+      "Frenada y cambios de dirección brutales"
+    ],
+    "tips": {
+      "driving": [
+        "Muy ligero y nervioso: sé suave con el volante en los cambios de dirección.",
+        "La [[carga aerodinámica|carga-aerodinamica]] sujeta el coche en las [[curvas rápidas|curva-rapida]]: no levantes el gas.",
+        "En el [[rebufo|rebufo]] pierdes carga de golpe: cuidado al acercarte."
+      ],
+      "braking": [
+        "Frena tarde y fuerte, y suelta con progresión al girar.",
+        "Sin [[ABS|abs]], cuida el [[bloqueo de rueda|bloqueo-de-rueda]]: un plano te cuesta la vuelta."
+      ],
+      "tyres": [
+        "Neumáticos que piden temperatura: usa la [[vuelta de calentamiento|vuelta-de-calentamiento]].",
+        "El [[derrape|derrape]] los castiga: conduce limpio."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Cambia el [[alerón|aleron]] poco a poco y prueba en la misma curva."
+      ],
+      "fuel": [
+        "Con poco combustible el coche vuela: en [[clasificación|clasificacion]] sal ligero.",
+        "El V8 bebe mucho: en carreras largas, cuida el consumo y no estires las marchas sin necesidad."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

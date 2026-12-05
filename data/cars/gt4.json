@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "gt4",
+    "name": "Porsche 718 Cayman GT4 Clubsport",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 425,
+    "weightKg": 1350,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "El punto medio entre un deportivo y un GT3: motor central, noble y muy didáctico.",
+    "traits": [
+      "Motor central y muy equilibrado",
+      "Menos [[carga aerodinámica|carga-aerodinamica]] que un GT3",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]] de serie",
+      "Frenada larga y estable",
+      "Ideal antes de pasar a un GT3"
+    ],
+    "tips": {
+      "driving": [
+        "Con menos [[alerón|aleron]] que un GT3, la entrada limpia vuelve a mandar: no imites las [[trazadas|trazada]] del GT3 en las [[curvas rápidas|curva-rapida]].",
+        "El motor central gira con gusto: usa el acelerador en el centro de la curva para cerrar la [[trazada|trazada]].",
+        "Al seguir de cerca pierdes [[carga aerodinámica|carga-aerodinamica]]: deja algo de aire en las [[curvas rápidas|curva-rapida]] y acércate solo al frenar."
+      ],
+      "braking": [
+        "Frena antes que un GT3 y termina la frenada con más suavidad: la carga del [[morro|morro]] cambia muy rápido.",
+        "El [[ABS|abs]] permite abusar, pero las ruedas delanteras se cansan: dos o tres frenadas demasiado tarde ya se notan."
+      ],
+      "tyres": [
+        "Muy sensible a la [[presión de neumáticos|presion-de-neumaticos]]: busca el punto en el que el coche gira plano.",
+        "Con carga de combustible el [[tren trasero|tren-trasero]] gana [[agarre|agarre]]: las salidas mejoran a mitad de carrera."
+      ],
+      "setup": [
+        "Pocas opciones de [[setup|setup]]: toca [[presiones|presion-de-neumaticos]] y [[alerón|aleron]], y deja los muelles para cuando domines el coche.",
+        "El [[reparto de frenada|reparto-de-frenada]] de serie es conservador: puedes llevarlo atrás si dominas la [[frenada degresiva|trail-braking]]."
+      ],
+      "fuel": [
+        "El coche perdona el peso: llena el depósito y compite sin cálculos en carreras cortas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-m-hybrid-v8-evo",
+    "name": "BMW M Hybrid V8 Evo",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 680,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "LMDh con V8 turbo e híbrido: estable, con buen par desde abajo y una frenada muy consistente.",
+    "traits": [
+      "V8 turbo con par desde muy abajo",
+      "Híbrido ligero en el eje trasero",
+      "Muy estable en las [[curvas rápidas|curva-rapida]]",
+      "[[Control de tracción|control-de-traccion]] clave en la salida"
+    ],
+    "tips": {
+      "driving": [
+        "El turbo empuja pronto: abre el gas con progresión en las [[curvas lentas|curva-lenta]].",
+        "Es muy estable: puedes ser agresivo en las [[curvas medias|curva-media]] y ganar con la carga.",
+        "En tráfico pierdes carga: guarda distancia en las rectas antes de atacar la frenada."
+      ],
+      "braking": [
+        "La frenada es potente y consistente: retrasa el [[punto de frenada|punto-de-frenada]] sin pasarte.",
+        "Suelta el freno mientras giras: la [[frenada degresiva|trail-braking]] ayuda con el morro pesado."
+      ],
+      "tyres": [
+        "Cuida las delanteras en [[tandas|tanda]] largas: el peso del híbrido las castiga.",
+        "Con neumáticos fríos la trasera patina: no abuses del gas en la primera vuelta."
+      ],
+      "setup": [
+        "Empieza por el [[reparto de frenada|reparto-de-frenada]] y el [[mapa motor|mapa-motor]].",
+        "Cambia [[alerón|aleron]] solo con datos: el coche es muy sensible a la [[carga aerodinámica|carga-aerodinamica]]."
+      ],
+      "fuel": [
+        "El híbrido ayuda a ahorrar: planifica la parada con una vuelta de margen.",
+        "En clasificación, poca carga: el coche gira mejor y los frenos sufren menos."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

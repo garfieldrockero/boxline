@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "acura-arx-06-gtp",
+    "name": "Acura ARX-06 GTP",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 680,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "LMDh con V6 turbo: ágil y equilibrado, con una salida de curva muy limpia gracias al híbrido.",
+    "traits": [
+      "V6 turbo con entrega lineal",
+      "Chasis ágil en las [[curvas lentas|curva-lenta]]",
+      "Híbrido en el eje trasero",
+      "Muy estable al frenar"
+    ],
+    "tips": {
+      "driving": [
+        "La entrega es lineal: puedes ser fino con el gas sin sorpresas en la salida.",
+        "Aprovecha su agilidad en las [[curvas medias|curva-media]]: traza limpia y gas pronto.",
+        "En recta no es el más rápido: gana en la frenada y en la salida de las curvas lentas."
+      ],
+      "braking": [
+        "Muy estable al frenar: puedes retrasar el [[punto de frenada|punto-de-frenada]] con confianza.",
+        "Suelta el freno con progresión para no perder el morro en la entrada."
+      ],
+      "tyres": [
+        "Cuida la trasera en las salidas: el híbrido empuja fuerte.",
+        "En [[tandas|tanda]] largas la delantera es la que más sufre."
+      ],
+      "setup": [
+        "Ajusta el [[reparto de frenada|reparto-de-frenada]] antes que los muelles.",
+        "El [[alerón|aleron]] trasero te da estabilidad en las rápidas sin pagar demasiado."
+      ],
+      "fuel": [
+        "El consumo es alto: no apures la última vuelta de combustible.",
+        "En tandas largas el consumo sube con el tráfico: no calcules la parada con la vuelta más rápida."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

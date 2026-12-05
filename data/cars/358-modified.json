@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "358-modified",
+    "name": "DIRTcar 358 Small Block Modified",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 475,
+    "weightKg": 1135,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Modified de bloque pequeño: potente, corto de batalla y muy sensible al gas a la salida de curva.",
+    "traits": [
+      "Bloque pequeño con mucho par",
+      "Batalla corta: gira en muy poco espacio",
+      "[[Alerón|aleron]] mínimo y mucha mecánica",
+      "El neumático trasero derecho sufre de lo lindo"
+    ],
+    "tips": {
+      "driving": [
+        "En tierra, entra barrido y deja que el coche apoye en el exterior: la [[trazada|trazada]] del modified es muy redonda.",
+        "Dosifica el gas: con tanto par, la trasera se abre en cuanto pisas fuerte a la salida.",
+        "Gira con el gas en el centro de la curva; levantar del todo descarga el morro."
+      ],
+      "braking": [
+        "Apenas hace falta frenar: levantar y bajar una [[marcha|marcha]] suele bastar.",
+        "Si frenas, hazlo recto y suave para no bloquear las delanteras en la tierra."
+      ],
+      "tyres": [
+        "Cuida el neumático trasero derecho: es el que más sufre en las curvas a la derecha.",
+        "En pista con mucha goma el coche agarra y aguanta más; en pista virgen, entra con margen."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] son lo primero.",
+        "Prueba un [[reparto de frenada|reparto-de-frenada]] más atrás en pista mojada o resbaladiza."
+      ],
+      "fuel": [
+        "Carreras cortas: depósito lleno y sin cálculos."
+      ]
+    },
+    "silhouette": "modified"
+  }
+}

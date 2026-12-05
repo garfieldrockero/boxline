@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "scca-spec-racer",
+    "name": "SCCA Spec Racer Ford",
+    "category": "prototype",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 105,
+    "weightKg": 760,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Deportivo cerrado y ligero de poca potencia: enseña a no perder el [[momentum|momentum]] y a frenar con tacto.",
+    "traits": [
+      "Carrocería cerrada sobre chasis tubular, muy ligero",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Poca potencia: la velocidad se conserva, no se recupera",
+      "[[Aerodinámica|aleron]] mínima y muy sensible al [[rebufo|rebufo]]",
+      "Caja corta con un [[freno motor|freno-motor]] notable"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche de [[momentum|momentum]]: frena lo justo y mantén la velocidad en las [[curvas medias|curva-media]].",
+        "Sin ayudas, abre el gas con suavidad en las [[curvas lentas|curva-lenta]] para no perder el [[tren trasero|tren-trasero]].",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas: su poca [[punta de velocidad|punta-de-velocidad]] hace que cada km/h cuente."
+      ],
+      "braking": [
+        "No lleva [[ABS|abs]]: frena fuerte y suelta el pedal con progresión antes de girar.",
+        "Con poca [[carga aerodinámica|carga-aerodinamica]] las frenadas son largas: empieza antes y evita el [[bloqueo de rueda|bloqueo-de-rueda]]."
+      ],
+      "tyres": [
+        "Los neumáticos duran si no los deslizas: entra limpio y evita el [[derrape|derrape]] en las [[curvas lentas|curva-lenta]].",
+        "En frío pierde [[agarre|agarre]]: la primera vuelta, gira siempre con margen."
+      ],
+      "setup": [
+        "Hay poco que tocar: [[presiones|presion-de-neumaticos]], [[reparto de frenada|reparto-de-frenada]] y poco más.",
+        "Si el [[morro|morro]] se abre al girar, un poco más de frenada delante estabiliza el coche."
+      ],
+      "fuel": [
+        "El depósito es pequeño y apenas cambia el coche: carga lo que pida la carrera.",
+        "En [[tandas|tanda]] largas, llena el depósito para aprender cómo va con peso."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

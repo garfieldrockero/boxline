@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-mustang-gt4",
+    "name": "Ford Mustang GT4",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 470,
+    "weightKg": 1400,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "GT4 con V8 delantero: más pesado que un GT3, pero muy estable y perfecto para dar el salto desde un deportivo.",
+    "traits": [
+      "V8 atmosférico con buen par en todo el rango",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]] de serie",
+      "Peso alto que se nota en las curvas lentas",
+      "Muy estable en frenada",
+      "Menos [[carga aerodinámica|carga-aerodinamica]] que un GT3"
+    ],
+    "tips": {
+      "driving": [
+        "Con casi 1.400 kg manda la [[trazada|trazada]] limpia: no fuerces el giro, deja que el coche se asiente.",
+        "El V8 empuja desde abajo: abre el gas pronto en las curvas lentas, el [[control de tracción|control-de-traccion]] te cubre.",
+        "En curva rápida no tiene el apoyo de un GT3: levanta un poco si notas que el morro se abre."
+      ],
+      "braking": [
+        "El [[ABS|abs]] da margen, pero el peso alarga la frenada: usa el cartel de referencia y no improvises.",
+        "Frena recto y suelta el pedal al girar: una [[frenada degresiva|trail-braking]] suave ayuda a meter el morro.",
+        "Cuida los frenos al final del [[stint|stint]]: con este peso se calientan y el pedal se alarga."
+      ],
+      "tyres": [
+        "Neumático de GT4: da su mejor vuelta entre la segunda y la cuarta, no en la primera.",
+        "El delantero izquierdo sufre en circuitos de derechas: alarga la entrada en lugar de forzar el giro."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: son los ajustes más rentables.",
+        "Bajar el alerón solo en circuitos de rectas muy largas: en curva rápida lo vas a notar."
+      ],
+      "fuel": [
+        "Consumo de V8 alto: calcula la parada con una vuelta de margen.",
+        "Con el depósito lleno la trasera agarra más: las salidas mejoran a mitad de carrera."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

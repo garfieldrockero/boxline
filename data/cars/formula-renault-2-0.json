@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "formula-renault-2-0",
+    "name": "Formula Renault 2.0",
+    "category": "formula",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 210,
+    "weightKg": 500,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula de acceso francesa: unos 210 CV, poco peso y mucha importancia al [[momentum|momentum]].",
+    "traits": [
+      "Unos 210 CV para 500 kg",
+      "[[Alerones|aleron]] con [[carga aerodinámica|carga-aerodinamica]] media",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Noble y fácil de llevar al límite",
+      "Buen paso antes de la F3"
+    ],
+    "tips": {
+      "driving": [
+        "Coche de [[momentum|momentum]]: mantén la velocidad en las [[curvas medias|curva-media]].",
+        "Sin demasiada carga, la [[trazada|trazada]] limpia vale más que la agresividad.",
+        "En las [[curvas lentas|curva-lenta]], sal bien para estirar la recta."
+      ],
+      "braking": [
+        "Frena con tacto y sin [[ABS|abs]]: suelta el pedal al empezar a girar.",
+        "La [[frenada degresiva|trail-braking]] ayuda a girar en las curvas lentas."
+      ],
+      "tyres": [
+        "Los neumáticos aguantan bien si no deslizas: evita el [[derrape|derrape]].",
+        "Una vuelta de calentamiento y busca el [[agarre|agarre]] óptimo."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Poco ala: no esperes que el [[alerón|aleron]] salve un error."
+      ],
+      "fuel": [
+        "El peso se nota poco: llena el depósito en carreras cortas.",
+        "Con depósito lleno el coche va algo más pesado: pruébalo antes de la carrera."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

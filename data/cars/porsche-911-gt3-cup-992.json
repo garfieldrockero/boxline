@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-911-gt3-cup-992",
+    "name": "Porsche 911 Cup (992.1)",
+    "category": "sports",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 510,
+    "weightKg": 1260,
+    "aero": "medium",
+    "abs": true,
+    "tc": false,
+    "summary": "El Porsche de copa de la generación anterior: mismo carácter, motor trasero y ninguna ayuda de tracción.",
+    "traits": [
+      "Sin [[control de tracción|control-de-traccion]]",
+      "Motor trasero con mucha tracción",
+      "Frenada potente",
+      "Delantero que se gasta antes que la trasera",
+      "Perfecto para aprender a dosificar el gas"
+    ],
+    "tips": {
+      "driving": [
+        "Es el mejor coche para aprender el gas: la trasera solo aguanta si el volante está recto.",
+        "En las curvas lentas deja que el peso vuelva atrás antes de acelerar: notas el agarre de inmediato.",
+        "En las rápidas el coche se apoya poco: si el morro se abre, levanta un toque en lugar de girar más."
+      ],
+      "braking": [
+        "El [[ABS|abs]] da margen, pero el coche frena mejor recto: termina la frenada justo al girar.",
+        "La [[frenada degresiva|trail-braking]] es clave: suelta el freno poco a poco para que el morro agarre."
+      ],
+      "tyres": [
+        "Neumático de copa: la primera vuelta es la peor, calienta con una [[vuelta de calentamiento|vuelta-de-calentamiento]].",
+        "El desgaste delantero decide el [[stint|stint]]: no fuerces el giro al final."
+      ],
+      "setup": [
+        "Monomarca: toca [[presiones|presion-de-neumaticos]] con cambios pequeños y deja el resto tranquilo.",
+        "Si el coche subvira en curva lenta, prueba el [[reparto de frenada|reparto-de-frenada]] un poco atrás."
+      ],
+      "fuel": [
+        "Consumo contenido: calcula siempre con una vuelta de margen en carreras largas.",
+        "Con el depósito a tope el coche va más estable: para la carrera, prueba siempre con carga real."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

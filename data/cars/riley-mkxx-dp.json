@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "riley-mkxx-dp",
+    "name": "Riley Mk XX Daytona Prototype",
+    "category": "prototype",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Daytona Prototype clásico con V8 Ford: noble, pesado y perfecto para aprender a pilotar prototipos.",
+    "traits": [
+      "V8 Ford atmosférico",
+      "Sin ayudas electrónicas",
+      "Peso alto pero mucha carga",
+      "Frenada larga y estable"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche para aprender: prioriza la [[trazada|trazada]] limpia sobre el gas.",
+        "El V8 necesita vueltas: no salgas de las lentas en marchas largas.",
+        "La carga ayuda en las [[curvas rápidas|curva-rapida]], pero el peso se nota al cambiar de dirección."
+      ],
+      "braking": [
+        "Frena pronto y recto: el coche es pesado y sin [[ABS|abs]] se bloquea.",
+        "Suelta el freno con progresión para girar el morro."
+      ],
+      "tyres": [
+        "Neumáticos consistentes: cuida la delantera en las [[tandas|tanda]] largas.",
+        "Evita el [[derrape|derrape]]: el peso castiga los neumáticos."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Un poco más de [[alerón|aleron]] te da estabilidad en las rápidas."
+      ],
+      "fuel": [
+        "Consumo alto: planifica la parada.",
+        "En carreras largas, sal con el depósito lleno y ten en cuenta el peso al ajustar los neumáticos."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

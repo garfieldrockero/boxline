@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "truck-ram",
+    "name": "NASCAR Truck RAM",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1500,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Pickup de óvalo con centro de gravedad alto y una trasera que baila: frena antes y cuida el gas.",
+    "traits": [
+      "Centro de gravedad más alto que un stock car",
+      "Poca [[carga aerodinámica|carga-aerodinamica]] y mucho arrastre",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Se mueve bastante con la [[transferencia de peso|transferencia-de-peso]]",
+      "El [[rebufo|rebufo]] es muy potente en superspeedway"
+    ],
+    "tips": {
+      "driving": [
+        "Por el centro de gravedad alto, entra más fino que con un stock car y evita los cambios bruscos de dirección.",
+        "Abre el gas de forma muy progresiva: la trasera se descarga con facilidad al salir de la curva.",
+        "En superspeedway, usa el [[rebufo|rebufo]] y el empuje con cuidado; un toque mal medido desestabiliza al de delante."
+      ],
+      "braking": [
+        "Frena antes de lo que parece: el peso y la altura hacen que la frenada sea más larga que en un Cup.",
+        "Suelta el pedal con suavidad para no bloquear y para que el [[morro|morro]] no se hunda de golpe."
+      ],
+      "tyres": [
+        "El neumático sufre con el peso: evita el [[derrape|derrape]] en las salidas y alarga la vida de la goma.",
+        "En [[stint|stint]] largo la trasera se va antes: reduce el ritmo al final si quieres conservar el coche."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto llega con la experiencia.",
+        "Si el coche se balancea demasiado, prueba cambios pequeños en la [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "El consumo es alto: calcula con margen y no apures la última vuelta de cada relevo.",
+        "En superspeedway, la estela también ahorra combustible: úsala para llegar cómodo a la parada."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-micro-sprint-nw",
+    "name": "Dirt Micro Sprint – Non Winged",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 120,
+    "weightKg": 340,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Micro sprint sin ala: menos agarre, más deslizamiento y una escuela perfecta para la tierra.",
+    "traits": [
+      "Sin alerón: todo el agarre viene del neumático",
+      "Muy ligero y ágil",
+      "Desliza más que la versión con ala",
+      "Ideal para controlar el [[sobreviraje|sobreviraje]]"
+    ],
+    "tips": {
+      "driving": [
+        "Sin ala, el coche desliza: entra más despacio y abre bien la salida.",
+        "Usa el gas con suavidad; el micro sin ala gira con muy poco.",
+        "Aprende a corregir el [[sobreviraje|sobreviraje]] sin soltar el gas de golpe."
+      ],
+      "braking": [
+        "Frena pronto y poco: la falta de carga alarga la frenada.",
+        "En tierra, levantar el gas ya frena bastante."
+      ],
+      "tyres": [
+        "El neumático es todo el agarre: no lo castigues derrapando.",
+        "En pista seca, baja un poco el ritmo en las primeras vueltas."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Con poca carga, un coche más blando suele dar más agarre."
+      ],
+      "fuel": [
+        "Consumo mínimo: llena el depósito y olvídate."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

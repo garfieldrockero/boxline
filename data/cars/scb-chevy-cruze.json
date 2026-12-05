@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "scb-chevy-cruze",
+    "name": "Stockcar Brasil Chevrolet Cruze",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1100,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Stock Car brasileño: potencia alta, tracción trasera y carrocería de sedán sobre chasis tubular.",
+    "traits": [
+      "Chasis tubular y carrocería de sedán",
+      "Tracción trasera y mucha potencia",
+      "Neumático ancho y frenada potente",
+      "Sin ayudas electrónicas",
+      "Aerodinámica pensada para rectas y curvas rápidas"
+    ],
+    "tips": {
+      "driving": [
+        "Dosifica el gas: la potencia satura la trasera en las salidas de las [[curvas lentas|curva-lenta]].",
+        "El coche es pesado y potente: usa el [[rebufo|rebufo]] y prepara el adelantamiento en la recta.",
+        "En las [[curvas rápidas|curva-rapida]] la carga aerodinámica da confianza, pero no levantes de golpe."
+      ],
+      "braking": [
+        "Frena fuerte y recto, y suelta el pedal al girar: el peso aligera la trasera.",
+        "La frenada es corta: busca una referencia fija y no la cambies cada vuelta."
+      ],
+      "tyres": [
+        "La trasera sufre con el gas: suaviza las salidas para que aguante la [[tanda|tanda]].",
+        "El delantero exterior se castiga en las curvas largas: no lo deslices al entrar."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Ajusta el [[alerón|aleron]] trasero según la recta más larga: más ala estabiliza, menos ala gana punta."
+      ],
+      "fuel": [
+        "Consumo alto: calcula con margen y aprovecha las [[paradas en boxes|parada-en-boxes]].",
+        "En la [[clasificación|clasificacion]], sal con lo justo: la diferencia en las curvas lentas se nota."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

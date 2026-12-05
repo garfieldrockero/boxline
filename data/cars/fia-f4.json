@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "fia-f4",
+    "name": "FIA F4",
+    "category": "formula",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 180,
+    "weightKg": 570,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula de iniciación: poca potencia, algo de carga y un coche pensado para aprender [[trazada|trazada]].",
+    "traits": [
+      "Unos 180 CV y poco más de 550 kg",
+      "[[Alerones|aleron]] sencillos con [[carga aerodinámica|carga-aerodinamica]] media",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy estable e ideal para aprender",
+      "Cambio de [[marcha|marcha]] suave y agradecido"
+    ],
+    "tips": {
+      "driving": [
+        "Coche perfecto para aprender: prioriza la [[trazada|trazada]] limpia sobre la agresividad.",
+        "En las [[curvas medias|curva-media]] mantén el gas: perder velocidad aquí cuesta toda la recta.",
+        "Sin mucha [[carga aerodinámica|carga-aerodinamica]], no copies frenadas de coches con más ala."
+      ],
+      "braking": [
+        "Frena con margen y suelta con progresión: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] es el error típico.",
+        "Baja de [[marcha|marcha]] suave para no desestabilizar el coche."
+      ],
+      "tyres": [
+        "Los neumáticos duran mucho: conduce limpio y evita el [[derrape|derrape]].",
+        "En frío agarra menos: la primera vuelta, entra con margen."
+      ],
+      "setup": [
+        "Poco que tocar: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Haz cambios pequeños y uno por vez: es un coche muy sensible al equilibrio."
+      ],
+      "fuel": [
+        "El depósito apenas pesa: compite sin cálculos.",
+        "El depósito es pequeño: en carreras cortas no hace falta ahorrar nada."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

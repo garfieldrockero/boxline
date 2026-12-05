@@ -2,14 +2,67 @@
   "version": 3,
   "circuits": [
     {
-      "id": "spa",
-      "name": "Circuit de Spa-Francorchamps",
-      "country": "Bélgica",
-      "layout": "Grand Prix",
-      "lengthKm": 7.004,
-      "turns": 9,
+      "id": "algarve-portimao",
+      "name": "Algarve International Circuit",
+      "country": "Portugal",
+      "layout": "Trazado GP",
+      "lengthKm": 4.653,
+      "turns": 13,
       "direction": "cw",
-      "file": "circuits/spa.json"
+      "file": "circuits/algarve-portimao.json",
+      "aliases": [
+        "Portimao"
+      ]
+    },
+    {
+      "id": "hermanos-rodriguez",
+      "name": "Autódromo Hermanos Rodríguez",
+      "country": "México",
+      "layout": "Trazado GP",
+      "lengthKm": 4.304,
+      "turns": 13,
+      "direction": "cw",
+      "file": "circuits/hermanos-rodriguez.json",
+      "aliases": [
+        "Mexico City"
+      ]
+    },
+    {
+      "id": "mugello",
+      "name": "Autodromo Internazionale del Mugello",
+      "country": "Italia",
+      "layout": "Trazado GP",
+      "lengthKm": 5.245,
+      "turns": 15,
+      "direction": "cw",
+      "file": "circuits/mugello.json"
+    },
+    {
+      "id": "imola",
+      "name": "Autodromo Internazionale Enzo e Dino Ferrari",
+      "country": "Italia",
+      "layout": "Trazado GP",
+      "lengthKm": 4.909,
+      "turns": 7,
+      "direction": "ccw",
+      "file": "circuits/imola.json",
+      "aliases": [
+        "Imola"
+      ]
+    },
+    {
+      "id": "interlagos",
+      "name": "Autódromo José Carlos Pace",
+      "country": "Brasil",
+      "layout": "Trazado GP",
+      "lengthKm": 4.309,
+      "turns": 10,
+      "direction": "ccw",
+      "file": "circuits/interlagos.json",
+      "aliases": [
+        "Interlagos",
+        "Sao Paulo"
+      ]
     },
     {
       "id": "monza",
@@ -22,6 +75,362 @@
       "file": "circuits/monza.json"
     },
     {
+      "id": "brands-hatch-gp",
+      "name": "Brands Hatch Circuit",
+      "country": "Reino Unido",
+      "layout": "Trazado GP",
+      "lengthKm": 3.908,
+      "turns": 11,
+      "direction": "cw",
+      "file": "circuits/brands-hatch-gp.json"
+    },
+    {
+      "id": "cadwell-park",
+      "name": "Cadwell Park",
+      "country": "Reino Unido",
+      "layout": "Circuito completo",
+      "lengthKm": 3.477,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/cadwell-park.json"
+    },
+    {
+      "id": "mosport",
+      "name": "Canadian Tire Motorsport Park",
+      "country": "Canadá",
+      "layout": "Trazado GP",
+      "lengthKm": 3.957,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/mosport.json",
+      "aliases": [
+        "Mosport",
+        "CTMP"
+      ]
+    },
+    {
+      "id": "charlotte-roval",
+      "name": "Charlotte Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Roval",
+      "lengthKm": 3.669,
+      "turns": 12,
+      "direction": "ccw",
+      "file": "circuits/charlotte-roval.json",
+      "aliases": [
+        "Charlotte Roval"
+      ]
+    },
+    {
+      "id": "circuit-de-ledenon",
+      "name": "Circuit de Lédenon",
+      "country": "Francia",
+      "layout": "Circuito completo",
+      "lengthKm": 3.156,
+      "turns": 13,
+      "direction": "cw",
+      "file": "circuits/circuit-de-ledenon.json",
+      "aliases": [
+        "Ledenon"
+      ]
+    },
+    {
+      "id": "magny-cours",
+      "name": "Circuit de Nevers Magny-Cours",
+      "country": "Francia",
+      "layout": "Trazado GP",
+      "lengthKm": 4.411,
+      "turns": 13,
+      "direction": "cw",
+      "file": "circuits/magny-cours.json",
+      "aliases": [
+        "Magny Cours"
+      ]
+    },
+    {
+      "id": "spa",
+      "name": "Circuit de Spa-Francorchamps",
+      "country": "Bélgica",
+      "layout": "Grand Prix",
+      "lengthKm": 7.004,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/spa.json"
+    },
+    {
+      "id": "cota",
+      "name": "Circuit of the Americas",
+      "country": "Estados Unidos",
+      "layout": "Trazado GP",
+      "lengthKm": 5.513,
+      "turns": 14,
+      "direction": "ccw",
+      "file": "circuits/cota.json",
+      "aliases": [
+        "COTA",
+        "Austin"
+      ]
+    },
+    {
+      "id": "zandvoort",
+      "name": "Circuit Park Zandvoort",
+      "country": "Países Bajos",
+      "layout": "Trazado GP",
+      "lengthKm": 4.259,
+      "turns": 11,
+      "direction": "cw",
+      "file": "circuits/zandvoort.json"
+    },
+    {
+      "id": "zolder",
+      "name": "Circuit Zolder",
+      "country": "Bélgica",
+      "layout": "Trazado GP",
+      "lengthKm": 4.011,
+      "turns": 12,
+      "direction": "cw",
+      "file": "circuits/zolder.json"
+    },
+    {
+      "id": "daytona-road-course",
+      "name": "Daytona International Speedway",
+      "country": "Estados Unidos",
+      "layout": "Trazado de carretera",
+      "lengthKm": 5.729,
+      "turns": 9,
+      "direction": "ccw",
+      "file": "circuits/daytona-road-course.json",
+      "aliases": [
+        "Daytona RC"
+      ]
+    },
+    {
+      "id": "fuji",
+      "name": "Fuji International Speedway",
+      "country": "Japón",
+      "layout": "Trazado GP",
+      "lengthKm": 4.563,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/fuji.json",
+      "aliases": [
+        "Fuji Speedway"
+      ]
+    },
+    {
+      "id": "hungaroring",
+      "name": "Hungaroring",
+      "country": "Hungría",
+      "layout": "Trazado GP",
+      "lengthKm": 4.381,
+      "turns": 13,
+      "direction": "cw",
+      "file": "circuits/hungaroring.json",
+      "aliases": [
+        "Mogyorod"
+      ]
+    },
+    {
+      "id": "indianapolis-road-course",
+      "name": "Indianapolis Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Trazado de carretera",
+      "lengthKm": 3.925,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/indianapolis-road-course.json",
+      "aliases": [
+        "Indy Road Course",
+        "Indy",
+        "IMS"
+      ]
+    },
+    {
+      "id": "miami-autodrome",
+      "name": "Miami International Autodrome",
+      "country": "Estados Unidos",
+      "layout": "Trazado GP",
+      "lengthKm": 5.412,
+      "turns": 14,
+      "direction": "ccw",
+      "file": "circuits/miami-autodrome.json",
+      "aliases": [
+        "Miami GP"
+      ]
+    },
+    {
+      "id": "road-atlanta",
+      "name": "Michelin Raceway Road Atlanta",
+      "country": "Estados Unidos",
+      "layout": "Completo",
+      "lengthKm": 4.088,
+      "turns": 8,
+      "direction": "cw",
+      "file": "circuits/road-atlanta.json"
+    },
+    {
+      "id": "mid-ohio",
+      "name": "Mid-Ohio Sports Car Course",
+      "country": "Estados Unidos",
+      "layout": "Circuito completo",
+      "lengthKm": 3.634,
+      "turns": 13,
+      "direction": "cw",
+      "file": "circuits/mid-ohio.json",
+      "aliases": [
+        "Mid Ohio"
+      ]
+    },
+    {
+      "id": "misano",
+      "name": "Misano World Circuit Marco Simoncelli",
+      "country": "Italia",
+      "layout": "Trazado GP",
+      "lengthKm": 4.226,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/misano.json",
+      "aliases": [
+        "Misano Adriatico"
+      ]
+    },
+    {
+      "id": "motegi",
+      "name": "Mobility Resort Motegi",
+      "country": "Japón",
+      "layout": "Trazado de carretera",
+      "lengthKm": 4.801,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/motegi.json",
+      "aliases": [
+        "Twin Ring Motegi"
+      ]
+    },
+    {
+      "id": "motorland-gp",
+      "name": "MotorLand Aragón",
+      "country": "España",
+      "layout": "Trazado GP",
+      "lengthKm": 5.344,
+      "turns": 12,
+      "direction": "ccw",
+      "file": "circuits/motorland-gp.json",
+      "aliases": [
+        "Alcaniz"
+      ]
+    },
+    {
+      "id": "motorsport-arena-oschersleben",
+      "name": "Motorsport Arena Oschersleben",
+      "country": "Alemania",
+      "layout": "Trazado GP",
+      "lengthKm": 3.667,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/motorsport-arena-oschersleben.json"
+    },
+    {
+      "id": "mount-panorama",
+      "name": "Mount Panorama Circuit",
+      "country": "Australia",
+      "layout": "Circuito completo",
+      "lengthKm": 6.213,
+      "turns": 12,
+      "direction": "ccw",
+      "file": "circuits/mount-panorama.json",
+      "aliases": [
+        "Bathurst"
+      ]
+    },
+    {
+      "id": "okayama",
+      "name": "Okayama International Circuit",
+      "country": "Japón",
+      "layout": "Circuito completo",
+      "lengthKm": 3.703,
+      "turns": 12,
+      "direction": "cw",
+      "file": "circuits/okayama.json",
+      "aliases": [
+        "TI Circuit",
+        "Aida"
+      ]
+    },
+    {
+      "id": "phillip-island",
+      "name": "Phillip Island Grand Prix Circuit",
+      "country": "Australia",
+      "layout": "Trazado GP",
+      "lengthKm": 4.445,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/phillip-island.json"
+    },
+    {
+      "id": "portland",
+      "name": "Portland International Raceway",
+      "country": "Estados Unidos",
+      "layout": "Circuito completo",
+      "lengthKm": 3.166,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/portland.json",
+      "aliases": [
+        "PIR"
+      ]
+    },
+    {
+      "id": "red-bull-ring",
+      "name": "Red Bull Ring - Spielberg",
+      "country": "Austria",
+      "layout": "Trazado GP",
+      "lengthKm": 4.318,
+      "turns": 7,
+      "direction": "cw",
+      "file": "circuits/red-bull-ring.json",
+      "aliases": [
+        "A1 Ring",
+        "Osterreichring"
+      ]
+    },
+    {
+      "id": "road-america",
+      "name": "Road America",
+      "country": "Estados Unidos",
+      "layout": "Circuito completo",
+      "lengthKm": 6.515,
+      "turns": 11,
+      "direction": "cw",
+      "file": "circuits/road-america.json",
+      "aliases": [
+        "Elkhart Lake"
+      ]
+    },
+    {
+      "id": "rudskogen-motorsenter",
+      "name": "Rudskogen Motorsenter",
+      "country": "Noruega",
+      "layout": "Circuito completo",
+      "lengthKm": 3.24,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/rudskogen-motorsenter.json"
+    },
+    {
+      "id": "sachsenring",
+      "name": "Sachsenring",
+      "country": "Alemania",
+      "layout": "Trazado GP",
+      "lengthKm": 3.671,
+      "turns": 13,
+      "direction": "ccw",
+      "file": "circuits/sachsenring.json",
+      "aliases": [
+        "Hohenstein-Ernstthal"
+      ]
+    },
+    {
       "id": "silverstone",
       "name": "Silverstone Circuit",
       "country": "Reino Unido",
@@ -32,14 +441,44 @@
       "file": "circuits/silverstone.json"
     },
     {
-      "id": "laguna-seca",
-      "name": "WeatherTech Raceway Laguna Seca",
-      "country": "Estados Unidos",
-      "layout": "Completo",
-      "lengthKm": 3.602,
+      "id": "snetterton",
+      "name": "Snetterton Circuit",
+      "country": "Reino Unido",
+      "layout": "Config. 300",
+      "lengthKm": 4.779,
       "turns": 10,
-      "direction": "ccw",
-      "file": "circuits/laguna-seca.json"
+      "direction": "cw",
+      "file": "circuits/snetterton.json",
+      "aliases": [
+        "Snetterton 300"
+      ]
+    },
+    {
+      "id": "sonoma",
+      "name": "Sonoma Raceway",
+      "country": "Estados Unidos",
+      "layout": "Config. Cup/IndyCar",
+      "lengthKm": 3.838,
+      "turns": 12,
+      "direction": "cw",
+      "file": "circuits/sonoma.json",
+      "aliases": [
+        "Sears Point",
+        "Infineon"
+      ]
+    },
+    {
+      "id": "summit-point-main",
+      "name": "Summit Point Motorsports Park",
+      "country": "Estados Unidos",
+      "layout": "Config. Main",
+      "lengthKm": 3.219,
+      "turns": 7,
+      "direction": "cw",
+      "file": "circuits/summit-point-main.json",
+      "aliases": [
+        "Summit Point Main"
+      ]
     },
     {
       "id": "suzuka",
@@ -52,14 +491,79 @@
       "file": "circuits/suzuka.json"
     },
     {
-      "id": "road-atlanta",
-      "name": "Michelin Raceway Road Atlanta",
+      "id": "the-bend-gt",
+      "name": "The Bend Motorsport Park",
+      "country": "Australia",
+      "layout": "Config. GT",
+      "lengthKm": 4.95,
+      "turns": 14,
+      "direction": "cw",
+      "file": "circuits/the-bend-gt.json",
+      "aliases": [
+        "Tailem Bend",
+        "The Bend GT"
+      ]
+    },
+    {
+      "id": "thruxton",
+      "name": "Thruxton Circuit",
+      "country": "Reino Unido",
+      "layout": "Circuito completo",
+      "lengthKm": 3.793,
+      "turns": 6,
+      "direction": "cw",
+      "file": "circuits/thruxton.json"
+    },
+    {
+      "id": "vir-full",
+      "name": "Virginia International Raceway",
+      "country": "Estados Unidos",
+      "layout": "Circuito completo",
+      "lengthKm": 5.263,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/vir-full.json",
+      "aliases": [
+        "VIR"
+      ]
+    },
+    {
+      "id": "watkins-glen-boot",
+      "name": "Watkins Glen International",
+      "country": "Estados Unidos",
+      "layout": "Config. Boot",
+      "lengthKm": 5.472,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/watkins-glen-boot.json",
+      "aliases": [
+        "Watkins Glen Boot",
+        "The Glen",
+        "WGI"
+      ]
+    },
+    {
+      "id": "laguna-seca",
+      "name": "WeatherTech Raceway Laguna Seca",
       "country": "Estados Unidos",
       "layout": "Completo",
-      "lengthKm": 4.088,
-      "turns": 8,
+      "lengthKm": 3.602,
+      "turns": 10,
+      "direction": "ccw",
+      "file": "circuits/laguna-seca.json"
+    },
+    {
+      "id": "winton-motor-raceway",
+      "name": "Winton Motor Raceway",
+      "country": "Australia",
+      "layout": "Config. National",
+      "lengthKm": 3.0,
+      "turns": 11,
       "direction": "cw",
-      "file": "circuits/road-atlanta.json"
+      "file": "circuits/winton-motor-raceway.json",
+      "aliases": [
+        "Winton National"
+      ]
     }
   ]
 }

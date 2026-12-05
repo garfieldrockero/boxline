@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "caterham-420r",
+    "name": "Caterham 420R",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 210,
+    "weightKg": 560,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La versión potente del Caterham: mismo peso pluma y el doble de caballos, sin ninguna ayuda electrónica.",
+    "traits": [
+      "Relación peso-potencia de monoplaza",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Aerodinámica casi nula",
+      "Trasera viva al abrir gas",
+      "Frenos potentes para lo poco que pesa"
+    ],
+    "tips": {
+      "driving": [
+        "Con 210 caballos y 560 kg, el gas manda: dosifica la salida o la trasera se cruza en un suspiro.",
+        "Sin [[carga aerodinámica|carga-aerodinamica]], la velocidad en curva depende del neumático: no copies [[trazadas|trazada]] de un GT.",
+        "Es un coche de [[momentum|momentum]]: frena lo justo y cuida la salida de las [[curvas lentas|curva-lenta]]."
+      ],
+      "braking": [
+        "Frena fuerte y suelta con progresión: sin [[ABS|abs]] un pisotón bloquea las ruedas delanteras.",
+        "La [[frenada degresiva|trail-braking]] es tu mejor arma: el morro ligerísimo gira en cuanto sueltas freno.",
+        "Vigila las reducciones: el [[freno motor|freno-motor]] en un coche tan ligero bloquea la trasera con facilidad."
+      ],
+      "tyres": [
+        "Neumáticos blandos y estrechos: se calientan rápido, pero se pasan de temperatura si derrapas.",
+        "Dos vueltas de calma al principio y luego ataca: así rinde todo el [[stint|stint]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] con cambios muy pequeños.",
+        "Si la trasera se va en las curvas rápidas, un poco más de alerón trasero ayuda sin perder mucho en recta."
+      ],
+      "fuel": [
+        "Pesa poco, pero el depósito cambia el reparto: prueba con carga real antes de clasificar.",
+        "Con el depósito lleno el coche va más asentado: cuida las salidas de curva igual que en carrera."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

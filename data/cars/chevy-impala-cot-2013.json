@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-impala-cot-2013",
+    "name": "NASCAR Chevrolet Impala SS COT circa 2013",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 800,
+    "weightKg": 1565,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El COT de 2013: 800 hp, alerón trasero y un coche que castiga el aire sucio y la frenada tardía.",
+    "traits": [
+      "Unos 800 hp, más que cualquier Cup actual",
+      "Sin ABS ni control de tracción",
+      "Alerón trasero y splitter: más carga que el Gen 4",
+      "Peso alto y frenos exigentes",
+      "Neumático que se degrada con el derrape"
+    ],
+    "tips": {
+      "driving": [
+        "El COT genera carga con la velocidad: en las curvas largas, confía en el gas y no levantes de más.",
+        "En el [[rebufo|rebufo]] ganas [[punta de velocidad|punta-de-velocidad]], pero el aire sucio te quita [[agarre|agarre]] al entrar.",
+        "Con 800 hp, dosifica la salida: la trasera se suelta si abres con el volante girado."
+      ],
+      "braking": [
+        "Frena pronto y recto: sin [[ABS|abs]], un [[bloqueo de rueda|bloqueo-de-rueda]] con este peso se nota mucho.",
+        "Dosifica la frenada larga: los frenos se calientan y la pedalada se alarga.",
+        "Reparte la frenada hacia delante si el coche se abre al frenar."
+      ],
+      "tyres": [
+        "El peso y la potencia castigan la goma: suaviza las salidas y guarda neumático.",
+        "Una [[vuelta de calentamiento|vuelta-de-calentamiento]] antes de atacar, sobre todo con goma nueva.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] y el desgaste por rueda."
+      ],
+      "setup": [
+        "Ajusta el [[alerón|aleron]] según el óvalo: carga para el giro, menos para la recta.",
+        "El [[reparto de frenada|reparto-de-frenada]] es clave con tanto peso.",
+        "Una [[tanda|tanda]] por cambio y apunta lo que notas."
+      ],
+      "fuel": [
+        "Consumo alto: calcula por vuelta y deja margen para la [[parada en boxes|parada-en-boxes]].",
+        "En [[clasificación|clasificacion]] sal con lo justo: el peso se nota en la salida de las curvas."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

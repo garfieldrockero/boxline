@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "v8sc-ford-falcon-2009",
+    "name": "V8 Supercar Ford Falcon – 2009",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1400,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El V8 Supercar clásico: salvaje sin ayudas, con frenos de otra época y una conducción muy física.",
+    "traits": [
+      "V8 atmosférico y caja secuencial",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos más modestos que los actuales",
+      "Coche exigente que perdona poco"
+    ],
+    "tips": {
+      "driving": [
+        "Sin ayudas y con un chasis menos refinado, todo pasa por ser suave: volante, gas y freno.",
+        "En las curvas más lentas, coloca el coche antes de girar y sal recto para aprovechar el V8.",
+        "El coche se mueve mucho en las curvas rápidas: entra con decisión, pero no corrijas con volante brusco."
+      ],
+      "braking": [
+        "Frena pronto: los frenos de 2009 se cansan antes que los de un coche actual.",
+        "Sin [[ABS|abs]], la clave es soltar el pedal a medida que giras; si bloqueas, pierdes la salida.",
+        "Haz las bajadas con calma: el [[freno motor|freno-motor]] ayuda, pero un cambio seco bloquea la trasera."
+      ],
+      "tyres": [
+        "Con este peso, el neumático se degrada rápido si derrapas: cuida la salida de las curvas lentas.",
+        "En tandas largas, baja el ritmo unas décimas y llegarás al final con más [[agarre|agarre]]."
+      ],
+      "setup": [
+        "Toca poco: [[presiones|presion-de-neumaticos]], [[reparto de frenada|reparto-de-frenada]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Si el coche es inestable al frenar, revisa el reparto antes de cambiar muelles."
+      ],
+      "fuel": [
+        "Gasta mucho: en carrera larga, la parada marca la estrategia.",
+        "Con el depósito lleno, alarga las frenadas una vuelta hasta que baje el peso."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

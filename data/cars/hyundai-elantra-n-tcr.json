@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "hyundai-elantra-n-tcr",
+    "name": "Hyundai Elantra N TCR",
+    "category": "touring",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 340,
+    "weightKg": 1285,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "TCR coreano con carrocería de sedán: estable y con buen par, ideal para pelear en el pelotón.",
+    "traits": [
+      "Tracción delantera con ayudas electrónicas",
+      "Buen par desde bajas vueltas",
+      "Carrocería más ancha que un compacto",
+      "Frenada estable con [[ABS|abs]]",
+      "Cómodo en las [[curvas medias|curva-media]]"
+    ],
+    "tips": {
+      "driving": [
+        "Abre gas con el volante recto y deja que el [[control de tracción|control-de-traccion]] haga su trabajo.",
+        "Es ancho: cuida los laterales en el pelotón y busca [[trazadas|trazada]] limpias.",
+        "El par ayuda en las salidas: puedes recuperar antes de la frenada si sales bien."
+      ],
+      "braking": [
+        "Frena recto y suelta el pedal al girar: el peso del sedán aligera la trasera.",
+        "No abuses del [[ABS|abs]]: gastarás las delanteras antes de la mitad de la [[tanda|tanda]]."
+      ],
+      "tyres": [
+        "Las delanteras son el punto débil: no las deslices en las [[curvas lentas|curva-lenta]].",
+        "Con neumáticos calientes la delantera gira mejor: ataca a partir de la segunda vuelta."
+      ],
+      "setup": [
+        "Prueba [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera para reducir el subviraje.",
+        "No toques el [[mapa motor|mapa-motor]] salvo que necesites ahorrar combustible."
+      ],
+      "fuel": [
+        "Con depósito lleno el coche va algo más pesado: en tandas cortas sal con lo justo.",
+        "En carreras largas, llena y ajusta la entrega para no castigar las delanteras."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

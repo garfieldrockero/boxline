@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "late-model-stock",
+    "name": "Late Model Stock",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 400,
+    "weightKg": 1420,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Late model de asfalto: unos 400 hp, chasis sencillo y carreras igualadas en óvalos cortos.",
+    "traits": [
+      "Unos 400 hp y tracción trasera sin ayudas",
+      "Chasis sencillo y neumático duro",
+      "Carrocería de serie con alerón pequeño",
+      "Peso contenido y frenos que aguantan la tanda",
+      "Ideal para aprender a correr en grupo"
+    ],
+    "tips": {
+      "driving": [
+        "En óvalos cortos casi no se frena: levanta el gas, deja caer el coche al interior y vuelve a abrir con suavidad.",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas cortas: unos metros de aire limpio valen una posición en la salida.",
+        "No cruces la [[trazada|trazada]] de golpe para defender: con coches tan iguales, el contacto cuesta más que la posición."
+      ],
+      "braking": [
+        "Frena poco y pronto: en un óvalo corto, una frenada larga te saca de la línea y te quita la salida.",
+        "Sin [[ABS|abs]], modula el pedal y evita el [[bloqueo de rueda|bloqueo-de-rueda]]: la delantera derecha es la que más sufre.",
+        "Baja una [[marcha|marcha]] con el coche recto: el [[freno motor|freno-motor]] ayuda a girar sin castigar el neumático."
+      ],
+      "tyres": [
+        "La goma dura necesita dos o tres vueltas: en la primera [[vuelta de calentamiento|vuelta-de-calentamiento]] no busques el límite.",
+        "No derrapes de más: el [[derrape|derrape]] gasta la rueda derecha y la última parte de la [[tanda|tanda]] se hace larga.",
+        "Con la [[presión de neumáticos|presion-de-neumaticos]] bien ajustada el coche gira plano y no se mueve de atrás."
+      ],
+      "setup": [
+        "Empieza por el [[reparto de frenada|reparto-de-frenada]] y la [[barra estabilizadora|barra-estabilizadora]] trasera: son los ajustes que más notas.",
+        "El [[alerón|aleron]] trasero pequeño solo estabiliza: no esperes [[carga aerodinámica|carga-aerodinamica]] de verdad.",
+        "Cambia una cosa por [[tanda|tanda]]: con pocos ajustes, dos cambios a la vez esconden la causa."
+      ],
+      "fuel": [
+        "Carreras cortas: llena justo lo que necesitas y juega con el peso a tu favor.",
+        "Anota el consumo por vuelta en práctica y deja una vuelta de margen antes de la [[parada en boxes|parada-en-boxes]]."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

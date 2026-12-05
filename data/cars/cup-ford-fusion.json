@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "cup-ford-fusion",
+    "name": "NASCAR Cup Series Ford Fusion",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 725,
+    "weightKg": 1500,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Cup de sexta generación: V8 de 725 hp, más peso y una aerodinámica que sufre con el aire sucio.",
+    "traits": [
+      "Unos 725 hp, más que el Cup actual",
+      "Sin ayudas electrónicas",
+      "Más peso y más inercia que el Next Gen",
+      "Splitter y alerón con carga real",
+      "Neumático ancho y frenos potentes"
+    ],
+    "tips": {
+      "driving": [
+        "Con más peso que el Cup actual, anticipa las inercias: frena antes y deja que el coche se asiente en el centro.",
+        "En el [[rebufo|rebufo]] ganas [[punta de velocidad|punta-de-velocidad]], pero el aire sucio te quita [[agarre|agarre]] al entrar: acércate solo en la recta.",
+        "La [[carga aerodinámica|carga-aerodinamica]] aparece con la velocidad: en las curvas largas, confía en el gas y no levantes de más."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena fuerte y suelta antes de girar: el [[bloqueo de rueda|bloqueo-de-rueda]] fríe la delantera.",
+        "Con este peso, una frenada muy tardía te deja sin salida: prioriza la velocidad de paso.",
+        "Baja de [[marcha|marcha]] con el motor alto: el [[freno motor|freno-motor]] ayuda y no bloquea si emparejas bien."
+      ],
+      "tyres": [
+        "La goma ancha aguanta, pero se calienta: cuida la delantera derecha en los óvalos de muchas vueltas.",
+        "No fuerces [[derrapes|derrape]]: gastan la rueda y obligan a una [[parada en boxes|parada-en-boxes]] antes de tiempo.",
+        "Controla la [[presión de neumáticos|presion-de-neumaticos]] y el desgaste al volver a boxes."
+      ],
+      "setup": [
+        "El [[alerón|aleron]] y el splitter dan carga de verdad: ajusta para el tipo de óvalo, no para la recta sola.",
+        "El [[reparto de frenada|reparto-de-frenada]] es clave con tanto peso: pruébalo en pasos pequeños.",
+        "Una [[tanda|tanda]] por cambio: el [[setup|setup]] de serie ya es rápido."
+      ],
+      "fuel": [
+        "El peso se nota: en [[clasificación|clasificacion]] sal con lo justo.",
+        "En carrera, calcula el consumo con margen para la parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

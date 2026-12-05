@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-gt",
+    "name": "Ford GT-R",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 550,
+    "weightKg": 1180,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "GT de la vieja guardia: V8 sobrealimentado central, mucha carga aerodinámica y ninguna ayuda electrónica.",
+    "traits": [
+      "V8 sobrealimentado en posición central",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Aerodinámica eficaz en curvas rápidas",
+      "Frenos potentes pero sin ayudas"
+    ],
+    "tips": {
+      "driving": [
+        "Con tanta carga, las curvas rápidas son tu terreno: entra con confianza y deja que el coche se apoye.",
+        "Sin ayudas, el gas en la salida pide tacto: la trasera se va si lo pisas de golpe con el volante girado.",
+        "Al seguir a otro coche pierdes aire limpio: no te pegues en las curvas rápidas, porque la carga cae de golpe."
+      ],
+      "braking": [
+        "Frena en recta y muy fuerte: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] aparece si mezclas pedal y volante.",
+        "El motor central cambia el equilibrio al frenar: prueba el [[reparto de frenada|reparto-de-frenada]] hasta que el coche quede plano.",
+        "Los frenos aguantan si no abusas: en tandas largas, alivia una o dos frenadas para que respiren."
+      ],
+      "tyres": [
+        "Coche de [[vuelta rápida|vuelta-rapida]] con neumático en temperatura: la primera vuelta siempre es la peor.",
+        "Si calientas en exceso la trasera con derrapes, la [[tanda|tanda]] se acorta: sal suave del vértice."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; la aerodinámica ya viene bien de serie.",
+        "Con poco combustible el coche se vuelve más vivo: cuidado con la trasera en la [[clasificación|clasificacion]]."
+      ],
+      "fuel": [
+        "El V8 sobrealimentado gasta mucho: en carreras largas no dejes el repostaje para el final.",
+        "Con el depósito casi vacío el coche gira mejor: reserva esa ventaja para la [[clasificación|clasificacion]]."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

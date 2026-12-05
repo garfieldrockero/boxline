@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-truck-toyota-tundra",
+    "name": "NASCAR Truck Series Dirt Toyota Tundra TRD",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La Tundra de tierra: misma receta que la Silverado, con buen par y una batalla larga que pide paciencia.",
+    "traits": [
+      "V8 con mucho par desde abajo",
+      "Batalla larga y peso elevado",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos de tierra y suspensión blanda",
+      "Estable en recta y torpe en lo cerrado"
+    ],
+    "tips": {
+      "driving": [
+        "La batalla larga hace que la camioneta sea lenta en las curvas cerradas: abre la entrada y prioriza la salida.",
+        "Dosifica el gas en la tierra: el par del V8 suelta la trasera en cuanto pisas a fondo con el volante girado.",
+        "En los óvalos, sigue la zona con más agarre y no te salgas de ella por intentar adelantar por fuera."
+      ],
+      "braking": [
+        "Frena pronto y en recta: con este peso, corregir dentro de la curva casi siempre acaba en susto.",
+        "Sin [[ABS|abs]], pisa con firmeza y suelta un poco antes de girar para no bloquear las delanteras.",
+        "Haz las bajadas de [[marcha|marcha]] con suavidad: un cambio brusco descoloca la trasera."
+      ],
+      "tyres": [
+        "La camioneta castiga los neumáticos si la llevas de lado: mide el desgaste en práctica y ajusta el ritmo.",
+        "En pista con barro o suciedad, el neumático pierde agarre: busca la zona limpia y no fuerces la entrada.",
+        "En tandas largas la trasera se calienta: cuida las salidas de las curvas lentas."
+      ],
+      "setup": [
+        "Con el depósito lleno el coche se asienta: prueba los cambios de [[barra estabilizadora|barra-estabilizadora]] en esa condición.",
+        "Si se hunde en los baches, sube un poco la altura antes que endurecer los muelles.",
+        "El [[reparto de frenada|reparto-de-frenada]] y las [[presiones|presion-de-neumaticos]] son los ajustes que más notas sin volverte loco."
+      ],
+      "fuel": [
+        "Consumo alto de V8: en carrera larga, planifica la parada con margen.",
+        "En clasificación sal con lo justo para aligerar el coche."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

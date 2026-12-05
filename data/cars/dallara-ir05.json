@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-ir05",
+    "name": "Dallara IR05 – Circa 2009",
+    "category": "formula",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 700,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "IndyCar de 2009: ligero, potente y con una carga aerodinámica que crece con la velocidad.",
+    "traits": [
+      "Monoplaza ligero con mucho [[alerón|aleron]]",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenada muy potente",
+      "Muy estable en [[curva rápida|curva-rapida]]"
+    ],
+    "tips": {
+      "driving": [
+        "Con [[carga aerodinámica|carga-aerodinamica]] alta, la velocidad sostiene el coche: no levantes en las [[curvas rápidas|curva-rapida]].",
+        "En óvalo, la clave es ir pegado al suelo y buscar el [[rebufo|rebufo]] al final de la recta.",
+        "Es ligero y nervioso a baja velocidad: dosifica el gas en la salida de las curvas lentas."
+      ],
+      "braking": [
+        "Frena recto y fuerte: los frenos aguantan, pero sin [[ABS|abs]] el [[bloqueo de rueda|bloqueo-de-rueda]] aparece sin avisar.",
+        "Suelta el freno al girar para que el coche no se vaya de morro."
+      ],
+      "tyres": [
+        "Necesita dos vueltas para entrar en la [[ventana de temperatura|ventana-de-temperatura]].",
+        "Si derrapas en las curvas lentas, la trasera se sobrecalienta y pierde [[agarre|agarre]]."
+      ],
+      "setup": [
+        "El [[alerón|aleron]] de óvalo y el de circuito son ajustes distintos: no mezcles referencias.",
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]."
+      ],
+      "fuel": [
+        "Si la carrera es larga, ahorra levantando un instante en las curvas del óvalo."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

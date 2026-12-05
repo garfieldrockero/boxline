@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "kia-optima",
+    "name": "Kia Optima",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "FWD",
+    "powerHp": 275,
+    "weightKg": 1500,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "Sedán de tracción delantera: fácil de llevar y pensado para aprender a colocar el coche y a no perder velocidad.",
+    "traits": [
+      "Tracción delantera",
+      "Peso contenido para ser una berlina",
+      "Con [[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Subviraje de serie al pedir gas"
+    ],
+    "tips": {
+      "driving": [
+        "Al ser de tracción delantera, el gas tira del coche hacia fuera: abre la [[trazada|trazada]] en la salida de las [[curvas lentas|curva-lenta]].",
+        "Con poca potencia, la [[vuelta rápida|vuelta-rapida]] está en no frenar de más: llega con velocidad a las curvas y aprovecha cada metro.",
+        "Usa el [[rebufo|rebufo]]: en recta el coche no destaca, así que gana velocidad donde puedas."
+      ],
+      "braking": [
+        "Frenar tarde no sirve de mucho: en este coche se ahorra tiempo frenando en el sitio justo y saliendo antes con el gas.",
+        "La trasera es ligera: si frenas dentro de la curva se mueve; termina la frenada antes del [[punto de giro|punto-de-giro]].",
+        "Aprovecha el [[ABS|abs]], pero no frenes sobre los pianos: el coche se descoloca y pierdes la salida."
+      ],
+      "tyres": [
+        "El tren delantero lo hace todo: si abusas en las curvas lentas, las delanteras se calientan y pierdes [[agarre|agarre]].",
+        "Al ser tan noble, el desgaste es lento: puedes hacer [[tanda|tanda]] largas sin castigar los neumáticos."
+      ],
+      "setup": [
+        "Con el [[setup|setup]] de serie vas sobrado: toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Un poco menos de [[control de tracción|control-de-traccion]] ayuda a salir de las curvas lentas sin cortar el gas."
+      ],
+      "fuel": [
+        "Consumo bajo y depósito suficiente para carreras cortas: no necesitas ahorrar.",
+        "El depósito apenas cambia el coche: en carrera corta, llena sin miedo."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "arca-chevy-ss",
+    "name": "ARCA Chevrolet SS",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El ARCA es la escuela del óvalo: potencia de sobra, ninguna ayuda y un neumático que enseña a dosificar.",
+    "traits": [
+      "Mucha potencia y poco peso para aprender",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Aerodinámica sencilla, con poco apoyo",
+      "Frenada que exige tacto desde la primera vuelta",
+      "Neumático que premia la constancia"
+    ],
+    "tips": {
+      "driving": [
+        "No necesitas heroicidades: entra fino, mantén el [[momentum|momentum]] y evita que el coche deslice en el centro.",
+        "Abre el gas con calma a la salida: la potencia sobra y la trasera se enciende rápido.",
+        "En el [[rebufo|rebufo]] ganas mucha punta: úsalo para adelantar, pero no te quedes sin aire al frenar."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], empieza a frenar con margen y suelta el pedal de forma progresiva al girar.",
+        "El [[bloqueo de rueda|bloqueo-de-rueda]] es el error más común: si notas la dirección pesada, alivia la presión."
+      ],
+      "tyres": [
+        "Administra el neumático desde la primera vuelta: en ARCA las diferencias al final de la [[tanda|tanda]] son enormes.",
+        "Evita el [[derrape|derrape]] en las salidas y notarás cómo aguanta mejor toda la carrera."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] fijo y aprende a conducir antes de tocar reglajes.",
+        "Cuando lo hagas, cambia [[presiones|presion-de-neumaticos]] o [[reparto de frenada|reparto-de-frenada]], nunca todo a la vez."
+      ],
+      "fuel": [
+        "La carrera se decide también en el consumo: anota lo que gastas por vuelta y calcula con margen.",
+        "Con el depósito lleno el coche frena más largo: haz una tanda de práctica en condiciones de carrera."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

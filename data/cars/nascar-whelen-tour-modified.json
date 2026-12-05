@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-whelen-tour-modified",
+    "name": "NASCAR Whelen Tour Modified",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1180,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Modified de asfalto: rueda ancha, mucho motor y un morro que hay que colocar con precisión en óvalos cortos.",
+    "traits": [
+      "Ligero y con una relación potencia-peso muy alta",
+      "Ruedas anchas y mucho agarre mecánico",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy directo de reacciones",
+      "La [[transferencia de peso|transferencia-de-peso]] manda en los óvalos cortos"
+    ],
+    "tips": {
+      "driving": [
+        "En óvalo corto, el coche se conduce con anticipación: coloca el [[morro|morro]] antes de la curva y no lo corrijas dentro.",
+        "La potencia es mucha para el peso: abre el gas de forma progresiva o la trasera se irá de golpe.",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas, aunque en circuitos cortos la salida de curva vale más."
+      ],
+      "braking": [
+        "Las frenadas son cortas pero intensas: pisa fuerte en recta y suelta el pedal al empezar a girar.",
+        "Sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] llega rápido; modula desde el primer metro."
+      ],
+      "tyres": [
+        "Con rueda ancha, el neumático aguanta bien si no lo deslizas: evita el [[derrape|derrape]] en las salidas.",
+        "En [[tanda|tanda]] larga, la goma se calienta y el coche se vuelve más suelto: suaviza el gas al final."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] y las [[presiones|presion-de-neumaticos]] son el mejor punto de partida.",
+        "Si el coche va muy suelto, prueba pequeños cambios en la [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "En carreras cortas, llena el depósito y olvídate: el peso afecta poco y te da margen.",
+        "En carrera, calcula una vuelta de reserva y no apures la última parada."
+      ]
+    },
+    "silhouette": "modified"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-micro-sprint",
+    "name": "Dirt Micro Sprint",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 120,
+    "weightKg": 340,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Micro sprint de 600 cc: pequeño, ligero y perfecto para aprender a llevar un coche de tierra al límite.",
+    "traits": [
+      "Muy ligero y ágil",
+      "Motor de moto de 600 cc",
+      "Poca potencia: el ritmo sale de la [[trazada|trazada]]",
+      "Reacciona a cualquier toque de volante"
+    ],
+    "tips": {
+      "driving": [
+        "Es tan ligero que cualquier movimiento se nota: sé suave con el volante y el gas.",
+        "Mantén el [[momentum|momentum]]: con poca potencia, salir bien de la curva lo es todo.",
+        "Deja que el coche deslice sin corregir de más; los volantazos le quitan velocidad."
+      ],
+      "braking": [
+        "Frena poco y con tacto: el coche es muy ligero y bloquea fácil.",
+        "Levanta el gas antes de la curva y deja que la tierra haga el resto."
+      ],
+      "tyres": [
+        "Los neumáticos pequeños se sobrecalientan rápido si derrapas.",
+        "En pista seca, cuida el desgaste aunque las tandas sean cortas."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Haz cambios pequeños: el coche es muy sensible."
+      ],
+      "fuel": [
+        "Consumo mínimo: no hay que ahorrar."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

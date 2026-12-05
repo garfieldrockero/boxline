@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mazda-mx-5-roadster-2010",
+    "name": "Mazda MX-5 Roadster – 2010",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 165,
+    "weightKg": 1150,
+    "aero": "low",
+    "abs": true,
+    "tc": false,
+    "summary": "MX-5 de calle con [[ABS|abs]]: el paso natural antes de la copa para aprender línea y frenada.",
+    "traits": [
+      "[[ABS|abs]] de serie y sin [[control de tracción|control-de-traccion]]",
+      "Poca potencia y mucho [[agarre|agarre]] mecánico",
+      "Cambio suave y frenada fácil",
+      "Perfecto para las primeras carreras"
+    ],
+    "tips": {
+      "driving": [
+        "Con poca potencia, la [[trazada|trazada]] limpia vale más que la agresividad: mantén el [[momentum|momentum]].",
+        "Sin [[control de tracción|control-de-traccion]], dosifica la salida en mojado o con neumáticos fríos."
+      ],
+      "braking": [
+        "El [[ABS|abs]] te salva, pero no lo uses como excusa: frena fuerte y termina la frenada girando.",
+        "Las reducciones son suaves: no necesitas [[emparejar revoluciones|emparejar-revoluciones]] tan fino como en la copa."
+      ],
+      "tyres": [
+        "Neumáticos de calle: dan su mejor vuelta pronto, pero se sobrecalientan si los deslizas mucho.",
+        "Cuida la delantera izquierda en circuitos con muchas curvas a la derecha."
+      ],
+      "setup": [
+        "[[Setup|setup]] sencillo: [[presiones|presion-de-neumaticos]] y poco más.",
+        "Prueba el [[reparto de frenada|reparto-de-frenada]] si el coche se abre al frenar."
+      ],
+      "fuel": [
+        "El peso del combustible apenas se nota: sal lleno en carreras cortas.",
+        "En tandas largas el depósito lleno hace el coche más estable: buena condición para practicar."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

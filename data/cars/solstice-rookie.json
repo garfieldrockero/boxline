@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "solstice-rookie",
+    "name": "Pontiac Solstice Club Sport – Rookie",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 175,
+    "weightKg": 1300,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La versión rookie del Solstice: [[setup|setup]] fijo, poca potencia y todo el tiempo está en la [[trazada|trazada]].",
+    "traits": [
+      "[[Setup|setup]] fijo: no hay reglajes que escondan los errores",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Ligero y muy noble en las [[curvas medias|curva-media]]",
+      "El mejor sitio para empezar en iRacing"
+    ],
+    "tips": {
+      "driving": [
+        "Con [[setup|setup]] fijo, la constancia manda: repite la misma [[trazada|trazada]] vuelta tras vuelta.",
+        "No fuerces el coche: es tan ligero que un exceso de velocidad en la entrada te saca de la línea.",
+        "Aprende a mirar lejos y a usar todo el ancho de la pista; aquí se gana más que con el gas."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]]: frena con tacto y suelta el pedal poco a poco, el bloqueo llega sin avisar.",
+        "Usa la [[frenada degresiva|trail-braking]] desde el primer día: es la base de todo lo que viene después."
+      ],
+      "tyres": [
+        "En frío el coche patina: las dos primeras vueltas, gira con margen.",
+        "Los neumáticos duran si no los deslizas: la [[vuelta rápida|vuelta-rapida]] se hace con precisión, no con fuerza."
+      ],
+      "setup": [
+        "No hay reglajes: dedica la práctica a la [[frenada degresiva|trail-braking]] y al [[punto de giro|punto-de-giro]].",
+        "Si el coche no gira, cambia tu entrada, no el [[setup|setup]]: el reglaje es el mismo para todos."
+      ],
+      "fuel": [
+        "Depósito fijo para todos: el peso es el mismo en cada vuelta.",
+        "Aprovecha las tandas largas para aprender cómo cambia el coche con el depósito lleno."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-m8-gte",
+    "name": "BMW M8 GTE",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 520,
+    "weightKg": 1240,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GTE con V8 biturbo y mucha carga aerodinámica: rápido en recta y muy firme en las curvas rápidas.",
+    "traits": [
+      "V8 biturbo con gran empuje",
+      "Mucha [[carga aerodinámica|carga-aerodinamica]]",
+      "Coche ancho y pesado",
+      "Frenada muy potente",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "Confía en la carga aerodinámica en las [[curvas rápidas|curva-rapida]]: cuanto más rápido, más se pega.",
+        "En el tráfico pierdes aire limpio: deja hueco antes de las rápidas y ataca en la frenada.",
+        "Es pesado: no fuerces la entrada en las [[curvas lentas|curva-lenta]], frena recto y gira pronto."
+      ],
+      "braking": [
+        "Frena muy tarde y fuerte: el [[ABS|abs]] aguanta, pero cuida el desgaste de las delanteras.",
+        "El [[reparto de frenada|reparto-de-frenada]] influye mucho: ajústalo para estabilizar la entrada."
+      ],
+      "tyres": [
+        "Los delanteros castigan las frenadas largas: alarga la [[tanda|tanda]] sin buscar el límite cada vuelta.",
+        "Con la trasera caliente la tracción mejora: las salidas son más limpias a mitad de carrera."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]: el GTE es muy sensible al equilibrio.",
+        "Baja el [[mapa motor|mapa-motor]] en tandas largas para ahorrar y cuidar el motor."
+      ],
+      "fuel": [
+        "El consumo es alto: planifica la [[parada en boxes|parada-en-boxes]] con una vuelta de margen.",
+        "En la [[clasificación|clasificacion]], sal con lo justo: el coche gana agilidad en las curvas lentas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

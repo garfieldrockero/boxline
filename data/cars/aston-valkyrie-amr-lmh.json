@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "aston-valkyrie-amr-lmh",
+    "name": "Aston Martin Valkyrie AMR-LMH",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 680,
+    "weightKg": 1030,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "Hipercarro atmosférico con V12: menos par que los híbridos y una aerodinámica que manda.",
+    "traits": [
+      "V12 atmosférico que pide llevarlo alto de vueltas",
+      "Tracción solo trasera, sin motor eléctrico",
+      "[[Carga aerodinámica|carga-aerodinamica]] altísima",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "Estira las [[marcha|marcha]]: el V12 atmosférico da la potencia arriba y premia la valentía con el gas.",
+        "En las [[curvas rápidas|curva-rapida]] confía en la carga: cuanto más rápido entras, más se pega el coche.",
+        "Detrás de otro coche pierdes aire limpio: deja margen en las rápidas y ataca en la frenada."
+      ],
+      "braking": [
+        "Frena tarde pero con el coche recto: la carga desaparece si giras mientras pisas a fondo.",
+        "El [[ABS|abs]] perdona, aunque conviene soltar presión al entrar para no bloquear."
+      ],
+      "tyres": [
+        "Neumáticos de competición: la vuelta buena llega con la [[ventana de temperatura|ventana-de-temperatura]].",
+        "El [[derrape|derrape]] en las lentas castiga la trasera para el resto de la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Cuida el equilibrio aerodinámico: un cambio de [[alerón|aleron]] se nota en todas las curvas rápidas.",
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a girar en las [[horquillas|horquilla]]."
+      ],
+      "fuel": [
+        "El V12 consume mucho: calcula la [[parada en boxes|parada-en-boxes]] con una vuelta de margen.",
+        "En carrera, llena hasta la parada prevista y deja una vuelta extra por si el tráfico la alarga."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

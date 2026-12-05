@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "srx",
+    "name": "SRX",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1230,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Stock car de espectáculo: V8 potente, chasis corto y carreras igualadas en óvalos de asfalto.",
+    "traits": [
+      "V8 de unos 700 hp y tracción trasera",
+      "Chasis corto y ágil, con mucho par",
+      "Sin ABS ni control de tracción",
+      "Neumático de competición y frenos potentes",
+      "Se usa en asfalto y también en tierra"
+    ],
+    "tips": {
+      "driving": [
+        "Con tanto par, abre el gas a medida que enderezas el volante: si abres antes, la trasera se va y pierdes la salida.",
+        "En el óvalo, arquea la [[trazada|trazada]] y usa el [[rebufo|rebufo]] para adelantar: la potencia sola no basta.",
+        "En tierra, la [[transferencia de peso|transferencia-de-peso]] lo es todo: frena con el coche recto y gira con el gas."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena fuerte y suelta con progresión: el coche es corto y el [[bloqueo de rueda|bloqueo-de-rueda]] aparece rápido.",
+        "Reparte la frenada hacia delante si el [[morro|morro]] se abre en la entrada; hacia atrás si la trasera se mueve.",
+        "El [[freno motor|freno-motor]] es fuerte: baja de [[marcha|marcha]] sin prisas y no bloquees la trasera."
+      ],
+      "tyres": [
+        "Con 700 hp el neumático se castiga solo: suaviza las salidas y guarda goma para el final de la [[tanda|tanda]].",
+        "Dos vueltas de [[vuelta de calentamiento|vuelta-de-calentamiento]] antes de atacar, sobre todo con goma nueva.",
+        "Si la [[presión de neumáticos|presion-de-neumaticos]] es alta, el coche derrapa y se gasta antes: revísala tras cada tanda."
+      ],
+      "setup": [
+        "El [[setup|setup]] base ya es competitivo: toca [[reparto de frenada|reparto-de-frenada]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Más [[alerón|aleron]] trasero estabiliza en óvalos rápidos, pero cuesta [[punta de velocidad|punta-de-velocidad]].",
+        "En tierra, prueba cambios pequeños: el [[agarre|agarre]] cambia mucho entre mangas."
+      ],
+      "fuel": [
+        "Con el depósito lleno el coche es más estable: aprovéchalo en las [[tandas|tanda]] de práctica.",
+        "En carrera, carga para el [[stint|stint]] y no apures: quedarte seco cuesta la carrera."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

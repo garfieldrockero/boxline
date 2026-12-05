@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "audi-90-gto",
+    "name": "Audi 90 GTO",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "AWD",
+    "powerHp": 700,
+    "weightKg": 1100,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Audi quattro que dominó la IMSA: tracción total, turbo brutal y frenadas que hay que planificar.",
+    "traits": [
+      "Tracción total quattro",
+      "Cinco cilindros turbo con retraso de respuesta",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos de otra época que piden aire"
+    ],
+    "tips": {
+      "driving": [
+        "La tracción total perdona el gas, pero no el exceso: con el turbo cargado la salida se vuelve brusca; abre el pie con progresión.",
+        "El turbo tarda en entrar: no esperes respuesta instantánea al salir de las [[curvas lentas|curva-lenta]] y prepárala con antelación.",
+        "En las [[curvas rápidas|curva-rapida]] el coche se apoya bien, pero el peso del motor delantero se nota al cambiar de dirección."
+      ],
+      "braking": [
+        "Sin ayudas y con frenos antiguos: frena en recta, fuerte y sin tirones; el coche se descoloca si mezclas freno y volante.",
+        "Deja enfriar los frenos en las rectas largas: en [[stint|stint]] largo pierden eficacia y la distancia de frenada crece.",
+        "Baja de [[marcha|marcha]] con tacto: la tracción total ayuda, pero un cambio brusco desestabiliza el coche."
+      ],
+      "tyres": [
+        "Los neumáticos anchos aguantan bien el turbo: evita que patinen en las salidas para no sobrecalentarlos.",
+        "Si la trasera patina de más, suaviza el gas las primeras vueltas: el turbo carga mejor con el coche asentado."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; la tracción total ya da un coche noble.",
+        "Un poco más de [[alerón|aleron]] trasero sujeta el coche en las curvas rápidas sin perder demasiada [[punta de velocidad|punta-de-velocidad]]."
+      ],
+      "fuel": [
+        "El turbo bebe mucho cuando aprietas: en carreras largas ajusta el [[mapa motor|mapa-motor]] y planifica la parada.",
+        "El depósito lleno apenas cambia el comportamiento: prioriza el ritmo y no te obsesiones con la carga."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "usac-360-sprint-car",
+    "name": "USAC 360 Sprint Car",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 640,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Sprint car sin ala de 360: la versión más asequible de la USAC para aprender a deslizar de verdad.",
+    "traits": [
+      "Sin ala y con potencia contenida",
+      "Buena escuela antes del 410 USAC",
+      "Ligero y ágil",
+      "Pide suavidad con el gas"
+    ],
+    "tips": {
+      "driving": [
+        "Con menos potencia, mantén el [[momentum|momentum]] en las curvas.",
+        "Entra barrido y deja que el coche deslice hacia el vértice.",
+        "No corrijas de más: el coche gira solo si lo dejas."
+      ],
+      "braking": [
+        "Frena poco y pronto: en tierra el freno es un ajuste, no la herramienta principal.",
+        "Evita clavar el freno: sin [[ABS|abs]] bloqueas y pierdes la línea."
+      ],
+      "tyres": [
+        "Calienta en las primeras vueltas; en frío desliza más.",
+        "Cuida el trasero derecho."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Prueba un coche algo más blando si la pista está bacheada."
+      ],
+      "fuel": [
+        "Carreras cortas: no hay que ahorrar."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

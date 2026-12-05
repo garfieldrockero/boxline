@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "skip-barber-formula-2000",
+    "name": "Skip Barber Formula 2000",
+    "category": "formula",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 150,
+    "weightKg": 505,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza escuela de 2 litros: ligero, sin ayudas y con una caja que pide tacto en cada reducción.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Poco [[alerón|aleron]]: el aire apenas empuja el coche",
+      "Muy ligero: cambia de dirección al instante",
+      "Caja corta que pide [[emparejar revoluciones|emparejar-revoluciones]]"
+    ],
+    "tips": {
+      "driving": [
+        "Coche de [[momentum|momentum]]: mantén la velocidad en las [[curvas medias|curva-media]] en vez de frenar tarde y salir fuerte.",
+        "Gira con el gas a medio abrir: levantar del todo descarga el morro y las ruedas delanteras pierden [[agarre|agarre]].",
+        "Es la mejor escuela de [[trazada|trazada]]: la poca potencia no esconde los errores de línea."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]]: frena fuerte al principio y suelta el pedal poco a poco mientras giras.",
+        "Las frenadas son cortas por el poco peso: elige una referencia fija y no la cambies en cada vuelta.",
+        "Cuida el [[bloqueo de rueda|bloqueo-de-rueda]] delantero al entrar en las [[curvas lentas|curva-lenta]]."
+      ],
+      "tyres": [
+        "Neumáticos estrechos: se calientan rápido pero se pasan de temperatura si los haces derrapar.",
+        "En frío la trasera se mueve: haz dos vueltas suaves antes de atacar la [[vuelta rápida|vuelta-rapida]]."
+      ],
+      "setup": [
+        "Poco que tocar: [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] cambian el equilibrio.",
+        "Si el coche se abre en la entrada, prueba un poco más de [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "El depósito es pequeño y el consumo mínimo: casi nunca hace falta ahorrar gasolina."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

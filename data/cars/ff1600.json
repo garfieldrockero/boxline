@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ff1600",
+    "name": "Ray FF1600",
+    "category": "formula",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 118,
+    "weightKg": 495,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza sin alas y sin ayudas: [[rebufo|rebufo]] decisivo, frenadas largas y pilotaje de precisión.",
+    "traits": [
+      "Pesa menos de 500 kg",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "[[Alerón|aleron]] mínimo: el aire apenas ayuda",
+      "[[Rebufo|rebufo]] enorme por su poca [[punta de velocidad|punta-de-velocidad]]",
+      "Caja de cambios que exige tacto en las bajadas de [[marcha|marcha]]"
+    ],
+    "tips": {
+      "driving": [
+        "El [[rebufo|rebufo]] lo es todo: pegado a otro coche ganas [[punta de velocidad|punta-de-velocidad]] que luego no hay forma de recuperar.",
+        "Sin [[alerón|aleron]], la velocidad en curva depende del [[agarre|agarre]] de los neumáticos: si el coche se abre, la salida te penaliza mucho.",
+        "Defiende con la [[trazada|trazada]] y ataca solo con [[rebufo|rebufo]]: las ruedas de fuera pierden aire limpio y agarre."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]] y con neumáticos estrechos: frena fuerte pero con tacto, el [[bloqueo de rueda|bloqueo-de-rueda]] llega sin avisar.",
+        "Las frenadas son largas: empieza antes de lo que dicta la intuición y suelta el pedal con progresión.",
+        "Baja de [[marcha|marcha]] con suavidad y [[empareja revoluciones|emparejar-revoluciones]] para no bloquear las ruedas traseras."
+      ],
+      "tyres": [
+        "Los neumáticos duran mucho si no los deslizas: la [[vuelta rápida|vuelta-rapida]] se hace con precisión, no con fuerza.",
+        "En frío el coche patina en la entrada: las dos primeras vueltas, gira siempre con margen."
+      ],
+      "setup": [
+        "Poco que ajustar: [[presiones|presion-de-neumaticos]], [[reparto de frenada|reparto-de-frenada]] y un pequeño cambio en la [[barra estabilizadora|barra-estabilizadora]]. El resto es conducción.",
+        "No persigas el [[setup|setup]]: con este coche el tiempo está en la constancia con el acelerador."
+      ],
+      "fuel": [
+        "El consumo es minúsculo y el depósito apenas pesa: la carga no cambia el comportamiento."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

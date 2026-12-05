@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "toyota-camry-gen6",
+    "name": "NASCAR Cup Series Toyota Camry",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 725,
+    "weightKg": 1500,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Camry del Cup de sexta generación: 725 hp, buen apoyo delantero y una trasera que pide tacto.",
+    "traits": [
+      "Unos 725 hp y tracción trasera",
+      "Sin ABS ni control de tracción",
+      "Morro largo y buen apoyo delantero",
+      "Más peso que el Cup actual",
+      "Neumático ancho y frenos de acero"
+    ],
+    "tips": {
+      "driving": [
+        "En las curvas largas el coche apoya bien el morro: mantén el gas y aprovecha la [[carga aerodinámica|carga-aerodinamica]].",
+        "La trasera pide tacto al abrir: endereza el volante antes de pisar a fondo.",
+        "Con el [[rebufo|rebufo]] ganas [[punta de velocidad|punta-de-velocidad]], pero no te pegues en el centro del viraje."
+      ],
+      "braking": [
+        "Frena recto y suelta al entrar: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] llega con el pedal a fondo.",
+        "El morro carga mucho al frenar: dosifica y no te pases de frenada en la primera vuelta.",
+        "Usa el [[freno motor|freno-motor]] y baja de [[marcha|marcha]] sin tirones."
+      ],
+      "tyres": [
+        "Calienta una [[vuelta de calentamiento|vuelta-de-calentamiento]]: la delantera derecha sufre en cuanto atacas.",
+        "El [[derrape|derrape]] de la trasera se nota en el crono a las pocas vueltas.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] antes de tocar el [[setup|setup]]."
+      ],
+      "setup": [
+        "En óvalos cortos, más [[alerón|aleron]] para el giro; en largos, menos para la recta.",
+        "Prueba el [[reparto de frenada|reparto-de-frenada]] antes que los muelles: se nota más.",
+        "Un cambio por [[tanda|tanda]]: así sabes qué mejora de verdad."
+      ],
+      "fuel": [
+        "El depósito lleno asienta la trasera: aprovéchalo para aprender el coche.",
+        "En carrera, deja margen de una vuelta en el cálculo."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

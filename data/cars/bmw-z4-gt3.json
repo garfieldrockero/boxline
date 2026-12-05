@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-z4-gt3",
+    "name": "BMW Z4 GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 515,
+    "weightKg": 1190,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de motor delantero y V8 atmosférico: estable, con buen freno motor y muy constante en tandas largas.",
+    "traits": [
+      "V8 atmosférico delantero",
+      "Chasis estable y predecible",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Buen [[freno motor|freno-motor]]"
+    ],
+    "tips": {
+      "driving": [
+        "El V8 responde al instante: dosifica el gas al salir de las curvas lentas, que aquí no hay turbo que te dé margen.",
+        "Coche de [[momentum|momentum]]: con el morro pesado, mantener velocidad en las curvas medias vale más que frenar tarde.",
+        "En las curvas rápidas es muy estable: confía en el alerón y no levantes el pie por miedo."
+      ],
+      "braking": [
+        "Frena fuerte y libera el pedal poco a poco: el [[ABS|abs]] está bien ajustado y el coche no se mueve de atrás.",
+        "El [[freno motor|freno-motor]] ayuda en las frenadas largas: baja una marcha antes de entrar y deja que el motor retenga.",
+        "Si la trasera se mueve al frenar, revisa el [[reparto de frenada|reparto-de-frenada]]: probablemente esté demasiado atrás."
+      ],
+      "tyres": [
+        "Muy constante con el neumático: mantiene el ritmo durante toda la [[tanda|tanda]].",
+        "Aun así, cuida las delanteras en las curvas lentas: son las que marcan el final del [[stint|stint]]."
+      ],
+      "setup": [
+        "Pocas vueltas de adaptación: prueba [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "El coche pide más giro en las curvas lentas: prueba un poco menos de ala delantera."
+      ],
+      "fuel": [
+        "Consumo moderado para un GT3: calcula la parada con una vuelta de margen.",
+        "En carreras largas, aprovecha el bajo consumo para alargar la primera parada."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

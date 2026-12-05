@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "star-mazda",
+    "name": "Pro Mazda",
+    "category": "formula",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 250,
+    "weightKg": 500,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "El antiguo Pro Mazda: motor rotativo, chasis ligero y una carga que crece mucho con la velocidad.",
+    "traits": [
+      "Motor rotativo de unos 250 CV",
+      "Muy ligero, en torno a 500 kg",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Exigente con la [[ventana de temperatura|ventana-de-temperatura]]"
+    ],
+    "tips": {
+      "driving": [
+        "El rotativo sube de vueltas con facilidad: mantenlo alto y no dejes caer el régimen.",
+        "La [[carga aerodinámica|carga-aerodinamica]] crece con la velocidad: confía en ella en las [[curvas rápidas|curva-rapida]].",
+        "Ligero y ágil: la salida de las curvas lentas decide la vuelta."
+      ],
+      "braking": [
+        "Frena fuerte y sin [[ABS|abs]]: modula para no bloquear.",
+        "Termina la frenada dentro de la curva con [[frenada degresiva|trail-braking]]."
+      ],
+      "tyres": [
+        "Necesita una vuelta para entrar en [[ventana de temperatura|ventana-de-temperatura]].",
+        "El [[derrape|derrape]] gasta la trasera: suaviza las salidas."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Con tanta [[carga aerodinámica|carga-aerodinamica]], ajusta el [[alerón|aleron]] con cuidado."
+      ],
+      "fuel": [
+        "El consumo no es problema: la carga apenas cambia el coche.",
+        "En carreras largas, anota el consumo: el rotativo gasta más de lo que parece."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

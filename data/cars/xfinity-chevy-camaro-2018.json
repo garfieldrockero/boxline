@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "xfinity-chevy-camaro-2018",
+    "name": "NASCAR Xfinity Series Chevrolet Camaro 2018",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1475,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Camaro del Xfinity 2018: 650 hp, buen morro y una trasera que agradece manos suaves.",
+    "traits": [
+      "Unos 650 hp y tracción trasera",
+      "Sin ABS ni control de tracción",
+      "Morro con buen apoyo en curva",
+      "Peso contenido y frenos potentes",
+      "Carreras de grupo y estrategia"
+    ],
+    "tips": {
+      "driving": [
+        "El morro aguanta bien: usa la [[carga aerodinámica|carga-aerodinamica]] en las curvas largas y no levantes antes de tiempo.",
+        "En el [[rebufo|rebufo]] ganas [[punta de velocidad|punta-de-velocidad]]; acércate al final de la recta, no en el viraje.",
+        "La trasera agradece manos suaves: abre el gas a medida que enderezas."
+      ],
+      "braking": [
+        "Con el morro cargado, frena fuerte y recto, y suelta al girar para no bloquear.",
+        "Sin [[ABS|abs]], cuida el [[bloqueo de rueda|bloqueo-de-rueda]]: una rueda plana arruina el [[stint|stint]].",
+        "Reparte la frenada hacia delante si el coche se abre en la entrada."
+      ],
+      "tyres": [
+        "Dos vueltas para la [[ventana de temperatura|ventana-de-temperatura]]: la primera, con margen.",
+        "Evita el [[derrape|derrape]] en las salidas: es lo que más gasta la goma.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] tras cada [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Un poco menos de [[alerón|aleron]] en óvalos largos y más en los cortos.",
+        "El [[reparto de frenada|reparto-de-frenada]] cambia la entrada: ajusta en pasos pequeños.",
+        "Prueba con el depósito lleno: es la condición real de carrera."
+      ],
+      "fuel": [
+        "Menos gasolina, más giro: en [[clasificación|clasificacion]] con lo justo.",
+        "En carrera larga, apunta el consumo por vuelta y deja margen para la parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

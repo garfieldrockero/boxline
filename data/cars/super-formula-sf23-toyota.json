@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "super-formula-sf23-toyota",
+    "name": "Super Formula SF23 – Toyota",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 550,
+    "weightKg": 660,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "La Super Formula moderna con motor Toyota: misma carga y un carácter igual de exigente que la versión Honda.",
+    "traits": [
+      "Unos 550 CV con el impulso extra de potencia",
+      "[[Carga aerodinámica|carga-aerodinamica]] muy alta y paso por curva rapidísimo",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos que hay que mantener en [[ventana de temperatura|ventana-de-temperatura]]",
+      "El [[rebufo|rebufo]] decide las rectas"
+    ],
+    "tips": {
+      "driving": [
+        "Aprovecha la carga en las [[curvas rápidas|curva-rapida]]: el coche se pega al asfalto si no cortas el gas.",
+        "El extra de potencia llega de golpe: ábrelo con el volante recto para no encender la trasera.",
+        "Con aire sucio pierdes [[agarre|agarre]]: acércate al coche de delante justo antes de frenar."
+      ],
+      "braking": [
+        "Frena tarde y fuerte, pero sin [[ABS|abs]] modula el pedal para no bloquear.",
+        "La [[frenada degresiva|trail-braking]] te da el giro que el coche no tiene solo con el volante."
+      ],
+      "tyres": [
+        "Las primeras vueltas son de calentamiento: busca la [[ventana de temperatura|ventana-de-temperatura]] sin deslizar.",
+        "Cuida las salidas: un exceso de [[derrape|derrape]] te deja sin trasera en la segunda mitad de la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Cambia el [[alerón|aleron]] de uno en uno y compara siempre en la misma curva."
+      ],
+      "fuel": [
+        "Con depósito lleno el coche cambia: prueba la carga de carrera en una [[tanda|tanda]] larga.",
+        "Ahorra con el [[mapa motor|mapa-motor]] en las vueltas tranquilas y guarda el extra para atacar."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

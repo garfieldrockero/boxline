@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mini-stock-dirt",
+    "name": "Mini Stock – Dirt",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "FWD",
+    "powerHp": 150,
+    "weightKg": 950,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El primer escalón de la tierra: coche compacto, poca potencia y todo el trabajo en los neumáticos.",
+    "traits": [
+      "Poca potencia y mucho [[momentum|momentum]]",
+      "Neumáticos de calle adaptados a la tierra",
+      "Coche estable y fácil de leer",
+      "Ideal para aprender la [[trazada|trazada]] de tierra"
+    ],
+    "tips": {
+      "driving": [
+        "En tierra la [[trazada|trazada]] es más ancha y barrida: abre la entrada y deja que el coche deslice.",
+        "No busques potencia: mantén la velocidad y sal limpio de las curvas.",
+        "Si el coche se abre en la salida, levanta un poco el gas y vuelve a pedirlo con suavidad."
+      ],
+      "braking": [
+        "En tierra apenas se frena a fondo: levanta el gas y deja que la pista te frene.",
+        "Frena en línea recta y con suavidad; clavar el freno bloquea las ruedas y te saca de la línea."
+      ],
+      "tyres": [
+        "Los neumáticos se llenan de barro: en las primeras vueltas agarran menos hasta limpiarse.",
+        "La pista cambia: si el exterior se seca, busca la zona con humedad del carril."
+      ],
+      "setup": [
+        "Poco que tocar: [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Con pista seca, baja un poco la presión para ganar [[agarre|agarre]]."
+      ],
+      "fuel": [
+        "Las tandas son cortas: llena el depósito y olvídate del consumo."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

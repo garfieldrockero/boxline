@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "aston-vantage-gt3-evo",
+    "name": "Aston Martin Vantage GT3 EVO",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 540,
+    "weightKg": 1300,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de morro largo y V8 biturbo delantero: muy estable al frenar y fácil de llevar en tandas largas.",
+    "traits": [
+      "V8 biturbo delantero con mucho par desde abajo",
+      "Muy estable en las frenadas fuertes",
+      "Alerón grande: mucha [[carga aerodinámica|carga-aerodinamica]] en curva rápida",
+      "Cuesta ver el vértice por el morro largo",
+      "Neumático delantero izquierdo castigado en circuitos de derechas"
+    ],
+    "tips": {
+      "driving": [
+        "El par llega pronto: abre el gas con decisión pero sin golpe, que la trasera se enciende en las curvas lentas.",
+        "Con el morro largo cuesta ver el [[vértice|vertice]]: mira lejos y gira un poco más tarde de lo que parece.",
+        "En el aire sucio de otro GT3 pierdes apoyo en el morro: deja un coche de distancia antes de la frenada."
+      ],
+      "braking": [
+        "El [[ABS|abs]] aguanta frenadas muy tardías: busca una referencia fija y suelta el pedal poco a poco hasta el vértice.",
+        "Si el morro se abre al girar, mueve el [[reparto de frenada|reparto-de-frenada]] hacia delante.",
+        "La [[frenada degresiva|trail-braking]] le sienta bien: termina la frenada dentro de la curva y gira con más facilidad."
+      ],
+      "tyres": [
+        "El V8 delantero castiga las ruedas de delante: no fuerces el giro en las curvas lentas.",
+        "Vigila la temperatura de la delantera izquierda en circuitos con muchas curvas a derechas."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: el coche de serie ya es muy noble.",
+        "Baja el alerón solo en circuitos de rectas muy largas: en curva rápida lo vas a echar de menos."
+      ],
+      "fuel": [
+        "Consumo alto de V8: calcula la parada con una vuelta de margen.",
+        "Con el depósito lleno subvira algo más: prueba las tandas largas con carga real."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

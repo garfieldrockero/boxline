@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-p217-lmp2",
+    "name": "Dallara P217 LMP2",
+    "category": "prototype",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 950,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "LMP2 con V8 atmosférico: rápido en curva, sin ayudas y con una frenada que castiga el bloqueo.",
+    "traits": [
+      "V8 atmosférico de 600 hp",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy aerodinámico y estable",
+      "Frenada potente sin ayudas"
+    ],
+    "tips": {
+      "driving": [
+        "Es un prototipo puro: la velocidad está en la carga y en la [[trazada|trazada]], no en el gas.",
+        "El V8 necesita vueltas: no salgas de las lentas con una marcha demasiado larga.",
+        "Sin ayudas, cuida el gas en las salidas y el volante en las frenadas."
+      ],
+      "braking": [
+        "Frena muy tarde, pero recto: sin [[ABS|abs]] un bloqueo te arruina la entrada.",
+        "Calienta los frenos en la primera vuelta: en frío muerden poco."
+      ],
+      "tyres": [
+        "Neumáticos de competición: la vuelta buena llega con temperatura.",
+        "El [[derrape|derrape]] en las lentas calienta la trasera y te quita la salida."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] primero.",
+        "El [[alerón|aleron]] afecta mucho a la estabilidad: un paso cada vez."
+      ],
+      "fuel": [
+        "Consumo alto: no apures la última vuelta.",
+        "La carga de combustible afecta poco al equilibrio: calcula la parada por consumo, no por sensaciones."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

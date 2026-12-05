@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-mustang-fr500s",
+    "name": "Ford Mustang FR500S",
+    "category": "sports",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 325,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Mustang de carreras de la vieja escuela: V8 atmosférico, sin ayudas y un chasis que pide manos suaves.",
+    "traits": [
+      "V8 atmosférico de 4.6 litros",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Peso alto y morro pesado",
+      "Ideal para aprender a dosificar el freno"
+    ],
+    "tips": {
+      "driving": [
+        "El morro pesa: entra en las curvas con la frenada hecha y el volante quieto; si fuerzas el giro, el coche abre de delante.",
+        "El V8 tiene par de sobra: sale en una [[marcha|marcha]] más alta de lo que pensarías para no encender la trasera.",
+        "Es un coche de [[momentum|momentum]]: en las curvas enlazadas no pierdas velocidad, porque recuperarla cuesta mucho."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]]: pisa fuerte al principio y libera pedal con suavidad; el [[bloqueo de rueda|bloqueo-de-rueda]] llega si apuras demasiado.",
+        "Fija referencias visuales para el [[punto de frenada|punto-de-frenada]]: con frenos fríos las primeras vueltas engañan.",
+        "Haz las bajadas de [[marcha|marcha]] una a una: el [[freno motor|freno-motor]] es fuerte y un cambio seco bloquea la trasera."
+      ],
+      "tyres": [
+        "Neumático de competición sencillo: dura mucho si no lo deslizas y castiga los derrapes largos.",
+        "En frío la trasera tarda en agarrar: las dos primeras vueltas, sal de las curvas con gas progresivo."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto cambia poco el carácter del coche.",
+        "Si el morro se abre en las curvas lentas, prueba un poco más de [[barra estabilizadora|barra-estabilizadora]] trasera."
+      ],
+      "fuel": [
+        "El V8 gasta sin dramas para tandas cortas: llena el depósito y no te preocupes por el peso.",
+        "En carrera corta, el peso extra apenas cambia el equilibrio: llena y olvídate del repostaje."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

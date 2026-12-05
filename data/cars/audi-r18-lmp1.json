@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "audi-r18-lmp1",
+    "name": "Audi R18 LMP1",
+    "category": "prototype",
+    "license": "A",
+    "drivetrain": "AWD",
+    "powerHp": 1000,
+    "weightKg": 875,
+    "aero": "high",
+    "abs": false,
+    "tc": true,
+    "summary": "Diésel híbrido de Le Mans: par brutal, tracción total eléctrica y una frenada que impone respeto.",
+    "traits": [
+      "V6 TDI con par desde muy abajo",
+      "Híbrido delantero: tracción total",
+      "Muy rápido en recta y estable",
+      "Ligero para tanta potencia"
+    ],
+    "tips": {
+      "driving": [
+        "El par del diésel es enorme: abre el gas con mucha suavidad en marchas cortas.",
+        "La tracción híbrida delantera ayuda a salir de las lentas sin patinar.",
+        "En recta es una bala: aprovecha el [[rebufo|rebufo]] y defiende la frenada."
+      ],
+      "braking": [
+        "Frena con decisión, pero sin girar a fondo: la carga se pierde al bloquear.",
+        "Cuida los frenos: en [[tandas|tanda]] largas son el punto débil."
+      ],
+      "tyres": [
+        "Calienta con una vuelta suave: los neumáticos son duros de activar.",
+        "La potencia castiga la trasera a la salida de las curvas lentas."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] y el [[mapa motor|mapa-motor]] son la base.",
+        "Cambia el [[alerón|aleron]] solo si tienes datos claros."
+      ],
+      "fuel": [
+        "El diésel consume menos de lo que parece: aun así calcula la parada.",
+        "En clasificación puedes ir con menos carga: el coche ya es estable y gana agilidad."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

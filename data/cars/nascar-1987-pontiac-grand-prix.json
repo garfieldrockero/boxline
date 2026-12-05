@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-1987-pontiac-grand-prix",
+    "name": "NASCAR Legends Pontiac Grand Prix – 1987",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1580,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Grand Prix de 1987 cierra la era Legends: potencia sin filtro, frenada larga y una conducción de tacto.",
+    "traits": [
+      "V8 atmosférico con entrega muy directa",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Mucho peso y poca ayuda aerodinámica",
+      "Neumático que castiga el [[derrape|derrape]]",
+      "Coche que premia la constancia sobre una vuelta"
+    ],
+    "tips": {
+      "driving": [
+        "Prioriza la constancia: una vuelta rápida aislada no vale si después destruyes el neumático.",
+        "Coloca el coche antes de la curva y evita los volantazos: el peso tarda en cambiar de lado.",
+        "Usa el [[rebufo|rebufo]] para atacar en recta y guarda aire limpio para la frenada."
+      ],
+      "braking": [
+        "Frena con margen y de forma progresiva: el coche es pesado y la frenada se alarga.",
+        "Al girar, suelta freno poco a poco para no bloquear y para que el [[morro|morro]] ayude a girar."
+      ],
+      "tyres": [
+        "Haz una [[vuelta de calentamiento|vuelta-de-calentamiento]] completa antes de atacar.",
+        "Si la trasera empieza a moverse, alarga la entrada y suaviza el gas durante toda la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]], los ajustes más directos.",
+        "No cambies varias cosas a la vez: este coche cambia mucho con poco."
+      ],
+      "fuel": [
+        "En carrera, calcula una vuelta de margen y evita apurar la última parada.",
+        "Con el depósito lleno el coche se nota más pesado: úsalo para practicar la frenada de carrera."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ferrari-296-challenge",
+    "name": "Ferrari 296 Challenge",
+    "category": "sports",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1400,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "Ferrari de un solo modelo con 700 caballos: tan rápido como un GT3 y sin su equilibrio de fábrica.",
+    "traits": [
+      "Mucha potencia para la carga aerodinámica que tiene",
+      "Frenos enormes",
+      "Trasera delicada al abrir gas",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]] de serie",
+      "Monomarca: todos los rivales llevan el mismo coche"
+    ],
+    "tips": {
+      "driving": [
+        "Con 700 caballos y poco ala, el gas es sagrado: ábrelo cuando el volante esté casi recto.",
+        "En curva lenta pesa: entra limpio y sal recto para no perder [[momentum|momentum]].",
+        "En recta es muy rápido: busca el [[rebufo|rebufo]] y prepara el adelantamiento en la frenada."
+      ],
+      "braking": [
+        "Los frenos son enormes: retrasa la frenada poco a poco y suelta con progresión.",
+        "Si la trasera se mueve al frenar, reparte más frenada hacia delante antes de tocar otra cosa."
+      ],
+      "tyres": [
+        "La potencia destruye la trasera: cada deslizamiento cuesta vueltas al final de la [[tanda|tanda]].",
+        "Neumático de competición: dale una [[vuelta de calentamiento|vuelta-de-calentamiento]] antes de atacar."
+      ],
+      "setup": [
+        "Al ser monomarca, céntrate en conducir y en las [[presiones|presion-de-neumaticos]] del [[setup|setup]] común.",
+        "Si el coche se abre de morro en curva rápida, no bajes el alerón: pierdes apoyo."
+      ],
+      "fuel": [
+        "Con 700 caballos gasta: en cada parada cuenta una vuelta extra de margen.",
+        "Con el depósito a tope la trasera agarra más, pero el coche frena peor: sal con margen en la primera vuelta."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

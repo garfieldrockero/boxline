@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-34-coupe",
+    "name": "Legends Ford '34 Coupe",
+    "category": "oval",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 130,
+    "weightKg": 500,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Leyenda sobre ruedas: 500 kg, motor de moto y frenadas que piden tacto de cirujano.",
+    "traits": [
+      "Apenas 500 kg y 130 hp: acelera como un juguete",
+      "Motor de moto que sube de vueltas muy rápido",
+      "Sin ABS ni control de tracción",
+      "Poco recorrido de suspensión y pianos que sacuden",
+      "Ideal para aprender a no bloquear"
+    ],
+    "tips": {
+      "driving": [
+        "El coche es ligerísimo: levanta el gas muy poco y mantén el [[momentum|momentum]]; una frenada de más te cuesta la recta entera.",
+        "Gira con el gas en el centro del viraje: la trasera responde rápido en un coche tan corto.",
+        "En grupo, el [[rebufo|rebufo]] es enorme: acércate en la recta y sal con más [[punta de velocidad|punta-de-velocidad]]."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena con tacto: el [[bloqueo de rueda|bloqueo-de-rueda]] llega con muy poca presión.",
+        "Las frenadas son cortas, pero el coche se mueve mucho: frena recto y suelta al girar.",
+        "Baja de [[marcha|marcha]] con el motor alto y [[empareja revoluciones|emparejar-revoluciones]] para no bloquear la trasera."
+      ],
+      "tyres": [
+        "Neumático pequeño y ligero: entra en la [[ventana de temperatura|ventana-de-temperatura]] en una vuelta.",
+        "El [[derrape|derrape]] se nota en el crono y en la goma: guía el coche con el volante, no con el pie derecho.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] a menudo: en un coche tan ligero, cambios pequeños cambian mucho."
+      ],
+      "setup": [
+        "Pocos ajustes: [[presión de neumáticos|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] bastan para empezar.",
+        "No toques muelles hasta dominar el coche: el [[setup|setup]] de serie ya es competitivo.",
+        "Ajusta la [[barra estabilizadora|barra-estabilizadora]] en pasos pequeños: el coche reacciona mucho."
+      ],
+      "fuel": [
+        "Consumo mínimo: llena el depósito y olvídate de ahorrar.",
+        "El peso apenas cambia el coche: usa la [[tanda|tanda]] para probar [[trazadas|trazada]]."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

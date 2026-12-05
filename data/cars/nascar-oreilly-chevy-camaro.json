@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-oreilly-chevy-camaro",
+    "name": "NASCAR O'Reilly Chevrolet Camaro",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1470,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El O'Reilly es más ligero y nervioso que el Cup: frena tarde, gira rápido y administra el neumático con tacto.",
+    "traits": [
+      "Más ligero que el Next Gen: reacciona antes a cada gesto del volante",
+      "Potencia generosa para su peso",
+      "[[Carga aerodinámica|carga-aerodinamica]] menor que la del Cup",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumático que se calienta rápido y se gasta si lo maltratas"
+    ],
+    "tips": {
+      "driving": [
+        "Es más nervioso que el Cup: suaviza el volante y deja que el coche se asiente antes de pedirle giro.",
+        "A la salida de las curvas, dosifica el gas con paciencia; la trasera ligera se enciende antes.",
+        "El [[rebufo|rebufo]] es tu mejor arma: acércate en la recta y guarda algo de aire para la frenada."
+      ],
+      "braking": [
+        "Puedes retrasar el [[punto de frenada|punto-de-frenada]], pero sin [[ABS|abs]] la clave es soltar el pedal con progresión.",
+        "Termina la frenada dentro de la curva con una [[frenada degresiva|trail-braking]] suave: el coche gira mejor."
+      ],
+      "tyres": [
+        "Calienta el neumático sin deslizarlo: dos vueltas limpias valen más que una vuelta rápida a base de [[derrape|derrape]].",
+        "En [[stint|stint]] largo, cuida el delantero derecho en los óvalos de curvas a la izquierda."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto del [[setup|setup]] llega después.",
+        "Si el coche va demasiado suelto, un cambio pequeño en la [[barra estabilizadora|barra-estabilizadora]] trasera lo asienta."
+      ],
+      "fuel": [
+        "Con menos peso el coche gira más: en [[clasificación|clasificacion]] lo notarás en las curvas lentas.",
+        "En carrera, llena el depósito y administra: la diferencia de peso es pequeña, pero el margen al final importa."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

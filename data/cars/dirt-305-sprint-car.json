@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-305-sprint-car",
+    "name": "DIRTcar 305 Sprint Car",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 450,
+    "weightKg": 640,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Sprint car de iniciación: alerón, poca potencia para la clase y una buena escuela de tierra.",
+    "traits": [
+      "Motor 305 más suave que el 360 y el 410",
+      "Alerón superior y chasis ligero",
+      "Buena escuela para deslizar en tierra",
+      "El [[momentum|momentum]] manda"
+    ],
+    "tips": {
+      "driving": [
+        "Con menos potencia, mantén la velocidad: no frenes de más en la entrada.",
+        "Usa el alerón para cargar el coche en las curvas rápidas de tierra.",
+        "Abre el gas desde el vértice sin tirones; este coche agradece la suavidad."
+      ],
+      "braking": [
+        "Levanta antes de frenar: en tierra el freno solo se usa para ajustar.",
+        "Frena en línea recta y suave, sobre todo en pista resbaladiza."
+      ],
+      "tyres": [
+        "En frío el coche desliza: las dos primeras vueltas son de calentamiento.",
+        "Cuida el trasero derecho: es el neumático que más sufre."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] son los ajustes clave.",
+        "Si el coche se abre en la salida, prueba a pedir el gas más despacio."
+      ],
+      "fuel": [
+        "Carreras cortas: depósito lleno y sin cálculos."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "street-stock-casino",
+    "name": "Street Stock – Casino",
+    "category": "oval",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 300,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Street stock con carrocería Casino: pocos caballos, mucho peso y carreras de contacto en óvalos cortos.",
+    "traits": [
+      "Unos 300 hp y tracción trasera",
+      "Tercera carrocería de la misma base",
+      "Sin ABS ni control de tracción",
+      "Peso alto y frenos que piden cuidado",
+      "Buen coche para aprender el óvalo"
+    ],
+    "tips": {
+      "driving": [
+        "En óvalos cortos, el tiempo está en no levantar el gas más de lo necesario: usa [[momentum|momentum]] y no solo el motor.",
+        "La [[trazada|trazada]] limpia vale más que cualquier defensa: con coches iguales, el contacto te retrasa.",
+        "En las rectas, acércate para el [[rebufo|rebufo]] y sal con algo más de [[punta de velocidad|punta-de-velocidad]]."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], dosifica el pedal desde el primer metro: el [[bloqueo de rueda|bloqueo-de-rueda]] llega sin avisar.",
+        "Con tanto peso, la frenada se alarga: empieza antes de lo que dicta la intuición.",
+        "El [[freno motor|freno-motor]] ayuda en la entrada: baja de [[marcha|marcha]] con suavidad."
+      ],
+      "tyres": [
+        "La goma dura necesita calor: la primera [[vuelta de calentamiento|vuelta-de-calentamiento]] con margen y luego ataca.",
+        "No abuses del [[derrape|derrape]] en la salida: gasta la rueda derecha y alarga la [[tanda|tanda]].",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]]: es el ajuste más rápido y el que más notas."
+      ],
+      "setup": [
+        "El [[reparto de frenada|reparto-de-frenada]] y la [[barra estabilizadora|barra-estabilizadora]] bastan para empezar a probar.",
+        "No esperes [[carga aerodinámica|carga-aerodinamica]]: el [[alerón|aleron]] de este coche es pequeño.",
+        "Prueba en [[tanda|tanda]] limpia: con tráfico no sabrás qué cambio funcionó."
+      ],
+      "fuel": [
+        "El peso del depósito apenas cambia el coche: carga y olvídate en carreras cortas.",
+        "En carreras largas, apunta el consumo por vuelta y deja margen."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

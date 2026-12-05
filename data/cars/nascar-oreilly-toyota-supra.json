@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-oreilly-toyota-supra",
+    "name": "NASCAR O'Reilly Toyota Supra",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1470,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Supra de la O'Reilly: mismo ritmo que sus rivales, con una trasera que agradece un gas muy dosificado.",
+    "traits": [
+      "Plataforma ligera y ágil en los óvalos cortos",
+      "Entrega de potencia suave y lineal",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Sensible al [[reparto de frenada|reparto-de-frenada]]",
+      "Se siente cómodo en tandas cortas"
+    ],
+    "tips": {
+      "driving": [
+        "La potencia es lineal, así que puedes abrir el gas antes, siempre que el coche ya esté encarado.",
+        "En las [[curvas medias|curva-media]], mantén un punto de gas para asentar el [[tren trasero|tren-trasero]].",
+        "Usa el [[rebufo|rebufo]] en las rectas y no te muevas de la línea hasta tener claro el adelantamiento."
+      ],
+      "braking": [
+        "Frena con decisión y termina la frenada girando: sin [[ABS|abs]], la presión constante y progresiva es la que funciona.",
+        "Si bloqueas, suelta un poco y vuelve a cargar el pedal; insistir solo alarga la frenada."
+      ],
+      "tyres": [
+        "Haz una [[vuelta de calentamiento|vuelta-de-calentamiento]] limpia: la goma fría no perdona en las curvas rápidas.",
+        "No deslices el coche por diversión: cada [[derrape|derrape]] resta vida útil al neumático."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] en pasos pequeños.",
+        "Prueba el [[mapa motor|mapa-motor]] en carrera: una entrega más suave ayuda a cuidar la trasera."
+      ],
+      "fuel": [
+        "En tandas cortas, sal con lo justo y aprovecha el coche ligero; en carrera, llena y administra.",
+        "En carrera, anota el consumo por vuelta y planifica la parada con margen."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

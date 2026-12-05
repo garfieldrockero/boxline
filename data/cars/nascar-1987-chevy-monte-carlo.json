@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-1987-chevy-monte-carlo",
+    "name": "NASCAR Legends Chevrolet Monte Carlo – 1987",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1590,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Cup de 1987: caja cuadrada, mucho peso y un V8 enorme sin ninguna ayuda electrónica.",
+    "traits": [
+      "Carrocería cuadrada y alta: el aire estorba más que ayuda",
+      "Sin ABS ni control de tracción, como en la época",
+      "Frenos de disco sin ayudas y neumáticos estrechos",
+      "Peso alto: las inercias se notan en cada cambio de dirección",
+      "Sensaciones de otra época, ideales para aprender a dosificar"
+    ],
+    "tips": {
+      "driving": [
+        "En el óvalo, entra pegado al muro exterior y deja que el coche caiga al interior: con este peso, la [[trazada|trazada]] arqueada gana más que la recta.",
+        "Usa el [[rebufo|rebufo]]: sin ayudas y con poca [[carga aerodinámica|carga-aerodinamica]], el aire del rival es la forma más limpia de ganar [[punta de velocidad|punta-de-velocidad]].",
+        "Dosifica el gas con el volante casi recto: en cuanto abres del todo con el coche girado, la trasera se suelta y pierdes la salida."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena en línea recta y suelta el pedal a medida que el coche empieza a girar.",
+        "El [[freno motor|freno-motor]] del V8 ayuda: baja una [[marcha|marcha]] antes de entrar y notarás cómo se asienta el coche.",
+        "Cuida el [[bloqueo de rueda|bloqueo-de-rueda]] en la entrada: un bloqueo en el óvalo te deja fuera de la línea medio viraje."
+      ],
+      "tyres": [
+        "Los neumáticos de esta época tardan en calentar: usa la primera [[vuelta de calentamiento|vuelta-de-calentamiento]] para ir con margen.",
+        "El [[derrape|derrape]] lateral calienta la goma y la gasta: suaviza el volante en el centro del viraje.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] tras cada [[tanda|tanda]]: pequeñas diferencias cambian mucho el equilibrio."
+      ],
+      "setup": [
+        "Pocos ajustes y muy sensibles: toca [[reparto de frenada|reparto-de-frenada]] y [[barra estabilizadora|barra-estabilizadora]] en pasos pequeños.",
+        "Un poco más de [[alerón|aleron]] trasero estabiliza la salida, pero te cuesta [[punta de velocidad|punta-de-velocidad]] en la recta.",
+        "No persigas un [[setup|setup]] perfecto: con este coche el tiempo sale de la constancia y de no castigar los neumáticos."
+      ],
+      "fuel": [
+        "El depósito lleno cambia el coche: usa una [[tanda|tanda]] larga para aprender cómo se mueve con peso.",
+        "En carrera, calcula el consumo con una vuelta de margen: pesa menos que quedarte seco."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

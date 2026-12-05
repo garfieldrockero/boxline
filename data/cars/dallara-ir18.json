@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-ir18",
+    "name": "Dallara IR18 INDYCAR",
+    "category": "formula",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 730,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "El IndyCar actual: turbo con empuje extra, mucha carga y un pilotaje que mezcla precisión y agresividad.",
+    "traits": [
+      "Turbo V6 con potencia extra para adelantar",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta en circuitos rápidos",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenada fuerte y morro muy estable",
+      "Coche pesado que castiga los [[pianos|piano]]"
+    ],
+    "tips": {
+      "driving": [
+        "Usa el extra de potencia en la recta y sé fino en la salida de las curvas lentas.",
+        "En las [[curvas rápidas|curva-rapida]] el coche aguanta: mantén el gas y no corrijas.",
+        "Es pesado: anticipa el [[punto de giro|punto-de-giro]] y no fuerces el volante."
+      ],
+      "braking": [
+        "Frena fuerte y recto, y termina la frenada dentro de la curva.",
+        "Sin [[ABS|abs]], modula el pedal y evita el [[bloqueo de rueda|bloqueo-de-rueda]]."
+      ],
+      "tyres": [
+        "Necesita una [[vuelta de calentamiento|vuelta-de-calentamiento]] para el [[agarre|agarre]].",
+        "El peso castiga los neumáticos: suaviza las salidas y evita el [[derrape|derrape]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] primero.",
+        "En circuitos rápidos, un poco más de [[alerón|aleron]] estabiliza el coche."
+      ],
+      "fuel": [
+        "Vigila el consumo en carreras largas: el [[mapa motor|mapa-motor]] bajo ayuda.",
+        "Con depósito lleno el coche es más pesado: ajusta las [[presiones|presion-de-neumaticos]] para esa condición."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

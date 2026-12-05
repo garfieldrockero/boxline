@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-1987-buick-lesabre",
+    "name": "NASCAR Legends Buick LeSabre – 1987",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1580,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Leyenda de 1987 con neumático de la época, chasis flexible y potencia sin filtro, que se conduce con tacto.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Aerodinámica mínima y mucho arrastre",
+      "Chasis que se mueve y transmite mucho",
+      "Frenada larga comparada con un coche moderno",
+      "El neumático se degrada si lo deslizas"
+    ],
+    "tips": {
+      "driving": [
+        "Conduce con anticipación: el coche es pesado y la trasera se mueve al levantar el pie de golpe.",
+        "No pidas giro con volante de más; deja que el coche ruede y colócalo antes de la curva.",
+        "El [[rebufo|rebufo]] es enorme y la diferencia se hace en recta: úsalo con cabeza y sal a tiempo."
+      ],
+      "braking": [
+        "Frena pronto y con progresión: la distancia de frenada es mayor de lo que parece y no hay [[ABS|abs]].",
+        "Suelta el freno a medida que giras para no despertar la trasera, y evita el [[bloqueo de rueda|bloqueo-de-rueda]]."
+      ],
+      "tyres": [
+        "Cuida la goma desde la [[vuelta de calentamiento|vuelta-de-calentamiento]]: en estos coches el desgaste pesa mucho.",
+        "Si notas la trasera suelta, baja el ritmo y alarga la entrada; el [[derrape|derrape]] solo empeora la situación."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto es muy sensible.",
+        "Haz cambios pequeños y pruébalos en varias vueltas antes de decidir."
+      ],
+      "fuel": [
+        "El depósito lleno cambia el equilibrio del coche: practica con carga antes de la carrera.",
+        "En carrera, calcula una vuelta de reserva y no apures la última parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

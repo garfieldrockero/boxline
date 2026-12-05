@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "porsche-mission-r",
+    "name": "Porsche Mission R",
+    "category": "prototype",
+    "license": "C",
+    "drivetrain": "AWD",
+    "powerHp": 1000,
+    "weightKg": 1500,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "El Porsche eléctrico de competición: aceleración brutal, tracción total y una frenada que anticipar.",
+    "traits": [
+      "Tracción total eléctrica",
+      "Aceleración brutal desde cero",
+      "Peso alto por las baterías",
+      "Frenada que hay que anticipar",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "La respuesta es instantánea: dosifica el gas con el volante recto.",
+        "El peso de las baterías pide frenar antes en las [[curvas lentas|curva-lenta]].",
+        "En las [[curvas rápidas|curva-rapida]] la tracción total da mucha seguridad: confía en ella."
+      ],
+      "braking": [
+        "Frena antes de lo que dicta la intuición: el coche es pesado y el freno no es infinito.",
+        "Aprovecha la frenada para cargar el morro y girar, pero no abuses del [[ABS|abs]]."
+      ],
+      "tyres": [
+        "El peso castiga los neumáticos: no derrapes ni abuses de la potencia en las salidas.",
+        "En frío el coche necesita dos vueltas para dar [[agarre|agarre]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: el resto es delicado.",
+        "Baja la entrega de potencia en tandas largas: cuidarás batería y neumáticos."
+      ],
+      "fuel": [
+        "No gasta combustible: la gestión está en la batería, así que cuida la entrega de potencia.",
+        "En carreras largas, dosifica la potencia desde el principio para llegar con batería."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

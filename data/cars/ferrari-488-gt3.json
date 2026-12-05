@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ferrari-488-gt3",
+    "name": "Ferrari 488 GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1250,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 con motor central y mucho agarre: rápido y exigente, premia frenar tarde y confiar en el alerón.",
+    "traits": [
+      "Motor V8 biturbo central",
+      "Mucha [[carga aerodinámica|carga-aerodinamica]]",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]] ajustables",
+      "Frenada muy potente y estable"
+    ],
+    "tips": {
+      "driving": [
+        "Con el motor central, el coche gira mejor con el gas puesto: usa un poco de acelerador en el vértice para cerrar la [[trazada|trazada]].",
+        "En las [[curvas rápidas|curva-rapida]] confía en la carga: cuanto más rápido entras, más se pega el coche al asfalto.",
+        "Al seguir a otro coche pierdes aire limpio: en las curvas rápidas deja medio coche de margen y acércate solo al frenar."
+      ],
+      "braking": [
+        "Frena fuerte y termina la frenada dentro de la curva: el [[ABS|abs]] permite apurar, pero el coche prefiere una liberación progresiva.",
+        "Ajusta el [[reparto de frenada|reparto-de-frenada]] a tu estilo: hacia atrás si quieres que el morro entre mejor.",
+        "Cuida los frenos en circuitos de frenadas seguidas: en [[stint|stint]] largo puedes notar el pedal más largo."
+      ],
+      "tyres": [
+        "La primera vuelta no vale: espera a la segunda o tercera para buscar el [[tiempo de referencia|tiempo-de-referencia]].",
+        "La [[presión de neumáticos|presion-de-neumaticos]] manda: revisa el equilibrio antes de tocar el [[setup|setup]].",
+        "Las delanteras sufren en las curvas lentas: evita girar con el freno pisado en exceso."
+      ],
+      "setup": [
+        "Empieza por [[alerón|aleron]] trasero y [[reparto de frenada|reparto-de-frenada]]; el resto, cuando domines el coche.",
+        "Baja el [[mapa motor|mapa-motor]] en carrera para ahorrar combustible y cuidar el motor en tandas largas."
+      ],
+      "fuel": [
+        "En [[clasificación|clasificacion]] sal con lo justo: el depósito lleno se nota en las curvas lentas.",
+        "Anota el consumo por vuelta en práctica y planifica la [[parada en boxes|parada-en-boxes]] sin apuros."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "hpd-arx-01c",
+    "name": "HPD ARX 01c",
+    "category": "prototype",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 480,
+    "weightKg": 900,
+    "aero": "high",
+    "abs": false,
+    "tc": true,
+    "summary": "LMP2 con V8 de Honda: ligero, aerodinámico y muy noble para dar el salto a los prototipos.",
+    "traits": [
+      "V8 de 3.4 litros y 480 hp",
+      "[[Control de tracción|control-de-traccion]] pero sin [[ABS|abs]]",
+      "Ligero y ágil",
+      "Buen paso desde un GT"
+    ],
+    "tips": {
+      "driving": [
+        "Usa el [[control de tracción|control-de-traccion]] como red, no como muleta: dosifica el gas.",
+        "En las [[curvas rápidas|curva-rapida]] la carga manda: entra rápido y suave.",
+        "Sin [[ABS|abs]], frena recto y suelta el pedal al girar."
+      ],
+      "braking": [
+        "Frena tarde pero con tacto: el bloqueo llega sin avisar.",
+        "La [[frenada degresiva|trail-braking]] es clave en las curvas lentas."
+      ],
+      "tyres": [
+        "Neumáticos consistentes: la [[tanda|tanda]] larga es su punto fuerte.",
+        "Evita el [[derrape|derrape]] para no calentar de más la trasera."
+      ],
+      "setup": [
+        "Pocas opciones: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "El [[alerón|aleron]] cambia la estabilidad en las rápidas."
+      ],
+      "fuel": [
+        "Consumo alto: calcula la parada con margen.",
+        "El depósito lleno apenas cambia el equilibrio: usa el consumo de carrera para planificar."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

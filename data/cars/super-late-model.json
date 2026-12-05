@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "super-late-model",
+    "name": "Super Late Model",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 450,
+    "weightKg": 1270,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Más ligero y afilado que el late model: chasis de competición, motor lleno y tacto fino en el óvalo.",
+    "traits": [
+      "Unos 450 hp con chasis ligero",
+      "Neumático ancho y mucha mecánica",
+      "Sin ayudas electrónicas",
+      "Sensible al peso y al reparto",
+      "Puerta habitual hacia los stock cars grandes"
+    ],
+    "tips": {
+      "driving": [
+        "El coche gira con el gas: mantén un punto de acelerador en el centro del viraje y deja que la trasera cierre la [[trazada|trazada]].",
+        "Con el depósito vacío la trasera se suelta antes: en [[clasificación|clasificacion]], suaviza la salida de las curvas lentas.",
+        "Sigue el [[rebufo|rebufo]] sin pegarte demasiado: en el óvalo el aire sucio te quita [[agarre|agarre]] justo en el centro."
+      ],
+      "braking": [
+        "Frena en recta y suelta antes de girar: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] llega en cuanto pisas y giras a la vez.",
+        "El [[reparto de frenada|reparto-de-frenada]] hacia atrás ayuda a girar, pero pasado de vueltas desestabiliza la entrada.",
+        "Usa el [[freno motor|freno-motor]] al bajar de [[marcha|marcha]]: frena la trasera sin bloquear y asienta el coche."
+      ],
+      "tyres": [
+        "Neumático blando y mucha potencia: dos vueltas de [[vuelta de calentamiento|vuelta-de-calentamiento]] y luego ataca.",
+        "Si la trasera se mueve al abrir, ya has pasado la [[ventana de temperatura|ventana-de-temperatura]]: baja el ritmo dos curvas.",
+        "La [[presión de neumáticos|presion-de-neumaticos]] manda en el desgaste: revísala antes de tocar muelles."
+      ],
+      "setup": [
+        "Una [[tanda|tanda]] por cambio: prueba la [[barra estabilizadora|barra-estabilizadora]] trasera y nota cómo cambia el giro.",
+        "Más [[alerón|aleron]] trasero calma la salida, pero en óvalos rápidos te frena.",
+        "El [[setup|setup]] de serie es seguro: gana primero con la conducción y luego toca el coche."
+      ],
+      "fuel": [
+        "El consumo es alto: planifica la [[parada en boxes|parada-en-boxes]] con una vuelta de margen.",
+        "Menos combustible, más giro: en clasificación sal con lo justo y notarás la diferencia."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

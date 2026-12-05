@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-360-sprint-car",
+    "name": "DIRTcar 360 Sprint Car",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 640,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Sprint car de 360: casi tanto carácter como el 410, con algo menos de potencia y más margen para aprender.",
+    "traits": [
+      "Potencia alta pero más manejable que el 410",
+      "Alerón superior con [[carga aerodinámica|carga-aerodinamica]]",
+      "Neumático trasero derecho exigido",
+      "Buen paso intermedio hacia el 410"
+    ],
+    "tips": {
+      "driving": [
+        "Aprovecha el alerón: en las curvas rápidas de tierra el coche aguanta más de lo que parece.",
+        "Abre el gas con suavidad desde el vértice; el exceso de gas gira el coche.",
+        "Mantén el [[momentum|momentum]]: en tierra se pierde mucha velocidad si derrapas de más."
+      ],
+      "braking": [
+        "Frena poco y pronto: la tierra frena sola si levantas a tiempo.",
+        "Evita clavar el freno: sin [[ABS|abs]] bloqueas las ruedas y te vas recto."
+      ],
+      "tyres": [
+        "Calienta los neumáticos en las primeras vueltas; en frío el coche se va.",
+        "Si la pista está seca, cuida el desgaste del trasero derecho."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] antes que nada.",
+        "Prueba cambios pequeños: el coche reacciona mucho."
+      ],
+      "fuel": [
+        "Tandas cortas: llena el depósito y no te preocupes por el consumo."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

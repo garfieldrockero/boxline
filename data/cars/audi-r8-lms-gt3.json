@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "audi-r8-lms-gt3",
+    "name": "Audi R8 LMS GT3",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 585,
+    "weightKg": 1235,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 con V10 central: respuesta inmediata, muy estable al frenar y ágil en las curvas enlazadas.",
+    "traits": [
+      "V10 atmosférico central",
+      "Respuesta inmediata al gas",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Buen equilibrio en las frenadas fuertes"
+    ],
+    "tips": {
+      "driving": [
+        "El V10 sube de vueltas con rapidez: no hace falta ir tan arriba como en un turbo, pero sí ser fino con el gas.",
+        "En las [[curvas lentas|curva-lenta]] el motor central ayuda a girar: usa un poco de gas en el vértice y abre la salida.",
+        "Con el coche en aire sucio pierde carga: en las curvas rápidas guarda medio coche de distancia al rival."
+      ],
+      "braking": [
+        "Frena recto y suelta el pedal con suavidad: el [[ABS|abs]] perdona, pero el coche se apoya mejor si no lo castigas.",
+        "Al ser tan estable puedes apurar el [[punto de frenada|punto-de-frenada]], pero calibra con los frenos fríos.",
+        "Si notas el pedal largo, alivia las frenadas en las rectas: los frenos de este GT3 piden aire."
+      ],
+      "tyres": [
+        "Necesita dos vueltas para dar su mejor ritmo: sal a pista con paciencia.",
+        "La trasera sufre con el V10 si abres gas demasiado pronto en las curvas lentas.",
+        "En [[stint|stint]] largo manda el desgaste delantero: alarga la frenada en las curvas de más carga."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]], y deja la suspensión para más adelante.",
+        "Con el depósito lleno, prueba un poco más de [[alerón|aleron]] trasero para sujetar la salida de las curvas."
+      ],
+      "fuel": [
+        "El V10 gasta más que un seis cilindros: calcula el repostaje con margen.",
+        "En carreras de una hora, cuenta también la vuelta de entrada para no quedarte corto."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

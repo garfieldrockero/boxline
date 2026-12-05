@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-gen-4-grand-national",
+    "name": "Gen 4 Grand National",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Gen 4 clásico: V8 potente, poca ayuda y una trasera viva que pide frenadas rectas y gas progresivo.",
+    "traits": [
+      "V8 atmosférico con respuesta contundente al acelerador",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Chasis rígido que castiga los volantazos",
+      "Poco apoyo aerodinámico: manda la mecánica",
+      "Neumático que se gasta rápido con [[derrape|derrape]]"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche de [[momentum|momentum]]: entra fino y mantén la velocidad por el centro, porque recuperarla a la salida cuesta caro.",
+        "Abre el gas poco a poco: la trasera se va si aceleras antes de tener el volante recto.",
+        "Usa el [[rebufo|rebufo]] en las rectas largas, pero sal de la estela a tiempo para no llegar sin aire a la frenada."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena recto y con presión progresiva; soltar el pedal de golpe desequilibra todo el coche.",
+        "El [[freno motor|freno-motor]] ayuda a estabilizar la entrada si bajas de [[marcha|marcha]] con suavidad.",
+        "Evita el [[bloqueo de rueda|bloqueo-de-rueda]]: una rueda plana te arruina la [[tanda|tanda]] entera."
+      ],
+      "tyres": [
+        "Las primeras vueltas suelen ser las mejores: administra la goma desde la [[vuelta de calentamiento|vuelta-de-calentamiento]].",
+        "Si la trasera empieza a deslizar, alarga la entrada y suaviza el gas: el [[derrape|derrape]] calienta el neumático y lo gasta."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; son los ajustes que antes notas.",
+        "Si el coche se abre de [[morro|morro]] en el centro, prueba cambios pequeños en la [[barra estabilizadora|barra-estabilizadora]] delantera.",
+        "Cambia una cosa cada vez y anota la sensación: dos ajustes a la vez esconden la causa."
+      ],
+      "fuel": [
+        "El depósito lleno cambia el equilibrio: haz tandas largas con carga para saber cómo se mueve al final.",
+        "En carrera, calcula una vuelta de margen y no apures la última parada."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

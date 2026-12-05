@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "pro-2-lite",
+    "name": "Lucas Oil Off-Road Pro 2 Lite Truck",
+    "category": "offroad",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 300,
+    "weightKg": 1400,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La Pro 2 Lite: menos potencia y más sencilla, perfecta para aprender a saltar y a controlar la tierra.",
+    "traits": [
+      "Tracción trasera y potencia contenida",
+      "Chasis más sencillo que la Pro 2",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Ideal para aprender short course",
+      "Salta bien con velocidad constante"
+    ],
+    "tips": {
+      "driving": [
+        "Con menos potencia, cuida el [[momentum|momentum]]: no frenes de más en las curvas lentas.",
+        "La tracción trasera perdona más que en la Pro 2, pero sigue soltándose: abre el gas con progresión.",
+        "Aprende los saltos a velocidad constante antes de intentar ir más rápido."
+      ],
+      "braking": [
+        "Frena pronto: el coche es ligero pero la tierra alarga las frenadas.",
+        "Sin ABS, pisa con tacto y suelta al girar para no bloquear."
+      ],
+      "tyres": [
+        "Los neumáticos de tierra piden tandas cortas: cuando el coche deja de girar, es hora de bajar el ritmo.",
+        "Evita el derrape constante: gasta neumático y no da velocidad."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] de serie y toca solo las [[presiones|presion-de-neumaticos]].",
+        "Si el coche salta mal, suaviza la suspensión antes de tocar el motor."
+      ],
+      "fuel": [
+        "Consumo contenido: para carreras cortas, llena sin preocuparte.",
+        "En práctica, llena el depósito y prueba los saltos con el coche en peso de carrera."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

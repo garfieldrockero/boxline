@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-410-sprint-car",
+    "name": "World of Outlaws 410 Sprint Car",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 900,
+    "weightKg": 640,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El sprint car más potente de la tierra: mucho motor, alerón enorme y reacciones instantáneas.",
+    "traits": [
+      "Motor 410 con enorme potencia",
+      "Alerón superior que genera carga",
+      "Peso mínimo y centro de gravedad muy bajo",
+      "Coche muy difícil de dominar"
+    ],
+    "tips": {
+      "driving": [
+        "El alerón superior manda: cuanto más rápido vas, más se pega el coche a la tierra.",
+        "Abre el gas con muchísima progresión: la potencia puede girar el coche en un instante.",
+        "Usa el gas para colocar el coche en la curva; levantarlo de golpe puede provocar un trompo."
+      ],
+      "braking": [
+        "En tierra casi no se frena: levanta y deja que el coche se asiente.",
+        "Si frenas, hazlo en recta y con el pie muy suave."
+      ],
+      "tyres": [
+        "El neumático trasero derecho se castiga mucho: evita derrapes largos.",
+        "La pista cambia vuelta a vuelta: busca el agarre del carril, no el exterior seco."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] cambian mucho el coche.",
+        "En pista húmeda o con poca goma, suaviza el gas y entra con margen."
+      ],
+      "fuel": [
+        "Carreras cortas: el consumo es enorme, pero el depósito llega."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

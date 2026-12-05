@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "truck-chevy-silverado",
+    "name": "NASCAR Truck Series Chevrolet Silverado",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1500,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Silverado de los Trucks es estable en recta y vivo en el centro: frena recto y no pelees con la trasera.",
+    "traits": [
+      "Pickup pesado con inercia en los cambios de dirección",
+      "Menos apoyo que un stock car",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy sensible al gas en la salida de curva",
+      "Fuerte en el [[rebufo|rebufo]] de los superspeedway"
+    ],
+    "tips": {
+      "driving": [
+        "Coloca el coche antes de la curva y no corrijas dentro: con esta altura, cada volantazo se multiplica.",
+        "Espera a que el volante esté recto para abrir el gas; si lo haces antes, la trasera se va.",
+        "En grupo, busca el [[rebufo|rebufo]] y ahorra gas: en superspeedway se gana más en la estela que en la frenada."
+      ],
+      "braking": [
+        "La frenada es más larga que en un Cup: empieza antes y mantén el pedal firme sin bloquear.",
+        "Suelta el freno poco a poco al girar; el peso del pickup tarda en asentarse en el [[morro|morro]]."
+      ],
+      "tyres": [
+        "Cuida la goma desde la primera vuelta: el peso hace que el neumático se sobrecaliente si lo deslizas.",
+        "Si la trasera empieza a moverse, alarga la entrada y no fuerces el gas durante el resto del [[stint|stint]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes de la suspensión.",
+        "Un cambio pequeño en la [[barra estabilizadora|barra-estabilizadora]] puede ayudarte a controlar el balanceo."
+      ],
+      "fuel": [
+        "Con depósito lleno el pickup se nota más pesado: practica con carga para conocer su reacción.",
+        "El consumo es alto: anota lo que gastas por vuelta y planifica la parada con margen."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

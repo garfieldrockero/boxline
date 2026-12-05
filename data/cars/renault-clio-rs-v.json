@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "renault-clio-rs-v",
+    "name": "Renault Clio R.S. V",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 205,
+    "weightKg": 1030,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Copa monomarca de tracción delantera: lenta, sencilla y perfecta para aprender a traccionar sin ayudas.",
+    "traits": [
+      "Tracción delantera sin ayudas",
+      "Potencia moderada y peso ligero",
+      "Cambio manual y frenada sencilla",
+      "Subviraje al abrir gas",
+      "Ideal para principiantes"
+    ],
+    "tips": {
+      "driving": [
+        "La clave es no perder velocidad: levanta poco y mantén el [[momentum|momentum]] en las [[curvas medias|curva-media]].",
+        "Abre gas con el volante recto: sin [[control de tracción|control-de-traccion]], la delantera patina.",
+        "En las [[curvas lentas|curva-lenta]] frena tarde pero suave y gira con el coche estable."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], modula el pedal: el [[bloqueo de rueda|bloqueo-de-rueda]] llega con las ruedas frías.",
+        "Suelta el freno al girar para que el morro entre en la curva."
+      ],
+      "tyres": [
+        "Los neumáticos duran mucho: si no derrapas, puedes hacer la [[tanda|tanda]] entera.",
+        "En frío el coche subvira: frena antes las dos primeras vueltas."
+      ],
+      "setup": [
+        "Poco que tocar: [[presiones|presion-de-neumaticos]] y un pequeño cambio de [[barra estabilizadora|barra-estabilizadora]].",
+        "No persigas el [[setup|setup]]: el tiempo está en la constancia."
+      ],
+      "fuel": [
+        "Consumo mínimo: llena el depósito y olvídate de ahorrar.",
+        "En carrera, llena y aprovecha el peso extra para aprender a traccionar."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

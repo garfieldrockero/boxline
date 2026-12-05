@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mclaren-570s-gt4",
+    "name": "McLaren 570S GT4",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 430,
+    "weightKg": 1350,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "GT4 de motor central y V8 biturbo: ágil y ligero, con una trasera que ayuda a girar y pide tacto.",
+    "traits": [
+      "Motor central y reparto de pesos equilibrado",
+      "Más ligero que la mayoría de GT4",
+      "Gira muy bien con el gas en el centro de la curva",
+      "Frenada corta pero sensible al bloqueo",
+      "Con [[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "Usa el gas suave en el centro de la curva: el motor central ayuda a cerrar la [[trazada|trazada]].",
+        "No abuses del [[control de tracción|control-de-traccion]]: en este coche corta mucho y te deja sin salida.",
+        "Es ligero: conserva el [[momentum|momentum]] y evita derrapar, porque pierdes velocidad."
+      ],
+      "braking": [
+        "Frena en recta y libera el pedal con suavidad: el poco peso hace que las ruedas se bloqueen fácil.",
+        "Con el [[ABS|abs]] puedes apurar, pero cuida el [[punto de giro|punto-de-giro]]: si entras pasado, pierdes la salida."
+      ],
+      "tyres": [
+        "Los neumáticos traseros aguantan bien si no derrapas: en las [[curvas lentas|curva-lenta]] abre gas con tacto.",
+        "En frío la trasera avisa poco: haz una [[vuelta de calentamiento|vuelta-de-calentamiento]] entera antes de atacar."
+      ],
+      "setup": [
+        "Empieza por las [[presiones|presion-de-neumaticos]]: el coche cambia mucho con ajustes pequeños.",
+        "Un [[alerón|aleron]] trasero algo mayor estabiliza la salida sin matar la [[punta de velocidad|punta-de-velocidad]]."
+      ],
+      "fuel": [
+        "El depósito no desequilibra el coche: llena sin miedo en las carreras cortas.",
+        "En tandas largas, la carga apenas cambia el equilibrio: prioriza el ritmo."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "cr-racing-silver-crown-car",
+    "name": "C&R Racing Silver Crown Car",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 800,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Chasis largo y V8 sin ayudas: un coche de óvalo que premia la suavidad con el gas y la constancia.",
+    "traits": [
+      "V8 potente sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Chasis largo y muy estable a alta velocidad",
+      "Frena poco para la potencia que lleva",
+      "Nota mucho el peso del combustible",
+      "Neumático que se gasta si lo deslizas"
+    ],
+    "tips": {
+      "driving": [
+        "En óvalo la vuelta se hace con [[momentum|momentum]]: levanta lo justo y vuelve al gas cuanto antes.",
+        "Sin ayudas, abre el gas con progresión: si pisas de golpe a la salida, la trasera se va y pierdes la línea.",
+        "Pega el coche al muro en las rectas y abre la entrada de la curva para salir con la [[trazada|trazada]] más recta."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]] no bloquees: frena de forma progresiva y suelta el pedal al empezar a girar.",
+        "Las frenadas son cortas y con el coche recto: frenar dentro de la curva te lleva hacia el muro de fuera.",
+        "Si la trasera se mueve al frenar, lleva el [[reparto de frenada|reparto-de-frenada]] hacia delante antes de tocar otra cosa."
+      ],
+      "tyres": [
+        "En óvalos de izquierdas castiga el neumático derecho: suaviza la salida para llegar bien al final del [[stint|stint]].",
+        "Con el depósito lleno el coche desliza menos: la primera mitad de la carrera es buena para atacar."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes que nada: son los cambios que más notas.",
+        "Si el coche no gira en el centro de la curva, prueba a aligerar la [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "El combustible pesa: en carreras cortas sal con lo justo para ganar aceleración.",
+        "Anota el consumo por vuelta: en óvalos largos una parada mal calculada te deja sin gasolina."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

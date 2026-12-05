@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nextgen-chevy-camaro",
+    "name": "Next Gen NASCAR Cup Series Chevrolet Camaro ZL1",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 670,
+    "weightKg": 1530,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Cup moderno con eje trasero independiente: más apoyo, más freno y un coche que premia la conducción limpia.",
+    "traits": [
+      "Eje trasero independiente y más estabilidad que el Gen 4",
+      "[[Carga aerodinámica|carga-aerodinamica]] real en las curvas rápidas",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos potentes que aguantan bien la carrera",
+      "Neumático ancho que agradece una conducción fina"
+    ],
+    "tips": {
+      "driving": [
+        "Confía en el apoyo: en las [[curvas rápidas|curva-rapida]] el coche gana [[agarre|agarre]] con la velocidad, así que no lo frenes de más.",
+        "Gira con suavidad y deja trabajar al eje trasero independiente; los volantazos lo vuelven perezoso en el centro.",
+        "En grupo, el [[rebufo|rebufo]] es fuerte: elige bien el momento de salir de la estela para no llegar sin aire a la entrada."
+      ],
+      "braking": [
+        "Con los frenos grandes puedes retrasar el [[punto de frenada|punto-de-frenada]], pero suelta el pedal de forma progresiva.",
+        "Baja de [[marcha|marcha]] sin brusquedad: el cambio ayuda, pero forzarlo desequilibra el coche."
+      ],
+      "tyres": [
+        "El delantero derecho sufre en los óvalos con curvas a la izquierda: cuida la entrada y no lo arrastres por el centro.",
+        "En una [[tanda|tanda]] larga la trasera pierde [[agarre|agarre]] antes que el delantero: suaviza el gas a la salida."
+      ],
+      "setup": [
+        "Toca [[reparto de frenada|reparto-de-frenada]] y [[presiones|presion-de-neumaticos]] antes que la suspensión: son más fáciles de sentir.",
+        "Prueba el [[mapa motor|mapa-motor]] en carrera larga: cambia la entrega y ayuda a ahorrar combustible."
+      ],
+      "fuel": [
+        "El peso se nota en el centro de la curva: en [[clasificación|clasificacion]] sal con poco combustible y lo notarás.",
+        "Anota el consumo por vuelta para no quedarte corto entre paradas."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

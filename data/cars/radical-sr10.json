@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "radical-sr10",
+    "name": "Radical SR10",
+    "category": "prototype",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 425,
+    "weightKg": 725,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Radical con turbo: ligerísimo, rapidísimo en curva y con una trasera que pide finura.",
+    "traits": [
+      "Solo 725 kg con mucha [[carga aerodinámica|carga-aerodinamica]]",
+      "Turbo con empuje fuerte a medio régimen",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Cockpit abierto y sensaciones muy directas"
+    ],
+    "tips": {
+      "driving": [
+        "El turbo empuja de golpe: abre el gas con suavidad a la salida de las [[curvas lentas|curva-lenta]].",
+        "La carga crece rápido: las [[curvas rápidas|curva-rapida]] son su terreno.",
+        "Es tan ligero que frena y gira en muy poco espacio: dosifica el volante."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]]: frena recto y con tacto, el coche se bloquea con poco.",
+        "La frenada es corta: retrasa el [[punto de frenada|punto-de-frenada]] vuelta a vuelta."
+      ],
+      "tyres": [
+        "Neumáticos de competición: la primera vuelta es de calentamiento.",
+        "Deslizar de más los destruye: busca precisión, no [[derrape|derrape]]."
+      ],
+      "setup": [
+        "El [[alerón|aleron]] manda: más carga para curva, menos para recta.",
+        "El [[reparto de frenada|reparto-de-frenada]] controla la trasera al frenar."
+      ],
+      "fuel": [
+        "Consumo moderado: en carreras cortas sal lleno.",
+        "En tandas cortas, sal con lo justo para aligerar; en largas, prioriza no quedarte sin gasolina."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

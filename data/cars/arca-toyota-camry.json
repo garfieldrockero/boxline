@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "arca-toyota-camry",
+    "name": "ARCA Toyota Camry",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 700,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Camry de ARCA: la misma escuela de óvalo con una entrega de potencia suave que perdona algo más.",
+    "traits": [
+      "Motor potente con entrega lineal",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Chasis sencillo y comunicativo",
+      "Poco apoyo: la velocidad está en el pilotaje",
+      "Buen coche para aprender a gestionar una [[tanda|tanda]]"
+    ],
+    "tips": {
+      "driving": [
+        "Aprovecha la entrega lineal para abrir el gas con confianza, pero siempre con el coche ya encarado.",
+        "En las curvas de óvalo, mantén la [[trazada|trazada]] baja y evita corregir con el volante.",
+        "El [[rebufo|rebufo]] te da la diferencia en recta: úsalo para acercarte y guarda aire para la frenada."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena con margen y modula: el coche se desequilibra si sueltas de golpe.",
+        "Una [[frenada degresiva|trail-braking]] suave ayuda a girar, pero no lo conviertas en una frenada dentro de la curva."
+      ],
+      "tyres": [
+        "La goma aguanta si no la maltratas: evita los derrapes y las salidas con mucho ángulo.",
+        "En carrera, rueda al 95 por ciento las primeras vueltas y guarda el neumático para el final."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] solo cuando tengas sensaciones claras.",
+        "Haz cambios pequeños: en un coche de escuela, el piloto gana más que el reglaje."
+      ],
+      "fuel": [
+        "El consumo es alto: calcula con margen y no te fíes de la última vuelta.",
+        "Con el depósito lleno el coche frena más largo: practica en condiciones de carrera."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

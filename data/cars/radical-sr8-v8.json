@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "radical-sr8-v8",
+    "name": "Radical SR8 V8",
+    "category": "prototype",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 430,
+    "weightKg": 700,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Radical con V8 y 700 kg: un prototipo de bolsillo rapidísimo en curva y sin ninguna ayuda.",
+    "traits": [
+      "V8 de 2.6 litros y 430 hp",
+      "Solo 700 kg: relación peso-potencia brutal",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Aerodinámica muy eficaz"
+    ],
+    "tips": {
+      "driving": [
+        "Es ligerísimo: el gas se abre con dos dedos en las curvas lentas.",
+        "La carga llega pronto: entra rápido en las [[curvas rápidas|curva-rapida]].",
+        "El V8 pide vueltas: no dejes caer el régimen en las horquillas."
+      ],
+      "braking": [
+        "Frena muy tarde pero recto: sin [[ABS|abs]] el bloqueo es instantáneo.",
+        "La [[frenada degresiva|trail-braking]] es fácil por el poco peso, pero no abuses."
+      ],
+      "tyres": [
+        "Neumáticos de competición: calienta con una vuelta suave.",
+        "El deslizamiento excesivo los destruye rápido."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]: el resto cambia poco.",
+        "El [[reparto de frenada|reparto-de-frenada]] estabiliza la trasera al frenar."
+      ],
+      "fuel": [
+        "El depósito pesa poco: en carreras cortas sal lleno.",
+        "En tandas largas el peso del combustible es pequeño: prioriza el consumo real."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}

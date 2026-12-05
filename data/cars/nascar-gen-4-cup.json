@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nascar-gen-4-cup",
+    "name": "NASCAR Gen 4 Cup",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 750,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El Cup de los 2000: 750 hp, cero ayudas y una carrocería que se mueve en cada frenada.",
+    "traits": [
+      "Unos 750 hp y mucho peso",
+      "Sin ABS ni control de tracción",
+      "Poca carga aerodinámica y mucha inercia",
+      "Neumático que se degrada rápido",
+      "Frenos potentes pero exigentes"
+    ],
+    "tips": {
+      "driving": [
+        "El Gen 4 vive del [[momentum|momentum]]: frena lo justo y mantén la velocidad en las curvas largas.",
+        "Sin [[carga aerodinámica|carga-aerodinamica]] que te sujete, abre el gas con el volante recto o la trasera se irá.",
+        "El [[rebufo|rebufo]] en las rectas largas vale más que cualquier ajuste."
+      ],
+      "braking": [
+        "Frena pronto y con fuerza, y suelta progresivamente: sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] es el error clásico.",
+        "Con 750 hp y frenos de acero, dos frenadas tardías seguidas te dejan sin pedal.",
+        "El [[freno motor|freno-motor]] ayuda mucho: baja de [[marcha|marcha]] a tiempo."
+      ],
+      "tyres": [
+        "El coche castiga la goma: suaviza las salidas y guarda neumático para el final del [[stint|stint]].",
+        "En frío derrapa: una [[vuelta de calentamiento|vuelta-de-calentamiento]] con margen.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]]: en este coche cambia mucho el equilibrio."
+      ],
+      "setup": [
+        "Pocos ajustes y todos sensibles: empieza por [[reparto de frenada|reparto-de-frenada]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Más [[alerón|aleron]] estabiliza la salida, pero cuesta [[punta de velocidad|punta-de-velocidad]].",
+        "Prueba el [[setup|setup]] con el depósito lleno: es como correrás la mayor parte del [[stint|stint]]."
+      ],
+      "fuel": [
+        "Consumo alto: practica con carga completa y planifica la [[parada en boxes|parada-en-boxes]].",
+        "Prueba una [[tanda|tanda]] con el depósito lleno: el peso cambia las frenadas y el desgaste."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

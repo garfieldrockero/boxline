@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-pro-late-model",
+    "name": "DIRTcar Pro Late Model",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 400,
+    "weightKg": 1150,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Late model de motor crate: menos potencia que el super, ideal para aprender a deslizar sin sustos.",
+    "traits": [
+      "Motor crate de potencia contenida",
+      "Carrocería de late model",
+      "Peso alto y buena estabilidad",
+      "Perfecto antes del super late model"
+    ],
+    "tips": {
+      "driving": [
+        "Con menos potencia, cuida el [[momentum|momentum]]: no frenes de más.",
+        "Entra barrido y sal con el gas justo para no derrapar.",
+        "El coche perdona más, pero el peso se nota en las curvas lentas."
+      ],
+      "braking": [
+        "Frena pronto y suave: el peso alarga la frenada.",
+        "Levanta el gas antes de la curva y usa el freno solo para ajustar."
+      ],
+      "tyres": [
+        "Buena duración si no derrapas: cuida el trasero derecho.",
+        "En pista seca el coche se mueve más: entra con margen."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Si el coche se abre en la salida, pide el gas más despacio."
+      ],
+      "fuel": [
+        "Carreras cortas: no hay que ahorrar."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

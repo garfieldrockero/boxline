@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "sc-ford-mustang-gen3",
+    "name": "Supercars Ford Mustang Gen 3",
+    "category": "touring",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1335,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Mustang de Supercars: V8 sin ayudas, morro algo más ligero que el Camaro y frenadas que exigen precisión.",
+    "traits": [
+      "V8 atmosférico de más de 600 caballos",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Morro algo más ligero que el Camaro",
+      "Aerodinámica moderada en curva rápida",
+      "Caja secuencial que pide tacto al reducir"
+    ],
+    "tips": {
+      "driving": [
+        "El morro ligero gira mejor que el del rival: entra un poco más tarde y aprovecha esa agilidad.",
+        "Sin ayudas electrónicas: el gas a la salida se abre con el pie y con el volante recto.",
+        "En curva rápida el apoyo es justo: si notas el morro suelto, no fuerces, levanta un toque."
+      ],
+      "braking": [
+        "Frena recto y con decisión: sin [[ABS|abs]] el [[bloqueo de rueda|bloqueo-de-rueda]] aparece en cuanto te pasas.",
+        "Termina la frenada dentro de la curva: la [[frenada degresiva|trail-braking]] ayuda a girar el morro.",
+        "Dosifica las reducciones: una marcha de más al frenar bloquea la trasera y pierdes la línea."
+      ],
+      "tyres": [
+        "La trasera se calienta si deslizas a la salida: espera a tener el coche recto para pisar a fondo.",
+        "Cuida el delantero derecho en circuitos de izquierdas: alarga la entrada en lugar de forzar."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]]: con este peso cambian mucho el comportamiento.",
+        "Si el coche subvira en curva lenta, aligera un punto la [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "El depósito lleno cambia el equilibrio: prueba la tanda larga con carga real antes de correr.",
+        "Con poco combustible el morro se aligera: en [[clasificación|clasificacion]] lo notarás al girar."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

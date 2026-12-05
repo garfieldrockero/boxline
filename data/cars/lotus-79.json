@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "lotus-79",
+    "name": "Lotus 79",
+    "category": "formula",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 475,
+    "weightKg": 585,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El primer F1 con efecto suelo: mucha carga aerodinámica, frenos delicados y un morro que se pega al asfalto.",
+    "traits": [
+      "[[Carga aerodinámica|carga-aerodinamica]] por efecto suelo",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos anchos para su época",
+      "Frenos que necesitan temperatura"
+    ],
+    "tips": {
+      "driving": [
+        "Aprovecha el efecto suelo: en las [[curvas rápidas|curva-rapida]] el coche gana agarre cuanto más rápido vas.",
+        "Con el morro cargado, el volante responde mucho: entra con suavidad para no pasarte de giro.",
+        "Deja aire al coche de delante en curva: el aire sucio rompe el efecto suelo y pierdes [[agarre|agarre]]."
+      ],
+      "braking": [
+        "Frena con decisión y suelta progresivo: el morro se pega y admite [[trail-braking|trail-braking]], pero sin ayudas.",
+        "Los frenos necesitan una vuelta para rendir: la primera frenada fuerte no es la buena."
+      ],
+      "tyres": [
+        "Necesita una [[vuelta de calentamiento|vuelta-de-calentamiento]] para que los neumáticos den su mejor [[agarre|agarre]].",
+        "Si el coche derrapa, el efecto suelo se pierde y la vuelta se cae: prioriza la limpieza."
+      ],
+      "setup": [
+        "La altura al suelo manda en el efecto suelo: cambios pequeños cambian mucho el coche.",
+        "No toques todo a la vez: empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]."
+      ],
+      "fuel": [
+        "El peso cambia el efecto suelo: con depósito lleno el coche va más bajo y algo más perezoso."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

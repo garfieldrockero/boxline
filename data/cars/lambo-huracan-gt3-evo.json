@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "lambo-huracan-gt3-evo",
+    "name": "Lamborghini Huracán GT3 EVO",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 570,
+    "weightKg": 1230,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "V10 central y muy ágil: frena bien, gira rápido y perdona menos de lo que parece al abrir gas.",
+    "traits": [
+      "V10 atmosférico que sube con fuerza",
+      "Muy ágil en los cambios de dirección",
+      "Frenada potente",
+      "Trasera que pide tacto al abrir gas",
+      "Sensible al reparto de frenada"
+    ],
+    "tips": {
+      "driving": [
+        "El V10 necesita vueltas: lleva una [[marcha|marcha]] menos de lo que parece y saldrás con más empuje.",
+        "Es muy ágil: entra limpio y deja que el motor central haga el trabajo de girar.",
+        "Si abres gas antes del vértice la trasera se abre: espera a tener el coche apuntando a la salida."
+      ],
+      "braking": [
+        "Frena fuerte, es uno de sus puntos fuertes, y suelta con suavidad hasta el vértice.",
+        "Ajusta el [[reparto de frenada|reparto-de-frenada]]: si el morro se abre, llévalo hacia delante.",
+        "Baja marchas con tacto: el V10 tiene mucho [[freno motor|freno-motor]] y la trasera es ligera."
+      ],
+      "tyres": [
+        "El neumático trasero derecho sufre en circuitos de izquierdas: cuida la salida de esas curvas.",
+        "Alarga las primeras vueltas: con el neumático frío el coche sobrevira sin avisar."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]; el resto llega con las vueltas.",
+        "Un alerón trasero algo más alto ayuda en circuitos rápidos si la trasera se mueve."
+      ],
+      "fuel": [
+        "Consumo alto de V10: en carreras largas planifica con margen de una vuelta.",
+        "Con el depósito a medias el coche va algo más suelto de atrás: pruébalo antes de clasificar."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

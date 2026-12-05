@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ferrari-488-gte",
+    "name": "Ferrari 488 GTE",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 490,
+    "weightKg": 1240,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GTE italiano con V8 biturbo: rápido, ruidoso y con una delantera que pide precisión.",
+    "traits": [
+      "V8 biturbo con respuesta inmediata",
+      "Gran [[carga aerodinámica|carga-aerodinamica]]",
+      "Delantera precisa en las [[curvas lentas|curva-lenta]]",
+      "Frenada potente",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "El motor responde muy rápido: dosifica el gas a la salida para no encender la trasera.",
+        "Es muy rápido en las [[curvas rápidas|curva-rapida]]: confía en el ala y no levantes.",
+        "En el pelotón pierdes carga: usa la [[frenada degresiva|trail-braking]] para no abrir la trazada."
+      ],
+      "braking": [
+        "Frena fuerte y suelta progresivo: la delantera tiene mucho mordiente.",
+        "Ajusta el [[reparto de frenada|reparto-de-frenada]] si la trasera se mueve al frenar."
+      ],
+      "tyres": [
+        "Las delanteras son el límite: alarga la [[tanda|tanda]] sin buscar el tiempo cada vuelta.",
+        "En frío el coche se mueve más: dos vueltas de calentamiento antes de atacar."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]: el equilibrio manda.",
+        "El [[mapa motor|mapa-motor]] más suave ayuda en tandas largas y con calor."
+      ],
+      "fuel": [
+        "Consumo alto: calcula con margen y cuida el peso en la [[clasificación|clasificacion]].",
+        "En tandas largas, llena y controla el desgaste de las delanteras."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

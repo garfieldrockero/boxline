@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-corvette-c6-r",
+    "name": "Chevrolet Corvette C6.R",
+    "category": "gte",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 590,
+    "weightKg": 1150,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "GT1 clásico de motor delantero y V8: potencia bruta, frenada potente y una trasera que avisa tarde.",
+    "traits": [
+      "V8 delantero de gran cilindrada",
+      "Potencia bruta sin turbo",
+      "Chasis de GT antiguo",
+      "Frenada potente pero pesada",
+      "Trasera que pide tacto al abrir gas"
+    ],
+    "tips": {
+      "driving": [
+        "Es un coche de GT antiguo: conserva el [[momentum|momentum]] y no esperes la agilidad de un GT3.",
+        "Abre gas con progresión: el V8 satura la trasera con facilidad.",
+        "En las [[curvas rápidas|curva-rapida]] el apoyo ayuda, pero el peso se nota al cambiar de dirección."
+      ],
+      "braking": [
+        "Frena fuerte y recto: el morro pesa mucho y las entradas pasadas se pagan caras.",
+        "Suelta el freno al girar para que el coche entre, pero sin tirones."
+      ],
+      "tyres": [
+        "Los neumáticos anchos aguantan si no derrapas: evita las salidas agresivas.",
+        "En frío la trasera avisa poco: haz dos vueltas antes de atacar."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Un poco más de [[alerón|aleron]] trasero estabiliza la salida en circuitos rápidos."
+      ],
+      "fuel": [
+        "El V8 gasta mucho: llena en carreras cortas y calcula con margen en las largas.",
+        "En la [[clasificación|clasificacion]], sal con lo justo: el coche gana agilidad en las curvas lentas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

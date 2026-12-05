@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "usac-410-sprint-car",
+    "name": "USAC 410 Sprint Car",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 800,
+    "weightKg": 640,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Sprint car sin ala de la USAC: menos agarre, más deslizamiento y una conducción muy física.",
+    "traits": [
+      "Sin ala: todo el agarre viene del neumático",
+      "Motor 410 con mucha potencia",
+      "Se conduce con el pie derecho",
+      "Muy exigente físicamente"
+    ],
+    "tips": {
+      "driving": [
+        "Sin ala, el coche desliza más: abre la entrada y no fuerces el volante.",
+        "Usa el gas para colocar el coche en la curva; levantar de golpe provoca un trompo.",
+        "En pista rápida el coche se mueve mucho: anticípate a las correcciones."
+      ],
+      "braking": [
+        "Casi no se frena: levanta y deja que la tierra frene.",
+        "Si frenas, hazlo en recta y muy suave."
+      ],
+      "tyres": [
+        "El trasero derecho sufre: evita derrapes innecesarios.",
+        "En pista seca, entra con margen las primeras vueltas."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]].",
+        "Sin carga aerodinámica, el reparto de peso manda."
+      ],
+      "fuel": [
+        "Carreras cortas: llena y olvídate."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

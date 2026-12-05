@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "street-stock-panther",
+    "name": "Street Stock – Panther",
+    "category": "oval",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 300,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Street stock de asfalto con cuerpo Panther: pocos caballos, mucho peso y carreras de contacto.",
+    "traits": [
+      "Unos 300 hp y tracción trasera de serie",
+      "Peso alto y neumático duro",
+      "Sin ABS ni control de tracción",
+      "Frenos sencillos que piden cuidado",
+      "El coche de entrada al óvalo americano"
+    ],
+    "tips": {
+      "driving": [
+        "No busques frenadas tardías: mantén la velocidad y deja que el peso trabaje en el centro del viraje.",
+        "La [[trazada|trazada]] arqueada funciona mejor que la recta: entra ancho, toca el [[vértice|vertice]] y abre la salida.",
+        "Con coches iguales, adelanta con [[rebufo|rebufo]] y paciencia: forzar el interior acaba en contacto."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], pisa el freno con firmeza y suelta antes de girar: el [[bloqueo de rueda|bloqueo-de-rueda]] te saca de la línea.",
+        "Los frenos son sencillos: dos frenadas seguidas al límite los calientan y alargan la pedalada.",
+        "Baja de [[marcha|marcha]] con suavidad: el [[freno motor|freno-motor]] ayuda, pero un tirón bloquea la trasera."
+      ],
+      "tyres": [
+        "Neumático duro y coche pesado: la primera [[vuelta de calentamiento|vuelta-de-calentamiento]] es para calentar, no para atacar.",
+        "Evita el [[derrape|derrape]]: gasta la rueda derecha y la [[tanda|tanda]] se hace cuesta arriba.",
+        "Comprueba la [[presión de neumáticos|presion-de-neumaticos]]: en un coche de serie cambia mucho el comportamiento."
+      ],
+      "setup": [
+        "Pocos ajustes: [[reparto de frenada|reparto-de-frenada]], [[barra estabilizadora|barra-estabilizadora]] y poco más.",
+        "El [[alerón|aleron]] es casi simbólico: no esperes [[carga aerodinámica|carga-aerodinamica]].",
+        "Prueba el [[setup|setup]] en una [[tanda|tanda]] limpia y no cambies dos cosas a la vez."
+      ],
+      "fuel": [
+        "El depósito lleno apenas cambia el coche: carga y corre sin cálculos en carreras cortas.",
+        "En carreras más largas, apunta el consumo y deja margen para la [[parada en boxes|parada-en-boxes]]."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

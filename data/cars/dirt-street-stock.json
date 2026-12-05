@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-street-stock",
+    "name": "Dirt Street Stock",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 400,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El primer paso en tierra: un turismo pesado y sin ayudas que enseña a frenar pronto y a no derrapar de más.",
+    "traits": [
+      "Turismo de serie con V8 y mucho peso",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Suspensión blanda y mucho balanceo",
+      "Se mueve mucho en las curvas",
+      "Barato de reparar y perfecto para aprender"
+    ],
+    "tips": {
+      "driving": [
+        "No lo lleves de lado por moda: el coche pesa y derrapar de más te hace perder velocidad de salida.",
+        "Abre el gas de forma progresiva al salir de la curva; si lo pisas de golpe, la trasera se suelta y pierdes la línea.",
+        "Busca la parte de la pista con más agarre: en tierra la goma y el agua cambian la [[trazada|trazada]] vuelta a vuelta."
+      ],
+      "braking": [
+        "Frena pronto y en recta: con el peso y la suspensión blanda, el morro tarda en responder.",
+        "Sin [[ABS|abs]], pisa con firmeza pero suelta antes de girar para no bloquear.",
+        "En los baches modula: una frenada a fondo hace saltar el coche y pierdes el control."
+      ],
+      "tyres": [
+        "Los neumáticos aguantan bien si no derrapas: cuida la salida de las curvas para no sobrecalentarlos.",
+        "Si al final de la tanda empieza a patinar de más, baja el ritmo y busca una línea más limpia."
+      ],
+      "setup": [
+        "Empieza con el [[setup|setup]] de serie y toca la [[barra estabilizadora|barra-estabilizadora]] trasera para ajustar cuánto gira el coche.",
+        "Con el depósito lleno el coche se vuelve más pesado: prueba el [[reparto de frenada|reparto-de-frenada]] en esas condiciones."
+      ],
+      "fuel": [
+        "Para carreras cortas llena sin miedo: el consumo no es un problema.",
+        "En práctica, corre con el depósito lleno para aprender cómo frena el coche cargado."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

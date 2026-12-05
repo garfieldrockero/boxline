@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "truck-ford-f-150",
+    "name": "NASCAR Truck Series Ford F-150",
+    "category": "oval",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1500,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "La F-150 de los Trucks premia al que frena pronto y abre el gas tarde, con el coche ya recto.",
+    "traits": [
+      "Carrocería alta que balancea en las transiciones",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Poca [[carga aerodinámica|carga-aerodinamica]]",
+      "Motor con buena respuesta en el rango medio",
+      "El neumático agradece una conducción suave"
+    ],
+    "tips": {
+      "driving": [
+        "La F-150 premia al que abre el gas tarde y con el coche recto: la salida limpia vale más que la entrada agresiva.",
+        "En las [[curvas rápidas|curva-rapida]], deja que el coche ruede y no lo cargues con volante de más.",
+        "Aprovecha el [[rebufo|rebufo]] para adelantar, y no te pegues tanto como para perder el aire en la frenada."
+      ],
+      "braking": [
+        "Frena recto y con margen: es más pesada de lo que parece y la distancia crece rápido.",
+        "Evita el [[bloqueo de rueda|bloqueo-de-rueda]]: una rueda plana en un pickup se nota en todo el [[stint|stint]]."
+      ],
+      "tyres": [
+        "Haz dos vueltas de calentamiento suave antes de atacar; la goma fría no da [[agarre|agarre]] suficiente.",
+        "No abuses del [[derrape|derrape]] en la salida: el peso castiga el neumático trasero."
+      ],
+      "setup": [
+        "Cambia una cosa cada vez, empezando por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Si el coche se balancea mucho, la [[barra estabilizadora|barra-estabilizadora]] es un buen sitio para empezar."
+      ],
+      "fuel": [
+        "El depósito lleno añade peso en la parte trasera: úsalo para practicar salidas con el coche cargado.",
+        "En carrera, calcula una vuelta de margen y no apures la última parada."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

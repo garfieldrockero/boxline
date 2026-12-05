@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "xfinity-ford-mustang-2018",
+    "name": "NASCAR Xfinity Series Ford Mustang 2018",
+    "category": "oval",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1475,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "El Mustang del Xfinity 2018: 650 hp, carrocería con su propia resistencia y carreras de grupo.",
+    "traits": [
+      "Unos 650 hp y tracción trasera",
+      "Sin ABS ni control de tracción",
+      "Carrocería estable con splitter y alerón",
+      "Buena frenada y neumático ancho",
+      "Carreras de rebufo y desgaste"
+    ],
+    "tips": {
+      "driving": [
+        "La carrocería tiene su propia resistencia: en la recta, el [[rebufo|rebufo]] vale más que la potencia.",
+        "Entra con el coche recto y deja que la [[trazada|trazada]] arqueada haga el trabajo en el centro del viraje.",
+        "Al abrir el gas, endereza primero el volante: la trasera se suelta con facilidad."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena fuerte pero con progresión: el [[bloqueo de rueda|bloqueo-de-rueda]] llega si pisas y giras a la vez.",
+        "Dosifica en las frenadas largas: los frenos se calientan y la pedalada se alarga.",
+        "El [[freno motor|freno-motor]] ayuda a asentar la entrada: baja de [[marcha|marcha]] sin tirones."
+      ],
+      "tyres": [
+        "Neumático ancho que aguanta, pero se calienta: cuida la delantera derecha en las vueltas finales.",
+        "El [[derrape|derrape]] gasta la trasera y obliga a parar antes: suaviza las salidas.",
+        "Revisa la [[presión de neumáticos|presion-de-neumaticos]] y el desgaste al volver a boxes."
+      ],
+      "setup": [
+        "El [[alerón|aleron]] decide el equilibrio entre recta y curva: pruébalo en el óvalo que toque.",
+        "El [[reparto de frenada|reparto-de-frenada]] es el ajuste más rápido: muévelo poco a poco.",
+        "Una [[tanda|tanda]] por cambio: no mezcles sensaciones."
+      ],
+      "fuel": [
+        "En carreras largas, calcula el consumo por vuelta y deja margen.",
+        "En clasificación, con lo justo; en carrera, con una vuelta de margen."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

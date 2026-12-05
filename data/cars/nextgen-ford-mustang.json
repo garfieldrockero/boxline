@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nextgen-ford-mustang",
+    "name": "Next Gen NASCAR Cup Series Ford Mustang",
+    "category": "oval",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 670,
+    "weightKg": 1530,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "La versión Ford del Cup: misma base estable y aerodinámica, con una entrega de potencia que premia la paciencia.",
+    "traits": [
+      "Base compartida con el Camaro y el Camry",
+      "Mucha [[carga aerodinámica|carga-aerodinamica]] en las curvas rápidas",
+      "Sin ayudas electrónicas: [[ABS|abs]] y [[control de tracción|control-de-traccion]] apagados",
+      "Estable en frenada y exigente con el gas",
+      "Pensado para tandas largas de óvalo"
+    ],
+    "tips": {
+      "driving": [
+        "La potencia llega fuerte y arriba: espera a tener el volante recto antes de abrir el gas.",
+        "En el tráfico, usa el [[rebufo|rebufo]] para acercarte y guarda aire limpio para la frenada.",
+        "Si el coche se abre de [[morro|morro]], alarga la entrada y corrígelo con el volante, no con frenazos."
+      ],
+      "braking": [
+        "Frena fuerte y recto: el coche aguanta bien, pero el [[bloqueo de rueda|bloqueo-de-rueda]] sigue siendo el enemigo.",
+        "Suelta el freno a medida que giras para cargar el [[morro|morro]] sin despertar la trasera."
+      ],
+      "tyres": [
+        "La goma trasera es tu recurso en las salidas: si la deslizas mucho, pierdes tracción en la vuelta siguiente.",
+        "En [[stint|stint]] largo conduce con la cabeza: la vuelta rápida no sirve si destruyes el neumático."
+      ],
+      "setup": [
+        "Cambia [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] en pasos pequeños.",
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a estabilizar la entrada en los óvalos cortos."
+      ],
+      "fuel": [
+        "Con depósito lleno el coche va más asentado: úsalo para aprender la [[trazada|trazada]] de carrera.",
+        "En carrera larga, ahorra combustible en las rectas y no en las salidas de curva, donde pierdes más tiempo."
+      ]
+    },
+    "silhouette": "stockcar"
+  }
+}

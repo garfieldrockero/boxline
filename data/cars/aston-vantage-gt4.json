@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "aston-vantage-gt4",
+    "name": "Aston Martin Vantage GT4",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 430,
+    "weightKg": 1400,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "GT4 de motor delantero y V8 biturbo: pesado pero muy estable, ideal para aprender a dosificar el gas.",
+    "traits": [
+      "V8 biturbo con empuje desde muy abajo",
+      "Morro pesado que pide frenar recto",
+      "Buena [[carga aerodinámica|carga-aerodinamica]] para un GT4",
+      "Muy estable en las [[curvas rápidas|curva-rapida]]",
+      "Con [[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "El V8 empuja desde abajo: no hace falta estirar las [[marchas|marcha]], pero abre gas con el volante recto.",
+        "En las [[curvas lentas|curva-lenta]] el peso del morro se nota: frena recto y gira con suavidad.",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas largas: el coche pierde poco en curva y gana mucho en punta."
+      ],
+      "braking": [
+        "Frena fuerte y recto: el [[ABS|abs]] ayuda, pero el morro pesado castiga las entradas pasadas.",
+        "Suelta el freno poco a poco al girar para no abrir la [[trazada|trazada]] en la salida."
+      ],
+      "tyres": [
+        "Los delanteros sufren si abusas de la frenada: cuida el neumático exterior en las curvas largas.",
+        "En las primeras vueltas el coche es perezoso: espera a que los neumáticos entren en la [[ventana de temperatura|ventana-de-temperatura]].",
+        "Evita los [[derrapes|derrape]]: el peso hace que la trasera se caliente y pierda agarre."
+      ],
+      "setup": [
+        "Empieza por las [[presiones|presion-de-neumaticos]] y el [[reparto de frenada|reparto-de-frenada]]; el resto apenas cambia el carácter.",
+        "Si el coche se abre en las curvas lentas, prueba un poco más de [[alerón|aleron]] trasero."
+      ],
+      "fuel": [
+        "El depósito lleno apenas cambia el equilibrio: puedes competir sin hacer cálculos finos.",
+        "En tandas largas, llena y nota cómo el coche se asienta en las curvas rápidas."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

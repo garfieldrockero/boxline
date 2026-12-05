@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-il-15",
+    "name": "Dallara IL-15",
+    "category": "formula",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 450,
+    "weightKg": 640,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza de Indy Lights: mucha [[carga aerodinámica|carga-aerodinamica]] y un turbo que pide tacto al abrir el gas.",
+    "traits": [
+      "Turbo de cuatro cilindros con empuje fuerte arriba",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta: las [[curvas rápidas|curva-rapida]] se toman casi a fondo",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenada potente y muy estable",
+      "Buen paso previo a un IndyCar"
+    ],
+    "tips": {
+      "driving": [
+        "Confía en la [[carga aerodinámica|carga-aerodinamica]]: en las [[curvas rápidas|curva-rapida]] el coche aguanta más de lo que parece.",
+        "El turbo empuja arriba: abre el gas con decisión pero sin tirones en la salida de las curvas lentas.",
+        "Al seguir a otro coche pierdes [[agarre|agarre]]: deja aire en las curvas rápidas y acércate al frenar."
+      ],
+      "braking": [
+        "Frena fuerte y recto, y termina la frenada dentro de la curva con [[frenada degresiva|trail-braking]].",
+        "Sin [[ABS|abs]], cuida el [[bloqueo de rueda|bloqueo-de-rueda]]: suelta un poco de pedal al empezar a girar."
+      ],
+      "tyres": [
+        "Necesita una [[vuelta de calentamiento|vuelta-de-calentamiento]]: la mejor vuelta llega con el neumático en [[ventana de temperatura|ventana-de-temperatura]].",
+        "El deslizamiento castiga la trasera: suaviza las salidas para que aguante la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[alerón|aleron]]: son los cambios que más se notan.",
+        "Si el coche se abre en las rápidas, prueba un poco más de [[carga aerodinámica|carga-aerodinamica]] trasera."
+      ],
+      "fuel": [
+        "El combustible mueve el equilibrio: en [[clasificación|clasificacion]] sal con lo justo.",
+        "Con depósito lleno la trasera agarra algo más: pruébalo en una [[tanda|tanda]] antes de la carrera."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

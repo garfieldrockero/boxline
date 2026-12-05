@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ruf-rt-12-r",
+    "name": "RUF RT 12 R",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 730,
+    "weightKg": 1495,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "Deportivo de calle con 730 CV: rapidísimo en recta, delicado al salir de las curvas y muy exigente.",
+    "traits": [
+      "Bóxer turbo de casi 730 CV",
+      "Motor trasero y tracción trasera",
+      "Lleva [[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Muy rápido en recta, delicado en curva lenta"
+    ],
+    "tips": {
+      "driving": [
+        "Con 730 CV, el gas es lo último que tocas en una curva lenta: abre el pie cuando el coche esté recto.",
+        "El turbo tarda en cargar: pisa antes de lo que parece y deja que el empuje llegue a la salida.",
+        "En las curvas rápidas es estable, pero no es un GT3: no confíes en la carga aerodinámica, porque no la tiene."
+      ],
+      "braking": [
+        "Con [[ABS|abs]] y casi 1500 kg, la frenada es decente pero no de carreras: frena pronto y con decisión.",
+        "El motor trasero carga las ruedas al frenar: aprovecha para frenar tarde, pero con el coche recto.",
+        "Si el coche se mueve de atrás al soltar el freno, frena con más margen y suaviza la liberación."
+      ],
+      "tyres": [
+        "Neumático de calle deportivo: llega pronto a temperatura, pero se sobrecalienta si derrapas.",
+        "La trasera sufre con el turbo: sal de las curvas con gas progresivo."
+      ],
+      "setup": [
+        "Pocas opciones de [[setup|setup]]: toca [[presiones|presion-de-neumaticos]] y usa el [[control de tracción|control-de-traccion]] para domar la salida.",
+        "No busques el límite en la primera vuelta: el coche cambia mucho de frío a caliente."
+      ],
+      "fuel": [
+        "El turbo gasta bastante: en tandas largas, ajusta el combustible a la duración real.",
+        "Con el depósito lleno la trasera agarra más: en carrera, el coche es algo más noble."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

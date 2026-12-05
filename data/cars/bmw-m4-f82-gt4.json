@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-m4-f82-gt4",
+    "name": "BMW M4 F82 GT4 – 2018",
+    "category": "gt4",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 430,
+    "weightKg": 1400,
+    "aero": "medium",
+    "abs": true,
+    "tc": true,
+    "summary": "GT4 con motor delantero turbo: noble y rápido, ideal para dar el salto desde los deportivos de serie.",
+    "traits": [
+      "Seis cilindros turbo delantero",
+      "Menos [[carga aerodinámica|carga-aerodinamica]] que un GT3",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Muy estable y fácil de leer"
+    ],
+    "tips": {
+      "driving": [
+        "El turbo empuja fuerte en el rango medio: dosifica el gas al salir para no despertar la trasera.",
+        "Con menos carga que un GT3, en las curvas rápidas no puedes copiar sus velocidades: entra con margen.",
+        "Es ideal para aprender a enlazar curvas: usa el [[momentum|momentum]] y no pierdas velocidad en las curvas medias."
+      ],
+      "braking": [
+        "Frena antes que un GT3 y termina la frenada con suavidad: el morro pesado castiga el exceso.",
+        "El [[ABS|abs]] ayuda, pero cuida las delanteras en las frenadas largas.",
+        "Si el coche abre en la entrada de la curva, revisa el [[reparto de frenada|reparto-de-frenada]]."
+      ],
+      "tyres": [
+        "El peso del motor delantero desgasta las delanteras: alarga las frenadas y gira con suavidad.",
+        "Con carga de combustible la trasera agarra más: las salidas mejoran a mitad de carrera."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "Un poco más de [[alerón|aleron]] en circuitos rápidos sujeta el coche sin perder demasiada punta."
+      ],
+      "fuel": [
+        "El turbo gasta lo justo: en carreras cortas, llena el depósito sin miedo.",
+        "Con el tanque casi vacío el coche no cambia mucho: no te compliques con la carga."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

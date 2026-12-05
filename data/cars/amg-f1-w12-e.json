@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "amg-f1-w12-e",
+    "name": "Mercedes-AMG F1 W12 E Performance",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 1000,
+    "weightKg": 750,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula 1 de 2021: aerodinámica extrema, frenadas tardías y un híbrido que hay que gestionar.",
+    "traits": [
+      "Unos 1000 CV con el híbrido",
+      "[[Carga aerodinámica|carga-aerodinamica]] extrema en las curvas rápidas",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos de carbono que piden temperatura",
+      "Neumáticos anchos que tardan en calentar"
+    ],
+    "tips": {
+      "driving": [
+        "En las [[curvas rápidas|curva-rapida]] el coche va pegado: mantén el gas y no corrijas de más.",
+        "El híbrido entrega par de golpe: abre gas con el volante recto en las salidas.",
+        "Con poco combustible el coche gira mejor: aprovecha las tandas cortas."
+      ],
+      "braking": [
+        "Frena tarde y fuerte, y suelta el pedal con progresión al girar.",
+        "Sin [[ABS|abs]], evita el [[bloqueo de rueda|bloqueo-de-rueda]]: un plano te arruina la vuelta."
+      ],
+      "tyres": [
+        "Calienta los frenos y los neumáticos en la [[vuelta de calentamiento|vuelta-de-calentamiento]].",
+        "Fuera de la [[ventana de temperatura|ventana-de-temperatura]] el coche se vuelve imprevisible."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] antes del [[alerón|aleron]].",
+        "Cambia un ajuste por tanda y compara el mismo [[sector|sector]]."
+      ],
+      "fuel": [
+        "El peso del combustible cambia el coche: planifica la carga de la carrera.",
+        "En [[tandas|tanda]] largas, anota el consumo por vuelta para calcular la [[parada en boxes|parada-en-boxes]]."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

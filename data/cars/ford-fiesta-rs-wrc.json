@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ford-fiesta-rs-wrc",
+    "name": "Ford Fiesta RS WRC",
+    "category": "rallycross",
+    "license": "C",
+    "drivetrain": "AWD",
+    "powerHp": 300,
+    "weightKg": 1200,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Un WRC de verdad: tracción total, turbo y un chasis ágil que se siente ligero en tierra.",
+    "traits": [
+      "Tracción total y turbo de competición",
+      "Chasis corto y muy ágil",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Suspensión de rally con mucho recorrido",
+      "Aerodinámica moderada"
+    ],
+    "tips": {
+      "driving": [
+        "Aprovecha el chasis corto: el coche gira muy rápido, así que no fuerces el volante en las curvas lentas.",
+        "El turbo pide anticipación: dosifica el gas para que el empuje salga cuando el coche ya está colocado.",
+        "En los saltos llega recto y con el gas fijo; si corriges en el aire, aterrizas cruzado."
+      ],
+      "braking": [
+        "Frena en recta y termina con suavidad: en tierra el bloqueo llega antes de lo que parece.",
+        "Sin ABS, el pedal se usa con tacto; apoyarte en el [[freno motor|freno-motor]] ayuda a no pasarte.",
+        "En asfalto puedes frenar más tarde, pero recuerda que las ruedas aún llevan tierra."
+      ],
+      "tyres": [
+        "Los neumáticos de tierra se degradan rápido si derrapas: prioriza la salida limpia sobre la entrada agresiva.",
+        "Al pasar de tierra a asfalto el agarre sube de golpe: no corrijas como si siguieras en tierra."
+      ],
+      "setup": [
+        "Toca las [[presiones|presion-de-neumaticos]] y la altura según lo bacheada que esté la pista, sin inventar reglajes raros.",
+        "Un coche tan ágil puede volverse nervioso: si se mueve demasiado, suaviza el eje trasero antes que el delantero."
+      ],
+      "fuel": [
+        "Consumo de rally: en tandas largas, llena y controla el gasto por vuelta.",
+        "En clasificación, sal con lo justo: el coche se siente más vivo con poco combustible."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

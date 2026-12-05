@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "amg-gt3-2020",
+    "name": "Mercedes-AMG GT3 2020",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 550,
+    "weightKg": 1320,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GT3 de V8 delantero y morro largo: muy estable y cómodo de llevar, aunque algo pesado en curva lenta.",
+    "traits": [
+      "V8 atmosférico grande y lleno",
+      "Muy estable en frenada y en curva rápida",
+      "Peso alto en las curvas lentas",
+      "Ayudas electrónicas bien integradas",
+      "Neumáticos traseros duraderos"
+    ],
+    "tips": {
+      "driving": [
+        "El morro largo tapa la vista: mira lejos y apunta al [[vértice|vertice]] con antelación.",
+        "En curvas lentas hay que tener paciencia: frena antes y abre el gas con el volante recto.",
+        "En las rápidas es una roca: la [[carga aerodinámica|carga-aerodinamica]] te da mucha confianza."
+      ],
+      "braking": [
+        "Frena fuerte y recto: el morro largo y el V8 delantero aguantan bien el [[ABS|abs]].",
+        "Con el depósito lleno la frenada se alarga: ajusta el [[punto de frenada|punto-de-frenada]] según la carga."
+      ],
+      "tyres": [
+        "El peso castiga los delanteros: no fuerces el giro en las curvas lentas.",
+        "Con carga de combustible la trasera agarra más: la segunda mitad del [[stint|stint]] es tu momento."
+      ],
+      "setup": [
+        "De serie es fácil: toca solo [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Si el coche no gira en curva lenta, aligera la [[barra estabilizadora|barra-estabilizadora]] delantera."
+      ],
+      "fuel": [
+        "V8 grande: el depósito lleno cambia el coche más que en otros GT3. Pruébalo antes de correr.",
+        "En carreras largas sal con carga real: la segunda mitad del [[stint|stint]] es cuando mejor va."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

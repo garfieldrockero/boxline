@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "formula-renault-3-5",
+    "name": "Formula Renault 3.5",
+    "category": "formula",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 530,
+    "weightKg": 610,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Monoplaza de la World Series: V8 potente, buena carga y un chasis que premia la suavidad.",
+    "traits": [
+      "V8 atmosférico de unos 530 CV",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta en curvas rápidas",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Coche pesado para ser un fórmula",
+      "Frenada estable y fácil de dosificar"
+    ],
+    "tips": {
+      "driving": [
+        "El V8 tiene mucho par: abre gas con suavidad en la salida de las curvas lentas.",
+        "En las [[curvas rápidas|curva-rapida]] la carga sujeta el coche: mantén el gas.",
+        "Es pesado: gana con una [[trazada|trazada]] limpia más que con frenadas tardías."
+      ],
+      "braking": [
+        "Frena fuerte y recto, y suelta con progresión al girar.",
+        "Sin [[ABS|abs]], cuida el [[bloqueo de rueda|bloqueo-de-rueda]] en las frenadas largas."
+      ],
+      "tyres": [
+        "La trasera sufre con el par: evita el [[derrape|derrape]] en las salidas.",
+        "Calienta una vuelta y busca la [[ventana de temperatura|ventana-de-temperatura]]."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "El [[alerón|aleron]] ayuda en las rápidas: pruébalo en la misma curva."
+      ],
+      "fuel": [
+        "El peso mueve el equilibrio: en carreras cortas, carga lo justo.",
+        "El V8 consume bastante: en carreras largas, calcula la parada con una vuelta de margen."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

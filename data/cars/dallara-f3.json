@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dallara-f3",
+    "name": "Dallara F3",
+    "category": "formula",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 240,
+    "weightKg": 565,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula 3 clásica: ligera, con buena carga y una frenada que pide confianza desde la primera vuelta.",
+    "traits": [
+      "Unos 240 CV y 565 kg",
+      "[[Alerones|aleron]] con [[carga aerodinámica|carga-aerodinamica]] notable",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy ágil en los cambios de dirección",
+      "Puerta de entrada a las fórmulas grandes"
+    ],
+    "tips": {
+      "driving": [
+        "Ligera y ágil: la clave está en no perder velocidad en las [[curvas medias|curva-media]].",
+        "Confía en la [[carga aerodinámica|carga-aerodinamica]] en las [[curvas rápidas|curva-rapida]].",
+        "En el [[rebufo|rebufo]] pierdes algo de carga: acércate al frenar, no en plena curva."
+      ],
+      "braking": [
+        "Frena tarde pero con tacto: sin [[ABS|abs]] el [[bloqueo de rueda|bloqueo-de-rueda]] aparece pronto.",
+        "La [[frenada degresiva|trail-braking]] es tu mejor herramienta en las curvas lentas."
+      ],
+      "tyres": [
+        "Neumático de competición: necesita una vuelta para el [[agarre|agarre]].",
+        "Evita el [[derrape|derrape]]: el coche es ligero y el neumático se calienta rápido."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] primero.",
+        "Haz cambios pequeños de [[alerón|aleron]] y compara el mismo [[sector|sector]]."
+      ],
+      "fuel": [
+        "El depósito apenas pesa: compite sin cálculos.",
+        "El consumo es contenido: llena el depósito y céntrate en la [[trazada|trazada]]."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

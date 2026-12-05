@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "usf2000",
+    "name": "USF2000",
+    "category": "formula",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 175,
+    "weightKg": 500,
+    "aero": "medium",
+    "abs": false,
+    "tc": false,
+    "summary": "Primer escalón del camino a Indy: ligero, con alas y sin ayudas, ideal para pulir la [[frenada degresiva|trail-braking]].",
+    "traits": [
+      "Unos 175 CV para 500 kg",
+      "[[Alerones|aleron]] con poca [[carga aerodinámica|carga-aerodinamica]]",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy ágil en las [[curvas lentas|curva-lenta]]",
+      "Base del camino a Indy"
+    ],
+    "tips": {
+      "driving": [
+        "Ligero y ágil: gana en las [[curvas lentas|curva-lenta]] con una salida limpia.",
+        "La carga es poca: en las [[curvas rápidas|curva-rapida]] manda el [[agarre|agarre]] del neumático.",
+        "Usa el [[rebufo|rebufo]] en las rectas: es tu mejor arma para adelantar."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], frena con tacto y termina la frenada dentro de la curva.",
+        "La [[frenada degresiva|trail-braking]] es la técnica que más tiempo te dará aquí."
+      ],
+      "tyres": [
+        "Neumático pequeño: evita el [[derrape|derrape]] y aguantará toda la [[tanda|tanda]].",
+        "Dos vueltas para el [[agarre|agarre]] óptimo: no ataques en la primera."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "Poca [[carga aerodinámica|carga-aerodinamica]]: no esperes milagros del [[alerón|aleron]]."
+      ],
+      "fuel": [
+        "El peso apenas se nota: llena el depósito sin miedo.",
+        "Con poco combustible el coche gira algo mejor: pruébalo en [[clasificación|clasificacion]]."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

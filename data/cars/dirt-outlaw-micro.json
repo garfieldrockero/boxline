@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-outlaw-micro",
+    "name": "Dirt Outlaw Micro Sprint – Winged",
+    "category": "dirt",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 150,
+    "weightKg": 340,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Micro sprint con alerón: la versión más rápida de la clase pequeña, ideal para dar el salto a los sprint cars.",
+    "traits": [
+      "Alerón superior y motor de 600 cc",
+      "Ligero y muy reactivo",
+      "Más rápido que el micro sin ala",
+      "La pista manda más que la potencia"
+    ],
+    "tips": {
+      "driving": [
+        "El alerón ayuda en las curvas rápidas, pero el coche sigue siendo ligero: no te confíes.",
+        "Dosifica el gas a la salida: la trasera se va con muy poco.",
+        "Busca el carril con agarre y síguelo vuelta a vuelta."
+      ],
+      "braking": [
+        "Frena poco y suave: el exceso de freno bloquea las ruedas.",
+        "Levanta antes de la curva y entra con el coche asentado."
+      ],
+      "tyres": [
+        "Neumáticos pequeños: derrapar los castiga mucho.",
+        "En pista con goma el coche gana agarre y se puede atacar."
+      ],
+      "setup": [
+        "[[Presiones|presion-de-neumaticos]], [[barra estabilizadora|barra-estabilizadora]] y poco más.",
+        "El alerón cambia el equilibrio: prueba dos posiciones y compara."
+      ],
+      "fuel": [
+        "Carreras cortas: el depósito sobra."
+      ]
+    },
+    "silhouette": "sprint"
+  }
+}

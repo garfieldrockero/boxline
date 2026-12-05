@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "chevy-corvette-c8-r",
+    "name": "Chevrolet Corvette C8.R",
+    "category": "gte",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 500,
+    "weightKg": 1240,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "GTE de motor central: equilibrado y muy rápido en curva, con una frenada que impresiona.",
+    "traits": [
+      "Motor central y reparto equilibrado",
+      "Gran apoyo aerodinámico",
+      "Frenada muy potente y estable",
+      "Muy ágil en las [[curvas medias|curva-media]]",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]"
+    ],
+    "tips": {
+      "driving": [
+        "El motor central ayuda a girar: usa el gas para cerrar la [[trazada|trazada]] sin derrapar.",
+        "En las [[curvas rápidas|curva-rapida]] el coche se pega: mantén el pie a fondo si la trazada es limpia.",
+        "En el tráfico pierdes carga: deja aire en las rápidas y busca la frenada."
+      ],
+      "braking": [
+        "Frena fuerte y termina la frenada dentro de la curva: el coche gira con el morro cargado.",
+        "Cuida el [[bloqueo de rueda|bloqueo-de-rueda]] en frío: el [[ABS|abs]] no lo evita del todo."
+      ],
+      "tyres": [
+        "Las delanteras aguantan bien si no abusas de la frenada: cuida la primera vuelta.",
+        "La trasera se calienta en las salidas: suaviza el gas en las [[curvas lentas|curva-lenta]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]]: el resto es fino.",
+        "Un poco más de [[alerón|aleron]] trasero estabiliza sin matar la punta."
+      ],
+      "fuel": [
+        "Consumo alto: llena para tandas cortas y calcula las paradas en las largas.",
+        "En la [[clasificación|clasificacion]], sal con lo justo: el coche se siente más ligero en la entrada."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

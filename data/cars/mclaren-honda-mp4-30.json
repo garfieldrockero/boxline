@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mclaren-honda-mp4-30",
+    "name": "McLaren Honda MP4-30",
+    "category": "formula",
+    "license": "A",
+    "drivetrain": "RWD",
+    "powerHp": 900,
+    "weightKg": 700,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "Fórmula 1 híbrida de 2015: mucha carga, frenada corta y una entrega de potencia que hay que anticipar.",
+    "traits": [
+      "V6 turbo híbrido de unos 900 CV",
+      "[[Carga aerodinámica|carga-aerodinamica]] alta y muy sensible al aire sucio",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Frenos de carbono con ventana estrecha",
+      "Neumáticos que se degradan al deslizar"
+    ],
+    "tips": {
+      "driving": [
+        "El turbo híbrido tarda un instante: abre gas antes de lo que parece en la salida.",
+        "En las [[curvas rápidas|curva-rapida]] aguanta el gas: la carga sujeta el coche.",
+        "En el [[rebufo|rebufo]] pierdes [[agarre|agarre]]: acércate justo antes de frenar."
+      ],
+      "braking": [
+        "Frena muy tarde y con decisión, pero sin [[ABS|abs]] modula para no bloquear.",
+        "La [[frenada degresiva|trail-braking]] marca la diferencia en las curvas lentas."
+      ],
+      "tyres": [
+        "Calienta bien: los neumáticos tardan en entrar en [[ventana de temperatura|ventana-de-temperatura]].",
+        "El [[derrape|derrape]] los destruye: suaviza las salidas."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "El [[alerón|aleron]] manda: un cambio pequeño altera todo el coche."
+      ],
+      "fuel": [
+        "El peso es crítico: en [[clasificación|clasificacion]] sal con lo justo.",
+        "El híbrido premia la gestión: ahorra combustible en las vueltas lentas y ataca al final."
+      ]
+    },
+    "silhouette": "formula"
+  }
+}

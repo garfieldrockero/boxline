@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mini-stock",
+    "name": "Mini Stock",
+    "category": "oval",
+    "license": "D",
+    "drivetrain": "FWD",
+    "powerHp": 150,
+    "weightKg": 1000,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Compacto de cuatro cilindros: poco peso, poca potencia y carreras de óvalo donde manda la constancia.",
+    "traits": [
+      "Unos 150 hp y poco más de 1.000 kg",
+      "Neumático estrecho y frenos sencillos",
+      "Sin ABS ni control de tracción",
+      "Poca punta de velocidad y mucho rebufo",
+      "Ideal para aprender a no frenar de más"
+    ],
+    "tips": {
+      "driving": [
+        "Con tan poca potencia no ganas en la frenada: conserva el [[momentum|momentum]] y evita levantar el gas más de lo necesario.",
+        "El [[rebufo|rebufo]] es casi la única forma de adelantar: acércate en la recta y sal con algo más de [[punta de velocidad|punta-de-velocidad]].",
+        "Gira el coche con el volante y un punto de gas: en un compacto ligero, el exceso de dirección cuesta más que la falta."
+      ],
+      "braking": [
+        "Los frenos son sencillos: frena pronto y suave, y deja que se enfríen entre curva y curva.",
+        "Sin [[ABS|abs]], el [[bloqueo de rueda|bloqueo-de-rueda]] llega con poco pedal: modula y suelta al girar.",
+        "El [[freno motor|freno-motor]] basta en la mayoría de curvas: prueba a levantar y bajar una [[marcha|marcha]] en vez de frenar."
+      ],
+      "tyres": [
+        "Neumático estrecho y coche ligero: entra en la [[ventana de temperatura|ventana-de-temperatura]] enseguida.",
+        "No abuses del [[derrape|derrape]]: en un coche tan lento, cada desliz se paga en la recta.",
+        "Cuida la [[presión de neumáticos|presion-de-neumaticos]] del eje que más sufre: cambia el equilibrio del coche."
+      ],
+      "setup": [
+        "Pocas opciones de [[setup|setup]]: [[presión de neumáticos|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]] son suficientes.",
+        "Aquí el [[alerón|aleron]] no da [[carga aerodinámica|carga-aerodinamica]]: no pierdas tiempo con él.",
+        "Prueba en [[tanda|tanda]] limpia y no toques dos cosas a la vez."
+      ],
+      "fuel": [
+        "El consumo es pequeño: el depósito apenas cambia el coche.",
+        "En carreras largas, apunta el consumo y deja margen de una vuelta."
+      ]
+    },
+    "silhouette": "hatch"
+  }
+}

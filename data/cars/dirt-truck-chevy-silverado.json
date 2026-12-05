@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "car": {
+    "id": "dirt-truck-chevy-silverado",
+    "name": "NASCAR Truck Series Dirt Chevrolet Silverado",
+    "category": "dirt",
+    "license": "C",
+    "drivetrain": "RWD",
+    "powerHp": 650,
+    "weightKg": 1540,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Camioneta de la NASCAR sobre tierra: mucho peso, V8 potente y frenadas que hay que empezar pronto.",
+    "traits": [
+      "V8 potente sobre un chasis pesado de camioneta",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Neumáticos de tierra y suspensión alta",
+      "Se mueve mucho en los baches",
+      "Mucho [[freno motor|freno-motor]] al bajar marchas"
+    ],
+    "tips": {
+      "driving": [
+        "El peso es tu enemigo: entra con el coche recto, déjalo rodar y abre el gas solo cuando la trasera esté asentada.",
+        "En tierra el gas también hace de volante: un toque suave en el centro de la curva ayuda a girar sin perder la [[trazada|trazada]].",
+        "Aprovecha el [[rebufo|rebufo]] en las rectas del óvalo, pero sal del aire sucio antes de frenar para no llegar descolocado."
+      ],
+      "braking": [
+        "Frena antes de lo que parece: el peso hace que la camioneta siga de largo aunque las ruedas ya estén frenadas.",
+        "Sin [[ABS|abs]], una frenada a fondo bloquea las ruedas y hunde el morro: modula el pedal.",
+        "Suelta el freno justo antes del bache o de la zona de tierra suelta para no perder el control."
+      ],
+      "tyres": [
+        "Los neumáticos de tierra duran poco si derrapas de más: vigila el desgaste en las tandas largas y dosifica el gas.",
+        "La trasera derecha trabaja más en los óvalos: escucha el patinaje y baja el ritmo cuando el coche empiece a irse.",
+        "Fuera de la [[trazada|trazada]] hay suciedad: las ruedas pierden agarre y el desgaste se dispara."
+      ],
+      "setup": [
+        "Con tanto peso, los muelles y la [[barra estabilizadora|barra-estabilizadora]] cambian mucho el coche: haz un cambio cada vez.",
+        "Si la camioneta se hunde en los baches, sube la altura y suaviza la suspensión antes de tocar el motor.",
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a que el morro no se clave: reparte hacia delante si la trasera se levanta."
+      ],
+      "fuel": [
+        "El V8 gasta mucho: en carreras largas calcula con margen de una vuelta.",
+        "En práctica, prueba con el depósito lleno para conocer el coche en su peso real de carrera."
+      ]
+    },
+    "silhouette": "pickup"
+  }
+}

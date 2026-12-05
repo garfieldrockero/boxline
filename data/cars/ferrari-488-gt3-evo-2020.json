@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "ferrari-488-gt3-evo-2020",
+    "name": "Ferrari 488 GT3 Evo 2020",
+    "category": "gt3",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 600,
+    "weightKg": 1250,
+    "aero": "high",
+    "abs": true,
+    "tc": true,
+    "summary": "La evolución del 488 GT3: más carga y estabilidad, pensada para las tandas largas y para la carrera.",
+    "traits": [
+      "V8 biturbo central revisado",
+      "Más [[carga aerodinámica|carga-aerodinamica]] que el 488 original",
+      "[[ABS|abs]] y [[control de tracción|control-de-traccion]]",
+      "Muy estable en las frenadas fuertes"
+    ],
+    "tips": {
+      "driving": [
+        "La carga extra se nota: en las curvas rápidas puedes entrar más rápido que con el 488 original.",
+        "El turbo tarda un instante al salir: prepara el gas antes del vértice en las curvas lentas.",
+        "Es un coche para la carrera, no solo para la vuelta rápida: cuida los neumáticos desde la primera tanda."
+      ],
+      "braking": [
+        "Frena profundo y libera el pedal con progresión: la estabilidad al frenar invita a apurar, pero no a bloquear.",
+        "Con el [[ABS|abs]] bien ajustado puedes frenar tarde; si el morro abre, mueve el [[reparto de frenada|reparto-de-frenada]] hacia delante.",
+        "Vigila los frenos en circuitos de frenadas seguidas: en tandas largas agradece un punto de paciencia."
+      ],
+      "tyres": [
+        "Muy amable con los neumáticos: mantiene el ritmo sin castigar las delanteras como otros GT3.",
+        "Aun así, no abuses del [[derrape|derrape]] en las curvas lentas: calienta la trasera y pierdes tracción."
+      ],
+      "setup": [
+        "Ajusta [[presiones|presion-de-neumaticos]] y [[alerón|aleron]] según el circuito; el resto es trabajo fino.",
+        "En circuitos rápidos, un poco menos de ala trasera te da [[punta de velocidad|punta-de-velocidad]] sin perder estabilidad."
+      ],
+      "fuel": [
+        "Consumo contenido: en carreras largas puedes alargar la primera parada una vuelta más.",
+        "Con el depósito lleno la trasera agarra más: tenlo en cuenta en la primera tanda."
+      ]
+    },
+    "silhouette": "gt"
+  }
+}

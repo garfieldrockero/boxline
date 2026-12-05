@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "car": {
+    "id": "legends-dirt-car",
+    "name": "Dirt Legends Ford '34 Coupe",
+    "category": "dirt",
+    "license": "R",
+    "drivetrain": "RWD",
+    "powerHp": 150,
+    "weightKg": 590,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "Coche diminuto y ligero con motor de moto: en tierra se lleva con tacto y con el gas muy fino.",
+    "traits": [
+      "Pesa muy poco y tiene una batalla muy corta",
+      "Motor pequeño que sube mucho de vueltas",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Ruedas estrechas y poca [[carga aerodinámica|carga-aerodinamica]]",
+      "Muy sensible a baches y cambios de rasante"
+    ],
+    "tips": {
+      "driving": [
+        "Es tan ligero que un toque de gas lo gira: aprende a corregir con el volante sin soltar el acelerador de golpe.",
+        "Con poca potencia hay que mantener el [[momentum|momentum]]: no frenes de más, porque recuperar la velocidad cuesta.",
+        "En pista bacheada levanta un poco el pie: el coche corto salta y pierde agarre con facilidad."
+      ],
+      "braking": [
+        "Basta un toque de freno: si frenas fuerte bloqueas las ruedas finas y el coche se cruza.",
+        "Las frenadas son cortas: elige una referencia fija y ajusta el punto poco a poco.",
+        "Sin ABS, termina la frenada antes de girar y deja que el coche ruede hacia el vértice."
+      ],
+      "tyres": [
+        "Con neumáticos fríos se va mucho: las dos primeras vueltas, entra con margen.",
+        "Un poco de derrape es normal en tierra, pero si va de lado todo el rato se sobrecalientan y pierdes tiempo."
+      ],
+      "setup": [
+        "Cambia solo [[presión de neumáticos|presion-de-neumaticos]] o [[barra estabilizadora|barra-estabilizadora]], y de uno en uno: el coche nota cualquier detalle.",
+        "Con una batalla tan corta, el [[reparto de frenada|reparto-de-frenada]] marca cuánto se cruza al frenar: ajústalo a tu estilo."
+      ],
+      "fuel": [
+        "El depósito es pequeño y el consumo bajo: la carga apenas cambia el comportamiento.",
+        "En carreras cortas, llena sin miedo: el peso del combustible apenas se nota."
+      ]
+    },
+    "silhouette": "modified"
+  }
+}

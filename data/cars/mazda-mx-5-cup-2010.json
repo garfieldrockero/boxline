@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "mazda-mx-5-cup-2010",
+    "name": "Mazda MX-5 Cup – 2010",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 200,
+    "weightKg": 1100,
+    "aero": "low",
+    "abs": false,
+    "tc": false,
+    "summary": "El MX-5 de competición: ligero, sin ayudas y con una trasera que pide tacto al soltar el freno.",
+    "traits": [
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Ligero y ágil en las [[curvas medias|curva-media]]",
+      "Cambio corto: mucho uso de [[marcha|marcha]]",
+      "[[Tren trasero|tren-trasero]] vivo en las reducciones"
+    ],
+    "tips": {
+      "driving": [
+        "La velocidad está en el [[momentum|momentum]]: no frenes de más en las [[curvas lentas|curva-lenta]].",
+        "Un punto de gas en el [[vértice|vertice]] estabiliza la trasera y te prepara para la salida.",
+        "Aprovecha el [[rebufo|rebufo]]: en este coche vale más que en un GT."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]], modula: un bloqueo en la entrada te saca de la [[trazada|trazada]].",
+        "[[Empareja revoluciones|emparejar-revoluciones]] al reducir o la trasera se mueve.",
+        "Frena en recta y suelta poco a poco: la [[frenada degresiva|trail-braking]] es clave en las curvas de entrada lenta."
+      ],
+      "tyres": [
+        "La primera vuelta no cuenta: calienta las ruedas y busca la [[vuelta rápida|vuelta-rapida]] después.",
+        "Si deslizas mucho, la trasera se calienta y pierde [[agarre|agarre]] en la segunda mitad de la [[tanda|tanda]]."
+      ],
+      "setup": [
+        "Toca [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera para ajustar el giro.",
+        "El [[reparto de frenada|reparto-de-frenada]] es tu mejor herramienta en la entrada de las curvas lentas."
+      ],
+      "fuel": [
+        "El depósito apenas pesa: en carreras cortas sal lleno y olvídate.",
+        "En clasificación sal con lo justo: la diferencia de peso se nota en las curvas lentas."
+      ]
+    },
+    "silhouette": "roadster"
+  }
+}

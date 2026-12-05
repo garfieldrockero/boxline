@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "car": {
+    "id": "bmw-m2-racing-g87",
+    "name": "BMW M2 Racing (G87)",
+    "category": "sports",
+    "license": "D",
+    "drivetrain": "RWD",
+    "powerHp": 370,
+    "weightKg": 1450,
+    "aero": "low",
+    "abs": true,
+    "tc": true,
+    "summary": "Copa BMW sobre el M2 nuevo: tracción trasera, seis en línea y una trasera que pide tacto.",
+    "traits": [
+      "Seis cilindros con mucho par",
+      "Tracción trasera muy directa",
+      "Peso alto para su potencia",
+      "Frenada potente y estable",
+      "Ideal para aprender a controlar la trasera"
+    ],
+    "tips": {
+      "driving": [
+        "Abre gas con el volante recto: el par del seis en línea gira la trasera con facilidad.",
+        "Es pesado: frena recto y deja que el coche ruede en las [[curvas rápidas|curva-rapida]].",
+        "No busques [[derrapes|derrape]]: pierdes más velocidad de la que ganas."
+      ],
+      "braking": [
+        "El [[ABS|abs]] ayuda, pero el peso hace que las delanteras se bloqueen pronto: modula el pedal.",
+        "Suelta el freno poco a poco al girar para no abrir la [[trazada|trazada]]."
+      ],
+      "tyres": [
+        "La trasera se calienta con el gas: suaviza las salidas en las [[curvas lentas|curva-lenta]].",
+        "Dos vueltas de calentamiento bastan: después el coche empieza a girar de verdad."
+      ],
+      "setup": [
+        "Empieza por [[presiones|presion-de-neumaticos]] y [[barra estabilizadora|barra-estabilizadora]] trasera.",
+        "El [[reparto de frenada|reparto-de-frenada]] ayuda a estabilizar la entrada: muévelo poco a poco."
+      ],
+      "fuel": [
+        "El peso extra se nota: en carreras cortas sal con lo justo.",
+        "En la [[clasificación|clasificacion]], sal con lo justo: el coche se siente más ágil."
+      ]
+    },
+    "silhouette": "saloon"
+  }
+}

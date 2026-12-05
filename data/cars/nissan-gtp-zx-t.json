@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "car": {
+    "id": "nissan-gtp-zx-t",
+    "name": "Nissan GTP ZX-T",
+    "category": "prototype",
+    "license": "B",
+    "drivetrain": "RWD",
+    "powerHp": 750,
+    "weightKg": 900,
+    "aero": "high",
+    "abs": false,
+    "tc": false,
+    "summary": "GTP de los ochenta con turbo: potencia salvaje, poca ayuda y un carácter que perdona poco.",
+    "traits": [
+      "V6 turbo con retraso y golpe de potencia",
+      "Sin [[ABS|abs]] ni [[control de tracción|control-de-traccion]]",
+      "Muy rápido en recta",
+      "Aerodinámica de otra época"
+    ],
+    "tips": {
+      "driving": [
+        "Espera el turbo: abre el gas antes de lo que parece para que empuje a la salida.",
+        "El golpe de potencia puede girar el coche en las [[curvas lentas|curva-lenta]].",
+        "Sin carga moderna, las [[curvas rápidas|curva-rapida]] imponen respeto: entra limpio."
+      ],
+      "braking": [
+        "Sin [[ABS|abs]]: el bloqueo es fácil con tan poca rueda.",
+        "Frena recto y suelta con tacto: la trasera es ligera."
+      ],
+      "tyres": [
+        "Neumáticos estrechos con mucha potencia: calienta sin deslizar.",
+        "Si abusas del gas, la trasera se sobrecalienta y pierdes [[agarre|agarre]]."
+      ],
+      "setup": [
+        "Poco que tocar: [[presiones|presion-de-neumaticos]] y [[reparto de frenada|reparto-de-frenada]].",
+        "El [[alerón|aleron]] cambia mucho la estabilidad a alta velocidad."
+      ],
+      "fuel": [
+        "El turbo consume: en carreras largas calcula con margen.",
+        "Con poco combustible el coche es más vivo: cuidado con el turbo en clasificación."
+      ]
+    },
+    "silhouette": "prototype"
+  }
+}
