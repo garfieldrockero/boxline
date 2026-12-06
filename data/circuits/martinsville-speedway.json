@@ -1,0 +1,482 @@
+{
+  "id": "martinsville-speedway",
+  "name": "Martinsville Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 0.847,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 36.6333965,
+    "originLon": -79.8513394,
+    "widthM": 12,
+    "lengthM": 823.0,
+    "points": [
+      [
+        25.463382305279204,
+        -60.130692760564266
+      ],
+      [
+        26.0,
+        -61.4
+      ],
+      [
+        31.2,
+        -73.7
+      ],
+      [
+        36.4,
+        -86.0
+      ],
+      [
+        41.6,
+        -98.3
+      ],
+      [
+        46.8,
+        -110.6
+      ],
+      [
+        52.0,
+        -122.8
+      ],
+      [
+        57.2,
+        -135.1
+      ],
+      [
+        62.4,
+        -147.4
+      ],
+      [
+        67.6,
+        -159.7
+      ],
+      [
+        69.7,
+        -168.6
+      ],
+      [
+        71.7,
+        -177.6
+      ],
+      [
+        72.6,
+        -191.0
+      ],
+      [
+        70.5,
+        -197.9
+      ],
+      [
+        68.5,
+        -204.8
+      ],
+      [
+        62.7,
+        -216.9
+      ],
+      [
+        58.0,
+        -222.7
+      ],
+      [
+        53.3,
+        -228.5
+      ],
+      [
+        46.1,
+        -232.5
+      ],
+      [
+        38.9,
+        -236.5
+      ],
+      [
+        26.7,
+        -240.1
+      ],
+      [
+        19.8,
+        -240.3
+      ],
+      [
+        12.8,
+        -240.5
+      ],
+      [
+        4.1,
+        -237.6
+      ],
+      [
+        -4.7,
+        -234.7
+      ],
+      [
+        -11.0,
+        -230.7
+      ],
+      [
+        -17.3,
+        -226.7
+      ],
+      [
+        -23.6,
+        -220.6
+      ],
+      [
+        -29.9,
+        -214.6
+      ],
+      [
+        -34.4,
+        -207.4
+      ],
+      [
+        -38.9,
+        -200.3
+      ],
+      [
+        -43.5,
+        -188.3
+      ],
+      [
+        -48.1,
+        -176.3
+      ],
+      [
+        -52.7,
+        -164.3
+      ],
+      [
+        -57.3,
+        -152.3
+      ],
+      [
+        -61.8,
+        -140.3
+      ],
+      [
+        -66.4,
+        -128.3
+      ],
+      [
+        -71.0,
+        -116.3
+      ],
+      [
+        -75.6,
+        -104.3
+      ],
+      [
+        -80.2,
+        -92.3
+      ],
+      [
+        -85.4,
+        -80.1
+      ],
+      [
+        -90.6,
+        -67.8
+      ],
+      [
+        -95.8,
+        -55.6
+      ],
+      [
+        -101.0,
+        -43.3
+      ],
+      [
+        -106.2,
+        -31.1
+      ],
+      [
+        -111.4,
+        -18.8
+      ],
+      [
+        -116.6,
+        -6.6
+      ],
+      [
+        -121.8,
+        5.7
+      ],
+      [
+        -127.0,
+        17.9
+      ],
+      [
+        -128.1,
+        25.8
+      ],
+      [
+        -129.2,
+        33.6
+      ],
+      [
+        -128.8,
+        46.9
+      ],
+      [
+        -125.6,
+        59.4
+      ],
+      [
+        -120.2,
+        69.3
+      ],
+      [
+        -110.8,
+        78.2
+      ],
+      [
+        -100.0,
+        84.9
+      ],
+      [
+        -88.3,
+        88.0
+      ],
+      [
+        -80.9,
+        88.0
+      ],
+      [
+        -73.5,
+        88.0
+      ],
+      [
+        -60.0,
+        85.8
+      ],
+      [
+        -52.6,
+        82.9
+      ],
+      [
+        -45.2,
+        80.0
+      ],
+      [
+        -39.8,
+        75.8
+      ],
+      [
+        -34.4,
+        71.5
+      ],
+      [
+        -29.4,
+        64.6
+      ],
+      [
+        -24.5,
+        57.7
+      ],
+      [
+        -19.6,
+        46.2
+      ],
+      [
+        -14.7,
+        34.6
+      ],
+      [
+        -9.8,
+        23.1
+      ],
+      [
+        -4.9,
+        11.5
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        5.2,
+        -12.3
+      ],
+      [
+        10.4,
+        -24.6
+      ],
+      [
+        15.6,
+        -36.9
+      ],
+      [
+        20.8,
+        -49.1
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Media milla con forma de clip: dos rectas largas y cuatro curvas muy cerradas donde se frena de verdad.",
+  "generalTips": [
+    "Marchas y velocidades orientativas para el coche de la Cup ([[Next Gen|next-gen]]). Es el óvalo donde más se frena: el coche llega muy lanzado a curvas de 90 km/h.",
+    "El [[peralte|peralte]] es bajo: el coche no se sujeta solo. Entra recto, frena fuerte y suelta el freno justo al llegar al vértice.",
+    "Las rectas son largas para lo corto que es el óvalo: el [[rebufo|rebufo]] cuenta y se puede adelantar frenando tarde.",
+    "Cuida los frenos y el neumático delantero derecho: en un [[stint|stint]] largo la frenada se alarga y el coche deja de girar."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 105.3,
+      "sApex": 205.7,
+      "sEnd": 316.1,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 92,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 117.5,
+        "sTo": 205.7,
+        "marker": "Referencia: el final de la recta principal, donde el muro gira en ángulo recto. Frena fuerte y en línea recta."
+      },
+      "apex": "[[Vértice|vertice]] muy tardío: el morro tiene que estar casi parado antes de girar; toca la línea de dentro y deja que el volante vuelva solo.",
+      "exit": "Abre el gas poco a poco; con una [[curva lenta|curva-lenta]] tan cerrada el coche tarda en enderezarse y patina si aceleras antes de tiempo.",
+      "push": "En clasificación se puede frenar más tarde y usar todo el ancho a la salida; en carrera, guarda el coche para no abrirte.",
+      "mistakes": "Frenar tarde y bloquear la rueda de dentro: el coche se va recto al muro exterior y pierdes la vuelta.",
+      "kerbs": "No hay pianos. La banda de abajo es [[apron|apron]] sucio: úsala solo para no chocar y vuelve a la línea buena."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 516.8,
+      "sApex": 617.2,
+      "sEnd": 717.6,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 90,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 530.5,
+        "sTo": 617.2,
+        "marker": "Referencia: el muro al final de la recta de atrás. La frenada es casi tan fuerte como en la 1-2."
+      },
+      "apex": "El arco es simétrico al de la 1-2: llega alto, frena en recta y busca la línea de dentro con el coche ya girado.",
+      "exit": "Sal con el gas abierto hacia la recta de meta; esta salida decide la vuelta porque la recta es larga.",
+      "push": "Se puede apurar más de lo que parece: el que frena tarde gana la posición, pero el neumático delantero se calienta.",
+      "mistakes": "Entrar pasado y cruzarte: el muro exterior está muy cerca y no perdona un error de frenada.",
+      "kerbs": "Sin pianos. Si pisas el [[apron|apron]] con las cuatro ruedas, el coche se va de morro y tarda en volver."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.053,
+      0.388,
+      0.734,
+      0.747,
+      0.412,
+      0.066,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.05,
+      -0.419,
+      -0.815,
+      -0.85,
+      -0.481,
+      -0.085,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.028,
+      0.267,
+      0.536,
+      0.572,
+      0.333,
+      0.064,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.025,
+      0.328,
+      0.695,
+      0.775,
+      0.472,
+      0.105,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.022,
+      -0.352,
+      -0.769,
+      -0.878,
+      -0.548,
+      -0.131,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.011,
+      0.223,
+      0.504,
+      0.589,
+      0.377,
+      0.096,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 117.5,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 316.1,
+      "sTo": 530.5,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 717.6,
+      "sTo": 823.0,
+      "intensity": "medium"
+    }
+  ]
+}

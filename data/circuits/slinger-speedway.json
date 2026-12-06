@@ -1,0 +1,414 @@
+{
+  "id": "slinger-speedway",
+  "name": "Slinger Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 0.402,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 43.3398751,
+    "originLon": -88.2776093,
+    "widthM": 12,
+    "lengthM": 420.8,
+    "points": [
+      [
+        -16.1,
+        -64.80574224661346
+      ],
+      [
+        -16.1,
+        -62.1
+      ],
+      [
+        -16.1,
+        -55.3
+      ],
+      [
+        -16.1,
+        -48.5
+      ],
+      [
+        -16.1,
+        -41.8
+      ],
+      [
+        -16.1,
+        -35.0
+      ],
+      [
+        -16.1,
+        -28.3
+      ],
+      [
+        -16.1,
+        -21.5
+      ],
+      [
+        -12.1,
+        -16.1
+      ],
+      [
+        -8.1,
+        -10.8
+      ],
+      [
+        -4.0,
+        -5.4
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        5.0,
+        1.9
+      ],
+      [
+        10.0,
+        3.7
+      ],
+      [
+        15.0,
+        5.6
+      ],
+      [
+        19.1,
+        6.2
+      ],
+      [
+        23.3,
+        6.7
+      ],
+      [
+        29.1,
+        6.7
+      ],
+      [
+        34.9,
+        6.7
+      ],
+      [
+        40.3,
+        2.9
+      ],
+      [
+        45.8,
+        -1.0
+      ],
+      [
+        49.2,
+        -5.5
+      ],
+      [
+        52.5,
+        -10.0
+      ],
+      [
+        55.9,
+        -14.5
+      ],
+      [
+        59.3,
+        -19.0
+      ],
+      [
+        60.0,
+        -23.9
+      ],
+      [
+        60.8,
+        -28.9
+      ],
+      [
+        61.5,
+        -33.8
+      ],
+      [
+        61.3,
+        -40.7
+      ],
+      [
+        61.1,
+        -47.6
+      ],
+      [
+        60.9,
+        -54.4
+      ],
+      [
+        60.6,
+        -61.3
+      ],
+      [
+        60.4,
+        -68.2
+      ],
+      [
+        60.2,
+        -75.1
+      ],
+      [
+        60.0,
+        -81.9
+      ],
+      [
+        59.8,
+        -88.8
+      ],
+      [
+        59.6,
+        -95.7
+      ],
+      [
+        59.4,
+        -102.6
+      ],
+      [
+        59.1,
+        -109.5
+      ],
+      [
+        58.9,
+        -116.3
+      ],
+      [
+        58.7,
+        -123.2
+      ],
+      [
+        58.5,
+        -130.1
+      ],
+      [
+        56.8,
+        -136.2
+      ],
+      [
+        55.1,
+        -142.4
+      ],
+      [
+        50.0,
+        -147.1
+      ],
+      [
+        45.0,
+        -151.7
+      ],
+      [
+        39.8,
+        -154.8
+      ],
+      [
+        34.5,
+        -157.8
+      ],
+      [
+        27.9,
+        -158.6
+      ],
+      [
+        21.4,
+        -159.3
+      ],
+      [
+        15.9,
+        -158.6
+      ],
+      [
+        10.5,
+        -157.8
+      ],
+      [
+        4.7,
+        -155.0
+      ],
+      [
+        -1.1,
+        -152.2
+      ],
+      [
+        -4.4,
+        -147.7
+      ],
+      [
+        -7.7,
+        -143.2
+      ],
+      [
+        -11.0,
+        -138.7
+      ],
+      [
+        -14.3,
+        -134.2
+      ],
+      [
+        -14.6,
+        -127.8
+      ],
+      [
+        -14.8,
+        -121.3
+      ],
+      [
+        -15.1,
+        -114.9
+      ],
+      [
+        -15.3,
+        -108.4
+      ],
+      [
+        -15.6,
+        -102.0
+      ],
+      [
+        -15.8,
+        -95.5
+      ],
+      [
+        -16.1,
+        -89.1
+      ],
+      [
+        -16.1,
+        -82.3
+      ],
+      [
+        -16.1,
+        -75.6
+      ],
+      [
+        -16.1,
+        -68.8
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Cuarto de milla con peralte alto: la vuelta dura unos segundos y todo pasa a la vez; levantar de más cuesta la salida.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). En un cuarto de milla no hay tiempo para pensar entre curva y curva.",
+    "El [[peralte|peralte]] alto sujeta el coche, pero las curvas son tan cortas que hay que girar el volante de golpe y soltarlo igual de rápido.",
+    "Frena poco y pronto: mejor un toque antes de la curva que quedarte sin salida por llegar pasado.",
+    "El [[rebufo|rebufo]] casi no existe porque las rectas son mínimas; sale más a cuenta salir limpio que pegado al de delante."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 50.1,
+      "sApex": 100.3,
+      "sEnd": 160.4,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 105,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 57.3,
+        "sTo": 100.3,
+        "marker": "Referencia: el inicio del muro exterior. Suelta el gas y toca el freno; la curva termina enseguida."
+      },
+      "apex": "[[Vértice|vertice]] muy pronto y bajo: el peralte hace casi todo el trabajo, así que toca el interior con suavidad y no cierres el volante.",
+      "exit": "Abre el gas en cuanto el coche apunta a la salida; la recta que sigue a la curva 2 es corta y no da para recuperar.",
+      "push": "En clasificación se puede frenar más tarde y dejar que el peralte sujete el coche; en carrera, entra centrado.",
+      "mistakes": "Llegar pasado y levantar dentro de la curva: pierdes la salida y te pasan antes de la curva 3.",
+      "kerbs": "No hay pianos. El [[apron|apron]] de abajo está plano y resbala: si caes ahí, pierdes [[agarre|agarre]] y el coche se descoloca."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 260.5,
+      "sApex": 310.6,
+      "sEnd": 370.7,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 105,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 267.7,
+        "sTo": 310.6,
+        "marker": "Referencia: el muro al final de la recta de atrás. Un toque de freno y el peralte hace el resto."
+      },
+      "apex": "Vértice tardío para no abrir la salida: llega alto, deja caer el coche y toca el interior cuando ya ves la recta de meta.",
+      "exit": "Gas a fondo en cuanto el coche está recto; la recta de meta es corta y la vuelta siguiente empieza enseguida.",
+      "push": "Se puede entrar un poco más rápido si el coche viene centrado, pero un error aquí cuesta la vuelta entera.",
+      "mistakes": "Frenar tarde y abrirte hacia el muro exterior; en un cuarto de milla no hay recta para recuperar.",
+      "kerbs": "Sin pianos. La banda de abajo no es pista: si la pisas, vuelve arriba cuanto antes y no la uses para trazar."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.204,
+      0.589,
+      0.8,
+      0.628,
+      0.21,
+      -0.291,
+      -0.715,
+      -0.9,
+      -0.679,
+      -0.245,
+      -0.0,
+      0.145,
+      0.434,
+      0.6,
+      0.455,
+      0.166,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.19,
+      0.575,
+      0.799,
+      0.64,
+      0.228,
+      -0.274,
+      -0.704,
+      -0.899,
+      -0.69,
+      -0.258,
+      -0.001,
+      0.137,
+      0.425,
+      0.599,
+      0.463,
+      0.175,
+      0.001,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 57.3,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 160.4,
+      "sTo": 267.7,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 370.7,
+      "sTo": 420.8,
+      "intensity": "mild"
+    }
+  ]
+}

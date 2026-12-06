@@ -1,14 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M30 70 L88 68"/>
-  <path d="M88 68 L100 56 L126 54 L150 54 L166 62"/>
-  <path d="M100 56 L104 44 L128 42 L148 44 L150 54"/>
-  <path d="M150 54 L166 44"/>
-  <path d="M158 38 L218 38"/>
-  <path d="M218 38 L218 54"/>
-  <path d="M168 38 L168 52"/>
-  <path d="M50 58 L86 64"/>
-  <path d="M192 60 L170 64"/>
-  <path d="M112 54 Q124 46 138 46"/>
-  <circle cx="48" cy="73" r="14"/>
-  <circle cx="192" cy="73" r="14"/>
+  <path d="M 214 50 L 198 44 L 186 40 L 172 38 L 170 44 L 146 42 L 140 36 Q 132 32 124 32 L 114 34 L 98 40 L 84 47 L 74 54 L 68 60 L 70 66 L 90 67 L 160 68 L 166 60 L 176 49 L 186 45 L 200 52 L 214 58 Z"/>
+  <path d="M 168 44 Q 155 20 146 42"/>
+  <path d="M 206 78 L 236 78 M 208 74 L 232 74 M 236 70 L 236 82 M 214 58 L 214 78"/>
+  <path d="M 6 30 L 6 46 M 6 34 L 52 38 M 6 39 L 52 42 M 52 32 L 52 44 M 68 60 L 52 40"/>
+  <path d="M 59 59 L 70 58 M 55 66 L 70 66"/>
+  <path d="M 178 62 L 168 58 M 177 76 L 166 60"/>
+  <circle cx="46" cy="68" r="16"/>
+  <circle cx="190" cy="69" r="15"/>
+  <circle cx="46" cy="68" r="9"/>
+  <circle cx="190" cy="69" r="8"/>
 </svg>

@@ -438,7 +438,7 @@
     {
       "id": "t6",
       "number": "8",
-      "name": "Triple",
+      "name": "Triple (entrada)",
       "sStart": 2568.4,
       "sApex": 2602.4,
       "sEnd": 2636.4,
@@ -461,7 +461,7 @@
     {
       "id": "t7",
       "number": "9",
-      "name": "Triple",
+      "name": "Triple (centro)",
       "sStart": 2682.4,
       "sApex": 2698.4,
       "sEnd": 2736.4,
@@ -484,7 +484,7 @@
     {
       "id": "t8",
       "number": "10",
-      "name": "Triple",
+      "name": "Triple (salida)",
       "sStart": 2782.4,
       "sApex": 2810.4,
       "sEnd": 3038.4,

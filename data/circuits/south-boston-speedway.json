@@ -1,0 +1,453 @@
+{
+  "id": "south-boston-speedway",
+  "name": "South Boston Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 0.644,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 36.7087801,
+    "originLon": -78.8697831,
+    "widthM": 12,
+    "lengthM": 615.2,
+    "points": [
+      [
+        73.0842815464666,
+        13.928600714067358
+      ],
+      [
+        76.1,
+        14.5
+      ],
+      [
+        85.6,
+        16.3
+      ],
+      [
+        95.2,
+        18.2
+      ],
+      [
+        104.7,
+        20.0
+      ],
+      [
+        114.2,
+        21.8
+      ],
+      [
+        123.7,
+        23.6
+      ],
+      [
+        130.0,
+        23.4
+      ],
+      [
+        136.3,
+        23.2
+      ],
+      [
+        143.5,
+        21.1
+      ],
+      [
+        150.7,
+        19.1
+      ],
+      [
+        157.9,
+        17.0
+      ],
+      [
+        165.2,
+        10.3
+      ],
+      [
+        172.4,
+        3.7
+      ],
+      [
+        176.7,
+        -2.3
+      ],
+      [
+        181.1,
+        -8.4
+      ],
+      [
+        185.4,
+        -14.4
+      ],
+      [
+        188.2,
+        -23.5
+      ],
+      [
+        190.9,
+        -32.5
+      ],
+      [
+        190.8,
+        -42.6
+      ],
+      [
+        190.6,
+        -52.8
+      ],
+      [
+        187.1,
+        -61.8
+      ],
+      [
+        183.5,
+        -70.8
+      ],
+      [
+        177.8,
+        -79.2
+      ],
+      [
+        172.0,
+        -87.5
+      ],
+      [
+        165.1,
+        -92.5
+      ],
+      [
+        158.2,
+        -97.4
+      ],
+      [
+        150.4,
+        -101.1
+      ],
+      [
+        142.6,
+        -104.8
+      ],
+      [
+        132.8,
+        -106.6
+      ],
+      [
+        123.1,
+        -108.4
+      ],
+      [
+        113.3,
+        -110.2
+      ],
+      [
+        103.6,
+        -112.0
+      ],
+      [
+        93.8,
+        -113.8
+      ],
+      [
+        84.1,
+        -115.7
+      ],
+      [
+        74.3,
+        -117.5
+      ],
+      [
+        64.6,
+        -119.3
+      ],
+      [
+        54.8,
+        -121.1
+      ],
+      [
+        45.1,
+        -122.9
+      ],
+      [
+        35.3,
+        -124.7
+      ],
+      [
+        28.2,
+        -124.1
+      ],
+      [
+        21.2,
+        -123.5
+      ],
+      [
+        14.1,
+        -122.9
+      ],
+      [
+        6.6,
+        -120.3
+      ],
+      [
+        -1.0,
+        -117.7
+      ],
+      [
+        -8.5,
+        -115.1
+      ],
+      [
+        -13.8,
+        -110.8
+      ],
+      [
+        -19.2,
+        -106.5
+      ],
+      [
+        -24.5,
+        -102.2
+      ],
+      [
+        -30.2,
+        -94.1
+      ],
+      [
+        -36.0,
+        -86.0
+      ],
+      [
+        -38.6,
+        -76.8
+      ],
+      [
+        -41.2,
+        -67.5
+      ],
+      [
+        -40.7,
+        -57.5
+      ],
+      [
+        -40.1,
+        -47.6
+      ],
+      [
+        -37.6,
+        -40.8
+      ],
+      [
+        -35.2,
+        -34.1
+      ],
+      [
+        -32.7,
+        -27.3
+      ],
+      [
+        -27.7,
+        -20.5
+      ],
+      [
+        -22.7,
+        -13.7
+      ],
+      [
+        -16.0,
+        -8.7
+      ],
+      [
+        -9.3,
+        -3.7
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        9.5,
+        1.8
+      ],
+      [
+        19.0,
+        3.6
+      ],
+      [
+        28.5,
+        5.4
+      ],
+      [
+        38.1,
+        7.3
+      ],
+      [
+        47.6,
+        9.1
+      ],
+      [
+        57.1,
+        10.9
+      ],
+      [
+        66.6,
+        12.7
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Óvalo corto de cuatro décimas de milla: se frena en las dos curvas y la salida de la 3-4 decide la recta de meta.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para el coche de la Cup ([[Next Gen|next-gen]]). En un óvalo tan corto, el coche va girando casi todo el tiempo.",
+    "Se frena de verdad en las dos curvas, pero poco: un toque antes de entrar basta si el coche llega centrado.",
+    "El [[peralte|peralte]] no es muy alto y no sujeta solo al coche: gira pronto y no esperes a que la curva te lleve.",
+    "El [[apron|apron]] está a la vista en todo el giro: úsalo para abrir la entrada, nunca para ganar la posición por dentro."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 64.5,
+      "sApex": 143.9,
+      "sEnd": 243.1,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 135,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 74.4,
+        "sTo": 143.9,
+        "marker": "Referencia: la línea de meta. Un toque de freno nada más pasarla; si llegas largo, ya vas abierto."
+      },
+      "apex": "[[Vértice|vertice]] en la mitad de la curva: entra por el centro, baja al interior sin cruzarlo y mantén el volante quieto.",
+      "exit": "Abre el gas pronto y deja que el coche salga hacia el muro; la recta que sigue a la curva 2 es donde se recupera lo perdido.",
+      "push": "Con el neumático frío se puede entrar más alto; con la goma caliente, apura la frenada y no toques el [[apron|apron]].",
+      "mistakes": "Frenar tarde, entrar abierto y tener que levantar a mitad de curva para no irte al muro.",
+      "kerbs": "No hay pianos. La banda de abajo está sucia y resbala: písala solo para corregir, no para trazar."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 372.1,
+      "sApex": 461.4,
+      "sEnd": 550.7,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 135,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 388.6,
+        "sTo": 461.4,
+        "marker": "Referencia: el final del muro de la recta de atrás. Suelta el gas y frena un instante antes de girar."
+      },
+      "apex": "Vértice bajo y tardío: llega desde arriba, espera a que el coche caiga y toca el interior con el volante ya abierto.",
+      "exit": "Sube hacia el muro con el gas a fondo; la recta de meta es corta, así que salir bien vale más que frenar tarde.",
+      "push": "Se puede aguantar el gas hasta el vértice si el coche va centrado; en carrera, cuidado con el aire sucio.",
+      "mistakes": "Entrar pegado al interior y quedarte sin salida: el coche se abre y pierdes la recta de meta.",
+      "kerbs": "Sin pianos. Si te sales por abajo, vuelve por la línea de dentro y no cruces el [[apron|apron]] para defender."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.071,
+      0.42,
+      0.751,
+      0.729,
+      0.38,
+      0.049,
+      0.0,
+      0.0,
+      -0.096,
+      -0.499,
+      -0.858,
+      -0.804,
+      -0.401,
+      -0.042,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.081,
+      0.357,
+      0.582,
+      0.519,
+      0.243,
+      0.018,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.137,
+      0.515,
+      0.789,
+      0.663,
+      0.285,
+      0.011,
+      0.0,
+      0.0,
+      0.0,
+      -0.179,
+      -0.609,
+      -0.894,
+      -0.721,
+      -0.291,
+      -0.006,
+      0.0,
+      0.0,
+      0.0,
+      0.137,
+      0.425,
+      0.599,
+      0.463,
+      0.175,
+      0.001,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 34.4,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 34.4,
+      "sTo": 74.4,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 243.1,
+      "sTo": 348.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "relief",
+      "sFrom": 348.6,
+      "sTo": 388.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 550.7,
+      "sTo": 615.2,
+      "intensity": "mild"
+    }
+  ]
+}

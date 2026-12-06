@@ -1,0 +1,504 @@
+{
+  "id": "bristol-motor-speedway",
+  "name": "Bristol Motor Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 0.858,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 36.5142932,
+    "originLon": -82.2562164,
+    "widthM": 12,
+    "lengthM": 844.0,
+    "points": [
+      [
+        -136.02806996997182,
+        -100.91488447353959
+      ],
+      [
+        -135.5,
+        -99.9
+      ],
+      [
+        -129.0,
+        -87.5
+      ],
+      [
+        -122.5,
+        -75.2
+      ],
+      [
+        -116.0,
+        -62.8
+      ],
+      [
+        -109.5,
+        -50.5
+      ],
+      [
+        -103.0,
+        -38.1
+      ],
+      [
+        -97.6,
+        -29.5
+      ],
+      [
+        -90.4,
+        -20.7
+      ],
+      [
+        -81.5,
+        -13.0
+      ],
+      [
+        -72.1,
+        -6.1
+      ],
+      [
+        -61.9,
+        -1.0
+      ],
+      [
+        -55.1,
+        1.1
+      ],
+      [
+        -48.3,
+        3.3
+      ],
+      [
+        -36.6,
+        5.6
+      ],
+      [
+        -24.6,
+        5.6
+      ],
+      [
+        -12.6,
+        4.1
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        9.7,
+        -3.9
+      ],
+      [
+        17.0,
+        -8.4
+      ],
+      [
+        24.3,
+        -12.9
+      ],
+      [
+        32.3,
+        -20.8
+      ],
+      [
+        39.8,
+        -28.5
+      ],
+      [
+        45.0,
+        -38.2
+      ],
+      [
+        50.3,
+        -47.9
+      ],
+      [
+        52.9,
+        -58.3
+      ],
+      [
+        54.4,
+        -67.2
+      ],
+      [
+        54.9,
+        -71.6
+      ],
+      [
+        55.3,
+        -76.1
+      ],
+      [
+        54.4,
+        -86.8
+      ],
+      [
+        51.8,
+        -98.2
+      ],
+      [
+        49.0,
+        -107.6
+      ],
+      [
+        45.0,
+        -116.0
+      ],
+      [
+        41.1,
+        -124.5
+      ],
+      [
+        34.4,
+        -136.0
+      ],
+      [
+        27.6,
+        -147.6
+      ],
+      [
+        20.9,
+        -159.1
+      ],
+      [
+        14.2,
+        -170.6
+      ],
+      [
+        7.4,
+        -182.1
+      ],
+      [
+        0.7,
+        -193.7
+      ],
+      [
+        -6.1,
+        -205.2
+      ],
+      [
+        -12.8,
+        -216.7
+      ],
+      [
+        -19.5,
+        -228.2
+      ],
+      [
+        -26.3,
+        -239.8
+      ],
+      [
+        -33.0,
+        -251.3
+      ],
+      [
+        -39.8,
+        -261.1
+      ],
+      [
+        -46.5,
+        -271.0
+      ],
+      [
+        -53.3,
+        -278.9
+      ],
+      [
+        -59.4,
+        -284.9
+      ],
+      [
+        -65.0,
+        -288.3
+      ],
+      [
+        -73.5,
+        -292.7
+      ],
+      [
+        -84.8,
+        -296.9
+      ],
+      [
+        -95.2,
+        -299.7
+      ],
+      [
+        -103.9,
+        -300.7
+      ],
+      [
+        -115.0,
+        -301.2
+      ],
+      [
+        -124.8,
+        -300.5
+      ],
+      [
+        -134.4,
+        -298.1
+      ],
+      [
+        -145.6,
+        -293.2
+      ],
+      [
+        -152.8,
+        -288.8
+      ],
+      [
+        -161.5,
+        -282.5
+      ],
+      [
+        -169.5,
+        -275.0
+      ],
+      [
+        -176.4,
+        -266.4
+      ],
+      [
+        -181.2,
+        -257.9
+      ],
+      [
+        -184.5,
+        -250.1
+      ],
+      [
+        -187.3,
+        -239.8
+      ],
+      [
+        -188.8,
+        -230.3
+      ],
+      [
+        -189.2,
+        -220.4
+      ],
+      [
+        -188.4,
+        -211.2
+      ],
+      [
+        -186.7,
+        -203.5
+      ],
+      [
+        -184.3,
+        -194.5
+      ],
+      [
+        -180.9,
+        -186.4
+      ],
+      [
+        -174.4,
+        -174.0
+      ],
+      [
+        -167.9,
+        -161.7
+      ],
+      [
+        -161.4,
+        -149.3
+      ],
+      [
+        -154.9,
+        -137.0
+      ],
+      [
+        -148.4,
+        -124.6
+      ],
+      [
+        -141.9,
+        -112.2
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Media milla de hormigón con peralte alto: se corre pegado al muro y la salida de la curva 2 manda en la recta.",
+  "generalTips": [
+    "Marchas y velocidades orientativas para el coche de la Cup ([[Next Gen|next-gen]]). Bristol es tan corto que un error en la curva 2 se arrastra hasta la vuelta siguiente.",
+    "El [[peralte|peralte]] alto sujeta el coche: la [[trazada|trazada]] rápida vive arriba, cerca del muro, y solo baja al interior para cerrar la curva.",
+    "No hay recta para el [[rebufo|rebufo]]: vale más salir pegado al muro que perseguir al de delante por el centro de la pista.",
+    "El [[apron|apron]] interior está muy por debajo de la pista buena: písalo solo si te abres y vuelve arriba enseguida."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 90.4,
+      "sApex": 211.0,
+      "sEnd": 341.6,
+      "side": "left",
+      "type": "medium",
+      "gear": 4,
+      "speedKmh": 155,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 108.5,
+        "sTo": 211.0,
+        "marker": "Referencia: el muro al final de la recta principal. Un toque de freno y el coche entra en el peralte."
+      },
+      "apex": "[[Vértice|vertice]] alto y tardío: entra pegado al muro, deja caer el coche hasta la línea de dentro en el centro y vuelve a subir sin soltar.",
+      "exit": "Abre el gas hacia el muro con el volante casi recto; la salida de la curva 2 lanza la recta corta que lleva a la 3.",
+      "push": "Con el neumático fresco se puede entrar más alto y frenar menos; en carrera, prioriza no abrirte al muro de la salida.",
+      "mistakes": "Entrar bajo, tocar la banda de abajo y quedarte sin [[agarre|agarre]]: el coche se abre y pierdes la recta siguiente.",
+      "kerbs": "Aquí no hay pianos: la banda de abajo es [[apron|apron]] sucio y la referencia buena es la línea blanca del interior."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 512.4,
+      "sApex": 633.0,
+      "sEnd": 753.5,
+      "side": "left",
+      "type": "medium",
+      "gear": 4,
+      "speedKmh": 158,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 537.9,
+        "sTo": 633.0,
+        "marker": "Referencia: el muro que cierra la recta de atrás. Aquí el coche llega lanzado; un toque de freno basta."
+      },
+      "apex": "El arco repite el de la 1-2: llega alto, espera a que el coche caiga al centro y toca la línea de dentro sin cruzarla.",
+      "exit": "Sube al muro con el gas abierto; esta salida alimenta la recta de meta, el único sitio bueno para intentar un adelantamiento.",
+      "push": "En clasificación aguanta el gas un poco más en la entrada; en carrera, no cierres la puerta al que llega por fuera.",
+      "mistakes": "Girar pronto y quedarte en el centro: el coche se va al muro exterior y pierdes toda la recta de meta.",
+      "kerbs": "Sin pianos. Si te vas abajo, vuelve por la línea de dentro y no cruces el [[apron|apron]] para intentar adelantar."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.193,
+      0.578,
+      0.8,
+      0.607,
+      0.222,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.194,
+      -0.626,
+      -0.897,
+      -0.706,
+      -0.274,
+      -0.003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.115,
+      0.4,
+      0.595,
+      0.485,
+      0.2,
+      0.005,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.128,
+      0.503,
+      0.785,
+      0.672,
+      0.297,
+      0.015,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.124,
+      -0.539,
+      -0.875,
+      -0.776,
+      -0.361,
+      -0.025,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.072,
+      0.345,
+      0.577,
+      0.528,
+      0.255,
+      0.023,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 68.5,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 68.5,
+      "sTo": 108.5,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 341.6,
+      "sTo": 497.9,
+      "intensity": "medium"
+    },
+    {
+      "type": "relief",
+      "sFrom": 497.9,
+      "sTo": 537.9,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 753.5,
+      "sTo": 844.0,
+      "intensity": "medium"
+    }
+  ]
+}

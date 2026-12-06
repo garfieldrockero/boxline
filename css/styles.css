@@ -1700,6 +1700,16 @@
     line-height: var(--leading-snug);
   }
 
+  /* Aviso del modo compacto (ux-14, B-2): en el móvil la insignia es solo el
+     número, y esta línea de la leyenda dice que se puede tocar. La crea
+     js/track-map.js con h() dentro de .map-legend y solo la muestra cuando el
+     mapa está en compacto (atributo hidden). */
+  .map-hint--compact {
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    line-height: var(--leading-snug);
+  }
+
   .map-legend__row {
     /* Título y lista comparten línea cuando caben; si no, la lista baja a la
        línea siguiente y la leyenda hace reflow en vez de recortarse (prueba

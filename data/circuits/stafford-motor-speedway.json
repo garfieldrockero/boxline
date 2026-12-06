@@ -1,0 +1,478 @@
+{
+  "id": "stafford-motor-speedway",
+  "name": "Stafford Motor Speedway",
+  "layout": "Óvalo",
+  "country": "Estados Unidos",
+  "lengthKm": 0.805,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 41.9541787,
+    "originLon": -72.3199725,
+    "widthM": 12,
+    "lengthM": 824.0,
+    "points": [
+      [
+        -65.05980095532739,
+        -44.51222611458983
+      ],
+      [
+        -55.2,
+        -37.7
+      ],
+      [
+        -44.2,
+        -30.2
+      ],
+      [
+        -33.1,
+        -22.6
+      ],
+      [
+        -22.1,
+        -15.1
+      ],
+      [
+        -11.0,
+        -7.5
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        6.4,
+        1.9
+      ],
+      [
+        16.1,
+        4.8
+      ],
+      [
+        25.8,
+        7.7
+      ],
+      [
+        35.5,
+        10.6
+      ],
+      [
+        46.5,
+        10.9
+      ],
+      [
+        57.6,
+        11.3
+      ],
+      [
+        68.2,
+        8.1
+      ],
+      [
+        78.9,
+        4.9
+      ],
+      [
+        85.7,
+        0.3
+      ],
+      [
+        92.4,
+        -4.2
+      ],
+      [
+        98.8,
+        -12.7
+      ],
+      [
+        105.2,
+        -21.2
+      ],
+      [
+        109.5,
+        -30.4
+      ],
+      [
+        113.7,
+        -39.5
+      ],
+      [
+        114.8,
+        -49.8
+      ],
+      [
+        115.8,
+        -60.0
+      ],
+      [
+        114.8,
+        -69.5
+      ],
+      [
+        113.7,
+        -79.0
+      ],
+      [
+        109.5,
+        -88.5
+      ],
+      [
+        105.2,
+        -98.1
+      ],
+      [
+        99.8,
+        -105.2
+      ],
+      [
+        94.5,
+        -112.2
+      ],
+      [
+        88.5,
+        -116.5
+      ],
+      [
+        82.6,
+        -120.7
+      ],
+      [
+        73.7,
+        -127.1
+      ],
+      [
+        64.7,
+        -133.4
+      ],
+      [
+        53.3,
+        -141.1
+      ],
+      [
+        42.0,
+        -148.8
+      ],
+      [
+        30.6,
+        -156.5
+      ],
+      [
+        19.2,
+        -164.2
+      ],
+      [
+        7.9,
+        -171.9
+      ],
+      [
+        -3.5,
+        -179.5
+      ],
+      [
+        -14.9,
+        -187.2
+      ],
+      [
+        -26.3,
+        -194.9
+      ],
+      [
+        -37.6,
+        -202.6
+      ],
+      [
+        -49.0,
+        -210.3
+      ],
+      [
+        -59.6,
+        -216.7
+      ],
+      [
+        -70.3,
+        -223.0
+      ],
+      [
+        -79.9,
+        -227.6
+      ],
+      [
+        -89.5,
+        -232.2
+      ],
+      [
+        -97.3,
+        -233.6
+      ],
+      [
+        -105.2,
+        -235.0
+      ],
+      [
+        -114.4,
+        -235.3
+      ],
+      [
+        -123.6,
+        -235.7
+      ],
+      [
+        -132.8,
+        -232.6
+      ],
+      [
+        -142.1,
+        -229.4
+      ],
+      [
+        -151.7,
+        -222.0
+      ],
+      [
+        -161.3,
+        -214.6
+      ],
+      [
+        -167.4,
+        -205.4
+      ],
+      [
+        -173.4,
+        -196.2
+      ],
+      [
+        -176.9,
+        -184.6
+      ],
+      [
+        -180.5,
+        -172.9
+      ],
+      [
+        -180.5,
+        -161.2
+      ],
+      [
+        -180.5,
+        -149.6
+      ],
+      [
+        -176.9,
+        -139.8
+      ],
+      [
+        -173.4,
+        -129.9
+      ],
+      [
+        -167.4,
+        -121.4
+      ],
+      [
+        -161.3,
+        -112.9
+      ],
+      [
+        -152.4,
+        -105.5
+      ],
+      [
+        -143.5,
+        -98.1
+      ],
+      [
+        -132.5,
+        -90.6
+      ],
+      [
+        -121.4,
+        -83.0
+      ],
+      [
+        -110.4,
+        -75.5
+      ],
+      [
+        -99.3,
+        -67.9
+      ],
+      [
+        -88.3,
+        -60.4
+      ],
+      [
+        -77.3,
+        -52.8
+      ],
+      [
+        -66.2,
+        -45.3
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Media milla de asfalto en Connecticut: dos curvas largas y peraltadas, frenada corta y salida que decide la vuelta.",
+  "generalTips": [
+    "Media milla de asfalto en Connecticut: dos curvas largas y peraltadas, rectas cortas y una salida de la curva 2 que decide la vuelta. Las marchas y velocidades que doy son orientativas para un SK Modified.",
+    "El [[peralte|peralte]] es moderado: el coche no se sujeta solo, así que entra alto y baja al vértice sin golpear el volante.",
+    "Las rectas son cortas: no hay tiempo para pensar; levanta el gas justo cuando el muro empieza a girar.",
+    "Cuida el neumático derecho en un [[stint|stint]] largo: la salida de la curva 4 se abre y pierdes la recta de meta."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 95.5,
+      "sApex": 206.1,
+      "sEnd": 316.6,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 108,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 120.7,
+        "sTo": 206.1,
+        "marker": "Referencia: el muro exterior al final de la recta principal, cuando la pista empieza a girar. Frena en línea recta."
+      },
+      "apex": "Vértice tardío: entra alto y baja al interior cuando el coche ya está centrado. Toca la línea de dentro sin golpear el volante.",
+      "exit": "Abre el gas hacia el muro; la curva 2 lanza la recta de atrás, que es corta.",
+      "push": "En clasificación se puede entrar más alto y frenar un poco más tarde; en carrera, guarda el coche.",
+      "mistakes": "Frenar tarde y quedarte en el centro: el coche se abre hacia el muro y pierdes la salida.",
+      "kerbs": "No hay pianos: la curva es asfalto hasta el muro. Si bajas al [[apron|apron]], el coche se ensucia y tarda en volver."
+    },
+    {
+      "id": "t2",
+      "number": "3-4",
+      "name": "Curvas 3 y 4",
+      "sStart": 507.6,
+      "sApex": 608.0,
+      "sEnd": 728.6,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 106,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 524.0,
+        "sTo": 608.0,
+        "marker": "Referencia: el muro al final de la recta de atrás. Suelta el gas y frena en recta antes de que la pista gire."
+      },
+      "apex": "El arco es simétrico al de la 1-2: llega alto, frena recto y busca el interior con el coche girado.",
+      "exit": "Sal con el gas abierto hacia la recta de meta; esta salida decide la vuelta.",
+      "push": "Se puede apurar más de lo que parece, pero el neumático derecho se calienta.",
+      "mistakes": "Entrar pasado y cruzarte: el muro exterior está muy cerca.",
+      "kerbs": "Tampoco hay pianos en la 3-4. El [[apron|apron]] de abajo no es pista: úsalo solo para corregir."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.049,
+      0.38,
+      0.729,
+      0.751,
+      0.42,
+      0.071,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.042,
+      -0.401,
+      -0.804,
+      -0.858,
+      -0.499,
+      -0.096,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.021,
+      0.252,
+      0.526,
+      0.579,
+      0.348,
+      0.074,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.015,
+      0.297,
+      0.672,
+      0.785,
+      0.503,
+      0.128,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.011,
+      -0.317,
+      -0.742,
+      -0.889,
+      -0.583,
+      -0.158,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.004,
+      0.194,
+      0.48,
+      0.596,
+      0.406,
+      0.12,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 120.7,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 316.6,
+      "sTo": 524.0,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 728.6,
+      "sTo": 824.0,
+      "intensity": "medium"
+    }
+  ]
+}

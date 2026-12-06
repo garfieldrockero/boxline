@@ -3,7 +3,7 @@
   "name": "Texas Motor Speedway",
   "layout": "Óvalo",
   "country": "Estados Unidos",
-  "lengthKm": 2.375,
+  "lengthKm": 2.414,
   "direction": "ccw",
   "geometry": {
     "originLat": 33.0406181,

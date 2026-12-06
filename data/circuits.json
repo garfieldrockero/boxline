@@ -75,6 +75,21 @@
       "file": "circuits/monza.json"
     },
     {
+      "id": "barber",
+      "name": "Barber Motorsports Park",
+      "country": "Estados Unidos",
+      "layout": "Trazado completo",
+      "lengthKm": 3.83,
+      "turns": 14,
+      "direction": "cw",
+      "file": "circuits/barber.json",
+      "aliases": [
+        "Barber",
+        "Birmingham",
+        "Leeds"
+      ]
+    },
+    {
       "id": "brands-hatch-gp",
       "name": "Brands Hatch Circuit",
       "country": "Reino Unido",
@@ -83,6 +98,19 @@
       "turns": 11,
       "direction": "cw",
       "file": "circuits/brands-hatch-gp.json"
+    },
+    {
+      "id": "bristol-motor-speedway",
+      "name": "Bristol Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.858,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/bristol-motor-speedway.json",
+      "aliases": [
+        "The Last Great Colosseum"
+      ]
     },
     {
       "id": "cadwell-park",
@@ -219,6 +247,20 @@
       "file": "circuits/zolder.json"
     },
     {
+      "id": "jerez",
+      "name": "Circuito de Jerez-Ángel Nieto",
+      "country": "España",
+      "layout": "Trazado GP",
+      "lengthKm": 4.428,
+      "turns": 12,
+      "direction": "cw",
+      "file": "circuits/jerez.json",
+      "aliases": [
+        "Jerez",
+        "Jerez de la Frontera"
+      ]
+    },
+    {
       "id": "darlington-raceway",
       "name": "Darlington Raceway",
       "country": "Estados Unidos",
@@ -260,6 +302,19 @@
       ]
     },
     {
+      "id": "donington-park",
+      "name": "Donington Park",
+      "country": "Reino Unido",
+      "layout": "Trazado GP",
+      "lengthKm": 4.02,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/donington-park.json",
+      "aliases": [
+        "Donington"
+      ]
+    },
+    {
       "id": "dover-motor-speedway",
       "name": "Dover Motor Speedway",
       "country": "Estados Unidos",
@@ -285,6 +340,20 @@
       "aliases": [
         "Atlanta",
         "Atlanta Motor Speedway"
+      ]
+    },
+    {
+      "id": "five-flags-speedway",
+      "name": "Five Flags Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.805,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/five-flags-speedway.json",
+      "aliases": [
+        "Pensacola",
+        "Snowball Derby"
       ]
     },
     {
@@ -393,6 +462,39 @@
       ]
     },
     {
+      "id": "knockhill",
+      "name": "Knockhill Racing Circuit",
+      "country": "Reino Unido",
+      "layout": "Circuito internacional",
+      "lengthKm": 2.045,
+      "turns": 7,
+      "direction": "ccw",
+      "file": "circuits/knockhill.json"
+    },
+    {
+      "id": "kokomo-speedway",
+      "name": "Kokomo Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.402,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/kokomo-speedway.json"
+    },
+    {
+      "id": "langley-speedway",
+      "name": "Langley Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.636,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/langley-speedway.json",
+      "aliases": [
+        "Hampton"
+      ]
+    },
+    {
       "id": "las-vegas-motor-speedway",
       "name": "Las Vegas Motor Speedway",
       "country": "Estados Unidos",
@@ -404,6 +506,33 @@
       "aliases": [
         "LVMS",
         "Vegas"
+      ]
+    },
+    {
+      "id": "lime-rock",
+      "name": "Lime Rock Park",
+      "country": "Estados Unidos",
+      "layout": "Trazado GP",
+      "lengthKm": 2.414,
+      "turns": 7,
+      "direction": "cw",
+      "file": "circuits/lime-rock.json",
+      "aliases": [
+        "Connecticut"
+      ]
+    },
+    {
+      "id": "martinsville-speedway",
+      "name": "Martinsville Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.847,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/martinsville-speedway.json",
+      "aliases": [
+        "The Paperclip",
+        "Ridgeway"
       ]
     },
     {
@@ -519,11 +648,21 @@
       ]
     },
     {
+      "id": "nashville-fairgrounds-speedway",
+      "name": "Nashville Fairgrounds Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.959,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/nashville-fairgrounds-speedway.json"
+    },
+    {
       "id": "nashville-superspeedway",
       "name": "Nashville Superspeedway",
       "country": "Estados Unidos",
       "layout": "Óvalo",
-      "lengthKm": 2.109,
+      "lengthKm": 2.145,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/nashville-superspeedway.json",
@@ -536,13 +675,56 @@
       "name": "New Hampshire Motor Speedway",
       "country": "Estados Unidos",
       "layout": "Óvalo",
-      "lengthKm": 1.685,
+      "lengthKm": 1.703,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/new-hampshire-motor-speedway.json",
       "aliases": [
         "Loudon",
         "Magic Mile"
+      ]
+    },
+    {
+      "id": "new-jersey-thunderbolt",
+      "name": "New Jersey Motorsports Park",
+      "country": "Estados Unidos",
+      "layout": "Config. Thunderbolt",
+      "lengthKm": 3.621,
+      "turns": 12,
+      "direction": "cw",
+      "file": "circuits/new-jersey-thunderbolt.json",
+      "aliases": [
+        "NJMP",
+        "Thunderbolt"
+      ]
+    },
+    {
+      "id": "nurburgring-gp",
+      "name": "Nürburgring",
+      "country": "Alemania",
+      "layout": "Trazado GP",
+      "lengthKm": 5.148,
+      "turns": 11,
+      "direction": "cw",
+      "file": "circuits/nurburgring-gp.json",
+      "aliases": [
+        "Nürburgring GP",
+        "GP-Strecke"
+      ]
+    },
+    {
+      "id": "nurburgring-nordschleife",
+      "name": "Nürburgring Nordschleife",
+      "country": "Alemania",
+      "layout": "Nordschleife",
+      "lengthKm": 20.832,
+      "turns": 24,
+      "direction": "cw",
+      "file": "circuits/nurburgring-nordschleife.json",
+      "aliases": [
+        "Nordschleife",
+        "Infierno Verde",
+        "Nürburgring"
       ]
     },
     {
@@ -560,6 +742,19 @@
       ]
     },
     {
+      "id": "oulton-park",
+      "name": "Oulton Park Circuit",
+      "country": "Reino Unido",
+      "layout": "Circuito internacional",
+      "lengthKm": 4.307,
+      "turns": 11,
+      "direction": "cw",
+      "file": "circuits/oulton-park.json",
+      "aliases": [
+        "Oulton Park"
+      ]
+    },
+    {
       "id": "phillip-island",
       "name": "Phillip Island Grand Prix Circuit",
       "country": "Australia",
@@ -568,6 +763,20 @@
       "turns": 9,
       "direction": "cw",
       "file": "circuits/phillip-island.json"
+    },
+    {
+      "id": "phoenix-raceway",
+      "name": "Phoenix Raceway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 1.609,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/phoenix-raceway.json",
+      "aliases": [
+        "Phoenix International Raceway",
+        "PIR"
+      ]
     },
     {
       "id": "pocono-raceway",
@@ -615,7 +824,7 @@
       "name": "Richmond Raceway",
       "country": "Estados Unidos",
       "layout": "Óvalo",
-      "lengthKm": 1.177,
+      "lengthKm": 1.207,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/richmond-raceway.json",
@@ -674,6 +883,33 @@
       ]
     },
     {
+      "id": "sandown-raceway",
+      "name": "Sandown International Motor Raceway",
+      "country": "Australia",
+      "layout": "Circuito internacional",
+      "lengthKm": 3.104,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/sandown-raceway.json",
+      "aliases": [
+        "Melbourne"
+      ]
+    },
+    {
+      "id": "sebring",
+      "name": "Sebring International Raceway",
+      "country": "Estados Unidos",
+      "layout": "Circuito internacional",
+      "lengthKm": 6.019,
+      "turns": 12,
+      "direction": "cw",
+      "file": "circuits/sebring.json",
+      "aliases": [
+        "12h de Sebring",
+        "Sebring 12h"
+      ]
+    },
+    {
       "id": "silverstone",
       "name": "Silverstone Circuit",
       "country": "Reino Unido",
@@ -682,6 +918,16 @@
       "turns": 10,
       "direction": "cw",
       "file": "circuits/silverstone.json"
+    },
+    {
+      "id": "slinger-speedway",
+      "name": "Slinger Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.402,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/slinger-speedway.json"
     },
     {
       "id": "snetterton",
@@ -708,6 +954,30 @@
       "aliases": [
         "Sears Point",
         "Infineon"
+      ]
+    },
+    {
+      "id": "south-boston-speedway",
+      "name": "South Boston Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.644,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/south-boston-speedway.json"
+    },
+    {
+      "id": "stafford-motor-speedway",
+      "name": "Stafford Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.805,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/stafford-motor-speedway.json",
+      "aliases": [
+        "Stafford",
+        "Stafford Springs"
       ]
     },
     {
@@ -738,7 +1008,7 @@
       "name": "Talladega Superspeedway",
       "country": "Estados Unidos",
       "layout": "Tri-óvalo",
-      "lengthKm": 4.293,
+      "lengthKm": 4.281,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/talladega-superspeedway.json",
@@ -751,7 +1021,7 @@
       "name": "Texas Motor Speedway",
       "country": "Estados Unidos",
       "layout": "Óvalo",
-      "lengthKm": 2.375,
+      "lengthKm": 2.414,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/texas-motor-speedway.json",
@@ -774,11 +1044,21 @@
       ]
     },
     {
+      "id": "the-bullring-lvms",
+      "name": "The Bullring at Las Vegas Motor Speedway",
+      "country": "Estados Unidos",
+      "layout": "Óvalo",
+      "lengthKm": 0.604,
+      "turns": 2,
+      "direction": "ccw",
+      "file": "circuits/the-bullring-lvms.json"
+    },
+    {
       "id": "milwaukee-mile",
       "name": "The Milwaukee Mile",
       "country": "Estados Unidos",
       "layout": "Óvalo",
-      "lengthKm": 1.656,
+      "lengthKm": 1.609,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/milwaukee-mile.json"
@@ -832,6 +1112,20 @@
       "file": "circuits/laguna-seca.json"
     },
     {
+      "id": "willow-springs-big-willow",
+      "name": "Willow Springs International Raceway",
+      "country": "Estados Unidos",
+      "layout": "Config. Big Willow",
+      "lengthKm": 4.023,
+      "turns": 9,
+      "direction": "cw",
+      "file": "circuits/willow-springs-big-willow.json",
+      "aliases": [
+        "Big Willow",
+        "Willow Springs"
+      ]
+    },
+    {
       "id": "winton-motor-raceway",
       "name": "Winton Motor Raceway",
       "country": "Australia",
@@ -849,7 +1143,7 @@
       "name": "World Wide Technology Raceway",
       "country": "Estados Unidos",
       "layout": "Óvalo",
-      "lengthKm": 2.035,
+      "lengthKm": 2.012,
       "turns": 2,
       "direction": "ccw",
       "file": "circuits/wwt-raceway.json",

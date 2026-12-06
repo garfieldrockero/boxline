@@ -17,6 +17,15 @@ const SEG_RE = /^[0-5]?[0-9]([.,][0-9]{1,3})?$/;
 const ERROR_TIEMPO_TXT = 'Revisa el tiempo: minutos de 0 a 9 y segundos de 0 a 59, '
   + 'con hasta 3 decimales (el total debe estar entre 0:30 y 10:00).';
 
+// M-1 (ux-15): el nombre solo no distingue los dos Charlotte del índice; la
+// opción del selector lleva también el trazado entre paréntesis.
+function etiquetaCircuito(circuito) {
+  if (!circuito || typeof circuito !== 'object') return '';
+  const nombre = typeof circuito.name === 'string' ? circuito.name : '';
+  const layout = typeof circuito.layout === 'string' ? circuito.layout.trim() : '';
+  return layout.length > 0 ? `${nombre} (${layout})` : nombre;
+}
+
 let circuits = null;
 let cars = null;
 let ref = null;
@@ -71,7 +80,7 @@ function prepararSelects() {
   clear(selCoche);
   // Nada preseleccionado: guardar la vuelta equivocada sería un clic.
   selCircuito.append(h('option', { value: '', disabled: true }, 'Elige un circuito…'));
-  for (const ci of circuits.circuits) selCircuito.append(h('option', { value: ci.id }, ci.name));
+  for (const ci of circuits.circuits) selCircuito.append(h('option', { value: ci.id }, etiquetaCircuito(ci)));
   selCoche.append(h('option', { value: '', disabled: true }, 'Elige un coche…'));
   for (const ca of cars.cars) selCoche.append(h('option', { value: ca.id }, ca.name));
   selCircuito.value = '';

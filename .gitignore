@@ -42,3 +42,7 @@ telemetria/
 
 # Scripts locales (no hacen falta para la web; decidido por la persona el 04-12-2026)
 tools/
+
+# Ficheros de la persona: telemetría y descargas (nunca al repo)
+*.ibt
+*.zip

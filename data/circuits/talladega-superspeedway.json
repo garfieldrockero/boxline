@@ -3,7 +3,7 @@
   "name": "Talladega Superspeedway",
   "layout": "Tri-óvalo",
   "country": "Estados Unidos",
-  "lengthKm": 4.293,
+  "lengthKm": 4.281,
   "direction": "ccw",
   "geometry": {
     "originLat": 33.5696732,

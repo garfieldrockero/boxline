@@ -3,7 +3,7 @@
   "name": "World Wide Technology Raceway",
   "layout": "Óvalo",
   "country": "Estados Unidos",
-  "lengthKm": 2.035,
+  "lengthKm": 2.012,
   "direction": "ccw",
   "geometry": {
     "originLat": 38.6527263,

@@ -1,0 +1,718 @@
+{
+  "id": "knockhill",
+  "name": "Knockhill Racing Circuit",
+  "layout": "Circuito internacional",
+  "country": "Reino Unido",
+  "lengthKm": 2.045,
+  "direction": "ccw",
+  "geometry": {
+    "originLat": 56.1292229,
+    "originLon": -3.4991078,
+    "widthM": 12,
+    "lengthM": 2033.3,
+    "points": [
+      [
+        -656.6414354865208,
+        -202.8473557509088
+      ],
+      [
+        -676.7,
+        -204.5
+      ],
+      [
+        -797.8,
+        -216.2
+      ],
+      [
+        -809.2,
+        -216.0
+      ],
+      [
+        -816.8,
+        -214.2
+      ],
+      [
+        -822.4,
+        -209.5
+      ],
+      [
+        -825.3,
+        -204.2
+      ],
+      [
+        -826.5,
+        -197.7
+      ],
+      [
+        -824.0,
+        -189.9
+      ],
+      [
+        -818.8,
+        -181.3
+      ],
+      [
+        -810.6,
+        -173.8
+      ],
+      [
+        -588.1,
+        -33.8
+      ],
+      [
+        -573.3,
+        -23.5
+      ],
+      [
+        -543.3,
+        2.5
+      ],
+      [
+        -513.6,
+        31.9
+      ],
+      [
+        -486.9,
+        61.3
+      ],
+      [
+        -467.9,
+        88.9
+      ],
+      [
+        -454.1,
+        113.3
+      ],
+      [
+        -444.4,
+        138.5
+      ],
+      [
+        -430.4,
+        188.1
+      ],
+      [
+        -425.4,
+        197.3
+      ],
+      [
+        -416.1,
+        204.6
+      ],
+      [
+        -406.7,
+        209.6
+      ],
+      [
+        -394.4,
+        212.9
+      ],
+      [
+        -359.9,
+        215.2
+      ],
+      [
+        -305.0,
+        212.6
+      ],
+      [
+        -268.0,
+        208.3
+      ],
+      [
+        -231.0,
+        203.9
+      ],
+      [
+        -146.8,
+        188.8
+      ],
+      [
+        -131.5,
+        184.5
+      ],
+      [
+        -124.5,
+        181.1
+      ],
+      [
+        -120.4,
+        178.4
+      ],
+      [
+        -115.4,
+        172.7
+      ],
+      [
+        -114.4,
+        169.9
+      ],
+      [
+        -113.2,
+        161.4
+      ],
+      [
+        -111.2,
+        154.8
+      ],
+      [
+        -108.2,
+        150.5
+      ],
+      [
+        -97.2,
+        139.7
+      ],
+      [
+        -36.2,
+        101.6
+      ],
+      [
+        -31.0,
+        96.9
+      ],
+      [
+        -27.0,
+        92.0
+      ],
+      [
+        -24.2,
+        85.7
+      ],
+      [
+        -21.9,
+        78.3
+      ],
+      [
+        -8.7,
+        31.3
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        1.3,
+        -8.9
+      ],
+      [
+        1.7,
+        -14.6
+      ],
+      [
+        1.3,
+        -19.3
+      ],
+      [
+        -0.5,
+        -23.5
+      ],
+      [
+        -3.0,
+        -26.8
+      ],
+      [
+        -7.3,
+        -30.3
+      ],
+      [
+        -14.0,
+        -33.4
+      ],
+      [
+        -97.0,
+        -63.2
+      ],
+      [
+        -108.5,
+        -70.0
+      ],
+      [
+        -122.4,
+        -79.4
+      ],
+      [
+        -143.0,
+        -104.2
+      ],
+      [
+        -155.2,
+        -124.5
+      ],
+      [
+        -161.1,
+        -132.4
+      ],
+      [
+        -167.1,
+        -138.7
+      ],
+      [
+        -174.8,
+        -144.0
+      ],
+      [
+        -191.3,
+        -148.6
+      ],
+      [
+        -462.5,
+        -186.1
+      ],
+      [
+        -552.9,
+        -194.3
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Circuito corto, estrecho y con desnivel: las curvas se encadenan y apenas hay recta para recuperar el aliento.",
+  "generalTips": [
+    "En Knockhill no hay un metro de recta para respirar: las curvas se encadenan en sube y baja y la prioridad es no perder la salida de las curvas lentas. Las cifras de [[marchas|marcha]] y velocidad de esta ficha son orientativas para un GT3.",
+    "El trazado es tan estrecho que salirse un metro de la [[trazada|trazada]] te deja mal colocado para la curva siguiente. Mejor salir entero que entrar fuerte.",
+    "La recta de meta es el único sitio cómodo para adelantar: prepara bien la salida de la última curva y aprovecha el [[rebufo|rebufo]] del coche de delante.",
+    "En el tramo enlazado de la segunda mitad, un arco limpio vale más que tocar todos los [[pianos|piano]]: pisarlos con el coche cruzado lo desestabiliza."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1",
+      "name": "Curva 1",
+      "sStart": 129.7,
+      "sApex": 171.7,
+      "sEnd": 221.7,
+      "side": "left",
+      "type": "hairpin",
+      "gear": 2,
+      "speedKmh": 55,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 5.6,
+        "sTo": 171.7,
+        "marker": "Frena al final de la recta principal, cuando la pista se cierra en la [[horquilla|horquilla]] y aparece el [[piano|piano]] interior."
+      },
+      "apex": "[[Horquilla|horquilla]] de izquierdas: el [[vértice|vertice]] es muy corto y hay que esperar a que el coche gire antes de tocar el interior.",
+      "exit": "Sal con el volante recto y acelera pronto; la salida abre un tramo rápido en el que no conviene perder velocidad.",
+      "push": "Poco que apurar: en carrera vale más salir colocado que ganar un metro dentro de la horquilla.",
+      "mistakes": "Llegar largo y bloquear la rueda de dentro hace que el coche no gire. Si además tocas el piano exterior, pierdes la salida.",
+      "kerbs": "Aprovecha el piano de dentro para cerrar la horquilla; el de fuera es alto, así que písalo solo con el coche recto."
+    },
+    {
+      "id": "t2",
+      "number": "2",
+      "name": "Curva 2",
+      "sStart": 739.5,
+      "sApex": 757.5,
+      "sEnd": 809.4,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 80,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 586.1,
+        "sTo": 757.5,
+        "marker": "Frena al final del tramo rápido que sale de la curva 1, cuando la pista empieza a cerrarse a la izquierda."
+      },
+      "apex": "Izquierda de radio corto: el vértice llega tarde y hay que tocar el piano interior sin cerrar la salida.",
+      "exit": "La salida abre un tramo corto hacia la curva 3; acelera progresivamente y no levantes hasta estar recto.",
+      "push": "En [[clasificación|clasificacion]] se puede entrar un metro más, pero la salida manda para el tramo siguiente.",
+      "mistakes": "Girar pronto y abrir el coche hacia el exterior. También frenar de más y perder la salida.",
+      "kerbs": "El piano de dentro se roza al girar. El exterior solo se pisa si has entrado corto."
+    },
+    {
+      "id": "t3",
+      "number": "3",
+      "name": "Curva 3",
+      "sStart": 1037.4,
+      "sApex": 1079.3,
+      "sEnd": 1135.3,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 65,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 998.2,
+        "sTo": 1079.3,
+        "marker": "Frena al final de la recta corta, antes de la izquierda que se cierra contra el piano interior."
+      },
+      "apex": "[[Curva lenta|curva-lenta]] de izquierdas: el vértice es corto y llega tarde; toca el interior con el [[morro|morro]] ya girado.",
+      "exit": "La salida es corta y llega la curva 4: alinea el coche y abre gas poco a poco.",
+      "push": "Poco que apurar: el que se pasa de frenada pierde las dos curvas siguientes.",
+      "mistakes": "Entrar pasado y abrirse. También girar de más y quedarse sin salida hacia la curva 4.",
+      "kerbs": "El piano interior se pisa. El exterior es alto y castiga el fondo del coche."
+    },
+    {
+      "id": "t4",
+      "number": "4",
+      "name": "Curva 4",
+      "sStart": 1179.3,
+      "sApex": 1205.3,
+      "sEnd": 1231.3,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 78,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 1186.0,
+        "sTo": 1205.3,
+        "marker": "Toque de freno al salir de la curva 3: la segunda izquierda llega inmediata."
+      },
+      "apex": "Izquierda enlazada: toca el vértice de paso y no cierres el volante para no quedarte corto en el siguiente.",
+      "exit": "Sal enderezando y con el gas progresivo; el tramo hacia la curva 5 es corto.",
+      "push": "En clasificación se puede encadenar más rápido, pero el coche se mueve al cambiar de apoyo.",
+      "mistakes": "Cerrar el primer vértice y llegar abierto. También acelerar antes de que el coche esté recto.",
+      "kerbs": "Los pianos interiores se rozan de paso. Pisa el exterior solo con el coche recto."
+    },
+    {
+      "id": "t5",
+      "number": "5",
+      "name": "Curva 5",
+      "sStart": 1293.3,
+      "sApex": 1329.3,
+      "sEnd": 1359.3,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 60,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 1296.7,
+        "sTo": 1329.3,
+        "marker": "Frena al final del tramo corto, antes de la izquierda que se cierra de golpe contra el interior."
+      },
+      "apex": "Izquierda muy cerrada: el vértice llega tarde, así que hay que girar con paciencia y tocar el interior sin arrastrar.",
+      "exit": "La salida abre hacia la curva 6: pon el volante recto antes de dar gas.",
+      "push": "Aquí se pierde más por entrar cruzado que por frenar un metro antes.",
+      "mistakes": "Entrar cruzado: la rueda interior se bloquea y el coche se abre hacia el exterior. También pisar el piano de fuera con el coche ya descolocado.",
+      "kerbs": "El piano de dentro ayuda a girar; el de fuera es alto y desestabiliza el coche."
+    },
+    {
+      "id": "t6",
+      "number": "6",
+      "name": "Curva 6",
+      "sStart": 1421.3,
+      "sApex": 1455.2,
+      "sEnd": 1507.2,
+      "side": "right",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 115,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 1441.6,
+        "sTo": 1455.2,
+        "marker": "Frena suave al final de la recta corta, cuando la pista gira a la derecha."
+      },
+      "apex": "Derecha de radio medio: el vértice llega tarde y hay que dejarlo pasar sin forzar la dirección.",
+      "exit": "La salida abre hacia la curva 7: gas progresivo y sin levantar hasta que el coche vaya recto.",
+      "push": "Es la curva más rápida del circuito: lo que no levantes aquí te lo llevas a la última frenada.",
+      "mistakes": "Girar pronto y abrirse hacia el exterior. También entrar cruzado desde la curva 5.",
+      "kerbs": "Aprovecha el piano interior en el vértice; el exterior de la salida es alto y mejor no tocarlo."
+    },
+    {
+      "id": "t7",
+      "number": "7",
+      "name": "Curva 7",
+      "sStart": 1509.2,
+      "sApex": 1539.2,
+      "sEnd": 1577.2,
+      "side": "left",
+      "type": "slow",
+      "gear": 3,
+      "speedKmh": 80,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 1513.9,
+        "sTo": 1539.2,
+        "marker": "Frena en la última izquierda, la que abre la recta de meta."
+      },
+      "apex": "Izquierda de radio corto: toca el interior tarde y no cierres la salida hacia la recta.",
+      "exit": "La salida es la recta de meta: con el coche recto, deja que corra.",
+      "push": "En clasificación se puede apurar algo más, pero en carrera lo que cuenta es salir entero y no regalar la recta.",
+      "mistakes": "Frenar de más y regalar la recta. Si cierras el vértice, el coche se abre en la salida y pierdes el rebufo.",
+      "kerbs": "Toca el piano de dentro para girar y olvídate del de fuera: está alto y no perdona."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.218,
+      0.603,
+      0.8,
+      0.543,
+      -0.008,
+      -0.578,
+      -0.892,
+      -0.79,
+      -0.444,
+      -0.002,
+      0.392,
+      0.595,
+      0.488,
+      0.203,
+      0.006,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.001,
+      0.225,
+      0.61,
+      0.796,
+      -0.261,
+      -0.89,
+      -0.681,
+      -0.299,
+      0.128,
+      0.47,
+      0.599,
+      0.428,
+      0.14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.017,
+      0.305,
+      0.678,
+      0.781,
+      0.431,
+      -0.15,
+      -0.686,
+      -0.899,
+      -0.757,
+      -0.437,
+      -0.042,
+      0.325,
+      0.562,
+      0.606,
+      0.652,
+      0.718,
+      0.777,
+      0.796,
+      0.173,
+      -0.717,
+      -0.771,
+      -0.004,
+      0.589,
+      0.478,
+      0.191,
+      0.003,
+      0.102,
+      0.468,
+      0.773,
+      0.645,
+      0.042,
+      -0.618,
+      -0.898,
+      -0.464,
+      0.257,
+      0.599,
+      0.425,
+      0.137,
+      0.0,
+      -0.163,
+      -0.545,
+      -0.796,
+      -0.522,
+      0.181,
+      0.792,
+      0.864,
+      0.605,
+      0.202,
+      -0.216,
+      -0.522,
+      0.796,
+      0.298,
+      -0.518,
+      -0.898,
+      -0.605,
+      -0.044,
+      0.459,
+      0.585,
+      0.366,
+      0.087,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 5.6,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 221.7,
+      "sTo": 546.1,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 546.1,
+      "sTo": 586.1,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 809.4,
+      "sTo": 998.2,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1135.3,
+      "sTo": 1146.0,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1146.0,
+      "sTo": 1186.0,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1231.3,
+      "sTo": 1296.7,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1359.3,
+      "sTo": 1401.6,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1401.6,
+      "sTo": 1441.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1507.2,
+      "sTo": 1513.9,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1577.2,
+      "sTo": 2033.3,
+      "intensity": "strong"
+    }
+  ]
+}

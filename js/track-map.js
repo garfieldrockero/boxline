@@ -12,7 +12,7 @@
 // canvas. Así el zoom y el arrastre se aplican igual al Canvas, al SVG y al
 // coche, y las funciones puras de abajo no necesitan conocer el ángulo.
 
-import { s } from './dom.js';
+import { h, s } from './dom.js';
 import { etiquetaCurva, nombreConNumero } from './corner-label.js';
 import { showStatus } from './ui.js';
 import { buildTrack, fitTransform, pointAtS, edgePointAtS, linePointAtS, toScreen } from './track-geometry.js';
@@ -45,16 +45,33 @@ const UMBRAL_ARRASTRE = 4; // px de movimiento antes de considerar que se arrast
 const ALTO_INSIGNIA = 22;
 const RADIO_INSIGNIA = ALTO_INSIGNIA / 2;
 const ANCHO_MINIMO_INSIGNIA = 22;
+// Modo compacto (decisión de la persona, 05-12-2026): en pantallas estrechas
+// o cuando las etiquetas con nombre no caben, la insignia se queda en el
+// número y no tapa la pista. 24×24 px de diana visible; la zona de toque real
+// sigue siendo el círculo invisible de 44 px (.corner-hit). No se agranda la
+// insignia a lo bruto.
+const ALTO_INSIGNIA_COMPACTA = 24;
+const ANCHO_MINIMO_INSIGNIA_COMPACTA = 24;
+const UMBRAL_ANCHO_COMPACTO = 640; // px CSS de ancho del mapa sin zoom
+// Superficie de las insignias con nombre sobre el área del mapa (ux-14, A-2):
+// por encima del 30 % el mapa se pasa a compacto. Antes bastaba una etiqueta
+// desplazada, y en escritorio una sola horquilla apretada quitaba todos los
+// nombres; ahora el disparador es solo el ancho o esta proporción.
+const FRACCION_MAXIMA_INSIGNIAS = 0.30;
+// Rótulo del número (B-2 de ux-14): 12 px en el mapa normal y 13 px en modo
+// compacto, donde la insignia mide 24 px y hay margen. Se fija en cada
+// reposición según el modo, no al crear el marcador.
+const FUENTE_NUMERO = 12;
+const FUENTE_NUMERO_COMPACTA = 13;
 const RELLENO_INSIGNIA = 6; // px de relleno a cada lado del texto
 const PX_POR_CARACTER = 7.5; // estimación si getComputedTextLength no sirve
 const PX_MIN_PAR = 30; // suelo de separación entre centros de insignias
 const UMBRAL_TOQUE = 30; // px de pantalla para elegir la curva más cercana
-// Etiqueta con el nombre junto al número (regla de la persona del 04-12-2026):
-// TODAS las curvas muestran siempre «número + nombre», recortado a 22
-// caracteres con «…». No se esconde el nombre cuando hay poco sitio: se busca
-// hueco alrededor del punto (colocarEtiquetas) y, si la etiqueta se aleja, se
-// une con una línea guía. El nombre completo queda en la aria-label y en el
-// title del marcador.
+// Etiqueta de la insignia: «número + nombre», recortado a 22 caracteres con
+// «…». La política de cuándo se muestra el nombre vive en colocarEtiquetas:
+// con sitio se ven todas; en modo compacto solo el número, salvo la curva
+// seleccionada o enfocada, que conserva su nombre. El nombre completo sigue
+// en la aria-label y en el title del marcador.
 const MAX_NOMBRE_INSIGNIA = 22;
 const GAP_ETIQUETA = 4;
 // D1: margen mínimo entre la etiqueta y el borde del área del mapa. La figura
@@ -316,9 +333,11 @@ function fijarProporcion(container, track) {
 // Ancho de la insignia a partir del rótulo. `medir` es una función que
 // devuelve la longitud real del texto (getComputedTextLength) o cualquier
 // cosa; si no existe, falla o da 0, se estima a 7,5 px por carácter. El
-// ancho nunca baja de 22 px (un dígito) y suma 12 px de relleno.
-export function anchoInsignia(texto, medir) {
+// ancho nunca baja del mínimo (22 px normal, 24 px en modo compacto) y suma
+// 12 px de relleno.
+export function anchoInsignia(texto, medir, minimo = ANCHO_MINIMO_INSIGNIA) {
   const etiqueta = texto === null || texto === undefined ? '' : String(texto);
+  const suelo = Number.isFinite(minimo) && minimo > 0 ? minimo : ANCHO_MINIMO_INSIGNIA;
   let largo = 0;
   if (typeof medir === 'function') {
     try {
@@ -329,7 +348,7 @@ export function anchoInsignia(texto, medir) {
     }
   }
   if (!(largo > 0)) largo = etiqueta.length * PX_POR_CARACTER;
-  return Math.max(ANCHO_MINIMO_INSIGNIA, Math.ceil(largo + 2 * RELLENO_INSIGNIA));
+  return Math.max(suelo, Math.ceil(largo + 2 * RELLENO_INSIGNIA));
 }
 
 // Nombre visible de la insignia: recortado a ~22 caracteres, contando puntos
@@ -346,6 +365,8 @@ export function nombreInsignia(nombre) {
 // nombre ya es «Curva 1» o «Curvas 1 y 2» y la insignia ya pinta el número
 // delante, así que solo se muestra ese número (ux-13, N-2). El nombre
 // accesible completo sigue en la aria-label y en el title del marcador.
+// Cuándo se enseña este nombre (modo compacto, curva seleccionada) lo decide
+// colocarEtiquetas.
 function nombreEnInsignia(nombre) {
   if (nombreConNumero(nombre)) return '';
   return nombreInsignia(nombre);
@@ -481,7 +502,7 @@ function guiaEtiqueta(curva, colocada) {
   return { x1: curva.x, y1: curva.y, x2: bx, y2: by };
 }
 
-// Colocación determinista de las etiquetas de curva (número + nombre siempre).
+// Colocación determinista de las etiquetas de curva (política compacta).
 //
 // Entrada:
 //  - `curvas`: [{ id, number, name, x, y, fuera }], con x/y el punto de la
@@ -490,21 +511,73 @@ function guiaEtiqueta(curva, colocada) {
 //  - `ancho`, `alto`: tamaño del área del mapa en px.
 //  - `medir(texto)`: longitud real del texto en px (si falta o da 0, se
 //    estima a 7,5 px por carácter).
-//  - `seleccionId`: la curva seleccionada se coloca primero; el resto va por
-//    número. Sin selección, todo va por número.
+//  - `seleccionId`: la curva seleccionada (o enfocada con el teclado) se
+//    coloca primero, muestra siempre su nombre y el resto va por número.
+//  - `opciones.escala`: escala de zoom actual (1 sin zoom). El umbral de
+//    ancho solo se aplica sin zoom: al acercar, las anclas se separan y los
+//    nombres vuelven si caben (misma regla de solapes y de superficie).
+//
+// Política (decisión de la persona, 05-12-2026; ux-14, A-2):
+//  - Con nombres: las curvas muestran «número + nombre» (salvo los óvalos,
+//    cuyo nombre ya es «Curva N»).
+//  - Modo compacto: si (sin zoom) el ancho del mapa es menor de 640 px CSS,
+//    o si la superficie de las insignias con nombre supera el 30 % del área
+//    del mapa. Una etiqueta desplazada ya no basta para pasar a compacto: en
+//    escritorio se sigue viendo «número + nombre» aunque alguna etiqueta tenga
+//    que apartarse. Con zoom, el umbral de ancho no se aplica y solo cuenta la
+//    superficie, para que los nombres vuelvan si caben.
+//  - La curva seleccionada conserva su nombre completo también en compacto.
+//  - La línea guía solo aparece cuando la insignia se separa de su curva.
 //
 // Para cada curva se prueban 8 direcciones (primero la de fuera) a la
 // distancia base y, si no hay hueco, a 1,5, 2, 3 y 4 veces la distancia base.
 // Nunca se sale del mapa y nunca se solapa con otra etiqueta. Devuelve, en
-// orden de colocación, [{ id, izquierda, arriba, ancho, alto, centro, guia }],
-// con `guia` la línea al punto de la curva cuando la etiqueta se alejó.
-export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null) {
+// orden de colocación, [{ id, izquierda, arriba, ancho, alto, centro, guia,
+// compacto, mostrarNombre, nombre, anchoNumero }], con `guia` la línea al
+// punto de la curva cuando la etiqueta se alejó.
+export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null, opciones = {}) {
   const W = Number(ancho);
   const H = Number(alto);
   const mapaW = Number.isFinite(W) && W > 0 ? W : 1;
   const mapaH = Number.isFinite(H) && H > 0 ? H : 1;
   const medida = typeof medir === 'function' ? medir : () => 0;
+  const seleccion = typeof seleccionId === 'string' ? seleccionId : null;
+  const lista = prepararEtiquetas(curvas, medida, seleccion);
+  const puntos = lista.map((curva) => [curva.x, curva.y]);
 
+  const escalaBruta = opciones && typeof opciones === 'object' ? Number(opciones.escala) : 1;
+  const escala = Number.isFinite(escalaBruta) && escalaBruta > 0
+    ? Math.max(1, escalaBruta)
+    : 1;
+  const areaMapa = mapaW * mapaH;
+
+  // Sin zoom, un mapa estrecho pasa directo a compacto. Con zoom manda el
+  // encaje real de las etiquetas (misma regla de solapes y superficie), porque
+  // las anclas se separan y los nombres pueden volver a caber.
+  let compacto = escala <= 1 && mapaW < UMBRAL_ANCHO_COMPACTO;
+  let conNombres = null;
+  if (!compacto) {
+    // Si el ancho no obliga (o hay zoom), se prueba el mapa con nombres (el
+    // de siempre). Solo si esas insignias ocupan más del 30 % del área se
+    // replanifica en compacto (ux-14, A-2: una etiqueta desplazada ya no
+    // dispara el modo compacto en escritorio).
+    conNombres = planificarEtiquetas(lista, false, seleccion, mapaW, mapaH, puntos);
+    let superficie = 0;
+    for (const colocada of conNombres) {
+      superficie += colocada.ancho * colocada.alto;
+    }
+    const fraccion = areaMapa > 0 ? superficie / areaMapa : 1;
+    compacto = fraccion > FRACCION_MAXIMA_INSIGNIAS;
+  }
+
+  return compacto
+    ? planificarEtiquetas(lista, true, seleccion, mapaW, mapaH, puntos)
+    : conNombres;
+}
+
+// Normaliza las curvas de entrada y calcula los anchos de la insignia con
+// número y con número + nombre. Función interna de colocarEtiquetas.
+function prepararEtiquetas(curvas, medir, seleccion) {
   const lista = [];
   const entradas = Array.isArray(curvas) ? curvas : [];
   for (const corner of entradas) {
@@ -517,13 +590,15 @@ export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null)
       ? ''
       : String(corner.number);
     const nombre = nombreEnInsignia(corner.name);
-    const anchoNumero = anchoInsignia(numero, () => medirAncho(numero, medida));
+    const anchoNumero = anchoInsignia(numero, () => medirAncho(numero, medir));
+    const anchoNumeroCompacto = anchoInsignia(
+      numero,
+      () => medirAncho(numero, medir),
+      ANCHO_MINIMO_INSIGNIA_COMPACTA
+    );
     const anchoNombre = nombre.length > 0
-      ? anchoInsignia(nombre, () => medirAncho(nombre, medida))
+      ? anchoInsignia(nombre, () => medirAncho(nombre, medir))
       : 0;
-    const anchoEtiqueta = anchoNombre > 0
-      ? anchoNumero + GAP_ETIQUETA + anchoNombre
-      : anchoNumero;
     let fx = 0;
     let fy = 0;
     if (Array.isArray(corner.fuera)) {
@@ -538,13 +613,12 @@ export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null)
       fx = 1;
       fy = 0;
     }
-    lista.push({ id, numero, x, y, fx, fy, ancho: anchoEtiqueta, alto: ALTO_INSIGNIA });
+    lista.push({ id, numero, nombre, x, y, fx, fy, anchoNumero, anchoNumeroCompacto, anchoNombre });
   }
 
-  const seleccion = typeof seleccionId === 'string' ? seleccionId : null;
   lista.sort((a, b) => {
-    const aSel = a.id === seleccion ? 0 : 1;
-    const bSel = b.id === seleccion ? 0 : 1;
+    const aSel = a.id !== null && a.id === seleccion ? 0 : 1;
+    const bSel = b.id !== null && b.id === seleccion ? 0 : 1;
     if (aSel !== bSel) return aSel - bSel;
     const va = valorNumero(a.numero);
     const vb = valorNumero(b.numero);
@@ -555,28 +629,45 @@ export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null)
     if (ida === idb) return 0;
     return ida < idb ? -1 : 1;
   });
+  return lista;
+}
 
-  const puntos = lista.map((curva) => [curva.x, curva.y]);
+// Coloca una lista ya preparada en modo normal o compacto. Devuelve las
+// etiquetas colocadas. Función interna de colocarEtiquetas.
+function planificarEtiquetas(lista, compacto, seleccion, mapaW, mapaH, puntos) {
   const colocadas = [];
   const salida = [];
 
   for (const curva of lista) {
+    // En compacto solo conserva el nombre la curva seleccionada o enfocada.
+    const esSeleccion = curva.id !== null && curva.id === seleccion;
+    const mostrarNombre = curva.nombre.length > 0
+      && (!compacto || esSeleccion);
+    // B-1 de ux-14: en compacto la zona del número es de 24 px también para
+    // la curva seleccionada, que lleva nombre; si no, su píldora quedaba más
+    // estrecha por la izquierda que las demás.
+    const anchoNumero = compacto
+      ? curva.anchoNumeroCompacto
+      : curva.anchoNumero;
+    const ancho = anchoNumero + (mostrarNombre ? GAP_ETIQUETA + curva.anchoNombre : 0);
+    const alto = compacto ? ALTO_INSIGNIA_COMPACTA : ALTO_INSIGNIA;
     const direcciones = direccionesOrdenadas(curva.fx, curva.fy);
     let elegida = null;
-    for (const paso of PASOS_DISTANCIA) {
+    for (let pi = 0; pi < PASOS_DISTANCIA.length && elegida === null; pi++) {
+      const paso = PASOS_DISTANCIA[pi];
       // Primero se prefiere no tapar el punto de ninguna curva; si no hay
       // hueco así, se acepta taparlo antes que alejar más la etiqueta.
       for (const exigirLibre of [true, false]) {
         for (const dir of direcciones) {
-          const soporte = (Math.abs(dir[0]) * curva.ancho + Math.abs(dir[1]) * curva.alto) / 2;
+          const soporte = (Math.abs(dir[0]) * ancho + Math.abs(dir[1]) * alto) / 2;
           const distancia = DISTANCIA_BASE * paso + soporte;
           const centroX = curva.x + dir[0] * distancia;
           const centroY = curva.y + dir[1] * distancia;
-          const izquierda = centroX - curva.ancho / 2;
-          const arriba = centroY - curva.alto / 2;
-          if (!cabeEnMapa(izquierda, arriba, curva.ancho, curva.alto, mapaW, mapaH)) continue;
-          if (solapaEtiqueta(izquierda, arriba, curva.ancho, curva.alto, colocadas)) continue;
-          if (exigirLibre && cubrePunto(izquierda, arriba, curva.ancho, curva.alto, puntos)) {
+          const izquierda = centroX - ancho / 2;
+          const arriba = centroY - alto / 2;
+          if (!cabeEnMapa(izquierda, arriba, ancho, alto, mapaW, mapaH)) continue;
+          if (solapaEtiqueta(izquierda, arriba, ancho, alto, colocadas)) continue;
+          if (exigirLibre && cubrePunto(izquierda, arriba, ancho, alto, puntos)) {
             continue;
           }
           elegida = { izquierda, arriba, centroX, centroY };
@@ -584,19 +675,22 @@ export function colocarEtiquetas(curvas, ancho, alto, medir, seleccionId = null)
         }
         if (elegida !== null) break;
       }
-      if (elegida !== null) break;
     }
     if (elegida === null) {
-      elegida = huecoDeReserva(curva.ancho, curva.alto, mapaW, mapaH, colocadas);
+      elegida = huecoDeReserva(ancho, alto, mapaW, mapaH, colocadas);
     }
     const colocada = {
       id: curva.id,
       izquierda: elegida.izquierda,
       arriba: elegida.arriba,
-      ancho: curva.ancho,
-      alto: curva.alto,
+      ancho,
+      alto,
+      anchoNumero,
       centro: [elegida.centroX, elegida.centroY],
-      guia: guiaEtiqueta(curva, elegida)
+      guia: guiaEtiqueta({ x: curva.x, y: curva.y, ancho, alto }, elegida),
+      compacto,
+      mostrarNombre,
+      nombre: mostrarNombre ? curva.nombre : ''
     };
     colocadas.push(colocada);
     salida.push(colocada);
@@ -626,6 +720,34 @@ export function curvaMasCercana(punto, marcadores, umbral) {
     }
   }
   return mejorId !== null && mejorDist <= limite ? mejorId : null;
+}
+
+// Insignia colocada cuyo rectángulo contiene `punto` ([x, y] en px del SVG,
+// que coinciden con px CSS). Devuelve su id o null. Se recorre la lista al
+// revés porque la última insignia pintada es la que se ve encima (B-3 de
+// ux-14: un toque sobre una insignia desplazada no debe caer en la curva más
+// cercana del círculo de toque de otro marcador). Función pura.
+export function insigniaEnPunto(punto, insignias) {
+  const px = Array.isArray(punto) ? Number(punto[0]) : NaN;
+  const py = Array.isArray(punto) ? Number(punto[1]) : NaN;
+  if (!Number.isFinite(px) || !Number.isFinite(py)) return null;
+  const lista = Array.isArray(insignias) ? insignias : [];
+  for (let i = lista.length - 1; i >= 0; i--) {
+    const caja = lista[i];
+    if (!caja || typeof caja.id !== 'string') continue;
+    const izquierda = Number(caja.izquierda);
+    const arriba = Number(caja.arriba);
+    const ancho = Number(caja.ancho);
+    const alto = Number(caja.alto);
+    if (!Number.isFinite(izquierda) || !Number.isFinite(arriba)) continue;
+    if (!Number.isFinite(ancho) || !(ancho > 0)) continue;
+    if (!Number.isFinite(alto) || !(alto > 0)) continue;
+    if (px >= izquierda && px <= izquierda + ancho
+      && py >= arriba && py <= arriba + alto) {
+      return caja.id;
+    }
+  }
+  return null;
 }
 
 // Distancia s de la línea central más cercana a un punto del mundo (metros
@@ -901,6 +1023,28 @@ export function renderTrackMap(container, circuit, options = {}) {
     return apiVacia();
   }
   limpiarAvisoFigura(container);
+
+  // B-2 de ux-14: en modo compacto las insignias son solo números y el mapa
+  // no lo decía en texto visible (el aria-label solo llega a lectores de
+  // pantalla). El aviso se crea una vez en la leyenda que ya existe bajo el
+  // mapa (circuito.html y analizador.html la traen) y solo se ve en compacto;
+  // lo muestra y lo esconde actualizarAvisoCompacto().
+  let avisoCompacto = null;
+  const leyendaMapa = container.parentElement instanceof Element
+    ? container.parentElement.querySelector('.map-legend')
+    : null;
+  if (leyendaMapa) {
+    const previo = leyendaMapa.querySelector('.map-hint--compact');
+    if (previo instanceof HTMLElement) {
+      avisoCompacto = previo;
+    } else {
+      avisoCompacto = h('p', { class: 'map-hint map-hint--compact', hidden: true },
+        'Toca un número para ver la curva');
+      leyendaMapa.prepend(avisoCompacto);
+    }
+  }
+  let mapaCompacto = false;
+
   const model = {
     ...track,
     corners: circuit.corners,
@@ -954,6 +1098,10 @@ export function renderTrackMap(container, circuit, options = {}) {
   const cornerById = new Map();
   const markerById = new Map();
   const partes = []; // { corner, hit, vis, num, nombreTxt, guia, punto, centroToque, … }
+  // Rectángulos de las insignias visibles en px del SVG, en orden de pintado.
+  // Los usa el clic para resolver un toque sobre una insignia desplazada
+  // antes de caer en el círculo de toque de otro marcador (B-3 de ux-14).
+  const insigniasVisibles = [];
 
   // Selección comprometida: solo cambia con clic, toque, foco o teclado, y
   // siempre avisa a la página para que detalle y anuncio queden
@@ -1033,7 +1181,7 @@ export function renderTrackMap(container, circuit, options = {}) {
         x: '0',
         y: '0',
         'text-anchor': 'middle',
-        'font-size': '12'
+        'font-size': String(FUENTE_NUMERO)
       },
       corner.number);
     // Etiqueta HUD con el nombre, dentro de la misma insignia y con la clase
@@ -1069,7 +1217,7 @@ export function renderTrackMap(container, circuit, options = {}) {
     guia.setAttribute('stroke-dasharray', '3 3');
     // Punto pequeño en la pista: solo aparece cuando la etiqueta se ha tenido
     // que alejar y lleva línea guía. Es la única marca que queda sobre la
-    // trazada; el número y el nombre viven siempre dentro de la insignia.
+    // trazada; el número y, cuando toca, el nombre viven dentro de la insignia.
     // Se pinta con un <rect> redondeado, no con un <circle>: el CSS del mapa
     // estiliza cualquier círculo del marcador como insignia y convertiría el
     // punto en un segundo número.
@@ -1159,8 +1307,11 @@ export function renderTrackMap(container, circuit, options = {}) {
 
   // El SVG es un grupo con nombre (nunca role="img": dejaría los marcadores
   // sin nombre) y no lleva <title>: el nombre accesible va en aria-label y el
-  // nombre completo de cada curva, en el title del marcador.
-  const etiquetaMapa = `${circuit.name}: selecciona una curva; recorre los marcadores con las flechas`;
+  // nombre completo de cada curva, en el title del marcador. Sin curvas (mapa
+  // de GPS del analizador) no se promete seleccionar nada.
+  const etiquetaMapa = circuit.corners.length === 0
+    ? `${circuit.name}: vista del trazado sin guía de curvas`
+    : `${circuit.name}: selecciona una curva; recorre los marcadores con las flechas`;
   const svg = s('svg',
     {
       class: 'track-overlay',
@@ -1553,6 +1704,17 @@ export function renderTrackMap(container, circuit, options = {}) {
     }
     const punto = puntoDeEvento(ev);
     if (punto === null) return;
+    // B-3 de ux-14: si el punto cae dentro del rectángulo de una insignia
+    // colocada, se elige esa. Es determinista y evita que un toque sobre un
+    // número desplazado seleccione la curva del círculo de toque vecino. Con
+    // la capa de números oculta no hay insignias que resolver.
+    if (!grupoMarcadores.classList.contains('is-hidden')) {
+      const idInsignia = insigniaEnPunto(punto, insigniasVisibles);
+      if (idInsignia !== null) {
+        seleccionarDesdeMapa(idInsignia);
+        return;
+      }
+    }
     const id = curvaMasCercana(punto, partes.filter((parte) => parte.visible).map((parte) => ({
       id: parte.corner.id,
       x: parte.centroToque[0],
@@ -1670,7 +1832,17 @@ export function renderTrackMap(container, circuit, options = {}) {
     }
   }
 
-  // Etiqueta de cada curva: número + nombre SIEMPRE (regla del 04-12-2026).
+  // Visibilidad del aviso «Toca un número para ver la curva» (B-2): solo en
+  // compacto, con la capa de números a la vista y alguna insignia colocada.
+  function actualizarAvisoCompacto() {
+    if (!avisoCompacto) return;
+    const numerosVisibles = !grupoMarcadores.classList.contains('is-hidden');
+    const algunaVisible = partes.some((parte) => parte.visible === true);
+    avisoCompacto.hidden = !(mapaCompacto && numerosVisibles && algunaVisible);
+  }
+
+  // Etiqueta de cada curva: número + nombre cuando hay sitio; en compacto,
+  // solo el número salvo la curva seleccionada o enfocada (05-12-2026).
   // colocarEtiquetas busca hueco alrededor del punto de la curva (primero
   // hacia fuera) y devuelve el rectángulo, la posición y la línea guía cuando
   // hizo falta alejarla. El círculo de toque se queda en el punto real de la
@@ -1750,9 +1922,14 @@ export function renderTrackMap(container, circuit, options = {}) {
       fuera: parte.fuera
     }));
     const seleccionId = typeof seleccion === 'string' ? seleccion : null;
-    const colocadas = colocarEtiquetas(curvas, cssW, cssH, medirTexto, seleccionId);
+    const colocadas = colocarEtiquetas(curvas, cssW, cssH, medirTexto, seleccionId, {
+      escala: zoom.z
+    });
     const porId = new Map();
     for (const colocada of colocadas) porId.set(colocada.id, colocada);
+    // Rectángulos del clic (B-3) y modo compacto del aviso (B-2).
+    insigniasVisibles.length = 0;
+    mapaCompacto = colocadas.some((colocada) => colocada.compacto === true);
 
     for (const parte of partes) {
       const marcador = markerById.get(parte.corner.id) || null;
@@ -1773,24 +1950,49 @@ export function renderTrackMap(container, circuit, options = {}) {
       const izquierda = colocada.izquierda;
       const arriba = colocada.arriba;
       const anchoTotal = colocada.ancho;
-      const centroY = arriba + ALTO_INSIGNIA / 2;
-      const centroX = izquierda + parte.ancho / 2;
+      const altoInsignia = Number.isFinite(colocada.alto) && colocada.alto > 0
+        ? colocada.alto
+        : ALTO_INSIGNIA;
+      const anchoNumero = Number.isFinite(colocada.anchoNumero) && colocada.anchoNumero > 0
+        ? colocada.anchoNumero
+        : parte.ancho;
+      const centroY = arriba + altoInsignia / 2;
+      const centroX = izquierda + anchoNumero / 2;
       // El círculo de toque se queda en el punto real de la curva en la pista.
       parte.centroToque = parte.punto;
       parte.visible = true;
       parte.hit.setAttribute('cx', parte.punto[0].toFixed(1));
       parte.hit.setAttribute('cy', parte.punto[1].toFixed(1));
       // Un único fondo para número y nombre: hereda fill/stroke de
-      // .corner-badge, así el seleccionado se pinta con --map-selected.
+      // .corner-badge, así el seleccionado se pinta con --map-selected. Las
+      // esquinas se redondean a la mitad del alto, también en compacto.
       parte.vis.setAttribute('x', izquierda.toFixed(1));
       parte.vis.setAttribute('y', arriba.toFixed(1));
       parte.vis.setAttribute('width', String(anchoTotal));
-      parte.vis.setAttribute('height', String(ALTO_INSIGNIA));
+      parte.vis.setAttribute('height', String(altoInsignia));
+      parte.vis.setAttribute('rx', String(altoInsignia / 2));
+      parte.vis.setAttribute('ry', String(altoInsignia / 2));
       parte.num.setAttribute('x', centroX.toFixed(1));
       parte.num.setAttribute('y', (centroY + 4.2).toFixed(1));
-      if (parte.anchoNombre > 0) {
+      // B-2 de ux-14: el número crece a 13 px en compacto, donde la insignia
+      // mide 24 px. Se cambia aquí, cuando ya se sabe el modo; el mínimo de
+      // 24 px absorbe la diferencia en la siguiente medida del texto.
+      parte.num.setAttribute('font-size',
+        String(colocada.compacto === true ? FUENTE_NUMERO_COMPACTA : FUENTE_NUMERO));
+      // Rectángulo de la insignia para resolver el toque (B-3), en el mismo
+      // orden en que se pinta (el último de la lista queda encima).
+      insigniasVisibles.push({
+        id: parte.corner.id,
+        izquierda,
+        arriba,
+        ancho: anchoTotal,
+        alto: altoInsignia
+      });
+      // En compacto el nombre solo se pinta en la curva seleccionada o
+      // enfocada; el resto se queda en el número.
+      if (parte.anchoNombre > 0 && colocada.mostrarNombre === true) {
         parte.nombreTxt.setAttribute('x',
-          (izquierda + parte.ancho + GAP_ETIQUETA + RELLENO_INSIGNIA).toFixed(1));
+          (izquierda + anchoNumero + GAP_ETIQUETA + RELLENO_INSIGNIA).toFixed(1));
         parte.nombreTxt.setAttribute('y', (centroY + 4).toFixed(1));
         parte.nombreTxt.setAttribute('visibility', 'visible');
       } else {
@@ -1827,6 +2029,7 @@ export function renderTrackMap(container, circuit, options = {}) {
           numerosVisibles && activo === parte.corner.id ? '0' : '-1');
       }
     }
+    actualizarAvisoCompacto();
   }
 
   // ----- repintado agrupado por rAF -----
@@ -2044,6 +2247,7 @@ export function renderTrackMap(container, circuit, options = {}) {
           svg.setAttribute('aria-label', 'Mapa del circuito');
           for (const marker of markerById.values()) marker.setAttribute('tabindex', '-1');
         }
+        actualizarAvisoCompacto();
       } else if (name === 'car') {
         cocheActivo = visto;
         if (visto) {

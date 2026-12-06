@@ -1,7 +1,8 @@
 // Tests nativos de Box Line: laptime.js, dom.js, corner-label.js, data.js,
-// glossary.js, track-geometry.js, track-canvas.js, track-map.js (vista previa
-// y zoom), storage.js, compare.js y las funciones puras de effects.js. Pinta
-// el resultado con textContent (sin innerHTML).
+// glossary.js, track-geometry.js, track-canvas.js, track-map.js (vista previa,
+// zoom y etiquetas compactas), storage.js, compare.js, las funciones puras de
+// effects.js y la elección de circuito del analizador. Pinta el resultado con
+// textContent (sin innerHTML).
 
 import { h, s, clear } from './dom.js';
 import { parseLapTime, lapTimeFromParts, splitLapTimeFields, formatLapTime, formatDelta } from './laptime.js';
@@ -22,11 +23,14 @@ import {
 } from './track-canvas.js';
 import {
   renderTrackMap, proporcionMapa, anchoInsignia, separacionMinima, curvaMasCercana,
-  limitarVista, vistaParaRango, nombreInsignia, colocarEtiquetas
+  insigniaEnPunto, limitarVista, vistaParaRango, nombreInsignia, colocarEtiquetas
 } from './track-map.js';
 import { loadUserData, setAlias, addLap, deleteLap, clearAll, bestLap, lapsFor } from './storage.js';
 import { compareLap } from './compare.js';
 import { siguienteGlifo, formatoCuenta } from './effects.js';
+import {
+  decidirGuiaCircuito, etiquetaCircuito, textoAvisoGuiaManual
+} from './pages/analizador.js';
 import * as ui from './ui.js';
 
 ui.init();
@@ -2840,6 +2844,7 @@ test('mapa: vista previa (A4) sin SVG de marcadores y con API vacía', () => {
 
 test('mapa: ancho de insignia según el texto, con estimación de reserva (A1)', () => {
   eq(anchoInsignia('1', () => 8), 22, 'un dígito sigue pareciendo un círculo');
+  eq(anchoInsignia('1', () => 8, 24), 24, 'el mínimo compacto sube a 24 px');
   eq(anchoInsignia('13-14', () => 30), 42, 'medida real + 2×6 de relleno');
   eq(anchoInsignia('3-5', () => 0), 35, 'medida 0: 7,5 px por carácter + 12');
   eq(anchoInsignia('1-2', null), 35, 'sin función de medida: estimación');
@@ -2867,26 +2872,28 @@ test('mapa: el nombre de la insignia se recorta a 22 caracteres con «…»', ()
 test('mapa: la insignia de un óvalo no repite «Curva N» junto al número (N-2)', () => {
   const medir = (texto) => Array.from(String(texto)).length * 6;
   const conNombre = colocarEtiquetas(
-    [{ id: 'o1', number: '1', name: 'Curva 1', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+    [{ id: 'o1', number: '1', name: 'Curva 1', x: 170, y: 105, fuera: [1, 0] }], 800, 520, medir);
   const sinNombre = colocarEtiquetas(
-    [{ id: 'o1', number: '1', name: '', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+    [{ id: 'o1', number: '1', name: '', x: 170, y: 105, fuera: [1, 0] }], 800, 520, medir);
   eq(conNombre.length, 1, 'una etiqueta');
+  eq(conNombre[0].compacto, false, 'con sitio, no hay modo compacto');
   eq(conNombre[0].ancho, sinNombre[0].ancho, 'solo cuenta el número, no «Curva 1»');
   // «Curvas 1 y 2» también se reconoce como nombre ya numerado.
   const doble = colocarEtiquetas(
-    [{ id: 'o2', number: '1-2', name: 'Curvas 1 y 2', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+    [{ id: 'o2', number: '1-2', name: 'Curvas 1 y 2', x: 170, y: 105, fuera: [1, 0] }], 800, 520, medir);
   const soloNumero = colocarEtiquetas(
-    [{ id: 'o2', number: '1-2', name: '', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+    [{ id: 'o2', number: '1-2', name: '', x: 170, y: 105, fuera: [1, 0] }], 800, 520, medir);
   eq(doble[0].ancho, soloNumero[0].ancho, 'tampoco repite «Curvas 1 y 2»');
   // Un nombre propio que empieza por «Curva» sí se pinta (ux-13, N-1).
   const propia = colocarEtiquetas(
-    [{ id: 'o3', number: '3', name: 'Curva Grande', x: 170, y: 105, fuera: [1, 0] }], 340, 210, medir);
+    [{ id: 'o3', number: '3', name: 'Curva Grande', x: 170, y: 105, fuera: [1, 0] }], 800, 520, medir);
+  eq(propia[0].mostrarNombre, true, '«Curva Grande» se sigue viendo');
   ok(propia[0].ancho > soloNumero[0].ancho, '«Curva Grande» se sigue viendo');
 });
 
-// 10 curvas apiñadas dentro de 340×210: la regla del 04-12-2026 es que TODAS
-// muestran «número + nombre», nunca se solapan ni se salen del mapa y las que
-// se alejan de su curva llevan línea guía.
+// 10 curvas apiñadas dentro de 340×210: con la política del 05-12-2026 el
+// mapa no puede llenarse de etiquetas con nombre, así que pasa a compacto,
+// nunca se solapan ni se salen del mapa y las que se alejan llevan línea guía.
 function curvasJuntas() {
   const lista = [];
   for (let i = 1; i <= 10; i++) {
@@ -2911,19 +2918,37 @@ function curvasSolapan(a, b) {
     && b.arriba < a.arriba + a.alto;
 }
 
-test('mapa: las etiquetas apiñadas caben todas, sin solaparse ni salirse', () => {
+test('mapa: con sitio, las insignias llevan número y nombre', () => {
+  const curvas = [
+    { id: 'n1', number: '1', name: 'La Source', x: 120, y: 210, fuera: [1, 0] },
+    { id: 'n2', number: '2', name: 'Eau Rouge', x: 400, y: 210, fuera: [1, 0] },
+    { id: 'n3', number: '3', name: 'Les Combes', x: 680, y: 210, fuera: [-1, 0] }
+  ];
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const colocadas = colocarEtiquetas(curvas, 800, 420, medir);
+  eq(colocadas.length, 3, 'todas las curvas tienen etiqueta');
+  for (const colocada of colocadas) {
+    eq(colocada.compacto, false, `${colocada.id} sin modo compacto`);
+    eq(colocada.mostrarNombre, true, `${colocada.id} con nombre`);
+    ok(colocada.ancho >= 22 + 4 + 22, `${colocada.id} incluye el nombre`);
+    ok(colocada.alto === 22, `${colocada.id} mantiene el alto de la insignia`);
+  }
+});
+
+test('mapa: las etiquetas apiñadas pasan a compacto, sin solaparse ni salirse', () => {
   const curvas = curvasJuntas();
   const medir = (texto) => Array.from(String(texto)).length * 6;
   const colocadas = colocarEtiquetas(curvas, 340, 210, medir);
   eq(colocadas.length, 10, 'todas las curvas tienen etiqueta');
   for (const colocada of colocadas) {
+    eq(colocada.compacto, true, `${colocada.id} en modo compacto`);
+    eq(colocada.mostrarNombre, false, `${colocada.id} sin nombre`);
+    ok(colocada.ancho <= 30, `${colocada.id} solo ocupa el número`);
     ok(colocada.izquierda >= 0 && colocada.arriba >= 0
       && colocada.izquierda + colocada.ancho <= 340
       && colocada.arriba + colocada.alto <= 210,
     `${colocada.id} no se sale del mapa`);
-    ok(colocada.ancho >= 22 + 4 + 22,
-      `${colocada.id} incluye el nombre, no solo el número`);
-    ok(colocada.alto === 22, `${colocada.id} mantiene el alto de la insignia`);
+    ok(colocada.alto === 24, `${colocada.id} mide 24 px de alto`);
   }
   for (let i = 0; i < colocadas.length; i++) {
     for (let j = i + 1; j < colocadas.length; j++) {
@@ -2984,6 +3009,118 @@ test('mapa: la colocación es determinista y coloca primero la seleccionada', ()
   ok(conSeleccion.length === curvas.length, 'la selección no descarta ninguna etiqueta');
 });
 
+test('mapa: el modo compacto entra por ancho y los nombres vuelven con el zoom', () => {
+  const curvas = [
+    { id: 'm1', number: '1', name: 'Uno', x: 60, y: 70, fuera: [1, 0] },
+    { id: 'm2', number: '2', name: 'Dos', x: 330, y: 70, fuera: [-1, 0] },
+    { id: 'm3', number: '3', name: 'Tres', x: 195, y: 240, fuera: [1, 0] }
+  ];
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const compactas = colocarEtiquetas(curvas, 390, 300, medir);
+  eq(compactas.length, 3, 'todas las curvas tienen etiqueta');
+  for (const colocada of compactas) {
+    eq(colocada.compacto, true, `${colocada.id} en compacto por ancho`);
+    eq(colocada.mostrarNombre, false, `${colocada.id} solo con el número`);
+    ok(colocada.ancho <= 30, `${colocada.id} no engorda la insignia`);
+    eq(colocada.alto, 24, `${colocada.id} mide 24 px de alto`);
+  }
+  // Con zoom manda el encaje real: como hay sitio, vuelven los nombres
+  // (misma regla de solapes y superficie).
+  const conZoom = colocarEtiquetas(curvas, 390, 300, medir, null, { escala: 2 });
+  for (const colocada of conZoom) {
+    eq(colocada.compacto, false, `${colocada.id} sin compacto al acercar`);
+    eq(colocada.mostrarNombre, true, `${colocada.id} recupera el nombre`);
+    ok(colocada.ancho > 30, `${colocada.id} incluye el nombre`);
+  }
+});
+
+test('mapa: el compacto no entra en escritorio aunque una etiqueta se desplace (A-2)', () => {
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  // 15 curvas repartidas por un mapa de escritorio: con sitio de sobra, una
+  // etiqueta que tenga que apartarse no basta para cambiar de modo (ux-14).
+  const escritorio = [];
+  for (let i = 1; i <= 15; i++) {
+    escritorio.push({
+      id: `e${i}`,
+      number: String(i),
+      name: `Nombre ${i}`,
+      x: 90 + ((i - 1) % 5) * 240,
+      y: 80 + Math.floor((i - 1) / 5) * 200,
+      fuera: [i % 2 === 0 ? -1 : 1, 0]
+    });
+  }
+  const enEscritorio = colocarEtiquetas(escritorio, 1200, 600, medir);
+  eq(enEscritorio.length, 15, 'escritorio: todas las curvas tienen etiqueta');
+  for (const colocada of enEscritorio) {
+    eq(colocada.compacto, false, `escritorio: ${colocada.id} no pasa a compacto`);
+    eq(colocada.mostrarNombre, true, `escritorio: ${colocada.id} conserva el nombre`);
+    eq(colocada.alto, 22, `escritorio: ${colocada.id} mide 22 px de alto`);
+  }
+  // Las mismas 15 curvas en un mapa de móvil (390 px de ancho, sin zoom).
+  const movil = [];
+  for (let i = 1; i <= 15; i++) {
+    movil.push({
+      id: `v${i}`,
+      number: String(i),
+      name: `Nombre ${i}`,
+      x: 30 + ((i - 1) % 5) * 80,
+      y: 40 + Math.floor((i - 1) / 5) * 80,
+      fuera: [i % 2 === 0 ? -1 : 1, 0]
+    });
+  }
+  const enMovil = colocarEtiquetas(movil, 390, 300, medir);
+  eq(enMovil.length, 15, 'móvil: todas las curvas tienen etiqueta');
+  for (const colocada of enMovil) {
+    eq(colocada.compacto, true, `móvil: ${colocada.id} pasa a compacto por ancho`);
+    eq(colocada.mostrarNombre, false, `móvil: ${colocada.id} solo con el número`);
+  }
+});
+
+test('mapa: si las insignias con nombre ocupan más del 30 % del área, el mapa pasa a compacto', () => {
+  const curvas = [];
+  for (let i = 1; i <= 15; i++) {
+    curvas.push({
+      id: `p${i}`,
+      number: String(i),
+      name: `Trazado amplio numero ${i}`,
+      x: 60 + ((i - 1) % 5) * 140,
+      y: 50 + Math.floor((i - 1) / 5) * 50,
+      fuera: [1, 0]
+    });
+  }
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  // 700 px de ancho pasa el umbral de 640: el compacto solo puede entrar por
+  // la superficie de las insignias con nombre (más del 30 % del área).
+  const colocadas = colocarEtiquetas(curvas, 700, 200, medir);
+  eq(colocadas.length, 15, 'todas las curvas tienen etiqueta');
+  for (const colocada of colocadas) {
+    eq(colocada.compacto, true, `${colocada.id} en compacto por superficie`);
+    eq(colocada.mostrarNombre, false, `${colocada.id} solo con el número`);
+  }
+});
+
+test('mapa: la curva seleccionada conserva su nombre en modo compacto', () => {
+  const curvas = [
+    { id: 'k1', number: '1', name: 'Uno', x: 60, y: 70, fuera: [1, 0] },
+    { id: 'k2', number: '2', name: 'Dos', x: 330, y: 70, fuera: [-1, 0] },
+    { id: 'k3', number: '3', name: 'Tres', x: 195, y: 240, fuera: [1, 0] }
+  ];
+  const medir = (texto) => Array.from(String(texto)).length * 6;
+  const colocadas = colocarEtiquetas(curvas, 390, 300, medir, 'k2');
+  eq(colocadas[0].id, 'k2', 'la seleccionada se coloca primero');
+  eq(colocadas[0].compacto, true, 'sigue en modo compacto');
+  eq(colocadas[0].mostrarNombre, true, 'la seleccionada conserva el nombre');
+  eq(colocadas[0].nombre, 'Dos', 'el nombre visible es el suyo');
+  eq(colocadas[0].anchoNumero, 24,
+    'la zona del número mide 24 px también en la seleccionada (B-1)');
+  ok(colocadas[0].ancho > colocadas[1].ancho,
+    'su insignia es más ancha que la de solo número');
+  for (const colocada of colocadas.slice(1)) {
+    eq(colocada.mostrarNombre, false, `${colocada.id} sigue solo con el número`);
+    eq(colocada.anchoNumero, 24, `${colocada.id} también usa la zona de 24 px`);
+  }
+});
+
 test('mapa: sin curvas válidas la colocación devuelve una lista vacía', () => {
   eq(colocarEtiquetas(null, 340, 210, () => 0).length, 0, 'sin lista');
   eq(colocarEtiquetas([], 340, 210, () => 0).length, 0, 'lista vacía');
@@ -3003,6 +3140,30 @@ test('mapa: el toque elige la curva más cercana, no la posterior del DOM (M2)',
   eq(curvaMasCercana([40, 10], marcadores, 5), null, 'con un umbral más corto');
   eq(curvaMasCercana([10, 10], null, 30), null, 'sin marcadores no lanza');
   eq(curvaMasCercana(['x', 1], marcadores, 30), null, 'punto inválido');
+});
+
+test('mapa: el toque dentro de una insignia elige esa curva antes que la más cercana (B-3)', () => {
+  const insignias = [
+    { id: 'a', izquierda: 10, arriba: 20, ancho: 30, alto: 24 },
+    { id: 'b', izquierda: 60, arriba: 20, ancho: 120, alto: 24 }
+  ];
+  eq(insigniaEnPunto([15, 25], insignias), 'a', 'dentro de la primera');
+  eq(insigniaEnPunto([40, 44], insignias), 'a', 'en la esquina opuesta de la primera');
+  eq(insigniaEnPunto([60, 20], insignias), 'b', 'en la esquina de la segunda');
+  eq(insigniaEnPunto([180, 44], insignias), 'b', 'en el borde opuesto de la segunda');
+  eq(insigniaEnPunto([55, 30], insignias), null, 'entre dos insignias no elige');
+  eq(insigniaEnPunto([10, 10], insignias), null, 'fuera por arriba');
+  eq(insigniaEnPunto(['x', 1], insignias), null, 'punto inválido');
+  eq(insigniaEnPunto([15, 25], null), null, 'sin insignias no lanza');
+  eq(insigniaEnPunto([15, 25], [{ id: 'r', izquierda: 0, arriba: 0, ancho: 0, alto: 10 }]),
+    null, 'un rectángulo sin ancho se ignora');
+  // Si dos insignias se solapan, gana la última pintada, que es la de encima.
+  const solapadas = [
+    { id: 'fondo', izquierda: 0, arriba: 0, ancho: 100, alto: 24 },
+    { id: 'encima', izquierda: 50, arriba: 0, ancho: 100, alto: 24 }
+  ];
+  eq(insigniaEnPunto([70, 10], solapadas), 'encima', 'gana la insignia de encima');
+  eq(insigniaEnPunto([20, 10], solapadas), 'fondo', 'fuera del solape, la de fondo');
 });
 
 // ---------- track-canvas.js: revelado progresivo de la trazada ----------
@@ -3472,6 +3633,71 @@ test('effects: siguienteGlifo admite entradas raras sin romperse', () => {
   const glifo = siguienteGlifo(NaN, Infinity);
   eq(glifo.length, 1, 'un carácter');
   ok(!/\s/.test(glifo), 'sin espacios');
+});
+
+// ---------- pages/analizador.js: elección de circuito (ux-15) ----------
+
+const SESION_OULTON = {
+  trackDisplayName: 'Oulton Park Circuit',
+  trackConfig: 'Island Historic',
+  trackLengthKm: 3.5309
+};
+const CIRCUITO_OULTON = {
+  id: 'oulton-park',
+  name: 'Oulton Park Circuit',
+  layout: 'International',
+  lengthKm: 4.307
+};
+
+test('analizador: la detección automática no monta la guía de otro trazado', () => {
+  const decision = decidirGuiaCircuito(SESION_OULTON, CIRCUITO_OULTON, false);
+  eq(decision.montar, false, 'no se monta la guía');
+  ok(typeof decision.aviso === 'string', 'hay aviso');
+  ok(decision.aviso.startsWith('Tu .ibt es de Oulton Park Circuit · Island Historic (3,531 km).'),
+    `el aviso nombra el .ibt (${decision.aviso})`);
+  ok(decision.aviso.includes('sin guía de curvas para este trazado.'),
+    'el aviso explica que no hay guía');
+});
+
+test('analizador: la elección manual manda y avisa de la diferencia', () => {
+  const decision = decidirGuiaCircuito(SESION_OULTON, CIRCUITO_OULTON, true);
+  eq(decision.montar, true, 'se monta la guía pedida');
+  eq(decision.aviso,
+    'La guía es de Oulton Park Circuit · International (4,307 km) y tu .ibt es de '
+    + 'Oulton Park Circuit · Island Historic (3,531 km): el mapa y las curvas pueden no coincidir.',
+    'aviso visible de la elección manual');
+  eq(decision.aviso, textoAvisoGuiaManual(SESION_OULTON, CIRCUITO_OULTON),
+    'mismo texto que la función de aviso');
+});
+
+test('analizador: con el mismo trazado se monta sin aviso', () => {
+  const sesion = {
+    trackDisplayName: 'Charlotte Motor Speedway',
+    trackConfig: '2025 Roval',
+    trackLengthKm: 3.6157
+  };
+  const circuito = {
+    id: 'charlotte-roval',
+    name: 'Charlotte Motor Speedway',
+    layout: 'Roval',
+    lengthKm: 3.669
+  };
+  for (const manual of [true, false]) {
+    const decision = decidirGuiaCircuito(sesion, circuito, manual);
+    eq(decision.montar, true, `se monta (manual: ${manual})`);
+    eq(decision.aviso, null, `sin aviso (manual: ${manual})`);
+  }
+  eq(decidirGuiaCircuito(sesion, null, true).montar, false, 'sin circuito no se monta');
+});
+
+test('analizador: la opción del selector distingue el trazado', () => {
+  eq(etiquetaCircuito({ name: 'Charlotte Motor Speedway', layout: 'Óvalo' }),
+    'Charlotte Motor Speedway (Óvalo)', 'óvalo');
+  eq(etiquetaCircuito({ name: 'Charlotte Motor Speedway', layout: 'Roval' }),
+    'Charlotte Motor Speedway (Roval)', 'roval');
+  eq(etiquetaCircuito({ name: 'Circuit de Spa-Francorchamps', layout: '  ' }),
+    'Circuit de Spa-Francorchamps', 'sin trazado no deja paréntesis vacío');
+  eq(etiquetaCircuito(null), '', 'sin circuito');
 });
 
 // ---------- pintar resultados ----------

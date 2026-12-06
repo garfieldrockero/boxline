@@ -3,7 +3,7 @@
   "name": "Nashville Superspeedway",
   "layout": "Óvalo",
   "country": "Estados Unidos",
-  "lengthKm": 2.109,
+  "lengthKm": 2.145,
   "direction": "ccw",
   "geometry": {
     "originLat": 36.0464723,

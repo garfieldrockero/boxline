@@ -321,6 +321,7 @@ function asignarConductor(entrada, clave, valorBruto) {
 export function parseSessionInfo(text) {
   const salida = {
     trackName: null,
+    trackDisplayName: null,
     trackConfig: null,
     trackLengthKm: null,
     trackId: null,
@@ -400,11 +401,13 @@ export function parseSessionInfo(text) {
   }
 
   const nombreCircuito = weekend.TrackName;
+  const nombreVisible = weekend.TrackDisplayName;
   const nombreConfig = weekend.TrackConfigName;
   const longitud = weekend.TrackLength;
   const idCircuito = weekend.TrackID;
 
   salida.trackName = limpiarTexto(nombreCircuito, 120);
+  salida.trackDisplayName = limpiarTexto(nombreVisible, 120);
   salida.trackConfig = limpiarTexto(nombreConfig, 120);
   salida.trackLengthKm = parseLongitudKm(longitud);
   salida.trackId = parseEntero(idCircuito);
@@ -418,6 +421,209 @@ export function parseSessionInfo(text) {
   }
 
   return salida;
+}
+
+// ---------- identificación del circuito de la sesión (helpers puros) ----------
+//
+// No son parte del contrato original del lector, pero viven aquí para poder
+// probarlos desde tests-ibt.js sin importar la página del analizador (que
+// arranca la interfaz al importarse). Solo leen `session` y el índice ya
+// validado de data/circuits.json: no hacen fetch ni tocan el DOM.
+
+export const TOLERANCIA_TRAZADO = 0.03; // 3 % de diferencia de longitud
+const TOLERANCIA_LONGITUD_KM = 0.25;
+
+// Palabras que no distinguen un circuito de otro. Se comparan ya
+// normalizadas (sin acentos).
+const PALABRAS_SIN_VALOR = new Set([
+  'circuit', 'circuito', 'raceway', 'speedway', 'motor', 'motorsport', 'motorpark',
+  'park', 'parque', 'international', 'internacional', 'the', 'la', 'el', 'los', 'las',
+  'de', 'del', 'of', 'and', 'y', 'racing', 'race', 'course', 'track', 'grand', 'prix',
+  'gp', 'sports', 'sport', 'club', 'autodromo', 'autodrome'
+]);
+
+function normalizaNombre(valor) {
+  return String(valor === null || valor === undefined ? '' : valor)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+// Lista corta de alias de un circuito: solo textos, normalizados y sin
+// repetir. Un índice fabricado no puede hacer recorrer miles de alias.
+function aliasDeCircuito(extra, maximo = 8) {
+  const salida = [];
+  if (!Array.isArray(extra)) return salida;
+  for (const valor of extra) {
+    if (typeof valor !== 'string') continue;
+    const limpio = normalizaNombre(valor);
+    if (limpio.length === 0 || salida.includes(limpio)) continue;
+    salida.push(limpio);
+    if (salida.length >= maximo) break;
+  }
+  return salida;
+}
+
+function palabrasSignificativas(nombre) {
+  const salida = [];
+  const vistos = new Set();
+  for (const palabra of normalizaNombre(nombre).split(' ')) {
+    if (palabra.length < 2) continue;
+    if (/^[0-9]+$/.test(palabra)) continue;
+    if (PALABRAS_SIN_VALOR.has(palabra)) continue;
+    if (vistos.has(palabra)) continue;
+    vistos.add(palabra);
+    salida.push(palabra);
+    if (salida.length >= 8) break;
+  }
+  return salida;
+}
+
+function palabraEnTexto(texto, compacto, palabra) {
+  if (texto === palabra
+    || texto.startsWith(palabra + ' ')
+    || texto.endsWith(' ' + palabra)
+    || texto.includes(' ' + palabra + ' ')) {
+    return true;
+  }
+  // Nombres internos de iRacing sin espacios («roadatlanta»): solo se
+  // aceptan palabras de 4 letras o más para no disparar falsos positivos.
+  return palabra.length >= 4 && compacto.includes(palabra);
+}
+
+function desempatarPorLongitud(candidatos, session) {
+  const largo = Number(session && session.trackLengthKm);
+  if (!Number.isFinite(largo) || largo <= 0) return candidatos.length === 1 ? candidatos[0] : null;
+
+  const cerca = candidatos.filter((c) => {
+    const km = Number(c && c.lengthKm);
+    return Number.isFinite(km) && km > 0 && Math.abs(km - largo) <= TOLERANCIA_LONGITUD_KM;
+  });
+  // Con un solo candidato se devuelve aunque la longitud no cuadre: así la
+  // página puede avisar de que es otro trazado (Oulton Island Historic).
+  if (candidatos.length === 1) return candidatos[0];
+  if (cerca.length === 0) return null;
+  if (cerca.length === 1) return cerca[0];
+  const lista = cerca;
+
+  let mejor = null;
+  let mejorDiferencia = Infinity;
+  let empatado = false;
+  for (const c of lista) {
+    const km = Number(c && c.lengthKm);
+    if (!Number.isFinite(km) || km <= 0) continue;
+    const diferencia = Math.abs(km - largo);
+    if (diferencia < mejorDiferencia - 1e-9) {
+      mejor = c;
+      mejorDiferencia = diferencia;
+      empatado = false;
+    } else if (Math.abs(diferencia - mejorDiferencia) <= 1e-9) {
+      empatado = true;
+    }
+  }
+  if (mejor !== null && !empatado) return mejor;
+  return null;
+}
+
+// reconocerCircuito(session, circuits, aliasMap?) → circuito del índice o null.
+// Capas, de la más fiable a la más laxa:
+//   (a) alias explícitos: id, name y aliasMap[id] contra TrackName o
+//       TrackDisplayName;
+//   (b) nombre visible normalizado igual al name o a un alias del índice;
+//   (c) todas las palabras significativas del name del índice contenidas en
+//       TrackDisplayName + TrackName.
+// Con varios candidatos desempata la longitud de la sesión (|Δ| ≤ 0,25 km).
+export function reconocerCircuito(session, circuits, aliasMap = null) {
+  if (!session || typeof session !== 'object') return null;
+  if (!Array.isArray(circuits) || circuits.length === 0) return null;
+
+  const display = normalizaNombre(session.trackDisplayName);
+  const track = normalizaNombre(session.trackName);
+  if (display.length < 3 && track.length < 3) return null;
+  const texto = `${display} ${track}`.trim();
+  const compacto = texto.replace(/ /g, '');
+  const extra = aliasMap && typeof aliasMap === 'object' ? aliasMap : null;
+
+  const aliasExplicitos = (c) => {
+    const lista = [];
+    if (!c || typeof c !== 'object') return lista;
+    const id = normalizaNombre(c.id);
+    const nombre = normalizaNombre(c.name);
+    if (id.length > 0) lista.push(id);
+    if (nombre.length > 0) lista.push(nombre);
+    if (extra !== null) {
+      for (const alias of aliasDeCircuito(extra[c.id])) {
+        if (!lista.includes(alias)) lista.push(alias);
+      }
+    }
+    return lista;
+  };
+
+  const aliasDelIndice = (c) => {
+    const lista = aliasDeCircuito(c && c.aliases);
+    const nombre = normalizaNombre(c && c.name);
+    if (nombre.length > 0 && !lista.includes(nombre)) lista.push(nombre);
+    return lista;
+  };
+
+  let candidatos = circuits.filter((c) => {
+    const propios = aliasExplicitos(c);
+    if (track.length >= 3 && propios.includes(track)) return true;
+    return display.length >= 3 && propios.includes(display);
+  });
+
+  if (candidatos.length === 0 && display.length >= 3) {
+    candidatos = circuits.filter((c) => aliasDelIndice(c).includes(display));
+  }
+
+  if (candidatos.length === 0 && texto.length > 0) {
+    candidatos = circuits.filter((c) => {
+      const palabras = palabrasSignificativas(c && c.name);
+      if (palabras.length === 0) return false;
+      for (const palabra of palabras) {
+        if (!palabraEnTexto(texto, compacto, palabra)) return false;
+      }
+      return true;
+    });
+  }
+
+  if (candidatos.length === 0) return null;
+  return desempatarPorLongitud(candidatos, session);
+}
+
+// ¿El circuito de la web es un trazado distinto del que trae el .ibt? Se
+// compara la longitud declarada por iRacing con la del índice: más de un 3 %
+// de diferencia ya no es el mismo trazado. Sin longitud en la sesión no se
+// puede afirmar nada y se devuelve false.
+export function trazadoDistinto(session, circuit) {
+  if (!circuit || typeof circuit !== 'object') return false;
+  const sesionKm = Number(session && session.trackLengthKm);
+  const guiaKm = Number(circuit.lengthKm);
+  if (!Number.isFinite(sesionKm) || sesionKm <= 0) return false;
+  if (!Number.isFinite(guiaKm) || guiaKm <= 0) return false;
+  return Math.abs(guiaKm - sesionKm) / guiaKm > TOLERANCIA_TRAZADO;
+}
+
+function formatearKm(valor) {
+  const km = Number(valor);
+  if (!Number.isFinite(km) || km <= 0) return '—';
+  return km.toFixed(3).replace('.', ',');
+}
+
+// Aviso para la persona cuando el circuito se reconoce pero el trazado no es
+// el de la guía. Texto plano: la página lo pinta con textContent/h().
+export function textoAvisoTrazado(session, circuit) {
+  const display = limpiarTexto(session && session.trackDisplayName, 120)
+    || limpiarTexto(session && session.trackName, 120)
+    || 'un circuito sin nombre';
+  const config = limpiarTexto(session && session.trackConfig, 120) || 'sin configuración';
+  const nombreGuia = limpiarTexto(circuit && circuit.name, 120) || 'el circuito de la web';
+  const layout = limpiarTexto(circuit && circuit.layout, 120) || 'sin trazado';
+  return `Tu .ibt es de ${display} · ${config} (${formatearKm(session && session.trackLengthKm)} km). `
+    + `Box Line tiene ${nombreGuia} · ${layout} (${formatearKm(circuit && circuit.lengthKm)} km): `
+    + 'sin guía de curvas para este trazado.';
 }
 
 // ---------- lectura del fichero ----------

@@ -1,0 +1,3593 @@
+{
+  "id": "nurburgring-nordschleife",
+  "name": "Nürburgring Nordschleife",
+  "layout": "Nordschleife",
+  "country": "Alemania",
+  "lengthKm": 20.832,
+  "direction": "cw",
+  "geometry": {
+    "originLat": 50.3768618,
+    "originLon": 6.9499778,
+    "widthM": 12,
+    "lengthM": 20832.3,
+    "points": [
+      [
+        -180.0348201263966,
+        4247.320777548066
+      ],
+      [
+        -212.8,
+        4307.2
+      ],
+      [
+        -229.2,
+        4326.9
+      ],
+      [
+        -245.4,
+        4341.5
+      ],
+      [
+        -285.3,
+        4367.2
+      ],
+      [
+        -350.9,
+        4397.1
+      ],
+      [
+        -380.8,
+        4403.2
+      ],
+      [
+        -399.4,
+        4402.6
+      ],
+      [
+        -422.0,
+        4397.7
+      ],
+      [
+        -539.2,
+        4339.0
+      ],
+      [
+        -581.5,
+        4325.7
+      ],
+      [
+        -619.4,
+        4320.0
+      ],
+      [
+        -717.0,
+        4312.7
+      ],
+      [
+        -730.1,
+        4314.7
+      ],
+      [
+        -761.6,
+        4329.2
+      ],
+      [
+        -783.3,
+        4334.7
+      ],
+      [
+        -799.0,
+        4332.9
+      ],
+      [
+        -817.3,
+        4323.8
+      ],
+      [
+        -849.0,
+        4295.3
+      ],
+      [
+        -858.7,
+        4283.5
+      ],
+      [
+        -866.7,
+        4270.5
+      ],
+      [
+        -879.3,
+        4240.8
+      ],
+      [
+        -891.9,
+        4220.9
+      ],
+      [
+        -946.1,
+        4184.1
+      ],
+      [
+        -955.1,
+        4174.7
+      ],
+      [
+        -962.7,
+        4160.0
+      ],
+      [
+        -970.5,
+        4131.9
+      ],
+      [
+        -975.0,
+        4122.6
+      ],
+      [
+        -984.3,
+        4112.6
+      ],
+      [
+        -1002.9,
+        4104.3
+      ],
+      [
+        -1132.9,
+        4083.4
+      ],
+      [
+        -1148.8,
+        4078.3
+      ],
+      [
+        -1162.2,
+        4068.9
+      ],
+      [
+        -1174.8,
+        4050.7
+      ],
+      [
+        -1182.9,
+        3991.6
+      ],
+      [
+        -1196.5,
+        3967.8
+      ],
+      [
+        -1215.1,
+        3952.2
+      ],
+      [
+        -1460.2,
+        3783.7
+      ],
+      [
+        -1488.3,
+        3761.2
+      ],
+      [
+        -1515.7,
+        3733.9
+      ],
+      [
+        -1702.2,
+        3505.5
+      ],
+      [
+        -1715.0,
+        3483.1
+      ],
+      [
+        -1720.2,
+        3462.2
+      ],
+      [
+        -1726.9,
+        3366.9
+      ],
+      [
+        -1720.9,
+        3341.9
+      ],
+      [
+        -1680.1,
+        3245.9
+      ],
+      [
+        -1668.7,
+        3211.7
+      ],
+      [
+        -1649.2,
+        3095.5
+      ],
+      [
+        -1643.6,
+        3023.3
+      ],
+      [
+        -1656.0,
+        2876.8
+      ],
+      [
+        -1663.0,
+        2832.9
+      ],
+      [
+        -1681.1,
+        2761.5
+      ],
+      [
+        -1694.8,
+        2722.3
+      ],
+      [
+        -1717.4,
+        2669.3
+      ],
+      [
+        -1767.3,
+        2562.9
+      ],
+      [
+        -1843.1,
+        2373.7
+      ],
+      [
+        -1856.1,
+        2346.9
+      ],
+      [
+        -1880.3,
+        2310.3
+      ],
+      [
+        -1917.3,
+        2270.1
+      ],
+      [
+        -1946.2,
+        2246.7
+      ],
+      [
+        -1979.0,
+        2227.3
+      ],
+      [
+        -2114.7,
+        2164.8
+      ],
+      [
+        -2129.4,
+        2152.1
+      ],
+      [
+        -2136.8,
+        2140.9
+      ],
+      [
+        -2140.4,
+        2131.2
+      ],
+      [
+        -2142.6,
+        2113.4
+      ],
+      [
+        -2138.8,
+        2093.4
+      ],
+      [
+        -2130.6,
+        2078.4
+      ],
+      [
+        -2115.8,
+        2064.1
+      ],
+      [
+        -2106.6,
+        2058.6
+      ],
+      [
+        -1932.2,
+        1986.7
+      ],
+      [
+        -1890.9,
+        1967.1
+      ],
+      [
+        -1858.4,
+        1946.2
+      ],
+      [
+        -1810.2,
+        1900.8
+      ],
+      [
+        -1733.8,
+        1848.4
+      ],
+      [
+        -1636.1,
+        1746.8
+      ],
+      [
+        -1601.1,
+        1714.3
+      ],
+      [
+        -1540.8,
+        1665.7
+      ],
+      [
+        -1496.0,
+        1619.2
+      ],
+      [
+        -1481.3,
+        1600.9
+      ],
+      [
+        -1462.7,
+        1571.8
+      ],
+      [
+        -1401.1,
+        1424.0
+      ],
+      [
+        -1397.9,
+        1402.2
+      ],
+      [
+        -1401.9,
+        1309.4
+      ],
+      [
+        -1395.1,
+        1282.0
+      ],
+      [
+        -1384.4,
+        1263.6
+      ],
+      [
+        -1375.8,
+        1254.8
+      ],
+      [
+        -1328.8,
+        1221.6
+      ],
+      [
+        -1312.9,
+        1190.8
+      ],
+      [
+        -1310.4,
+        1182.1
+      ],
+      [
+        -1312.0,
+        1167.7
+      ],
+      [
+        -1319.6,
+        1155.2
+      ],
+      [
+        -1336.1,
+        1137.7
+      ],
+      [
+        -1341.7,
+        1123.9
+      ],
+      [
+        -1341.9,
+        1108.8
+      ],
+      [
+        -1337.5,
+        1095.2
+      ],
+      [
+        -1289.8,
+        1046.9
+      ],
+      [
+        -1186.1,
+        968.3
+      ],
+      [
+        -1166.9,
+        951.2
+      ],
+      [
+        -1099.6,
+        874.1
+      ],
+      [
+        -959.7,
+        738.5
+      ],
+      [
+        -892.2,
+        643.3
+      ],
+      [
+        -878.7,
+        606.8
+      ],
+      [
+        -876.6,
+        570.6
+      ],
+      [
+        -904.6,
+        451.9
+      ],
+      [
+        -911.4,
+        428.5
+      ],
+      [
+        -919.0,
+        414.3
+      ],
+      [
+        -929.8,
+        404.5
+      ],
+      [
+        -949.3,
+        396.2
+      ],
+      [
+        -962.3,
+        394.8
+      ],
+      [
+        -1010.6,
+        396.9
+      ],
+      [
+        -1036.0,
+        388.6
+      ],
+      [
+        -1086.3,
+        359.3
+      ],
+      [
+        -1155.8,
+        307.5
+      ],
+      [
+        -1163.8,
+        297.0
+      ],
+      [
+        -1169.6,
+        275.2
+      ],
+      [
+        -1167.0,
+        257.2
+      ],
+      [
+        -1154.8,
+        240.5
+      ],
+      [
+        -1037.0,
+        177.3
+      ],
+      [
+        -1003.4,
+        152.1
+      ],
+      [
+        -960.5,
+        113.6
+      ],
+      [
+        -952.6,
+        101.1
+      ],
+      [
+        -945.9,
+        83.9
+      ],
+      [
+        -942.4,
+        42.6
+      ],
+      [
+        -935.0,
+        20.7
+      ],
+      [
+        -888.7,
+        -55.3
+      ],
+      [
+        -868.3,
+        -80.3
+      ],
+      [
+        -841.3,
+        -99.6
+      ],
+      [
+        -803.1,
+        -113.3
+      ],
+      [
+        -778.1,
+        -113.7
+      ],
+      [
+        -739.6,
+        -106.3
+      ],
+      [
+        -724.5,
+        -100.9
+      ],
+      [
+        -665.4,
+        -65.7
+      ],
+      [
+        -553.8,
+        13.0
+      ],
+      [
+        -541.8,
+        28.5
+      ],
+      [
+        -529.8,
+        60.0
+      ],
+      [
+        -522.7,
+        71.9
+      ],
+      [
+        -513.1,
+        79.3
+      ],
+      [
+        -495.1,
+        83.8
+      ],
+      [
+        -486.9,
+        81.6
+      ],
+      [
+        -481.5,
+        76.9
+      ],
+      [
+        -459.8,
+        42.9
+      ],
+      [
+        -448.0,
+        31.2
+      ],
+      [
+        -431.7,
+        23.2
+      ],
+      [
+        -409.8,
+        18.1
+      ],
+      [
+        -350.4,
+        11.5
+      ],
+      [
+        -195.3,
+        3.7
+      ],
+      [
+        -162.3,
+        8.2
+      ],
+      [
+        -65.9,
+        32.1
+      ],
+      [
+        -46.3,
+        34.8
+      ],
+      [
+        -28.7,
+        30.7
+      ],
+      [
+        -16.9,
+        23.4
+      ],
+      [
+        -8.3,
+        14.3
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        20.0,
+        -34.1
+      ],
+      [
+        26.5,
+        -53.2
+      ],
+      [
+        30.5,
+        -80.0
+      ],
+      [
+        28.2,
+        -146.7
+      ],
+      [
+        35.1,
+        -162.8
+      ],
+      [
+        46.1,
+        -172.6
+      ],
+      [
+        86.0,
+        -192.4
+      ],
+      [
+        144.2,
+        -216.0
+      ],
+      [
+        265.1,
+        -256.4
+      ],
+      [
+        530.1,
+        -315.7
+      ],
+      [
+        558.5,
+        -330.5
+      ],
+      [
+        710.3,
+        -441.6
+      ],
+      [
+        737.6,
+        -450.0
+      ],
+      [
+        753.2,
+        -451.2
+      ],
+      [
+        766.8,
+        -449.3
+      ],
+      [
+        784.4,
+        -440.6
+      ],
+      [
+        799.9,
+        -421.7
+      ],
+      [
+        813.5,
+        -366.8
+      ],
+      [
+        815.2,
+        -339.9
+      ],
+      [
+        806.0,
+        -234.6
+      ],
+      [
+        805.3,
+        -203.0
+      ],
+      [
+        811.5,
+        -85.7
+      ],
+      [
+        817.2,
+        -43.5
+      ],
+      [
+        837.0,
+        18.6
+      ],
+      [
+        852.6,
+        52.9
+      ],
+      [
+        861.9,
+        67.4
+      ],
+      [
+        913.9,
+        126.4
+      ],
+      [
+        940.0,
+        147.3
+      ],
+      [
+        995.4,
+        183.5
+      ],
+      [
+        1165.5,
+        254.6
+      ],
+      [
+        1198.8,
+        265.7
+      ],
+      [
+        1228.1,
+        268.7
+      ],
+      [
+        1388.1,
+        264.3
+      ],
+      [
+        1623.2,
+        290.8
+      ],
+      [
+        1646.9,
+        295.1
+      ],
+      [
+        1790.9,
+        335.8
+      ],
+      [
+        1819.6,
+        347.2
+      ],
+      [
+        1849.5,
+        363.7
+      ],
+      [
+        1877.4,
+        383.8
+      ],
+      [
+        1924.1,
+        423.2
+      ],
+      [
+        1967.1,
+        451.4
+      ],
+      [
+        2088.4,
+        507.8
+      ],
+      [
+        2116.8,
+        513.5
+      ],
+      [
+        2144.5,
+        511.6
+      ],
+      [
+        2193.2,
+        501.3
+      ],
+      [
+        2289.6,
+        450.4
+      ],
+      [
+        2314.2,
+        435.1
+      ],
+      [
+        2400.2,
+        370.0
+      ],
+      [
+        2462.7,
+        314.2
+      ],
+      [
+        2494.3,
+        297.4
+      ],
+      [
+        2541.0,
+        287.5
+      ],
+      [
+        2684.7,
+        265.7
+      ],
+      [
+        2765.7,
+        245.4
+      ],
+      [
+        2774.6,
+        245.6
+      ],
+      [
+        2792.4,
+        253.4
+      ],
+      [
+        2806.9,
+        269.5
+      ],
+      [
+        2810.9,
+        281.9
+      ],
+      [
+        2811.4,
+        293.6
+      ],
+      [
+        2806.4,
+        318.7
+      ],
+      [
+        2795.0,
+        339.1
+      ],
+      [
+        2744.6,
+        381.8
+      ],
+      [
+        2690.3,
+        421.2
+      ],
+      [
+        2652.0,
+        457.2
+      ],
+      [
+        2599.8,
+        494.8
+      ],
+      [
+        2557.7,
+        518.5
+      ],
+      [
+        2546.8,
+        528.7
+      ],
+      [
+        2540.7,
+        545.9
+      ],
+      [
+        2545.3,
+        565.3
+      ],
+      [
+        2559.9,
+        578.8
+      ],
+      [
+        2576.2,
+        581.7
+      ],
+      [
+        2592.2,
+        577.0
+      ],
+      [
+        2601.9,
+        568.6
+      ],
+      [
+        2621.5,
+        524.1
+      ],
+      [
+        2634.3,
+        507.7
+      ],
+      [
+        2694.8,
+        460.5
+      ],
+      [
+        2714.9,
+        452.0
+      ],
+      [
+        2866.6,
+        403.4
+      ],
+      [
+        2885.3,
+        399.0
+      ],
+      [
+        2975.6,
+        386.6
+      ],
+      [
+        2998.0,
+        373.8
+      ],
+      [
+        3068.2,
+        318.0
+      ],
+      [
+        3100.1,
+        282.5
+      ],
+      [
+        3127.9,
+        241.2
+      ],
+      [
+        3140.2,
+        218.3
+      ],
+      [
+        3142.7,
+        195.7
+      ],
+      [
+        3132.1,
+        134.9
+      ],
+      [
+        3133.6,
+        117.2
+      ],
+      [
+        3139.5,
+        103.4
+      ],
+      [
+        3195.5,
+        20.1
+      ],
+      [
+        3208.4,
+        5.8
+      ],
+      [
+        3225.2,
+        -3.7
+      ],
+      [
+        3234.3,
+        -6.1
+      ],
+      [
+        3251.0,
+        -8.1
+      ],
+      [
+        3261.7,
+        -6.6
+      ],
+      [
+        3277.5,
+        -1.7
+      ],
+      [
+        3340.9,
+        30.2
+      ],
+      [
+        3421.4,
+        48.9
+      ],
+      [
+        3492.5,
+        70.7
+      ],
+      [
+        3511.5,
+        79.2
+      ],
+      [
+        3527.9,
+        90.6
+      ],
+      [
+        3543.6,
+        105.9
+      ],
+      [
+        3577.5,
+        155.0
+      ],
+      [
+        3592.3,
+        170.2
+      ],
+      [
+        3613.5,
+        183.1
+      ],
+      [
+        3646.2,
+        196.1
+      ],
+      [
+        3700.1,
+        200.9
+      ],
+      [
+        3718.1,
+        207.6
+      ],
+      [
+        3736.0,
+        222.3
+      ],
+      [
+        3801.1,
+        296.0
+      ],
+      [
+        3822.7,
+        322.4
+      ],
+      [
+        3832.3,
+        339.9
+      ],
+      [
+        3838.4,
+        360.3
+      ],
+      [
+        3839.1,
+        378.0
+      ],
+      [
+        3833.3,
+        406.4
+      ],
+      [
+        3802.5,
+        471.0
+      ],
+      [
+        3780.5,
+        537.2
+      ],
+      [
+        3775.8,
+        561.4
+      ],
+      [
+        3778.9,
+        581.0
+      ],
+      [
+        3788.9,
+        597.5
+      ],
+      [
+        3818.4,
+        627.7
+      ],
+      [
+        3830.0,
+        636.1
+      ],
+      [
+        3857.9,
+        649.4
+      ],
+      [
+        3927.2,
+        664.0
+      ],
+      [
+        3939.7,
+        670.9
+      ],
+      [
+        3950.0,
+        680.9
+      ],
+      [
+        3958.8,
+        701.6
+      ],
+      [
+        3973.3,
+        855.1
+      ],
+      [
+        3968.9,
+        872.5
+      ],
+      [
+        3957.5,
+        889.6
+      ],
+      [
+        3942.0,
+        901.4
+      ],
+      [
+        3924.0,
+        907.8
+      ],
+      [
+        3895.5,
+        909.0
+      ],
+      [
+        3830.6,
+        906.1
+      ],
+      [
+        3731.2,
+        896.4
+      ],
+      [
+        3708.1,
+        898.5
+      ],
+      [
+        3699.6,
+        901.6
+      ],
+      [
+        3680.5,
+        915.4
+      ],
+      [
+        3671.1,
+        931.9
+      ],
+      [
+        3655.8,
+        982.0
+      ],
+      [
+        3577.6,
+        1086.3
+      ],
+      [
+        3559.6,
+        1126.5
+      ],
+      [
+        3541.8,
+        1179.0
+      ],
+      [
+        3540.0,
+        1200.9
+      ],
+      [
+        3549.6,
+        1277.7
+      ],
+      [
+        3546.7,
+        1350.6
+      ],
+      [
+        3550.9,
+        1434.4
+      ],
+      [
+        3549.5,
+        1448.8
+      ],
+      [
+        3544.1,
+        1463.4
+      ],
+      [
+        3502.8,
+        1513.6
+      ],
+      [
+        3481.8,
+        1528.8
+      ],
+      [
+        3455.7,
+        1538.6
+      ],
+      [
+        3383.4,
+        1555.8
+      ],
+      [
+        3362.2,
+        1566.0
+      ],
+      [
+        3345.4,
+        1579.5
+      ],
+      [
+        3262.5,
+        1665.0
+      ],
+      [
+        3239.0,
+        1694.4
+      ],
+      [
+        3169.2,
+        1835.1
+      ],
+      [
+        3147.4,
+        1864.0
+      ],
+      [
+        3114.1,
+        1894.4
+      ],
+      [
+        3094.1,
+        1907.4
+      ],
+      [
+        3047.9,
+        1929.4
+      ],
+      [
+        2996.0,
+        1971.1
+      ],
+      [
+        2968.4,
+        1987.0
+      ],
+      [
+        2941.0,
+        1996.6
+      ],
+      [
+        2878.1,
+        2009.0
+      ],
+      [
+        2837.4,
+        2019.5
+      ],
+      [
+        2701.0,
+        2069.8
+      ],
+      [
+        2671.9,
+        2078.2
+      ],
+      [
+        2640.7,
+        2084.3
+      ],
+      [
+        2604.7,
+        2087.8
+      ],
+      [
+        2577.0,
+        2087.2
+      ],
+      [
+        2560.5,
+        2083.3
+      ],
+      [
+        2534.4,
+        2070.0
+      ],
+      [
+        2462.0,
+        2009.6
+      ],
+      [
+        2439.6,
+        1998.5
+      ],
+      [
+        2416.3,
+        1995.0
+      ],
+      [
+        2394.7,
+        1999.5
+      ],
+      [
+        2371.3,
+        2011.2
+      ],
+      [
+        2256.6,
+        2088.7
+      ],
+      [
+        2240.0,
+        2102.7
+      ],
+      [
+        2231.9,
+        2115.3
+      ],
+      [
+        2228.3,
+        2128.5
+      ],
+      [
+        2228.9,
+        2137.8
+      ],
+      [
+        2234.1,
+        2152.3
+      ],
+      [
+        2260.4,
+        2183.9
+      ],
+      [
+        2289.4,
+        2212.3
+      ],
+      [
+        2319.7,
+        2231.0
+      ],
+      [
+        2366.8,
+        2251.0
+      ],
+      [
+        2522.3,
+        2304.3
+      ],
+      [
+        2537.0,
+        2317.8
+      ],
+      [
+        2567.3,
+        2362.8
+      ],
+      [
+        2578.5,
+        2387.7
+      ],
+      [
+        2595.6,
+        2447.8
+      ],
+      [
+        2599.3,
+        2477.2
+      ],
+      [
+        2598.4,
+        2496.6
+      ],
+      [
+        2593.2,
+        2524.5
+      ],
+      [
+        2580.6,
+        2553.9
+      ],
+      [
+        2563.5,
+        2577.8
+      ],
+      [
+        2542.0,
+        2598.7
+      ],
+      [
+        2519.8,
+        2613.4
+      ],
+      [
+        2372.8,
+        2693.4
+      ],
+      [
+        1706.5,
+        3092.9
+      ],
+      [
+        1490.4,
+        3225.3
+      ],
+      [
+        693.4,
+        3726.6
+      ],
+      [
+        661.2,
+        3753.3
+      ],
+      [
+        640.6,
+        3774.4
+      ],
+      [
+        445.9,
+        4010.7
+      ],
+      [
+        421.1,
+        4047.6
+      ],
+      [
+        389.0,
+        4113.6
+      ],
+      [
+        373.9,
+        4136.7
+      ],
+      [
+        356.8,
+        4156.1
+      ],
+      [
+        275.1,
+        4235.1
+      ],
+      [
+        257.2,
+        4264.0
+      ],
+      [
+        239.4,
+        4305.4
+      ],
+      [
+        228.6,
+        4314.7
+      ],
+      [
+        213.0,
+        4319.1
+      ],
+      [
+        171.3,
+        4313.6
+      ],
+      [
+        158.3,
+        4315.1
+      ],
+      [
+        142.7,
+        4322.0
+      ],
+      [
+        89.2,
+        4357.4
+      ],
+      [
+        81.7,
+        4359.5
+      ],
+      [
+        69.6,
+        4356.9
+      ],
+      [
+        47.6,
+        4343.0
+      ],
+      [
+        -8.7,
+        4297.6
+      ],
+      [
+        -52.7,
+        4252.1
+      ],
+      [
+        -101.2,
+        4186.2
+      ],
+      [
+        -112.3,
+        4179.4
+      ],
+      [
+        -123.9,
+        4177.3
+      ],
+      [
+        -141.3,
+        4186.4
+      ],
+      [
+        -155.4,
+        4202.3
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Veinte kilómetros de montaña rusa en el Eifel: estrecho, con crestas ciegas y curvas que se aprenden de memoria.",
+  "generalTips": [
+    "Marchas y velocidades orientativas para un GT3. La Nordschleife es una carretera de montaña: hay poca escapatoria y las [[crestas|cresta]] aligeran el coche.",
+    "Aprende la pista por secciones. La [[trazada|trazada]] buena casi nunca es el [[vértice|vertice]] geométrico: sigue el peralte y el [[cambio de rasante|cambio-de-rasante]].",
+    "Frena antes de lo que pide un circuito moderno. El asfalto cambia, hay baches y el coche tarda en apoyarse después de una cresta.",
+    "Adelantar es peligroso. La ocasión más limpia está al final de Döttinger Höhe y en las frenadas lentas de Adenauer Forst o Wehrseifen.",
+    "Cuida los [[pianos|piano]]: son bajos y el exterior es hierba o valla. Un error aquí cuesta más que un segundo."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1",
+      "name": "Hatzenbach",
+      "sStart": 254.2,
+      "sApex": 274.2,
+      "sEnd": 320.2,
+      "side": "right",
+      "type": "fast",
+      "gear": 5,
+      "speedKmh": 170,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 108.3,
+        "sTo": 274.2,
+        "marker": "Tras la salida de boxes, la pista empieza a bajar y gira a la derecha. La primera curva llega lanzada."
+      },
+      "apex": "Complejo de derechas e izquierdas: toca el primer interior alto y deja que el coche ruede por el centro en las eses. El [[cambio de rasante|cambio-de-rasante]] ayuda a girar.",
+      "exit": "La salida baja hacia Hocheichen; abre el gas cuando el coche esté centrado y no cierres la última izquierda.",
+      "push": "Aquí se gana confianza vuelta a vuelta. Entra alto y usa el peralte; no fuerces el volante en las eses.",
+      "mistakes": "Girar de más en la primera derecha y quedarte sin pista para la izquierda siguiente.",
+      "kerbs": "Los bordillos son bajos. El exterior es hierba y valla: pisa el piano interior, no el exterior."
+    },
+    {
+      "id": "t2",
+      "number": "2",
+      "name": "Flugplatz",
+      "sStart": 2002.2,
+      "sApex": 2024.2,
+      "sEnd": 2048.2,
+      "side": "right",
+      "type": "fast",
+      "gear": 5,
+      "speedKmh": 190,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 1984.2,
+        "sTo": 2024.2,
+        "marker": "En la subida, cuando la pista corona y gira a la derecha. La curva es ciega hasta el último momento."
+      },
+      "apex": "Derecha rápida sobre una [[cresta|cresta]]: toca el interior con el coche ya apoyado y no levantes en el vértice.",
+      "exit": "La salida es ciega y baja hacia Schwedenkreuz. Deja el coche recto y no corrijas.",
+      "push": "Se puede hacer casi a fondo si la suspensión está bien; el coche se aligera al coronar.",
+      "mistakes": "Levantar en la cresta y perder la salida; también girar tarde y tocar la hierba de fuera.",
+      "kerbs": "El piano interior se roza. El exterior es hierba y no perdona."
+    },
+    {
+      "id": "t3",
+      "number": "3",
+      "name": "Schwedenkreuz",
+      "sStart": 3020.0,
+      "sApex": 3030.0,
+      "sEnd": 3040.0,
+      "side": "left",
+      "type": "fast",
+      "gear": 5,
+      "speedKmh": 210,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 2990.0,
+        "sTo": 3030.0,
+        "marker": "Tras Flugplatz, la pista cae y gira a la izquierda en una [[cresta|cresta]]. La referencia es el cambio de rasante."
+      },
+      "apex": "Izquierda rápida y ciega: toca el interior de paso, sin mover el volante, y deja que el coche se estire hacia Aremberg.",
+      "exit": "La salida baja hacia Aremberg. No levantes hasta que el coche esté recto.",
+      "push": "Es una de las curvas más rápidas: todo lo que no levantes aquí se nota en la frenada de Aremberg.",
+      "mistakes": "Levantar por instinto al ver la cresta y quedarte corto; también girar de más y salirse.",
+      "kerbs": "Piano bajo en el interior. El exterior es hierba y valla."
+    },
+    {
+      "id": "t4",
+      "number": "4",
+      "name": "Aremberg",
+      "sStart": 3508.2,
+      "sApex": 3616.2,
+      "sEnd": 3668.2,
+      "side": "right",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 120,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 3445.2,
+        "sTo": 3616.2,
+        "marker": "Al final de la bajada de Schwedenkreuz, cuando la pista gira a la derecha. Frena en línea recta."
+      },
+      "apex": "Derecha de radio medio: el [[vértice|vertice]] llega tarde y hay que tocar el interior sin cerrar la salida.",
+      "exit": "La salida baja hacia Fuchsröhre; abre el gas cuando el coche esté recto.",
+      "push": "En clasificación se puede apurar la frenada; en carrera, cuida no abrirte a la hierba.",
+      "mistakes": "Frenar tarde y quedarte largo; también cerrar el vértice y perder la bajada.",
+      "kerbs": "El interior se pisa. El exterior es hierba: no hay piano ancho."
+    },
+    {
+      "id": "t5",
+      "number": "5",
+      "name": "Fuchsröhre",
+      "sStart": 4190.0,
+      "sApex": 4200.0,
+      "sEnd": 4210.0,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 190,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 4160.0,
+        "sTo": 4200.0,
+        "marker": "Después de Aremberg, la pista cae de golpe y gira a la izquierda. La curva es rápida y cierra al final."
+      },
+      "apex": "Izquierda rápida en bajada: toca el interior a media curva y deja que el coche se abra hacia la salida.",
+      "exit": "La salida sube hacia Adenauer Forst; endereza pronto y prepara la frenada.",
+      "push": "Se puede hacer casi a fondo, pero el coche se aligera en la caída: cuidado con el [[subviraje|subviraje]].",
+      "mistakes": "Girar pronto y salirse por el exterior; también frenar de más y perder el ritmo.",
+      "kerbs": "El piano interior se roza. El exterior es hierba y valla."
+    },
+    {
+      "id": "t6",
+      "number": "6",
+      "name": "Adenauer Forst",
+      "sStart": 4852.2,
+      "sApex": 4922.2,
+      "sEnd": 5032.2,
+      "side": "left",
+      "type": "chicane",
+      "gear": 2,
+      "speedKmh": 75,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 4762.8,
+        "sTo": 4922.2,
+        "marker": "Al final de la subida de Fuchsröhre, la pista gira a la derecha y se cierra en una ese lenta. Frena fuerte."
+      },
+      "apex": "[[Chicane|chicane]] de derecha-izquierda: toca el primer interior, cruza al segundo y sal con el coche centrado.",
+      "exit": "La salida sube hacia Metzgesfeld; acelera cuando el volante esté recto.",
+      "push": "Poco que apurar: la salida manda para la subida.",
+      "mistakes": "Entrar pasado en la primera derecha y quedarte sin sitio para la izquierda.",
+      "kerbs": "Pianos bajos en los dos interiores. El exterior es hierba."
+    },
+    {
+      "id": "t7",
+      "number": "7",
+      "name": "Metzgesfeld",
+      "sStart": 5670.2,
+      "sApex": 5688.2,
+      "sEnd": 5744.2,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 160,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 5508.2,
+        "sTo": 5688.2,
+        "marker": "En la subida, cuando la pista gira a la izquierda y se abre. La curva es rápida y ciega."
+      },
+      "apex": "Izquierda rápida: toca el interior tarde y deja que el coche se abra hacia Kallenhard.",
+      "exit": "La salida es rápida; no levantes hasta que el coche esté recto.",
+      "push": "Se puede hacer a fondo si entras bien colocado; el peralte ayuda.",
+      "mistakes": "Cerrar el arco y salirse a la hierba; también levantar de más.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t8",
+      "number": "8",
+      "name": "Kallenhard",
+      "sStart": 6138.2,
+      "sApex": 6200.2,
+      "sEnd": 6250.2,
+      "side": "right",
+      "type": "slow",
+      "gear": 3,
+      "speedKmh": 90,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 6010.7,
+        "sTo": 6200.2,
+        "marker": "Después de Metzgesfeld, la pista baja y gira a la derecha. Frena en línea recta antes del primer giro."
+      },
+      "apex": "Derecha larga en bajada: toca el interior tarde y deja que el coche se abra. El coche se aligera al bajar.",
+      "exit": "La salida baja hacia Spiegelkurve; acelera progresivamente.",
+      "push": "En clasificación se puede entrar más; en carrera, asegura la salida.",
+      "mistakes": "Pasarte en la primera derecha y quedarte sin sitio para la izquierda.",
+      "kerbs": "Pianos bajos. El exterior es hierba y valla."
+    },
+    {
+      "id": "t9",
+      "number": "9",
+      "name": "Spiegelkurve",
+      "sStart": 6452.2,
+      "sApex": 6472.2,
+      "sEnd": 6516.2,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 110,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 6393.7,
+        "sTo": 6472.2,
+        "marker": "En la bajada, cuando la pista gira a la izquierda. La curva llega después de Kallenhard."
+      },
+      "apex": "Izquierda de radio medio: toca el interior tarde y deja que el coche se abra hacia Dreifach-Rechts.",
+      "exit": "La salida es corta; endereza pronto.",
+      "push": "Se puede apurar un poco, pero la prioridad es salir bien hacia el triple derecho.",
+      "mistakes": "Girar pronto y abrirte; también frenar de más.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t10",
+      "number": "10",
+      "name": "Dreifach-Rechts",
+      "sStart": 6698.2,
+      "sApex": 6756.2,
+      "sEnd": 6794.2,
+      "side": "right",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 150,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 6686.9,
+        "sTo": 6756.2,
+        "marker": "Después de Spiegelkurve, la pista encadena tres derechas. La primera llega rápido; no hace falta frenar de golpe."
+      },
+      "apex": "Triple derecha: mantén el arco y toca los tres interiores sin cerrar el volante. El coche rueda de fuera a dentro.",
+      "exit": "La salida baja hacia Wehrseifen; endereza y prepara la frenada.",
+      "push": "Se puede hacer casi a fondo; aquí manda el [[agarre|agarre]] y la suavidad.",
+      "mistakes": "Cerrar la primera derecha y quedarte sin pista para las siguientes.",
+      "kerbs": "Pianos bajos en los interiores. El exterior es hierba."
+    },
+    {
+      "id": "t11",
+      "number": "11",
+      "name": "Wehrseifen",
+      "sStart": 7024.2,
+      "sApex": 7148.2,
+      "sEnd": 7176.2,
+      "side": "left",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 70,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 7014.7,
+        "sTo": 7148.2,
+        "marker": "Al final de la bajada, la pista gira a la izquierda y se cierra. Es una de las frenadas más fuertes del circuito."
+      },
+      "apex": "Izquierda lenta de [[vértice|vertice]] corto: frena en recta, toca el interior y prepara la derecha.",
+      "exit": "La salida sube hacia Breidscheid; acelera cuando el coche esté centrado.",
+      "push": "En clasificación se puede apurar; en carrera, la salida manda.",
+      "mistakes": "Frenar tarde y bloquear la delantera; el coche se va recto a la hierba.",
+      "kerbs": "Pianos bajos. El exterior es hierba y valla."
+    },
+    {
+      "id": "t12",
+      "number": "12",
+      "name": "Breidscheid",
+      "sStart": 7590.3,
+      "sApex": 7630.3,
+      "sEnd": 7678.3,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 95,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 7487.8,
+        "sTo": 7630.3,
+        "marker": "En el punto más bajo, cuando la pista pasa bajo el puente y gira a la izquierda. Frena antes de la sombra."
+      },
+      "apex": "Izquierda de radio medio: toca el interior sin cerrar y deja que el coche suba hacia Exmühle.",
+      "exit": "La salida es en subida; acelera progresivamente.",
+      "push": "Se puede entrar más de lo que parece, pero el peralte y el bache castigan.",
+      "mistakes": "Entrar pasado y abrirte hacia la valla; también girar de más.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t13",
+      "number": "13",
+      "name": "Exmühle",
+      "sStart": 7816.3,
+      "sApex": 7844.3,
+      "sEnd": 7880.3,
+      "side": "right",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 110,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 7795.6,
+        "sTo": 7844.3,
+        "marker": "Después de Breidscheid, la pista gira a la derecha y sube hacia Bergwerk. La curva llega ciega."
+      },
+      "apex": "Derecha de radio medio: toca el interior tarde y deja que el coche se abra hacia Bergwerk.",
+      "exit": "La salida sube; acelera cuando el coche esté recto.",
+      "push": "En clasificación se puede apurar un poco; en carrera, asegura la salida.",
+      "mistakes": "Entrar largo y tocar la hierba; también cerrar el vértice.",
+      "kerbs": "El piano interior se pisa. El exterior es hierba."
+    },
+    {
+      "id": "t14",
+      "number": "14",
+      "name": "Bergwerk",
+      "sStart": 8574.3,
+      "sApex": 8662.3,
+      "sEnd": 8716.3,
+      "side": "right",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 80,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 8504.9,
+        "sTo": 8662.3,
+        "marker": "Al final de la subida, la pista gira a la derecha y se cierra. Frena fuerte en línea recta."
+      },
+      "apex": "Derecha lenta: toca el interior con el coche ya girado y prepara la salida hacia Kesselchen.",
+      "exit": "La salida sube y abre; acelera cuando el volante esté recto.",
+      "push": "Poco que apurar: la salida manda para la larga subida de Kesselchen.",
+      "mistakes": "Frenar tarde y quedarte largo; también girar de más y perder la salida.",
+      "kerbs": "Pianos bajos. El exterior es hierba y valla."
+    },
+    {
+      "id": "t15",
+      "number": "15",
+      "name": "Kesselchen",
+      "sStart": 10022.3,
+      "sApex": 10032.3,
+      "sEnd": 10056.3,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 180,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 9992.3,
+        "sTo": 10032.3,
+        "marker": "Después de Bergwerk, la pista sube y gira a la izquierda. La curva es larga y rápida."
+      },
+      "apex": "Izquierda larga: mantén el arco y toca el interior a media curva. El motor sufre en la subida.",
+      "exit": "La salida sigue subiendo hacia Mutkurve; no levantes hasta que el coche esté recto.",
+      "push": "Se puede hacer a fondo; aquí manda el [[agarre|agarre]] y la confianza en la subida.",
+      "mistakes": "Cerrar el arco y salirse a la hierba; también levantar de más.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t16",
+      "number": "16",
+      "name": "Mutkurve",
+      "sStart": 10628.3,
+      "sApex": 10646.3,
+      "sEnd": 10666.3,
+      "side": "left",
+      "type": "medium",
+      "gear": 4,
+      "speedKmh": 150,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 10453.0,
+        "sTo": 10646.3,
+        "marker": "Al final de la subida de Kesselchen, la pista gira a la izquierda y se abre. La curva es rápida."
+      },
+      "apex": "Izquierda de radio medio: toca el interior tarde y deja que el coche se abra hacia Klostertal.",
+      "exit": "La salida es rápida; endereza pronto.",
+      "push": "Se puede apurar; el peralte ayuda a mantener el gas.",
+      "mistakes": "Girar pronto y salirse; también levantar de más.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t17",
+      "number": "17",
+      "name": "Karussell",
+      "sStart": 11698.3,
+      "sApex": 11754.3,
+      "sEnd": 11850.4,
+      "side": "left",
+      "type": "hairpin",
+      "gear": 2,
+      "speedKmh": 65,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 11591.3,
+        "sTo": 11754.3,
+        "marker": "Al final de la bajada, la pista entra en una curva de cemento peraltada a la izquierda. Frena antes de la entrada."
+      },
+      "apex": "[[Horquilla|horquilla]] peraltada: entra alto, deja que el coche caiga al interior de cemento y mantén el gas.",
+      "exit": "La salida sube hacia Hohe Acht; abre el gas cuando el coche esté recto.",
+      "push": "Se puede entrar más alto en clasificación, pero el cemento castiga los neumáticos.",
+      "mistakes": "Entrar bajo y tocar el cemento con el morro; también salir con el coche cruzado.",
+      "kerbs": "No hay pianos: el interior es cemento y el exterior es hierba."
+    },
+    {
+      "id": "t18",
+      "number": "18",
+      "name": "Hohe Acht",
+      "sStart": 12578.4,
+      "sApex": 12600.4,
+      "sEnd": 12636.4,
+      "side": "right",
+      "type": "medium",
+      "gear": 4,
+      "speedKmh": 130,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 12437.4,
+        "sTo": 12600.4,
+        "marker": "Después del Karussell, la pista sube y gira a la derecha. La curva llega ciega en la cresta."
+      },
+      "apex": "Derecha de radio medio en subida: toca el interior tarde y deja que el coche se abra hacia Hedwigshöhe.",
+      "exit": "La salida corona y baja hacia Wippermann; endereza pronto.",
+      "push": "Se puede apurar; el peralte y la cresta ayudan.",
+      "mistakes": "Girar pronto y salirse; también levantar en la cresta.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t19",
+      "number": "19",
+      "name": "Wippermann",
+      "sStart": 13228.4,
+      "sApex": 13248.4,
+      "sEnd": 13268.4,
+      "side": "left",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 140,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 13042.6,
+        "sTo": 13248.4,
+        "marker": "En la bajada, la pista gira a la izquierda y encadena una derecha. La curva llega rápida."
+      },
+      "apex": "Izquierda rápida: toca el interior y deja que el coche ruede hacia la derecha de Eschbach.",
+      "exit": "La salida baja hacia Brünnchen; no cierres el volante.",
+      "push": "Se puede hacer casi a fondo; aquí manda el agarre.",
+      "mistakes": "Cerrar la izquierda y quedarte sin sitio para la derecha.",
+      "kerbs": "Pianos bajos. El exterior es hierba."
+    },
+    {
+      "id": "t20",
+      "number": "20",
+      "name": "Brünnchen",
+      "sStart": 13910.4,
+      "sApex": 13950.4,
+      "sEnd": 13998.4,
+      "side": "right",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 120,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 13779.4,
+        "sTo": 13950.4,
+        "marker": "Al final de la bajada de Eschbach, la pista gira a la derecha y sube. La curva es ciega."
+      },
+      "apex": "Derecha de radio medio: toca el interior tarde y deja que el coche se abra hacia Eiskurve.",
+      "exit": "La salida sube; acelera cuando el coche esté recto.",
+      "push": "En clasificación se puede apurar; en carrera, asegura la salida.",
+      "mistakes": "Entrar largo y tocar la hierba; también cerrar el vértice.",
+      "kerbs": "El piano interior se pisa. El exterior es hierba."
+    },
+    {
+      "id": "t21",
+      "number": "21",
+      "name": "Pflanzgarten",
+      "sStart": 15006.4,
+      "sApex": 15038.4,
+      "sEnd": 15066.4,
+      "side": "right",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 170,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 14872.5,
+        "sTo": 15038.4,
+        "marker": "Después de la Eiskurve, la pista sube y gira a la derecha en una cresta. El coche se aligera."
+      },
+      "apex": "Derecha rápida sobre una [[cresta|cresta]]: toca el interior de paso y no levantes en el vértice.",
+      "exit": "La salida es ciega y baja hacia Schwalbenschwanz; deja el coche recto.",
+      "push": "Se puede hacer a fondo; el salto aligera el coche y castiga la frenada siguiente.",
+      "mistakes": "Levantar en la cresta y perder la salida; también girar de más.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t22",
+      "number": "22",
+      "name": "Schwalbenschwanz",
+      "sStart": 16248.4,
+      "sApex": 16268.4,
+      "sEnd": 16290.4,
+      "side": "right",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 110,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 16090.0,
+        "sTo": 16268.4,
+        "marker": "Al final de la bajada de Pflanzgarten, la pista gira a la derecha y se cierra. Frena antes del primer giro."
+      },
+      "apex": "Derecha-izquierda: toca el primer interior, cruza al segundo y sal centrado. El coche se aligera en la bajada.",
+      "exit": "La salida baja hacia Mini-Karussell; acelera progresivamente.",
+      "push": "En clasificación se puede entrar más; en carrera, asegura la salida.",
+      "mistakes": "Pasarte en la derecha y quedarte sin sitio para la izquierda.",
+      "kerbs": "Pianos bajos. El exterior es hierba y valla."
+    },
+    {
+      "id": "t23",
+      "number": "23",
+      "name": "Galgenkopf",
+      "sStart": 17024.4,
+      "sApex": 17054.4,
+      "sEnd": 17076.4,
+      "side": "right",
+      "type": "fast",
+      "gear": 4,
+      "speedKmh": 150,
+      "brake": {
+        "intensity": "light",
+        "sFrom": 16861.1,
+        "sTo": 17054.4,
+        "marker": "Después de Mini-Karussell, la pista gira a la derecha y abre a Döttinger Höhe. La curva es rápida."
+      },
+      "apex": "Derecha rápida: toca el interior tarde y deja que el coche se abra hacia la recta.",
+      "exit": "La salida es la recta de Döttinger Höhe; endereza pronto y deja que el coche corra.",
+      "push": "Es la curva más rentable de la parte final: todo lo que no levantes se convierte en [[punta de velocidad|punta-de-velocidad]].",
+      "mistakes": "Cerrar el arco y salirse; también levantar de más y perder la recta.",
+      "kerbs": "El piano interior se roza. El exterior es hierba."
+    },
+    {
+      "id": "t24",
+      "number": "24",
+      "name": "Hohenrain y T13",
+      "sStart": 20432.5,
+      "sApex": 20462.5,
+      "sEnd": 20508.5,
+      "side": "right",
+      "type": "chicane",
+      "gear": 3,
+      "speedKmh": 100,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 20277.3,
+        "sTo": 20462.5,
+        "marker": "Referencia: la valla y la entrada de la zona de boxes. Frena para la primera derecha de Hohenrain."
+      },
+      "apex": "[[Chicane|chicane]] de derecha-izquierda: toca el primer interior, cruza al segundo y sal centrado hacia la meta.",
+      "exit": "La salida es la recta de meta; tras el enlace de T13 y la salida de boxes, acelera cuando el coche esté recto.",
+      "push": "En clasificación se puede apurar; en carrera, cuida no cerrar la puerta.",
+      "mistakes": "Entrar pasado y tocar la hierba; también girar de más y perder la salida.",
+      "kerbs": "Pianos bajos. El exterior es hierba y valla."
+    }
+  ],
+  "racingLine": {
+    "stepM": 17.375,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.007,
+      -0.558,
+      -0.386,
+      0.871,
+      0.239,
+      -0.495,
+      -0.446,
+      -0.014,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.158,
+      -0.76,
+      0.313,
+      0.454,
+      -0.592,
+      -0.171,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.435,
+      0.378,
+      0.599,
+      0.211,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.367,
+      -0.794,
+      -0.247,
+      0.0,
+      0.0,
+      0.0,
+      0.251,
+      0.886,
+      0.591,
+      -0.127,
+      -0.593,
+      -0.291,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.207,
+      0.783,
+      -0.206,
+      0.385,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.142,
+      0.75,
+      0.487,
+      0.0,
+      -0.142,
+      -0.831,
+      -0.57,
+      -0.0,
+      0.0,
+      0.0,
+      0.006,
+      0.422,
+      0.527,
+      0.064,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.101,
+      0.718,
+      -0.385,
+      -0.754,
+      -0.143,
+      0.463,
+      0.519,
+      0.057,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.134,
+      -0.745,
+      -0.497,
+      -0.0,
+      0.463,
+      0.888,
+      0.37,
+      -0.363,
+      -0.559,
+      -0.101,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.098,
+      0.715,
+      -0.215,
+      -0.748,
+      0.055,
+      0.599,
+      0.246,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.035,
+      -0.633,
+      -0.7,
+      -0.085,
+      0.628,
+      0.879,
+      0.088,
+      -0.599,
+      -0.246,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.138,
+      0.747,
+      0.492,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.081,
+      -0.773,
+      -0.44,
+      0.599,
+      0.239,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.408,
+      0.78,
+      -0.047,
+      -0.878,
+      -0.564,
+      0.214,
+      0.596,
+      0.188,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.403,
+      -0.763,
+      0.55,
+      0.656,
+      -0.345,
+      -0.496,
+      -0.039,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.043,
+      -0.646,
+      -0.629,
+      -0.033,
+      0.0,
+      0.026,
+      0.684,
+      0.815,
+      0.225,
+      -0.427,
+      -0.539,
+      -0.076,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.428,
+      0.417,
+      -0.295,
+      0.573,
+      0.125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.001,
+      0.512,
+      0.456,
+      -0.7,
+      0.593,
+      0.174,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.131,
+      0.742,
+      0.585,
+      -0.133,
+      -0.787,
+      -0.721,
+      -0.045,
+      0.0,
+      0.0,
+      0.21,
+      0.599,
+      0.248,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.349,
+      -0.788,
+      0.783,
+      0.405,
+      -0.528,
+      -0.371,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.099,
+      0.716,
+      -0.221,
+      -0.293,
+      0.536,
+      0.073,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.013,
+      -0.578,
+      -0.663,
+      0.323,
+      0.894,
+      0.376,
+      -0.382,
+      -0.54,
+      -0.078,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.002,
+      -0.527,
+      -0.662,
+      0.571,
+      0.579,
+      -0.572,
+      -0.297,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.202,
+      -0.781,
+      0.595,
+      0.051,
+      -0.51,
+      -0.049,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.429,
+      -0.749,
+      0.495,
+      0.463,
+      -0.581,
+      -0.14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.325,
+      -0.799,
+      0.291,
+      0.846,
+      0.168,
+      -0.53,
+      -0.407,
+      -0.003,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 68.3,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 68.3,
+      "sTo": 108.3,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 320.2,
+      "sTo": 2002.2,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 2002.2,
+      "sTo": 2024.2,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 2048.2,
+      "sTo": 3020.0,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 3020.0,
+      "sTo": 3030.0,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 3040.0,
+      "sTo": 3405.2,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 3405.2,
+      "sTo": 3445.2,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 3668.2,
+      "sTo": 4190.0,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 4190.0,
+      "sTo": 4200.0,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 4210.0,
+      "sTo": 4762.8,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 5032.2,
+      "sTo": 5468.2,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 5468.2,
+      "sTo": 5508.2,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 5744.2,
+      "sTo": 5970.7,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 5970.7,
+      "sTo": 6010.7,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 6250.2,
+      "sTo": 6353.7,
+      "intensity": "medium"
+    },
+    {
+      "type": "relief",
+      "sFrom": 6353.7,
+      "sTo": 6393.7,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 6516.2,
+      "sTo": 6646.9,
+      "intensity": "medium"
+    },
+    {
+      "type": "relief",
+      "sFrom": 6646.9,
+      "sTo": 6686.9,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 6794.2,
+      "sTo": 7014.7,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 7176.2,
+      "sTo": 7447.8,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 7447.8,
+      "sTo": 7487.8,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 7678.3,
+      "sTo": 7755.6,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 7755.6,
+      "sTo": 7795.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 7880.3,
+      "sTo": 8504.9,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 8716.3,
+      "sTo": 10022.3,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 10022.3,
+      "sTo": 10032.3,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 10056.3,
+      "sTo": 10413.0,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 10413.0,
+      "sTo": 10453.0,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 10666.3,
+      "sTo": 11591.3,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 11850.4,
+      "sTo": 12397.4,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 12397.4,
+      "sTo": 12437.4,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 12636.4,
+      "sTo": 13002.6,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 13002.6,
+      "sTo": 13042.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 13268.4,
+      "sTo": 13739.4,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 13739.4,
+      "sTo": 13779.4,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 13998.4,
+      "sTo": 14832.5,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 14832.5,
+      "sTo": 14872.5,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 15066.4,
+      "sTo": 16050.0,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 16050.0,
+      "sTo": 16090.0,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 16290.4,
+      "sTo": 16821.1,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 16821.1,
+      "sTo": 16861.1,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 17076.4,
+      "sTo": 20237.3,
+      "intensity": "strong"
+    },
+    {
+      "type": "relief",
+      "sFrom": 20237.3,
+      "sTo": 20277.3,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 20508.5,
+      "sTo": 20832.3,
+      "intensity": "strong"
+    }
+  ]
+}

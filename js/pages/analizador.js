@@ -9,7 +9,9 @@ import {
   loadCircuitIndex, loadCircuit, loadCars, loadReferenceTimes, loadGlossary,
   findEntry, DataError
 } from '../data.js';
-import { readIbt, IbtError } from '../ibt.js';
+import {
+  readIbt, IbtError, reconocerCircuito, trazadoDistinto, textoAvisoTrazado
+} from '../ibt.js';
 import {
   bestLap as mejorVuelta,
   deltaByDistance,
@@ -19,14 +21,19 @@ import {
   tipsFor,
   compareWithReference
 } from '../lap-analysis.js';
-import { matchLap, MATCH_MAX_ERR_M } from '../track-match.js';
+import { matchLap, MATCH_MAX_ERR_M, projectLatLon } from '../track-match.js';
 import { renderTrackMap } from '../track-map.js';
 import { createTraceChart } from '../trace-chart.js';
 import { formatLapTime, formatDelta } from '../laptime.js';
 import { addLap } from '../storage.js';
 import * as ui from '../ui.js';
 
-ui.init();
+// Este módulo también exporta funciones puras que prueba js/tests.js. El
+// arranque de la página se limita a analizador.html (tests.html no trae
+// #ibt-fichero): así, importarlo desde las pruebas no toca el DOM ni hace
+// fetch.
+const esPaginaAnalizador = document.getElementById('ibt-fichero') !== null;
+if (esPaginaAnalizador) ui.init();
 
 const KEY_ANALISIS = 'irapp:ibt:v1';
 const MAX_COMPARAR = 3;
@@ -85,6 +92,9 @@ const estado = {
   vistas: new WeakMap(),
   chart: null,
   mapApi: null,
+  mapaGpsLap: null,
+  mapaGpsSinDatos: false,
+  avisoTrazado: null,
   cursorS: 0,
   orden: { key: 'curva', dir: 1 },
   focoTabla: null,
@@ -125,6 +135,48 @@ function normaliza(valor) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+}
+
+// Kilómetros con coma decimal y tres decimales, como el resto de la web.
+function kmTexto(valor) {
+  const km = Number(valor);
+  if (!Number.isFinite(km) || km <= 0) return '—';
+  return km.toFixed(3).replace('.', ',');
+}
+
+// M-1 (ux-15): el nombre solo no distingue los dos Charlotte. Las opciones de
+// los selectores de circuito llevan el trazado entre paréntesis. La misma
+// regla está en js/pages/mis-tiempos.js: importar esta página desde allí
+// arrastraría el lector .ibt y el mapa sin necesidad.
+export function etiquetaCircuito(circuito) {
+  if (!circuito || typeof circuito !== 'object') return '';
+  const nombre = typeof circuito.name === 'string' ? circuito.name : '';
+  const layout = typeof circuito.layout === 'string' ? circuito.layout.trim() : '';
+  return layout.length > 0 ? `${nombre} (${layout})` : nombre;
+}
+
+// Aviso cuando la guía se monta a mano sobre un .ibt de otra longitud: se
+// explica qué guía es y qué fichero se está analizando (A-1 de ux-15).
+export function textoAvisoGuiaManual(sesion, circuito) {
+  const guiaNombre = limpiarTexto(circuito && circuito.name, 120) || 'el circuito de la web';
+  const guiaLayout = limpiarTexto(circuito && circuito.layout, 120) || 'sin trazado';
+  const sesionNombre = limpiarTexto(sesion && sesion.trackDisplayName, 120)
+    || limpiarTexto(sesion && sesion.trackName, 120)
+    || 'un circuito sin nombre';
+  const sesionConfig = limpiarTexto(sesion && sesion.trackConfig, 120) || 'sin configuración';
+  return `La guía es de ${guiaNombre} · ${guiaLayout} (${kmTexto(circuito && circuito.lengthKm)} km) `
+    + `y tu .ibt es de ${sesionNombre} · ${sesionConfig} (${kmTexto(sesion && sesion.trackLengthKm)} km): `
+    + 'el mapa y las curvas pueden no coincidir.';
+}
+
+// A-1 (ux-15): decide si la guía se monta y con qué aviso. La detección
+// automática no monta la guía si el trazado no coincide; la elección manual
+// manda y monta siempre, con el aviso visible. Función pura para probarla.
+export function decidirGuiaCircuito(sesion, circuito, manual) {
+  if (!circuito || typeof circuito !== 'object') return { montar: false, aviso: null };
+  if (!sesion || !trazadoDistinto(sesion, circuito)) return { montar: true, aviso: null };
+  if (manual) return { montar: true, aviso: textoAvisoGuiaManual(sesion, circuito) };
+  return { montar: false, aviso: textoAvisoTrazado(sesion, circuito) };
 }
 
 function fechaValida(texto) {
@@ -352,35 +404,103 @@ function borrarAnalisis() {
 
 // ---------- identificación de circuito y coche ----------
 
+// Reconocimiento por capas (alias, nombre visible y palabras del nombre) y
+// comprobación del trazado. Si el circuito se reconoce pero la longitud no
+// cuadra, se sigue sin guía de curvas y se explica por qué.
 function circuitoDeSesion(session) {
   const indice = estado.indice;
-  if (!indice || !Array.isArray(indice.circuits)) return null;
-  const nombre = normaliza(session && session.trackName);
-  if (nombre.length < 3) return null;
+  const vacio = { circuito: null, trazadoDistinto: false, aviso: null };
+  if (!indice || !Array.isArray(indice.circuits)) return vacio;
+  const circuito = reconocerCircuito(session, indice.circuits, ALIAS_CIRCUITOS);
+  if (circuito === null) return vacio;
+  if (trazadoDistinto(session, circuito)) {
+    return {
+      circuito,
+      trazadoDistinto: true,
+      aviso: textoAvisoTrazado(session, circuito)
+    };
+  }
+  return { circuito, trazadoDistinto: false, aviso: null };
+}
 
-  const nombresDe = (circuito) => {
-    const lista = [normaliza(circuito.id), normaliza(circuito.name)];
-    for (const alias of ALIAS_CIRCUITOS[circuito.id] || []) lista.push(normaliza(alias));
-    return lista;
+// Longitud de la vuelta en el eje del .ibt (la última muestra de dist).
+function longitudDeVuelta(lap) {
+  if (!lap || !lap.dist || typeof lap.dist.length !== 'number') return 0;
+  const total = lap.dist.length;
+  if (total === 0) return 0;
+  const ultimo = Number(lap.dist[total - 1]);
+  return Number.isFinite(ultimo) && ultimo > 0 ? ultimo : 0;
+}
+
+// Geometría mínima para el mapa cuando no hay guía de curvas: se dibuja la
+// línea que recorrió el GPS de la vuelta de referencia, proyectada al plano
+// local (equirectangular, en metros, igual que el resto del mapa). No hay
+// curvas, ni frenadas, ni meta de iRacing: solo la forma real de la vuelta.
+function circuitoGpsDeVuelta(lap) {
+  if (!lap || !lap.lat || !lap.lon) return null;
+  const lat = lap.lat;
+  const lon = lap.lon;
+  const total = Math.min(lat.length, lon.length);
+  if (!(total >= 8)) return null;
+
+  const valida = (la, lo) => Number.isFinite(la) && Number.isFinite(lo)
+    && la >= -90 && la <= 90 && lo >= -180 && lo <= 180 && !(la === 0 && lo === 0);
+
+  let originLat = null;
+  let originLon = null;
+  for (let i = 0; i < total; i++) {
+    const la = Number(lat[i]);
+    const lo = Number(lon[i]);
+    if (!valida(la, lo)) continue;
+    originLat = la;
+    originLon = lo;
+    break;
+  }
+  if (originLat === null || originLon === null) return null;
+
+  const origen = { originLat, originLon };
+  // Con 2 m de resolución sobra detalle; el mapa no necesita 50 000 puntos.
+  const paso = Math.max(1, Math.floor(total / 1500));
+  const puntos = [];
+  for (let i = 0; i < total; i += paso) {
+    const la = Number(lat[i]);
+    const lo = Number(lon[i]);
+    if (!valida(la, lo)) continue;
+    const p = projectLatLon(la, lo, origen);
+    if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+    const previo = puntos[puntos.length - 1];
+    if (previo && Math.hypot(p.x - previo[0], p.y - previo[1]) < 1) continue;
+    puntos.push([p.x, p.y]);
+    if (puntos.length >= 2000) break;
+  }
+  if (puntos.length < 8) return null;
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const p of puntos) {
+    if (p[0] < minX) minX = p[0];
+    if (p[0] > maxX) maxX = p[0];
+    if (p[1] < minY) minY = p[1];
+    if (p[1] > maxY) maxY = p[1];
+  }
+  if (!(maxX - minX > 20) || !(maxY - minY > 20)) return null;
+
+  const L = longitudDeVuelta(lap);
+  if (!(L > 100)) return null;
+  return {
+    id: 'gps',
+    name: 'Tu vuelta por GPS',
+    layout: 'sin guía de curvas',
+    country: '',
+    lengthKm: L / 1000,
+    direction: 'cw',
+    geometry: { points: puntos, lengthM: L, widthM: 10, originLat, originLon },
+    corners: [],
+    zones: [],
+    startFinishS: 0
   };
-
-  let candidatos = indice.circuits.filter((c) => nombresDe(c).includes(nombre));
-  if (candidatos.length === 0) {
-    candidatos = indice.circuits.filter((c) => {
-      const propio = normaliza(c.name);
-      return (propio.length > 0 && propio.includes(nombre))
-        || (nombre.length >= 4 && nombre.includes(normaliza(c.id)));
-    });
-  }
-  if (candidatos.length === 0) return null;
-
-  const largoFichero = Number(session && session.trackLengthKm);
-  if (esNumero(largoFichero) && largoFichero > 0) {
-    const porLongitud = candidatos.filter((c) => esNumero(c.lengthKm)
-      && Math.abs(c.lengthKm - largoFichero) <= 0.25);
-    if (porLongitud.length > 0) candidatos = porLongitud;
-  }
-  return candidatos.length === 1 ? candidatos[0] : null;
 }
 
 function cocheDeSesion(session) {
@@ -466,7 +586,9 @@ function pintarSesion() {
   const totalVueltas = estado.principal.laps.length;
   const validas = estado.principal.laps.filter((l) => l.valid).length;
   const pares = [
-    par('Circuito del fichero', limpiarTexto(sesion.trackName, 120) || 'sin nombre'),
+    par('Circuito del fichero', limpiarTexto(sesion.trackDisplayName, 120)
+      || limpiarTexto(sesion.trackName, 120) || 'sin nombre'),
+    par('Nombre interno', limpiarTexto(sesion.trackName, 120) || '—'),
     par('Configuración', limpiarTexto(sesion.trackConfig, 120) || '—'),
     par('Longitud declarada', esNumero(sesion.trackLengthKm)
       ? `${sesion.trackLengthKm.toLocaleString('es-ES', { maximumFractionDigits: 3 })} km`
@@ -486,20 +608,34 @@ function pintarSesion() {
   }
 
   if (estado.circuito === null) {
-    const mensaje = h('p', { class: 'state-empty' },
-      'No he reconocido el circuito por el nombre de la sesión. Elige a cuál pertenece:');
-    cont.append(mensaje);
+    if (estado.avisoTrazado !== null) {
+      cont.append(h('p', { class: 'state-error' }, estado.avisoTrazado));
+      cont.append(h('p', { class: 'state-empty' },
+        'El análisis sigue disponible: vueltas, gráficas por distancia y comparación entre vueltas con el '
+        + 'LapDist y el GPS del propio .ibt. Si el trazado de la web sí es el tuyo, elígelo aquí:'));
+    } else {
+      cont.append(h('p', { class: 'state-empty' },
+        'No he reconocido el circuito por el nombre de la sesión. Elige a cuál pertenece:'));
+    }
     const selector = h('select', { id: 'ibt-circuito', 'aria-label': 'Circuito del fichero .ibt' },
       h('option', { value: '' }, 'Elige un circuito'),
-      (estado.indice ? estado.indice.circuits : []).map((c) => h('option', { value: c.id }, c.name)));
+      (estado.indice ? estado.indice.circuits : [])
+        .map((c) => h('option', { value: c.id }, etiquetaCircuito(c))));
     selector.value = estado.circuitoId || '';
     selector.addEventListener('change', () => {
       const id = selector.value;
       if (!ID_RE.test(id)) return;
-      aplicarCircuito(id);
+      // Es una elección manual: manda incluso si la longitud no coincide con
+      // la del .ibt (A-1 de ux-15).
+      aplicarCircuito(id, null, true);
     });
     cont.append(selector);
   } else {
+    // La guía se ha montado a mano sobre un .ibt de otra longitud: el aviso
+    // va en el cuerpo, visible, además del anuncio para lectores.
+    if (estado.avisoTrazado !== null) {
+      cont.append(h('p', { class: 'state-empty' }, estado.avisoTrazado));
+    }
     cont.append(h('p', {},
       h('strong', {}, `Circuito de la web: ${estado.circuito.name}`),
       ' · Elige una referencia y hasta tres vueltas para comparar en la lista.'));
@@ -510,8 +646,9 @@ function pintarSesion() {
       `Segundo fichero: ${estado.otro.laps.length} vueltas completas`));
   }
 
-  // Fiabilidad del encaje de la referencia elegida.
-  if (estado.referencia !== null) {
+  // Fiabilidad del encaje de la referencia elegida. Sin guía de curvas no hay
+  // encaje que medir: el mapa y las gráficas usan la distancia del .ibt.
+  if (estado.referencia !== null && estado.circuito !== null) {
     const vista = vistaDe(estado.referencia);
     const clase = vista && vista.fiable ? 'state-empty' : 'state-error';
     cont.append(h('p', { class: clase },
@@ -641,8 +778,15 @@ function actualizarControlesVuelta() {
 // ---------- encaje y vistas ----------
 
 function vistaDe(lap) {
-  if (!lap || !estado.circuito) return null;
+  if (!lap) return null;
   if (estado.vistas.has(lap)) return estado.vistas.get(lap);
+  // Sin guía de curvas no hay encaje que hacer: las gráficas, el cursor y el
+  // mapa usan la distancia del propio .ibt.
+  if (!estado.circuito) {
+    const vista = { lap, match: null, error: null, fiable: false };
+    estado.vistas.set(lap, vista);
+    return vista;
+  }
   let match = null;
   let error = null;
   try {
@@ -783,30 +927,140 @@ function crearChart() {
   crearBotonZoomGraficas(cont);
 }
 
-function montarMapa() {
-  const cont = document.getElementById('mapa');
-  if (!cont || !estado.circuito) return;
-  // Al cambiar de circuito se sustituyen los dos canvas por copias vacías:
-  // la instancia anterior sigue con sus observadores sobre los canvas viejos
-  // (ya fuera del documento) y no puede repintar el circuito anterior encima
-  // del nuevo. renderTrackMap no tiene destroy, así que este es el corte.
+function asegurarChart() {
+  if (estado.chart === null) crearChart();
+}
+
+// Sustituye los dos canvas por copias vacías: la instancia anterior del mapa
+// sigue con sus observadores sobre los canvas viejos (ya fuera del documento)
+// y no puede repintar el circuito anterior encima del nuevo. renderTrackMap no
+// tiene destroy, así que este es el corte. También quita la capa SVG y oculta
+// el zoom mientras no haya mapa.
+function desmontarMapa(cont) {
+  if (!cont) return null;
   if (estado.mapApi) {
     for (const selector of ['canvas.track-canvas--base', 'canvas.track-canvas--anim']) {
       const viejo = cont.querySelector(selector);
       if (viejo) viejo.replaceWith(viejo.cloneNode(false));
     }
   }
-  estado.mapApi = renderTrackMap(cont, estado.circuito, {
-    onSelect: (corner) => alSeleccionarCurva(corner),
-    onScrub: (s) => alArrastrarMapa(s)
-  });
+  estado.mapApi = null;
+  for (const previa of cont.querySelectorAll('.track-overlay')) previa.remove();
+  const zoom = cont.querySelector('.map-zoom');
+  if (zoom instanceof HTMLElement) zoom.hidden = true;
+  return cont;
+}
+
+function escribirAvisoMapa(cont, texto) {
+  if (!cont) return;
+  const aviso = cont.querySelector('.track-map-figure__status');
+  if (aviso instanceof HTMLElement) {
+    aviso.textContent = texto;
+    aviso.hidden = false;
+  }
+}
+
+function mostrarZoomMapa(cont) {
+  if (!cont) return;
   // UX A1: el HTML trae el grupo de zoom oculto mientras no hay mapa; se
   // muestra solo cuando el mapa se ha montado de verdad (el SVG es la última
   // pieza que crea renderTrackMap). Si falla, el aviso queda en la figura.
   const zoom = cont.querySelector('.map-zoom');
-  if (zoom instanceof HTMLElement && cont.querySelector('.track-overlay')) {
-    zoom.hidden = false;
+  if (zoom instanceof HTMLElement && cont.querySelector('.track-overlay')) zoom.hidden = false;
+}
+
+// M-2 (ux-15): sin guía de curvas el mapa es la forma real de la vuelta por
+// GPS, sin zonas de frenada. Se ocultan las filas de la leyenda que las
+// anuncian (trazada y delta) y se explica bajo el mapa.
+const NOTA_MAPA_GPS = 'La línea es la forma real de tu vuelta por GPS; no es la guía de curvas.';
+let avisoMapaGps = null;
+
+function actualizarLeyendaMapa() {
+  const mapa = document.getElementById('mapa');
+  const leyenda = mapa && mapa.parentElement instanceof Element
+    ? mapa.parentElement.querySelector('.map-legend')
+    : document.querySelector('.map-legend');
+  if (!(leyenda instanceof HTMLElement)) return;
+
+  const sinGuia = estado.circuito === null;
+  const tituloFrenada = leyenda.querySelector('#leyenda-trazada');
+  const filaFrenada = tituloFrenada instanceof Element
+    ? tituloFrenada.closest('.map-legend__row')
+    : null;
+  if (filaFrenada instanceof HTMLElement) filaFrenada.hidden = sinGuia;
+
+  const tituloDelta = leyenda.querySelector('#leyenda-delta');
+  const filaDelta = tituloDelta instanceof Element ? tituloDelta.closest('.map-legend__row') : null;
+  // UX N-1 (ux-16): sin guía de curvas se oculta también la fila del delta.
+  // El mapa GPS no pinta el delta (pintarDeltaMapa solo actúa con guía), así
+  // que dejarla visible anunciaba un color que nunca aparece. Con guía se
+  // mantiene la lógica de siempre: la fila se muestra.
+  if (filaDelta instanceof HTMLElement) filaDelta.hidden = sinGuia;
+
+  if (!(avisoMapaGps instanceof HTMLElement) || !avisoMapaGps.isConnected) {
+    const previo = leyenda.querySelector('#mapa-aviso-gps');
+    avisoMapaGps = previo instanceof HTMLElement ? previo : null;
   }
+  if (avisoMapaGps === null) {
+    avisoMapaGps = h('p', { id: 'mapa-aviso-gps', class: 'hint', hidden: true }, NOTA_MAPA_GPS);
+    leyenda.append(avisoMapaGps);
+  }
+  // La nota solo tiene sentido cuando hay un .ibt abierto y el mapa GPS se ha
+  // dibujado de verdad (si la vuelta no trae Lat/Lon, ya hay otro aviso).
+  const gpsDibujado = sinGuia && estado.principal !== null
+    && mapa instanceof Element && mapa.querySelector('.track-overlay') !== null
+    && !estado.mapaGpsSinDatos;
+  avisoMapaGps.hidden = !gpsDibujado;
+}
+
+function montarMapaCircuito(cont) {
+  desmontarMapa(cont);
+  estado.mapaGpsLap = null;
+  estado.mapaGpsSinDatos = false;
+  estado.mapApi = renderTrackMap(cont, estado.circuito, {
+    onSelect: (corner) => alSeleccionarCurva(corner),
+    onScrub: (s) => alArrastrarMapa(s)
+  });
+  mostrarZoomMapa(cont);
+}
+
+// Mapa mínimo sin guía de curvas: la forma que dibuja el GPS de la vuelta de
+// referencia. No hay insignias ni zonas de frenada; el cursor de las gráficas
+// sigue funcionando porque la s es la distancia del propio .ibt.
+function montarMapaGps(cont, forzar) {
+  if (!cont) return;
+  const lap = estado.referencia;
+  if (!forzar && estado.mapaGpsLap === lap && (estado.mapApi !== null || estado.mapaGpsSinDatos)) {
+    return;
+  }
+  desmontarMapa(cont);
+  estado.mapaGpsLap = lap;
+  estado.mapaGpsSinDatos = false;
+  if (!lap) {
+    escribirAvisoMapa(cont, 'El mapa aparecerá cuando abras un .ibt.');
+    return;
+  }
+  const circuitoGps = circuitoGpsDeVuelta(lap);
+  if (circuitoGps === null) {
+    estado.mapaGpsSinDatos = true;
+    escribirAvisoMapa(cont, 'Esta vuelta no trae datos de GPS (Lat/Lon): no se puede dibujar el mapa. '
+      + 'Las gráficas y la comparación por distancia siguen disponibles.');
+    return;
+  }
+  estado.mapApi = renderTrackMap(cont, circuitoGps, {
+    onScrub: (s) => alArrastrarMapa(s)
+  });
+  mostrarZoomMapa(cont);
+}
+
+function montarMapa() {
+  const cont = document.getElementById('mapa');
+  if (!cont) return;
+  if (estado.circuito !== null) {
+    montarMapaCircuito(cont);
+    return;
+  }
+  if (estado.principal !== null) montarMapaGps(cont, false);
 }
 
 // trace-chart exige una distancia no decreciente. El encaje devuelve la
@@ -888,12 +1142,20 @@ function estiloCursor(indice) {
   return indice === 1 ? 'a' : indice === 2 ? 'b' : 'c';
 }
 
+// Una vuelta sirve para el cursor del mapa si tiene encaje fiable o, cuando
+// no hay guía de curvas, si trae su propia distancia del .ibt.
+function vistaConDistancia(vista) {
+  if (!vista || !vista.lap) return false;
+  if (vista.match) return vista.fiable;
+  return estado.circuito === null && longitudDeVuelta(vista.lap) > 0;
+}
+
 function pintarCursoresMapa() {
   if (!estado.mapApi) return;
   const lista = [];
   const vistas = vistasSeleccionadas();
   vistas.forEach((vista, indice) => {
-    if (!vista.match || !vista.fiable) return;
+    if (!vistaConDistancia(vista)) return;
     lista.push({ s: estado.cursorS, estilo: estiloCursor(indice) });
   });
   estado.mapApi.setCursors(lista);
@@ -953,7 +1215,6 @@ function rangoCompletoGraficas() {
   let minimo = Infinity;
   let maximo = -Infinity;
   for (const vista of vistasSeleccionadas()) {
-    if (!vista.match) continue;
     const lap = lapParaAnalisis(vista);
     const dist = lap && lap.dist;
     if (!dist || dist.length === 0) continue;
@@ -1055,11 +1316,11 @@ function ampliarACurva(corner) {
 // ---------- lectura del cursor ----------
 
 function muestraEnS(vista, s) {
-  if (!vista || !vista.match) return null;
+  if (!vista || !vista.lap) return null;
   const lap = lapParaAnalisis(vista);
-  const dist = lap.dist;
+  const dist = lap && lap.dist;
   if (!dist || dist.length === 0) return null;
-  const L = longitudPista() || 1;
+  const L = longitudDeVuelta(lap) || longitudPista() || 1;
   let indice = -1;
   let distancia = Infinity;
   for (let i = 0; i < dist.length; i++) {
@@ -1088,10 +1349,10 @@ function muestraEnS(vista, s) {
 // retrasar la escritura en la región viva sin recalcular nada (B11).
 function textoLectura() {
   const vistas = vistasSeleccionadas();
-  if (vistas.length === 0 || !vistas[0].match) {
+  if (vistas.length === 0) {
     return 'Mueve el cursor sobre las gráficas o toca la pista en el mapa para leer los valores.';
   }
-  if (!vistas[0].fiable) {
+  if (vistas[0].match && !vistas[0].fiable) {
     return `El encaje de la referencia no es fiable (${encajeTexto(vistas[0])}). `
       + 'La lectura por distancia de la pista no se puede dar por buena.';
   }
@@ -1164,7 +1425,11 @@ function pintarLectura(forzar) {
 
 function renderGraficas() {
   const vistas = vistasSeleccionadas();
-  if (vistas.length === 0 || !vistas[0].match) {
+  // Con guía de curvas manda el encaje por GPS; sin ella, la distancia del
+  // propio .ibt (LapDist / LapDistPct) sigue sirviendo para todas las gráficas.
+  const graficable = (vista) => Boolean(vista && vista.lap
+    && (vista.match || longitudDeVuelta(vista.lap) > 0));
+  if (vistas.length === 0 || !graficable(vistas[0])) {
     conChart('setLaps', [], 0);
     actualizarBotonZoomGraficas(false);
     // Sin gráficas no hay tramo que encuadrar: el mapa vuelve a la vista entera.
@@ -1176,7 +1441,7 @@ function renderGraficas() {
   }
   const grafica = [];
   vistas.forEach((vista, indice) => {
-    if (vista.match) grafica.push(lapParaGrafica(vista, indice));
+    if (graficable(vista)) grafica.push(lapParaGrafica(vista, indice));
   });
   if (grafica.length > 0) {
     conChart('setLaps', grafica, 0);
@@ -1341,6 +1606,13 @@ function renderTabla() {
   // referencias a nodos fuera del documento.
   estado.filasCurvas = [];
   estado.thColumnas = [];
+
+  if (estado.circuito === null) {
+    estado.focoTabla = null;
+    caption.textContent = 'Tabla por curva';
+    mensajeTabla('Sin guía de curvas para este trazado.', 'state-empty');
+    return;
+  }
 
   const referencia = estado.referencia !== null ? vistaDe(estado.referencia) : null;
   const comparada = estado.comparar.length > 0 ? vistaDe(estado.comparar[0]) : null;
@@ -1510,7 +1782,13 @@ function renderNivel() {
       + 'Se puede seguir usando el análisis por curva.'));
     return;
   }
-  if (!estado.refTimes || estado.circuitoId === null) {
+  if (estado.circuitoId === null) {
+    cont.append(h('p', { class: 'state-empty' },
+      'Sin circuito reconocido no se comparan los tiempos de referencia. Si eliges el trazado correcto, '
+      + 'aparecerán aquí.'));
+    return;
+  }
+  if (!estado.refTimes) {
     cont.append(h('p', { class: 'state-empty' }, 'No hay datos de referencia disponibles.'));
     return;
   }
@@ -1763,6 +2041,11 @@ function renderAcciones() {
 // ---------- orquestación ----------
 
 function actualizarAnalisis() {
+  // Sin guía de curvas el mapa se dibuja con el GPS de la vuelta de
+  // referencia; si esa vuelta cambia, se reconstruye. Con circuito montado
+  // manda aplicarCircuito y aquí no se toca.
+  if (estado.circuito === null && estado.principal !== null) montarMapaGps(document.getElementById('mapa'), false);
+  actualizarLeyendaMapa();
   actualizarControlesVuelta();
   renderGraficas();
   renderTabla();
@@ -1771,12 +2054,31 @@ function actualizarAnalisis() {
   renderSesion();
 }
 
-async function aplicarCircuito(id) {
+async function aplicarCircuito(id, sesionExplicita = null, manual = false) {
   if (estado.cargandoCircuito) return;
   if (typeof id !== 'string' || !ID_RE.test(id)) return;
   const indice = estado.indice;
   if (!indice || !indice.circuits.some((c) => c.id === id)) {
     mostrarError('Ese circuito no está en el índice de la web.');
+    return;
+  }
+  // A-1 (ux-15): la elección manual manda. Si la longitud del .ibt no cuadra
+  // con la guía, la detección automática deja el análisis sin curvas; el
+  // selector, en cambio, monta la guía pedida y avisa de la diferencia.
+  const objetivo = indice.circuits.find((c) => c.id === id);
+  const sesion = sesionExplicita || (estado.principal !== null ? estado.principal.session : null);
+  const decision = decidirGuiaCircuito(sesion, objetivo, manual);
+  if (!decision.montar) {
+    estado.circuito = null;
+    estado.circuitoId = null;
+    estado.corners = null;
+    estado.vistas = new WeakMap();
+    estado.seleccionCurva = null;
+    estado.avisoTrazado = decision.aviso;
+    elegirPorDefecto();
+    ui.showStatus(decision.aviso || '', 'error');
+    renderVueltas();
+    actualizarAnalisis();
     return;
   }
   // Mismo circuito que ya estaba cargado: no se vuelve a montar el mapa ni
@@ -1786,10 +2088,11 @@ async function aplicarCircuito(id) {
     estado.corners = null;
     estado.vistas = new WeakMap();
     estado.seleccionCurva = null;
+    estado.avisoTrazado = decision.aviso;
     elegirPorDefecto();
     guardarMejorDelPrincipal();
     renderVueltas();
-    ui.showStatus('');
+    ui.showStatus(decision.aviso || '', decision.aviso ? 'empty' : '', { oculto: decision.aviso !== null });
     actualizarAnalisis();
     return;
   }
@@ -1803,12 +2106,13 @@ async function aplicarCircuito(id) {
     estado.corners = null;
     estado.vistas = new WeakMap();
     estado.seleccionCurva = null;
+    estado.avisoTrazado = decision.aviso;
     elegirPorDefecto();
     montarMapa();
     crearChart();
     guardarMejorDelPrincipal();
     renderVueltas();
-    ui.showStatus('');
+    ui.showStatus(decision.aviso || '', decision.aviso ? 'empty' : '', { oculto: decision.aviso !== null });
     actualizarAnalisis();
   } catch (err) {
     estado.circuito = null;
@@ -1860,9 +2164,11 @@ async function cargarArchivo(file, origen) {
       // Con un circuito ya montado no se cambia de pista en caliente: el mapa
       // no tiene destroy y dos instancias se pisarían al redimensionar.
       if (estado.circuitoId !== null
-          && (encontrado === null || encontrado.id !== estado.circuitoId)) {
-        mostrarError('Este .ibt es de otro circuito. Recarga el analizador para analizarlo '
-          + 'sin mezclar los dos mapas.');
+          && (encontrado.circuito === null
+            || encontrado.circuito.id !== estado.circuitoId
+            || encontrado.trazadoDistinto)) {
+        mostrarError('Este .ibt es de otro circuito o de otro trazado. Recarga el analizador '
+          + 'para analizarlo sin mezclar los dos mapas.');
         return;
       }
       estado.principal = {
@@ -1876,21 +2182,26 @@ async function cargarArchivo(file, origen) {
       estado.coche = cocheDeSesion(resultado.session);
       estado.referencia = null;
       estado.comparar = [];
-      if (encontrado !== null) {
-        await aplicarCircuito(encontrado.id);
+      estado.avisoTrazado = encontrado.aviso;
+      if (encontrado.circuito !== null && !encontrado.trazadoDistinto) {
+        await aplicarCircuito(encontrado.circuito.id);
       } else {
         estado.circuito = null;
         estado.circuitoId = null;
         estado.corners = null;
         elegirPorDefecto();
+        asegurarChart();
+        montarMapa();
         renderSesion();
         renderVueltas();
         actualizarAnalisis();
-        ui.showStatus('No he reconocido el circuito: elígelo en el panel de sesión.', 'empty');
+        ui.showStatus(encontrado.aviso
+          || 'No he reconocido el circuito: elígelo en el panel de sesión.', 'empty');
       }
     } else {
-      if (estado.circuitoId !== null && encontrado !== null && encontrado.id !== estado.circuitoId) {
-        mostrarError('El segundo .ibt es de otro circuito. Abre otro análisis para ese circuito.');
+      if (estado.circuitoId !== null && encontrado.circuito !== null
+          && (encontrado.circuito.id !== estado.circuitoId || encontrado.trazadoDistinto)) {
+        mostrarError('El segundo .ibt es de otro circuito o trazado. Abre otro análisis para ese circuito.');
         return;
       }
       estado.otro = {
@@ -1900,10 +2211,12 @@ async function cargarArchivo(file, origen) {
         tickRate: resultado.tickRate,
         laps: envueltas
       };
-      if (estado.circuitoId === null && encontrado !== null) {
-        await aplicarCircuito(encontrado.id);
+      if (estado.circuitoId === null && encontrado.circuito !== null && !encontrado.trazadoDistinto) {
+        await aplicarCircuito(encontrado.circuito.id, resultado.session);
       } else {
-        if (encontrado === null) {
+        if (encontrado.trazadoDistinto) {
+          ui.showStatus(encontrado.aviso, 'empty');
+        } else if (encontrado.circuito === null) {
           ui.showStatus('No he podido identificar el circuito del segundo fichero; se usa el que ya está abierto.');
         } else {
           ui.showStatus('');
@@ -2051,11 +2364,15 @@ async function cargarDatos() {
   actualizarAnalisis();
 }
 
-prepararSubida();
-prepararAcciones();
-prepararLecturaPuntero();
-ponerProgreso(0, false);
-renderSesion();
-renderVueltas();
-actualizarAnalisis();
-cargarDatos();
+// Arranque solo en analizador.html: js/tests.js importa las funciones puras
+// de este módulo y no debe ejecutar fetches ni tocar el DOM de las pruebas.
+if (esPaginaAnalizador) {
+  prepararSubida();
+  prepararAcciones();
+  prepararLecturaPuntero();
+  ponerProgreso(0, false);
+  renderSesion();
+  renderVueltas();
+  actualizarAnalisis();
+  cargarDatos();
+}

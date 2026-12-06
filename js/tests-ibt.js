@@ -3,7 +3,10 @@
 // registros) y comprueba la lectura, la validación y el remuestreo. Pinta el
 // resultado con textContent, como js/tests.js.
 
-import { readIbt, parseHeader, parseVarHeaders, parseSessionInfo, IbtError } from './ibt.js';
+import {
+  readIbt, parseHeader, parseVarHeaders, parseSessionInfo, IbtError,
+  reconocerCircuito, trazadoDistinto, textoAvisoTrazado
+} from './ibt.js';
 import { h } from './dom.js';
 import { showStatus } from './ui.js';
 
@@ -97,6 +100,91 @@ const YAML_BASE = [
   '   CarID: 99',
   '...'
 ].join('\n');
+
+// YAML de las dos sesiones reales que el analizador no reconocía (06-12-2026)
+// y una que no está en el índice. Solo las claves que lee parseSessionInfo.
+const YAML_CHARLOTTE = [
+  '---',
+  'WeekendInfo:',
+  ' TrackName: charlotte 2025 roval2025',
+  ' TrackDisplayName: Charlotte Motor Speedway',
+  ' TrackConfigName: 2025 Roval',
+  ' TrackLength: 3.6157 km',
+  ' TrackID: 554',
+  'DriverInfo:',
+  ' DriverCarIdx: 0',
+  ' Drivers:',
+  ' - CarIdx: 0',
+  '   CarScreenName: Mazda MX-5 Cup',
+  '   CarID: 42',
+  '...'
+].join('\n');
+
+const YAML_OULTON = [
+  '---',
+  'WeekendInfo:',
+  ' TrackName: oulton islandhistoric',
+  ' TrackDisplayName: Oulton Park Circuit',
+  ' TrackConfigName: Island Historic',
+  ' TrackLength: 3.5309 km',
+  ' TrackID: 187',
+  'DriverInfo:',
+  ' DriverCarIdx: 0',
+  ' Drivers:',
+  ' - CarIdx: 0',
+  '   CarScreenName: Mazda MX-5 Cup',
+  '   CarID: 42',
+  '...'
+].join('\n');
+
+const YAML_DESCONOCIDO = [
+  '---',
+  'WeekendInfo:',
+  ' TrackName: nurburgring nordschleife',
+  ' TrackDisplayName: Nürburgring',
+  ' TrackConfigName: Nordschleife',
+  ' TrackLength: 20.832 km',
+  ' TrackID: 999',
+  'DriverInfo:',
+  ' DriverCarIdx: 0',
+  ' Drivers:',
+  ' - CarIdx: 0',
+  '   CarScreenName: Mazda MX-5 Cup',
+  '   CarID: 42',
+  '...'
+].join('\n');
+
+// Índice mínimo como el de data/circuits.json v3: dos Charlotte con la misma
+// longitud de nombre pero distinta longitud de pista (para probar el
+// desempate), Oulton y Spa.
+const CIRCUITOS_RECONOCIMIENTO = [
+  {
+    id: 'charlotte-roval',
+    name: 'Charlotte Motor Speedway',
+    layout: 'Roval',
+    lengthKm: 3.669,
+    aliases: ['Charlotte Roval']
+  },
+  {
+    id: 'charlotte-oval',
+    name: 'Charlotte Motor Speedway',
+    layout: 'Óvalo',
+    lengthKm: 2.4
+  },
+  {
+    id: 'oulton-park',
+    name: 'Oulton Park Circuit',
+    layout: 'International',
+    lengthKm: 4.307,
+    aliases: ['Oulton Park']
+  },
+  {
+    id: 'spa',
+    name: 'Circuit de Spa-Francorchamps',
+    layout: 'Grand Prix',
+    lengthKm: 7.004
+  }
+];
 
 function construirIbt(opciones = {}) {
   const canales = (opciones.canales || []).map((c) => ({
@@ -482,6 +570,7 @@ async function main() {
   await test('ibt: el YAML solo extrae las claves del contrato y ningún nombre de piloto', () => {
     const s = parseSessionInfo(YAML_BASE);
     eq(s.trackName, 'spa', 'trackName');
+    eq(s.trackDisplayName, 'Circuito de prueba', 'trackDisplayName');
     eq(s.trackConfig, 'Grand Prix', 'trackConfig');
     eq(s.trackLengthKm, 1, 'trackLengthKm');
     eq(s.trackId, 197, 'trackId');
@@ -489,8 +578,10 @@ async function main() {
     eq(s.carId, 42, 'carId');
 
     eq(JSON.stringify(Object.keys(s).sort()),
-      JSON.stringify(['carId', 'carName', 'trackConfig', 'trackId', 'trackLengthKm', 'trackName']),
-      'solo las seis claves del contrato');
+      JSON.stringify([
+        'carId', 'carName', 'trackConfig', 'trackDisplayName', 'trackId', 'trackLengthKm', 'trackName'
+      ]),
+      'solo las siete claves de la sesión');
 
     const crudo = JSON.stringify(s);
     for (const secreto of ['Piloto Secreto', '999999', '123456', 'Equipo Secreto', 'Otro Piloto', 'Coche de otro']) {
@@ -527,6 +618,54 @@ async function main() {
     eq(raro.trackId, 197, 'id entre comillas');
     eq(raro.carId, 7, 'CarID del piloto');
     eq(raro.carName.length, 120, 'nombre de coche acotado a 120');
+  });
+
+  await test('ibt: Charlotte 2025 Roval se reconoce y la longitud vale para la guía', () => {
+    const s = parseSessionInfo(YAML_CHARLOTTE);
+    eq(s.trackName, 'charlotte 2025 roval2025', 'TrackName interno');
+    eq(s.trackDisplayName, 'Charlotte Motor Speedway', 'TrackDisplayName');
+    eq(s.trackConfig, '2025 Roval', 'TrackConfigName');
+    casi(s.trackLengthKm, 3.6157, 1e-9, 'TrackLength');
+
+    const c = reconocerCircuito(s, CIRCUITOS_RECONOCIMIENTO);
+    ok(c !== null, 'se reconoce el circuito');
+    eq(c && c.id, 'charlotte-roval', 'desempata por longitud entre los dos Charlotte');
+    eq(trazadoDistinto(s, c), false, '1,4 % de diferencia: es el mismo trazado');
+  });
+
+  await test('ibt: Oulton Island Historic se reconoce pero es otro trazado (sin guía)', () => {
+    const s = parseSessionInfo(YAML_OULTON);
+    eq(s.trackName, 'oulton islandhistoric', 'TrackName interno');
+    eq(s.trackDisplayName, 'Oulton Park Circuit', 'TrackDisplayName');
+    eq(s.trackConfig, 'Island Historic', 'TrackConfigName');
+
+    const c = reconocerCircuito(s, CIRCUITOS_RECONOCIMIENTO);
+    ok(c !== null, 'se reconoce el circuito');
+    eq(c && c.id, 'oulton-park', 'id de Oulton Park');
+    eq(trazadoDistinto(s, c), true, '3,531 frente a 4,307: más del 3 %');
+
+    const aviso = textoAvisoTrazado(s, c);
+    ok(aviso.startsWith('Tu .ibt es de Oulton Park Circuit · Island Historic (3,531 km).'),
+      `el aviso empieza por el trazado del .ibt (${aviso})`);
+    ok(aviso.includes('Box Line tiene Oulton Park Circuit · International (4,307 km): '
+      + 'sin guía de curvas para este trazado.'), `el aviso nombra la guía (${aviso})`);
+    ok(!aviso.includes('\n') && !aviso.includes('<'), 'el aviso es texto plano de una línea');
+  });
+
+  await test('ibt: una sesión que no está en el índice no se reconoce', () => {
+    const s = parseSessionInfo(YAML_DESCONOCIDO);
+    eq(s.trackDisplayName, 'Nürburgring', 'TrackDisplayName');
+    eq(reconocerCircuito(s, CIRCUITOS_RECONOCIMIENTO), null, 'Nürburgring no está en el índice');
+    eq(reconocerCircuito(null, CIRCUITOS_RECONOCIMIENTO), null, 'sin sesión no hay circuito');
+    eq(reconocerCircuito(s, null), null, 'sin índice no hay circuito');
+  });
+
+  await test('ibt: sin longitud en la sesión no se puede afirmar que el trazado sea distinto', () => {
+    const circuito = CIRCUITOS_RECONOCIMIENTO[2];
+    eq(trazadoDistinto({ trackLengthKm: null }, circuito), false, 'sin longitud no se avisa');
+    eq(trazadoDistinto({ trackLengthKm: 0 }, circuito), false, 'longitud 0 no se avisa');
+    eq(trazadoDistinto({ trackLengthKm: 4.2 }, circuito), false, 'dentro del 3 %');
+    eq(trazadoDistinto({ trackLengthKm: 4.0 }, circuito), true, 'fuera del 3 %');
   });
 
   await test('ibt: el remuestreo cada 2 m interpola sin suavizar los pedales', async () => {
