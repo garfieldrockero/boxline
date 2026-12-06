@@ -1066,6 +1066,11 @@ export function renderTrackMap(container, circuit, options = {}) {
   let zoom = { z: 1, ox: 0, oy: 0 };
   let ultimoZoomAvisado = 1;
   let focoPendienteId = null;
+  // Solo la navegación con las flechas del propio mapa devuelve el foco al
+  // marcador cuando el zoom termina. Cualquier puntero cancela ese foco
+  // pendiente: tras un toque, el marcador no debe quedarse con el anillo de
+  // foco (06-12-2026).
+  let focoPorTeclado = false;
   let cssW = 0;
   let cssH = 0;
   let palette = readPalette();
@@ -1152,6 +1157,9 @@ export function renderTrackMap(container, circuit, options = {}) {
 
   function select(cornerId, opciones) {
     const acercar = Boolean(opciones && opciones.acercar === true);
+    // Una selección pedida desde fuera del mapa (carga, URL, tabla) no
+    // devuelve el foco al marcador: solo lo hace la navegación con flechas.
+    cancelarFocoPendiente();
     aplicarSeleccion(cornerId, acercar);
   }
 
@@ -1283,6 +1291,9 @@ export function renderTrackMap(container, circuit, options = {}) {
       else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') delta = -1;
       if (delta === 0) return;
       ev.preventDefault();
+      // El foco que se devuelve tras el zoom es siempre la continuación de
+      // esta navegación con teclado, nunca de un toque o un clic.
+      focoPorTeclado = true;
       const total = markers.length;
       const destino = total > 0 ? markers[(i + delta + total) % total] : null;
       if (destino) {
@@ -1401,11 +1412,23 @@ export function renderTrackMap(container, circuit, options = {}) {
     if (focoPendienteId === null) return;
     const id = focoPendienteId;
     focoPendienteId = null;
+    // El foco programático solo continúa una navegación con flechas. Si antes
+    // hubo un toque, un clic o una selección de la página, el marcador se
+    // pinta sin devolverle el foco.
+    if (!focoPorTeclado) return;
+    focoPorTeclado = false;
     const marcador = markerById.get(id);
     if (marcador && !marcador.classList.contains('is-hidden')
       && typeof marcador.focus === 'function') {
       marcador.focus();
     }
+  }
+
+  // Cancela el foco pendiente cuando la entrada no viene del teclado (toque,
+  // clic o selección de la página): el marcador no debe quedar enfocado.
+  function cancelarFocoPendiente() {
+    focoPendienteId = null;
+    focoPorTeclado = false;
   }
 
   function animarZoomA(destino) {
@@ -1530,6 +1553,10 @@ export function renderTrackMap(container, circuit, options = {}) {
   }
 
   container.addEventListener('pointerdown', (ev) => {
+    // Un toque o un clic nunca devuelve el foco a un marcador: se descarta el
+    // foco que hubiera pendiente de la navegación con flechas antes de que
+    // llegue el clic que selecciona.
+    cancelarFocoPendiente();
     if (ev.target instanceof Element && ev.target.closest('.map-zoom')) return;
     if (ev.pointerType === 'mouse' && ev.button !== 0) return;
     // Un arrastre que empieza en una insignia no debe comerse su clic.
@@ -2287,9 +2314,12 @@ export function renderTrackMap(container, circuit, options = {}) {
     // 250 ms; con prefers-reduced-motion, salto directo. Sigue la API del
     // módulo: { select, setLayer, zoomTo, resetZoom, ... }.
     zoomTo(sFrom, sTo) {
+      // Un encuadre pedido desde la página no devuelve el foco a un marcador.
+      cancelarFocoPendiente();
       encuadrarRango(sFrom, sTo);
     },
     resetZoom() {
+      cancelarFocoPendiente();
       volverAVistaEntera();
     }
   };

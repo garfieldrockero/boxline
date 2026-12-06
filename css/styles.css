@@ -1558,12 +1558,12 @@
     filter: none;
   }
 
-  /* Indicador de foco propio y distinto del seleccionado: anillo discontinuo
-     alrededor de la zona de toque, sin pisar el relleno de selección. */
-  .corner-marker:focus-visible .corner-hit {
-    stroke: var(--color-cyan);
-    stroke-width: 2;
-    stroke-dasharray: 3 3;
+  /* El anillo global de foco dibujaba la caja entera del grupo, zona de toque
+     de 44 px incluida. En el mapa el foco se marca en la insignia visible, así
+     que aquí se apaga ese contorno (sigue para el resto de la página). */
+  .corner-marker:focus,
+  .corner-marker:focus-visible {
+    outline: none;
   }
 
   .corner-marker.is-selected circle:not(.corner-hit, .corner-badge__dot),
@@ -1592,6 +1592,16 @@
 
   .corner-marker.is-selected {
     filter: none;
+  }
+
+  /* Foco de teclado: anillo discontinuo de 2 px pegado a la insignia (el
+     número y el nombre), no a la zona de toque. Va después de las reglas de
+     selección para seguir viéndose cuando la curva enfocada ya está elegida. */
+  .corner-marker:focus-visible .corner-badge__bg,
+  .corner-marker:focus-visible .corner-disc {
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
   }
 
   .is-hidden {
@@ -4768,6 +4778,16 @@
   .corner-marker.is-selected .corner-label-text,
   .corner-marker.is-selected .corner-badge__name {
     stroke: none;
+  }
+
+  /* El foco de teclado usa el texto resaltado del sistema y el mismo anillo
+     discontinuo que en el tema normal, sobre la insignia visible y no sobre la
+     zona de toque. */
+  .corner-marker:focus-visible .corner-badge__bg,
+  .corner-marker:focus-visible .corner-disc {
+    stroke: HighlightText;
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
   }
 
   .corner-hit {
