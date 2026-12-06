@@ -23,7 +23,8 @@ import {
 } from './track-canvas.js';
 import {
   renderTrackMap, proporcionMapa, anchoInsignia, separacionMinima, curvaMasCercana,
-  insigniaEnPunto, limitarVista, vistaParaRango, nombreInsignia, colocarEtiquetas
+  insigniaEnPunto, limitarVista, vistaParaRango, nombreInsignia, colocarEtiquetas,
+  estadosDeLeyenda
 } from './track-map.js';
 import { loadUserData, setAlias, addLap, deleteLap, clearAll, bestLap, lapsFor, getClaseCircuito, setClaseCircuito } from './storage.js';
 import { compareLap } from './compare.js';
@@ -2830,17 +2831,17 @@ test('mapa: la trazada se colorea por tramos sobre una base blanca', () => {
   const factor = anchoBase / 4;
   const color = captura.colorToken;
   const blanca = lineas.filter((t) => t.estilo === color('line'));
-  const ligera = lineas.filter((t) => t.estilo === color('brakeMid')
+  const ligera = lineas.filter((t) => t.estilo === color('brakeLight')
     && t.dash.length === 2
     && Math.abs(t.dash[0] - guionTrazada(12, factor)) < 1e-9
     && Math.abs(t.dash[1] - guionTrazada(5, factor)) < 1e-9);
-  const alivio = lineas.filter((t) => t.estilo === color('gas')
+  const alivio = lineas.filter((t) => t.estilo === color('relief')
     && t.dash.length === 2
     && Math.abs(t.dash[0] - guionTrazada(6, factor)) < 1e-9
     && Math.abs(t.dash[1] - guionTrazada(4, factor)) < 1e-9);
   ok(blanca.length >= 1, `la base blanca se pinta (${blanca.length} trazos)`);
-  ok(ligera.length === 1, `la frenada ligera va a trazos escalados 12/5 (${ligera.length})`);
-  ok(alivio.length === 1, `el alivio va a trazos escalados 6/4 (${alivio.length})`);
+  ok(ligera.length === 1, `la frenada ligera va en amarillo a trazos escalados 12/5 (${ligera.length})`);
+  ok(alivio.length === 1, `el alivio va en verde a trazos escalados 6/4 (${alivio.length})`);
 });
 
 test('mapa: sin colorear, la trazada se queda toda blanca', () => {
@@ -2919,18 +2920,18 @@ test('mapa: cada estado de la trazada tiene su color y su forma', () => {
     && dash.every((v, i) => Math.abs(t.dash[i] - v) < 1e-9)).length;
   ok(cuenta('brakeHard', []) >= 1, 'frenada fuerte: sólida --map-brake-hard');
   ok(cuenta('brakeMid', []) >= 1, 'frenada media: sólida --map-brake-mid');
-  eq(cuenta('brakeMid', [guionTrazada(12, factor), guionTrazada(5, factor)]), 1,
-    'frenada ligera: 12/5 con mínimo en pantalla');
-  eq(cuenta('brakeMid', [guionTrazada(1, factor), guionTrazada(5, factor)]), 1,
+  eq(cuenta('brakeLight', [guionTrazada(12, factor), guionTrazada(5, factor)]), 1,
+    'frenada ligera: 12/5 en --map-brake-light');
+  eq(cuenta('lift', [guionTrazada(1, factor), guionTrazada(5, factor)]), 1,
     'solo levantar: puntos 1/5 con mínimo de 2,5 px');
-  const levantar = lineas.filter((t) => t.estilo === color('brakeMid')
+  const levantar = lineas.filter((t) => t.estilo === color('lift')
     && t.dash.length === 2
     && Math.abs(t.dash[0] - guionTrazada(1, factor)) < 1e-9
     && Math.abs(t.dash[1] - guionTrazada(5, factor)) < 1e-9);
   ok(levantar.length === 1 && levantar[0].cap === 'round',
     'solo levantar se pinta con extremos redondos (puntos)');
   eq(cuenta('gas', []), 0, 'gas a fondo: ya no se colorea');
-  eq(cuenta('gas', [guionTrazada(6, factor), guionTrazada(4, factor)]), 1,
+  eq(cuenta('relief', [guionTrazada(6, factor), guionTrazada(4, factor)]), 1,
     'alivio: 6/4 con mínimo en pantalla');
   ok(lineas.some((t) => t.estilo === color('line')), 'a fondo y sin zona: blanco --map-line');
 });
@@ -2938,10 +2939,62 @@ test('mapa: cada estado de la trazada tiene su color y su forma', () => {
 test('mapa: la tabla de estilos de la trazada es pública para la leyenda', () => {
   eq(ESTILO_TRAZADA.lift.dash.join('/'), '1/5', 'solo levantar: 1/5');
   eq(ESTILO_TRAZADA.lift.cap, 'round', 'solo levantar se remata con puntos');
+  eq(ESTILO_TRAZADA.brakeLight.color, 'brakeLight', 'frenada ligera: --map-brake-light');
   eq(ESTILO_TRAZADA.brakeLight.dash.join('/'), '12/5', 'frenada ligera: 12/5');
   eq(ESTILO_TRAZADA.relief.dash.join('/'), '6/4', 'alivio: 6/4');
   eq(ESTILO_TRAZADA.brakeHard.dash.length, 0, 'frenada fuerte: continua');
   eq(ESTILO_TRAZADA.brakeMid.dash.length, 0, 'frenada media: continua');
+});
+
+test('mapa: los cinco estados de la trazada usan cinco colores distintos', () => {
+  const estados = ['brakeHard', 'brakeMid', 'brakeLight', 'lift', 'relief'];
+  const claves = estados.map((estado) => ESTILO_TRAZADA[estado].color);
+  const tokens = new Set(claves);
+  eq(tokens.size, 5, 'cinco tokens de color distintos');
+  for (const clave of claves) {
+    ok(typeof clave === 'string' && clave.length > 0, `token válido (${clave})`);
+  }
+  // Con la paleta resuelta (tokens del CSS o sus respaldos en gris) tampoco
+  // puede haber dos estados del mismo color.
+  const paleta = readPalette();
+  const colores = new Set();
+  for (const clave of claves) {
+    const valor = (paleta[clave] || []).join(',');
+    ok(/^\d+,\d+,\d+$/.test(valor), `color resuelto en ${clave}`);
+    ok(!colores.has(valor), `el color de ${clave} no se repite`);
+    colores.add(valor);
+  }
+  eq(colores.size, 5, 'cinco colores resueltos distintos');
+});
+
+// La leyenda de circuito.html anuncia los seis estados de la trazada, pero un
+// circuito sin frenada ligera, sin levantar o sin alivio no los pinta y esas
+// entradas sobran (ux-20). estadosDeLeyenda() decide, sin tocar el DOM, qué
+// estados aparecen; track-map.js oculta con hidden las entradas que faltan.
+test('mapa: estadosDeLeyenda decide qué entradas de la leyenda se ocultan', () => {
+  const curva = (intensity) => ({ brake: { intensity } });
+  const mezcla = estadosDeLeyenda(
+    [curva('heavy'), curva('medium'), curva('none'), curva('lift')],
+    [{ type: 'throttle' }, { type: 'relief' }]
+  );
+  ok(mezcla instanceof Set, 'devuelve un conjunto');
+  ok(mezcla.has('brake-heavy'), 'frenada fuerte presente');
+  ok(mezcla.has('brake-medium'), 'frenada media presente');
+  ok(mezcla.has('lift'), 'solo levantar presente');
+  ok(mezcla.has('relief'), 'alivio presente');
+  eq(mezcla.has('brake-light'), false, 'sin frenada ligera no hay entrada');
+  eq(mezcla.size, 4, 'cuatro estados de cinco');
+  // «none» no pinta nada y las zonas de gas tampoco: conjunto vacío.
+  const vacio = estadosDeLeyenda([curva('none')], [{ type: 'throttle' }]);
+  eq(vacio.size, 0, 'sin frenadas ni alivio: ningún estado');
+  // zonas es opcional: sin ella se decide igual.
+  eq(estadosDeLeyenda([curva('light')]).has('brake-light'), true, 'sin zones, decide igual');
+  // Datos raros: no se puede decidir y la leyenda se queda entera (null).
+  eq(estadosDeLeyenda(null, []), null, 'corners que no es lista: no se decide');
+  eq(estadosDeLeyenda([], 'x'), null, 'zones que no es lista: no se decide');
+  eq(estadosDeLeyenda([{}], []), null, 'curva sin brake: no se decide');
+  eq(estadosDeLeyenda([curva('raro')], []), null, 'intensidad desconocida: no se decide');
+  eq(estadosDeLeyenda([], [{ type: 'raro' }]), null, 'zona desconocida: no se decide');
 });
 
 // En los datos reales una frenada fuerte puede medir muy pocos metros (La
@@ -2980,9 +3033,10 @@ test('mapa: una frenada más corta que el trazo se pinta en rojo y se ve', () =>
   ok(rojos.some((t) => t.cap === 'round'), 'con extremos redondos para que no quede en un píxel');
 });
 
-test('mapa: readPalette devuelve los nueve tokens del HUD con respaldo', () => {
+test('mapa: readPalette devuelve los doce tokens del HUD con respaldo', () => {
   const paleta = readPalette();
-  const claves = ['asphalt', 'edge', 'line', 'brakeHard', 'brakeMid', 'gas', 'selected', 'car', 'grid'];
+  const claves = ['asphalt', 'edge', 'line', 'brakeHard', 'brakeMid', 'brakeLight',
+    'lift', 'relief', 'gas', 'selected', 'car', 'grid'];
   for (const clave of claves) {
     ok(Array.isArray(paleta[clave]) && paleta[clave].length === 3, `token ${clave}`);
     for (const canal of paleta[clave]) {

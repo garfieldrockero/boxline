@@ -6,9 +6,10 @@
 // línea de meta, el puente del cruce, la selección y el coche. Las insignias
 // van en el SVG, por encima de todo.
 //
-// La trazada es la única que lleva color de datos: frenada fuerte y media en
-// rojo/ámbar continuo, ligera en ámbar a trazos, solo levantar en ámbar
-// punteado y alivio en verde a trazos; a fondo o sin zona, blanca. Donde se
+// La trazada es la única que lleva color de datos y cada estado tiene el suyo
+// (decisión de la persona del 06-12-2026): frenada fuerte en rojo y media en
+// naranja, continuas; ligera en amarillo a trazos largos; solo levantar en azul
+// a puntos y alivio en verde a trazos; a fondo o sin zona, blanca. Donde se
 // solapan, manda la frenada. El resto del mapa es gris.
 // El color nunca es la única diferencia: cada estado tiene además su forma
 // (continuo, trazos o puntos), y con menos movimiento o sin color sigue
@@ -27,6 +28,9 @@ const TOKENS = {
   line: '--map-line',
   brakeHard: '--map-brake-hard',
   brakeMid: '--map-brake-mid',
+  brakeLight: '--map-brake-light',
+  lift: '--map-lift',
+  relief: '--map-relief',
   gas: '--map-gas',
   selected: '--map-selected',
   car: '--map-car',
@@ -44,6 +48,11 @@ const RESPALDOS = {
   line: [255, 255, 255],
   brakeHard: [255, 255, 255],
   brakeMid: [200, 200, 200],
+  // Grises distintos para los estados nuevos: sin los tokens del CSS, la
+  // forma (continuo, puntos o trazos) y el tono los separan entre sí.
+  brakeLight: [150, 150, 150],
+  lift: [110, 110, 110],
+  relief: [170, 170, 170],
   gas: [255, 255, 255],
   selected: [255, 255, 255],
   car: [255, 255, 255],
@@ -667,20 +676,23 @@ function prepararRevelado(estado) {
 
 // ---------- trazada coloreada por tramos ----------
 
-// Un estilo por estado. El color nunca va solo: continuo, trazos o puntos
-// distinguen los estados aunque el color no se vea. La tabla es pública para
-// que la leyenda del mapa describa los mismos patrones que se pintan (UX A2).
-// Los guiones se escalan con el grosor en pintarTrazada, con un mínimo en
-// píxeles de pantalla; «lift» lleva extremos redondos para leerse como puntos.
-// El gas a fondo no se colorea (decisión de la persona del 04-12-2026): se
-// queda en la base blanca, como el tramo sin zona. Solo el alivio va en
-// verde a trazos.
+// Un estilo por estado, con un color distinto para cada uno (decisión de la
+// persona del 06-12-2026): rojo (fuerte), naranja (media), amarillo (ligera),
+// azul (levantar) y verde (alivio). El color nunca va solo: continuo, trazos o
+// puntos distinguen los estados aunque el color no se vea. La frenada ligera
+// conserva el patrón largo 12/5 (ux-20): con el amarillo casi tan luminoso como
+// la base, era la única forma de seguir distinguiéndola del blanco. La tabla es
+// pública para que la leyenda del mapa describa los mismos patrones que se
+// pintan (UX A2). Los guiones se escalan con el grosor en pintarTrazada, con un
+// mínimo en píxeles de pantalla; «lift» lleva extremos redondos para leerse
+// como puntos. El gas a fondo no se colorea (decisión de la persona del
+// 04-12-2026): se queda en la base blanca, como el tramo sin zona.
 export const ESTILO_TRAZADA = {
   brakeHard: { color: 'brakeHard', dash: [] },
   brakeMid: { color: 'brakeMid', dash: [] },
-  brakeLight: { color: 'brakeMid', dash: [12, 5] },
-  lift: { color: 'brakeMid', dash: [1, 5], cap: 'round' },
-  relief: { color: 'gas', dash: [6, 4] }
+  brakeLight: { color: 'brakeLight', dash: [12, 5] },
+  lift: { color: 'lift', dash: [1, 5], cap: 'round' },
+  relief: { color: 'relief', dash: [6, 4] }
 };
 
 // Prioridad de las frenadas cuando dos se solapan: manda la más fuerte.

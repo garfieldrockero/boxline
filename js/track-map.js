@@ -4,7 +4,8 @@
 // marcadores de curva (coordenadas en px reales, sin viewBox, sin <title>).
 // La API pública del mapa sigue siendo { select, setLayer }; además exporta
 // los ayudantes puros de la insignia, de la colocación de etiquetas, del
-// toque, de la proporción de la figura y de la vista con zoom para tests.html.
+// toque, de la proporción de la figura, de la vista con zoom y de la leyenda
+// para tests.html.
 //
 // Zoom (vista con escala z y desplazamiento): z de 1 a 8. La vista se guarda
 // como { z, ox, oy } sobre el encaje sin zoom: un punto de pantalla q del
@@ -790,6 +791,57 @@ export function sCercana(track, x, y) {
   return mejorS;
 }
 
+// Entradas de la leyenda del mapa que dependen de los datos del circuito, con
+// el sufijo de su muestra (.map-legend__sample--…). Las tres de referencia («A
+// fondo o sin zona», «Curva seleccionada» y «Coche») no están: se ven siempre.
+const ESTADOS_LEYENDA = ['brake-heavy', 'brake-medium', 'brake-light', 'lift', 'relief'];
+
+// estadosDeLeyenda(corners, zones): conjunto con los estados de la trazada que
+// el circuito pinta de verdad, para ocultar de la leyenda los que no aparecen
+// (ux-20). La frenada sale de corners[].brake.intensity (y «lift» es una de
+// ellas) y el alivio de zones[].type === 'relief'. Devuelve un Set, o null si
+// los datos no permiten decidirlo (no son listas o una curva no trae brake
+// válido): en ese caso la leyenda se queda entera. Función pura.
+export function estadosDeLeyenda(corners, zones) {
+  if (!Array.isArray(corners)) return null;
+  const listaZonas = zones === undefined || zones === null ? [] : zones;
+  if (!Array.isArray(listaZonas)) return null;
+  const estados = new Set();
+  for (const corner of corners) {
+    if (!corner || typeof corner !== 'object') return null;
+    const brake = corner.brake;
+    if (!brake || typeof brake !== 'object') return null;
+    const intensidad = brake.intensity;
+    if (intensidad === 'none') continue;
+    if (intensidad === 'heavy') estados.add('brake-heavy');
+    else if (intensidad === 'medium') estados.add('brake-medium');
+    else if (intensidad === 'light') estados.add('brake-light');
+    else if (intensidad === 'lift') estados.add('lift');
+    else return null;
+  }
+  for (const zona of listaZonas) {
+    if (!zona || typeof zona !== 'object') return null;
+    if (zona.type === 'relief') estados.add('relief');
+    else if (zona.type !== 'throttle') return null;
+  }
+  return estados;
+}
+
+// Aplica estadosDeLeyenda a la leyenda que ya trae el HTML: cada entrada se
+// localiza por la clase de su muestra y se oculta con el atributo hidden si el
+// circuito no pinta ese estado. Si no se puede decidir, se muestran todas.
+function ajustarLeyendaMapa(leyenda, corners, zones) {
+  if (!(leyenda instanceof Element)) return;
+  const estados = estadosDeLeyenda(corners, zones);
+  for (const estado of ESTADOS_LEYENDA) {
+    const muestra = leyenda.querySelector(`.map-legend__sample--${estado}`);
+    const entrada = muestra instanceof Element ? muestra.closest('li') : null;
+    if (entrada instanceof HTMLElement) {
+      entrada.hidden = estados !== null && !estados.has(estado);
+    }
+  }
+}
+
 // Vista previa de portada (MAPA-V2 A4): pinta solo el canvas (asfalto,
 // pianos y la trazada coloreada, todas las capas a la vista), sin SVG de
 // marcadores ni teclado. El coche se dibuja una sola vez, quieto en la meta,
@@ -1034,6 +1086,11 @@ export function renderTrackMap(container, circuit, options = {}) {
     ? container.parentElement.querySelector('.map-legend')
     : null;
   if (leyendaMapa) {
+    // ux-20: la leyenda anuncia los seis estados de la trazada, pero un
+    // circuito sin frenada ligera, sin levantar o sin alivio no los pinta. Se
+    // ocultan esas entradas (las de referencia se quedan siempre); con datos
+    // que no permiten decidirlo, se muestran todas.
+    ajustarLeyendaMapa(leyendaMapa, circuit.corners, circuit.zones);
     const previo = leyendaMapa.querySelector('.map-hint--compact');
     if (previo instanceof HTMLElement) {
       avisoCompacto = previo;

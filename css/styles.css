@@ -142,13 +142,20 @@
 
   /* Paleta del mapa: la lee js/track-canvas.js con getComputedStyle. La
      trazada es blanca en oscuro y negra en claro; el resto del color se
-     reserva a frenadas, alivio y selección. */
+     reserva a los datos de la pista, con un color para cada cosa: frenada
+     fuerte, media y ligera, levantar, alivio y selección. Los cinco colores de
+     datos superan 3:1 sobre --map-asphalt en los dos temas y se distinguen
+     entre sí. */
   --map-asphalt: light-dark(#dedede, #1a1a1a);
   --map-edge: light-dark(#5c5c5c, #8f8f8f);
   --map-line: light-dark(#000000, #ffffff);
+  /* Frenada: rojo, naranja y amarillo. Levantar: azul. Alivio: verde. */
   --map-brake-hard: light-dark(#b3122b, #ff4d5e);
-  --map-brake-mid: light-dark(#8a5200, #ffb02e);
-  --map-gas: light-dark(#08703a, #3ee07a);
+  --map-brake-mid: light-dark(#b34700, #ff8c2e);
+  --map-brake-light: light-dark(#7a6200, #ffe14a);
+  --map-lift: light-dark(#0b5fc4, #6cb6ff);
+  --map-relief: light-dark(#08703a, #3ee07a);
+  --map-gas: var(--map-relief);
   --map-selected: light-dark(#000000, #ffffff);
   --map-car: light-dark(#000000, #ffffff);
   --map-grid: light-dark(#c9c9c9, #2e2e2e);
@@ -1699,9 +1706,10 @@
 
   /* Leyenda del mapa: la fila «Color de la trazada» y otra de referencias. El
      propio trazo lleva el color y la forma de cada tramo, como pinta
-     js/track-canvas.js: rojo y ámbar para las frenadas, verde a trazos para el
-     alivio y blanco a fondo o sin zona. Las muestras son decorativas
-     (aria-hidden en el HTML); lo que se lee es el texto. */
+     js/track-canvas.js: rojo, naranja y amarillo para las frenadas,
+     azul en puntos para levantar, verde a guiones para el alivio y blanco a
+     fondo o sin zona. Las muestras son decorativas (aria-hidden en el HTML);
+     lo que se lee es el texto. */
   .map-legend {
     display: grid;
     gap: var(--space-xs);
@@ -1755,9 +1763,9 @@
   }
 
   /* Muestras de 5 px de grosor: el mismo trazo que se pinta sobre la pista a
-     ese tamaño, sin bandas aparte. Cada patrón imita el del mapa: levantada
-     con puntos redondos, frenada ligera con guiones largos (12/5) y alivio
-     con guiones medios (6/4). */
+     ese tamaño, sin bandas aparte. Un color para cada cosa: fuerte y media en
+     línea continua (rojo y naranja), ligera en guiones largos amarillos,
+     levantar en puntos azules y el alivio en guiones verdes. */
   .map-legend__sample {
     flex: none;
     inline-size: 2.25rem;
@@ -1772,15 +1780,17 @@
     background-color: var(--map-brake-mid);
   }
 
-  /* Ámbar a guiones largos: frenada ligera. */
+  /* Amarillo a guiones largos (12/5): frenada ligera. El patrón no coincide
+     con los puntos de levantar (1/5) ni con los guiones del alivio (6/4), así
+     que el estado se distingue también sin color. */
   .map-legend__sample--brake-light {
     background-image: repeating-linear-gradient(90deg,
-      var(--map-brake-mid) 0 12px, transparent 12px 17px);
+      var(--map-brake-light) 0 12px, transparent 12px 17px);
   }
 
-  /* Ámbar en puntos redondos: solo levantar. */
+  /* Azul en puntos redondos: solo levantar. */
   .map-legend__sample--lift {
-    background-image: radial-gradient(circle, var(--map-brake-mid) 0 2.5px, transparent 2.5px);
+    background-image: radial-gradient(circle, var(--map-lift) 0 2.5px, transparent 2.5px);
     background-size: 10px 100%;
     background-repeat: repeat-x;
   }
@@ -1788,7 +1798,7 @@
   /* Verde a guiones medios: alivio. */
   .map-legend__sample--relief {
     background-image: repeating-linear-gradient(90deg,
-      var(--map-gas) 0 6px, transparent 6px 10px);
+      var(--map-relief) 0 6px, transparent 6px 10px);
   }
 
   /* A fondo o sin zona: el blanco de la trazada neutra (negro en el tema claro,
