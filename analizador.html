@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <script type="module" src="js/pages/analizador.js"></script>
 </head>
-<body>
+<body class="page--wide">
 <div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
@@ -45,7 +45,7 @@
   </div>
 </header>
 <main id="contenido" tabindex="-1">
-  <header class="page-intro">
+  <header class="page-intro analysis-intro">
     <h1>Analizador</h1>
     <p id="estado" role="status" aria-live="polite" class="visually-hidden"></p>
     <p class="lede">Abre la telemetría de una sesión de iRacing y compárala con tu mejor vuelta, con la guía de la pista o con el fichero de otra persona. Todo se lee aquí mismo y el fichero no sale de tu navegador.</p>
@@ -57,41 +57,51 @@
 
   <div class="analysis-stage">
     <section class="analysis-panel analysis-session" aria-labelledby="sesion-titulo">
-      <h2 class="section-title" id="sesion-titulo">Sesión y vueltas</h2>
-
-      <div id="ibt-subida" class="drop-zone">
-        <label class="drop-zone__label" for="ibt-fichero">
-          <svg class="drop-zone__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M12 16V4M8 8l4-4 4 4M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="analysis-session__head">
+        <h2 class="section-title" id="sesion-titulo">Sesión y vueltas</h2>
+        <p class="privacy-note">
+          <svg class="privacy-note__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Abrir un .ibt</span>
-        </label>
-        <input id="ibt-fichero" class="drop-zone__input visually-hidden" type="file" accept=".ibt" aria-describedby="ibt-ayuda">
-        <p id="ibt-ayuda" class="hint">Hasta 1 GiB. La lectura va por bloques para no congelar la página.</p>
+          <span>El fichero se lee en tu navegador y no se sube a ningún sitio.</span>
+        </p>
       </div>
 
-      <p class="privacy-note">
-        <svg class="privacy-note__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        El fichero se lee en tu navegador y no se sube a ningún sitio.
-      </p>
+      <div class="analysis-session__bar">
+        <div id="ibt-subida" class="drop-zone analysis-session__upload">
+          <label class="drop-zone__label" for="ibt-fichero">
+            <svg class="drop-zone__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16V4M8 8l4-4 4 4M4 15v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Abrir un .ibt</span>
+          </label>
+          <input id="ibt-fichero" class="drop-zone__input visually-hidden" type="file" accept=".ibt" aria-describedby="ibt-ayuda">
+          <p id="ibt-ayuda" class="hint">Hasta 1 GiB. La lectura va por bloques para no congelar la página.</p>
+        </div>
 
-      <div class="analysis-progress">
-        <label id="ibt-progreso-etiqueta" class="analysis-progress__label" for="ibt-progreso">Lectura del fichero</label>
-        <progress id="ibt-progreso" class="analysis-progress__bar" role="progressbar" max="100" value="0" aria-labelledby="ibt-progreso-etiqueta"></progress>
+        <div class="analysis-session__data">
+          <h3 class="analysis-subtitle">Del fichero</h3>
+          <div id="sesion" class="session-block"></div>
+        </div>
+
+        <div class="analysis-session__laps">
+          <h3 class="analysis-subtitle" id="vueltas-titulo">Vueltas</h3>
+          <p class="hint">Elige una vuelta de referencia y hasta tres para comparar. Cada una lleva su color y su estilo de línea.</p>
+          <ul id="vueltas" class="lap-list" role="list" aria-labelledby="vueltas-titulo"></ul>
+        </div>
       </div>
 
-      <div class="field">
-        <button type="button" id="ibt-otro" class="button" aria-describedby="ibt-otro-ayuda" hidden>Abrir otro .ibt</button>
-        <p id="ibt-otro-ayuda" class="hint">Opcional. Sus vueltas entran en la lista con su propio origen.</p>
+      <div class="analysis-session__foot">
+        <div class="analysis-progress">
+          <label id="ibt-progreso-etiqueta" class="analysis-progress__label" for="ibt-progreso">Lectura del fichero</label>
+          <progress id="ibt-progreso" class="analysis-progress__bar" role="progressbar" max="100" value="0" aria-labelledby="ibt-progreso-etiqueta"></progress>
+        </div>
+
+        <div class="field">
+          <button type="button" id="ibt-otro" class="button" aria-describedby="ibt-otro-ayuda" hidden>Abrir otro .ibt</button>
+          <p id="ibt-otro-ayuda" class="hint">Opcional. Sus vueltas entran en la lista con su propio origen.</p>
+        </div>
       </div>
-
-      <div id="sesion" class="session-block"></div>
-
-      <h3 class="analysis-subtitle">Vueltas</h3>
-      <p class="hint">Elige una vuelta de referencia y hasta tres para comparar. Cada una lleva su color y su estilo de línea.</p>
-      <ul id="vueltas" class="lap-list" role="list"></ul>
     </section>
 
     <section class="analysis-panel analysis-map" aria-labelledby="mapa-titulo">
@@ -146,6 +156,7 @@
 
     <section class="analysis-panel analysis-traces" aria-labelledby="trazas-titulo">
       <h2 class="section-title" id="trazas-titulo">Gráficas por distancia</h2>
+      <ul id="trazas-leyenda" class="trace-legend" role="list" aria-label="Vueltas de las gráficas"></ul>
       <div id="trazas" class="trace-chart" role="group" aria-labelledby="trazas-titulo" aria-describedby="trazas-ayuda">
         <p class="trace-chart__vacio">Las gráficas aparecerán cuando abras un .ibt. Nada sale de tu navegador.</p>
       </div>

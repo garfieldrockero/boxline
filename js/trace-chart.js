@@ -28,10 +28,17 @@ export const PASO_CURSOR_RAPIDO_M = 50;
 
 const MAX_VUELTAS = 4;
 const ALTO_EJE = 22;
-const MARGEN_IZQ = 48;
+// Margen izquierdo para las cifras del eje: con el texto a 12 px y cifras como
+// «-1,00» el hueco de 48 px se quedaba corto y el número se pegaba al borde.
+const MARGEN_IZQ = 56;
 const MARGEN_DER = 10;
-const MARGEN_SUP = 18;
 const MARGEN_INF = 6;
+// Franja propia para el título del carril (por encima del área de datos) y
+// separación con la primera cifra del eje. El título nunca comparte píxeles
+// con el área de datos, así que la cifra máxima del eje no puede taparlo.
+const ALTO_TITULO = 18;
+const ALTO_TITULO_COMPACTO = 14;
+const SEPARACION_TITULO_DATOS = 6;
 const ANCHO_MAXIMO_DIEZMADO = 20000;
 const SEPARACION_MINIMA_ZOOM_PX = 8;
 
@@ -49,8 +56,36 @@ const CANALES_CONOCIDOS = {
 };
 
 const ORDEN_CANALES = ['delta', 'speed', 'throttle', 'brake', 'gear', 'steer'];
-const FUENTE = '11px "Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif';
-const FUENTE_PEQUENA = '10px "Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif';
+
+// Texto del lienzo. El canvas no hereda la tipografía de la página, así que el
+// tamaño se calcula desde la raíz (0,8125rem para los títulos de canal y
+// 0,75rem para las cifras del eje) para que crezca con el texto del sistema,
+// con un suelo de 12 px. Se recalcula en cada repintado: el usuario puede
+// cambiar el tamaño del texto sin recargar la página.
+const REM_TITULO = 0.8125;
+const REM_CIFRA = 0.75;
+const TEXTO_MINIMO_PX = 12;
+const FAMILIA_TEXTO = '"Titillium Web", system-ui, -apple-system, "Segoe UI", sans-serif';
+
+function tamanoRaizPx() {
+  try {
+    const valor = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    if (Number.isFinite(valor) && valor > 0) return valor;
+  } catch {
+    // Sin documento o sin getComputedStyle se usa el tamaño por omisión.
+  }
+  return 16;
+}
+
+function fuentesCanvas() {
+  const raiz = tamanoRaizPx();
+  const titulo = Math.max(TEXTO_MINIMO_PX, Math.round(raiz * REM_TITULO));
+  const cifra = Math.max(TEXTO_MINIMO_PX, Math.round(raiz * REM_CIFRA));
+  return {
+    titulo: `${titulo}px ${FAMILIA_TEXTO}`,
+    cifra: `${cifra}px ${FAMILIA_TEXTO}`
+  };
+}
 
 let contadorInstancias = 0;
 
@@ -150,6 +185,148 @@ export function minMaxPorPixel(xs, ys, x0, x1, anchoPx) {
   return { x, yMin, yMax };
 }
 
+// Escalón de la serie 1, 2 o 5 por potencia de 10 que es mayor o igual que
+// `bruto`. Es la base de las marcas «redondas» del eje de distancia y de los
+// ejes verticales. Es pura y se prueba en js/tests-chart.js.
+export function pasoBonito(bruto) {
+  const valor = Number(bruto);
+  if (!Number.isFinite(valor) || valor <= 0) return 1;
+  const potencia = Math.pow(10, Math.floor(Math.log10(valor) + 1e-9));
+  if (!(potencia > 0) || !Number.isFinite(potencia)) return 1;
+  const normalizado = valor / potencia;
+  if (normalizado <= 1 + 1e-9) return potencia;
+  if (normalizado <= 2 + 1e-9) return 2 * potencia;
+  if (normalizado <= 5 + 1e-9) return 5 * potencia;
+  return 10 * potencia;
+}
+
+// Escalón siguiente y anterior de la misma serie 1, 2, 5 × 10ⁿ.
+function escalonArriba(paso) {
+  const valor = Number(paso);
+  if (!Number.isFinite(valor) || !(valor > 0)) return 1;
+  const potencia = Math.pow(10, Math.floor(Math.log10(valor) + 1e-9));
+  const normalizado = valor / potencia;
+  if (normalizado < 2 - 1e-9) return 2 * potencia;
+  if (normalizado < 5 - 1e-9) return 5 * potencia;
+  return 10 * potencia;
+}
+
+function escalonAbajo(paso) {
+  const valor = Number(paso);
+  if (!Number.isFinite(valor) || !(valor > 0)) return 1;
+  const potencia = Math.pow(10, Math.floor(Math.log10(valor) + 1e-9));
+  const normalizado = Math.round(valor / potencia);
+  if (normalizado >= 10) return 5 * potencia;
+  if (normalizado >= 5) return 2 * potencia;
+  if (normalizado >= 2) return potencia;
+  return 5 * potencia / 10;
+}
+
+// Decimales que necesita un paso para escribirse exacto (0,2 → 1; 0,05 → 2).
+function decimalesDePaso(paso) {
+  const valor = Number(paso);
+  if (!Number.isFinite(valor) || !(valor > 0)) return 0;
+  for (let decimales = 0; decimales <= 6; decimales++) {
+    const escalado = valor * Math.pow(10, decimales);
+    const redondeado = Math.round(escalado);
+    if (Math.abs(escalado - redondeado) <= Math.abs(escalado) * 1e-9 + 1e-12) return decimales;
+  }
+  return 6;
+}
+
+// Marcas del eje vertical en valores «redondos» (1, 2 o 5 por potencia de 10)
+// dentro de [minimo, maximo]. El número de marcas se ajusta al alto del área de
+// datos, y todas se escriben con los mismos decimales (los del paso, o los que
+// pida `decimalesMinimos`). Es pura y se prueba en js/tests-chart.js.
+export function marcasBonitas(minimo, maximo, altoPlot, decimalesMinimos) {
+  const a = Number(minimo);
+  const b = Number(maximo);
+  const minimoDecimales = Number.isFinite(Number(decimalesMinimos))
+    ? Math.max(0, Math.min(6, Math.round(Number(decimalesMinimos))))
+    : 0;
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !(b > a)) {
+    return { paso: 0, decimales: minimoDecimales, marcas: [] };
+  }
+
+  const alto = Number.isFinite(Number(altoPlot)) && Number(altoPlot) > 0
+    ? Math.max(16, Math.min(2000, Number(altoPlot)))
+    : 60;
+  // Una cifra de 12 px necesita unos 18 px de aire: cuántas caben sin pisarse.
+  const maxMarcas = Math.max(2, Math.min(6, Math.floor(alto / 18) + 1));
+
+  function generar(paso) {
+    const decimalesPaso = decimalesDePaso(paso);
+    const factor = Math.pow(10, decimalesPaso);
+    const inicio = Math.ceil(a / paso - 1e-9) * paso;
+    const marcas = [];
+    for (let v = inicio, i = 0; v <= b + paso * 1e-9 && i < 200; v += paso, i++) {
+      const redondeada = Math.round(v * factor) / factor;
+      if (marcas.length === 0 || redondeada !== marcas[marcas.length - 1]) {
+        marcas.push(redondeada);
+      }
+    }
+    return { paso, decimales: Math.max(minimoDecimales, decimalesPaso), marcas };
+  }
+
+  let resultado = generar(pasoBonito((b - a) / Math.max(1, maxMarcas - 1)));
+  for (let intento = 0; intento < 4 && resultado.marcas.length > maxMarcas; intento++) {
+    resultado = generar(escalonArriba(resultado.paso));
+  }
+  // Si sobra sitio, se prueba un escalón por debajo: marcas más juntas, pero
+  // redondas y sin pasarse del alto disponible.
+  const abajo = generar(escalonAbajo(resultado.paso));
+  if (abajo.marcas.length >= 2 && abajo.marcas.length <= maxMarcas) resultado = abajo;
+  // Un rango corto y descentrado puede quedarse sin ninguna marca: se baja el
+  // paso hasta que al menos haya una.
+  for (let intento = 0; intento < 4 && resultado.marcas.length === 0; intento++) {
+    resultado = generar(escalonAbajo(resultado.paso));
+  }
+  return resultado;
+}
+
+// Cifra de una marca del eje, con coma decimal y los mismos decimales en todas
+// las marcas del eje. Es pura y se prueba en js/tests-chart.js.
+export function formatoMarca(valor, decimales) {
+  const d = Number.isFinite(Number(decimales))
+    ? Math.max(0, Math.min(6, Math.round(Number(decimales))))
+    : 0;
+  const numero = Number(valor);
+  if (!Number.isFinite(numero)) return '—';
+  // Se evita el «-0,00» que sale de redondeos del cero.
+  const limpio = Math.abs(numero) < 1e-9 ? 0 : numero;
+  return limpio.toFixed(d).replace('.', ',');
+}
+
+// Pasos admitidos por el eje del Δt, en segundos.
+const PASOS_DELTA = [0.5, 1, 2, 5, 10];
+
+// Mitad del rango simétrico del Δt: recorta los valores atípicos con el
+// percentil 99 del valor absoluto (un solo pico no aplana la comparación) y
+// acota el resultado a un paso de ±0,5/1/2/5/10 s. Devuelve el máximo, de modo
+// que el eje va de -máximo a +máximo. Es pura y se prueba en js/tests-chart.js.
+export function rangoDelta(valores) {
+  const absolutos = [];
+  if (valores !== null && typeof valores === 'object' &&
+    Number.isInteger(valores.length) && valores.length > 0) {
+    for (let i = 0; i < valores.length; i++) {
+      const valor = Number(valores[i]);
+      if (Number.isFinite(valor)) absolutos.push(Math.abs(valor));
+    }
+  }
+  if (absolutos.length === 0) return PASOS_DELTA[0];
+
+  absolutos.sort((uno, otro) => uno - otro);
+  // Percentil 99 redondeado hacia arriba: con dos muestras se queda la mayor y
+  // con muchas se descarta ese 1 % de picos que aplastaba el eje.
+  const indice = Math.min(absolutos.length - 1, Math.ceil(0.99 * (absolutos.length - 1)));
+  const corte = absolutos[indice];
+  if (!(corte > 0)) return PASOS_DELTA[0];
+  for (const paso of PASOS_DELTA) {
+    if (corte <= paso + 1e-12) return paso;
+  }
+  return pasoBonito(corte);
+}
+
 // Marcas del eje de distancia en metros «redondos» (1, 2 o 5 por potencia de
 // 10). Se ajusta al ancho para no pasar de unas 10 marcas.
 export function ticksDistancia(sFrom, sTo, anchoPx) {
@@ -161,18 +338,6 @@ export function ticksDistancia(sFrom, sTo, anchoPx) {
     ? Math.round(Number(anchoPx))
     : 600;
   const maxMarcas = Math.max(2, Math.min(10, Math.floor(ancho / 70)));
-
-  function pasoBonito(bruto) {
-    if (!Number.isFinite(bruto) || bruto <= 0) return 1;
-    const potencia = Math.pow(10, Math.floor(Math.log10(bruto)));
-    if (!(potencia > 0) || !Number.isFinite(potencia)) return 1;
-    const normalizado = bruto / potencia;
-    let multiplo = 10;
-    if (normalizado <= 1) multiplo = 1;
-    else if (normalizado <= 2) multiplo = 2;
-    else if (normalizado <= 5) multiplo = 5;
-    return multiplo * potencia;
-  }
 
   function generar(paso) {
     const decimales = paso >= 1 ? 0 : Math.min(6, Math.ceil(-Math.log10(paso)));
@@ -289,6 +454,49 @@ export function zoomAlrededor(sFrom, sTo, centro, factor, limiteMin, limiteMax) 
     a = b - nuevoAncho;
   }
   return acotarRango(a, b, lo, hi);
+}
+
+// ---------- franja del título y geometría del carril (puras) ----------
+
+// Alto reservado al título de cada carril, en píxeles CSS. Es pura y se prueba
+// en js/tests-chart.js. Con alturas pequeñas se acorta, pero siempre queda por
+// encima del área de datos.
+export function bandaTitulo(altoCss) {
+  const alto = Number(altoCss);
+  if (!Number.isFinite(alto) || alto <= 0) return ALTO_TITULO;
+  return alto < 72 ? ALTO_TITULO_COMPACTO : ALTO_TITULO;
+}
+
+// Reparto vertical y horizontal de un carril. La franja del título va de 0 a
+// `bandaTitulo`; el área de datos empieza en `plotTop` y termina en
+// `plotBottom`. El eje de distancia solo reserva espacio en el último carril.
+// Es pura: las pruebas comprueban que el título y la cifra del eje no se pisan
+// en ninguna altura razonable.
+export function geometriaCanal(altoCss, esUltimo, anchoCss) {
+  const alto = Number.isFinite(Number(altoCss)) && Number(altoCss) > 0
+    ? Math.max(40, Math.min(400, Math.round(Number(altoCss))))
+    : 100;
+  const ancho = Number.isFinite(Number(anchoCss)) && Number(anchoCss) > 0
+    ? Math.max(40, Math.round(Number(anchoCss)))
+    : 320;
+  const banda = bandaTitulo(alto);
+  const compacto = alto < 72;
+  const margenInferior = esUltimo === true ? (compacto ? 18 : ALTO_EJE) : MARGEN_INF;
+  const plotTop = banda + SEPARACION_TITULO_DATOS;
+  const plotBottom = Math.max(plotTop + 8, alto - margenInferior);
+  const plotLeft = Math.min(MARGEN_IZQ, Math.max(20, ancho * 0.3));
+  const plotRight = Math.max(plotLeft + 8, ancho - MARGEN_DER);
+  return {
+    bandaTitulo: banda,
+    centroTitulo: banda / 2 + 1,
+    plotTop,
+    plotBottom,
+    plotLeft,
+    plotRight,
+    anchoPlot: plotRight - plotLeft,
+    altoPlot: plotBottom - plotTop,
+    margenInferior
+  };
 }
 
 // ---------- colores ----------
@@ -798,6 +1006,8 @@ export function createTraceChart(container, opciones = {}) {
   let cursorS = 0;
   let esquinas = [];
   let paleta = leerPaleta(envoltorio);
+  // Fuentes del lienzo, recalculadas en cada repintado desde la raíz.
+  let fuentes = fuentesCanvas();
   let dpr = 1;
   let anchoCss = 0;
   let anchoAnterior = -1;
@@ -921,19 +1131,7 @@ export function createTraceChart(container, opciones = {}) {
   // ----- geometría de un canal -----
 
   function geometria(capa) {
-    const margenInferior = capa.esUltimo ? ALTO_EJE : MARGEN_INF;
-    const plotTop = MARGEN_SUP;
-    const plotBottom = Math.max(plotTop + 8, capa.altoCss - margenInferior);
-    const plotLeft = Math.min(MARGEN_IZQ, Math.max(20, anchoCss * 0.3));
-    const plotRight = Math.max(plotLeft + 8, anchoCss - MARGEN_DER);
-    return {
-      plotTop,
-      plotBottom,
-      plotLeft,
-      plotRight,
-      anchoPlot: plotRight - plotLeft,
-      altoPlot: plotBottom - plotTop
-    };
+    return geometriaCanal(capa.altoCss, capa.esUltimo, anchoCss);
   }
 
   function xDe(s, geo) {
@@ -978,11 +1176,25 @@ export function createTraceChart(container, opciones = {}) {
       return { min: 0, max: 1, sinDatos: true };
     }
 
-    if (canal.id === 'delta' || canal.id === 'steer') {
+    if (canal.id === 'delta') {
+      // El Δt es simétrico y recortado: se mira el valor absoluto de cada
+      // columna y se descartan los atípicos (percentil 99) para que un solo
+      // susto no aplaste las diferencias de dos o tres décimas.
+      const absolutos = [];
+      for (const entrada of decimados) {
+        const { yMin, yMax } = entrada.decimado;
+        for (let i = 0; i < yMin.length; i++) {
+          if (Number.isFinite(yMin[i])) absolutos.push(yMin[i]);
+          if (Number.isFinite(yMax[i])) absolutos.push(yMax[i]);
+        }
+      }
+      const tope = rangoDelta(absolutos);
+      return { min: -tope, max: tope, sinDatos: false };
+    }
+
+    if (canal.id === 'steer') {
       const maximoAbsoluto = Math.max(Math.abs(minimo), Math.abs(maximo));
-      const margen = maximoAbsoluto > 0
-        ? maximoAbsoluto * 1.1
-        : (canal.id === 'steer' ? 10 : 0.1);
+      const margen = maximoAbsoluto > 0 ? maximoAbsoluto * 1.1 : 10;
       return { min: -margen, max: margen, sinDatos: false };
     }
 
@@ -1012,33 +1224,51 @@ export function createTraceChart(container, opciones = {}) {
     return { min: bajo, max: alto, sinDatos: false };
   }
 
-  function ticksY(canal, rangoY) {
-    if (canal.id === 'throttle' || canal.id === 'brake') return [0, 50, 100];
+  // Marcas y decimales del eje vertical de un carril. Los canales continuos usan
+  // escalones 1/2/5 × 10ⁿ; el gas y el freno, su 0/50/100 de siempre, y la
+  // marcha, números enteros. Todas las cifras de un eje llevan los mismos
+  // decimales; el Δt, dos cuando su rango no llega a ±1 s.
+  function marcasDeEje(canal, rangoY, altoPlot) {
+    const alto = Number.isFinite(Number(altoPlot)) && Number(altoPlot) > 0
+      ? Number(altoPlot)
+      : 60;
+
+    if (canal.id === 'throttle' || canal.id === 'brake') {
+      return { marcas: [0, 50, 100], decimales: 0 };
+    }
+
     if (rangoY.marchas) {
       const marcas = [];
       const desde = Math.ceil(rangoY.min + 0.5);
       const hasta = Math.floor(rangoY.max - 0.5);
       for (let v = desde; v <= hasta && marcas.length < 10; v++) marcas.push(v);
-      return marcas.length > 0 ? marcas : [Math.round((rangoY.min + rangoY.max) / 2)];
+      const lista = marcas.length > 0 ? marcas : [Math.round((rangoY.min + rangoY.max) / 2)];
+      return { marcas: reducirMarcas(lista, alto), decimales: 0 };
     }
-    if (canal.id === 'delta' || canal.id === 'steer') {
-      return [rangoY.min, 0, rangoY.max];
-    }
-    return [rangoY.min, (rangoY.min + rangoY.max) / 2, rangoY.max];
+
+    const decimales = canal.id === 'delta' && Math.abs(rangoY.max) < 1 ? 2 : 0;
+    const eje = marcasBonitas(rangoY.min, rangoY.max, alto, decimales);
+    return { marcas: eje.marcas, decimales: eje.decimales };
   }
 
-  function formatoEje(canal, valor) {
-    if (canal.id === 'gear') return String(Math.round(valor));
-    if (canal.id === 'throttle' || canal.id === 'brake') return String(Math.round(valor));
-    if (canal.id === 'speed') return String(Math.round(valor));
-    if (canal.id === 'delta') {
-      const absoluto = Math.abs(valor);
-      if (absoluto >= 10) return Math.round(valor).toString();
-      if (absoluto >= 1) return valor.toFixed(1).replace('.', ',');
-      return valor.toFixed(2).replace('.', ',');
+  // Deja como mucho tres marcas repartidas, conservando los extremos: con
+  // carriles bajos las cifras de la marcha no caben todas.
+  function reducirMarcas(marcas, altoPlot) {
+    const alto = Number.isFinite(Number(altoPlot)) && Number(altoPlot) > 0
+      ? Number(altoPlot)
+      : 0;
+    const maximo = alto > 0 ? Math.max(1, Math.min(3, Math.floor(alto / 14) + 1)) : 1;
+    if (marcas.length <= maximo) return marcas;
+    const salida = [];
+    for (let i = 0; i < maximo; i++) {
+      const indice = maximo === 1
+        ? marcas.length - 1
+        : Math.round((i * (marcas.length - 1)) / (maximo - 1));
+      if (salida.length === 0 || marcas[indice] !== salida[salida.length - 1]) {
+        salida.push(marcas[indice]);
+      }
     }
-    if (canal.id === 'steer') return String(Math.round(valor));
-    return numeroConComa(valor, 1);
+    return salida;
   }
 
   // ----- bandas de curvas y frenadas -----
@@ -1057,11 +1287,13 @@ export function createTraceChart(container, opciones = {}) {
       ctx.fillStyle = conAlfa(paleta.texto, 0.055);
       ctx.fillRect(desde, geo.plotTop, hasta - desde, geo.altoPlot);
 
-      if (esquina.numero && capa === primeraVisible && hasta - desde >= 12) {
+      if (esquina.numero && capa === primeraVisible && hasta - desde >= 12 &&
+        geo.altoPlot >= 22) {
         ctx.fillStyle = conAlfa(paleta.texto, 0.6);
-        ctx.font = FUENTE_PEQUENA;
+        ctx.font = fuentes.cifra;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+        // Justo dentro del área de datos, por debajo de la franja del título.
         ctx.fillText(esquina.numero, (desde + hasta) / 2, geo.plotTop + 9);
       }
 
@@ -1089,6 +1321,7 @@ export function createTraceChart(container, opciones = {}) {
   // ----- rejilla y etiquetas del eje -----
 
   function dibujarRejilla(ctx, capa, geo, rangoY, marcasX) {
+    const ejeY = marcasDeEje(capa.canal, rangoY, geo.altoPlot);
     ctx.save();
     ctx.strokeStyle = conAlfa(paleta.borde, 0.7);
     ctx.lineWidth = 1;
@@ -1103,8 +1336,7 @@ export function createTraceChart(container, opciones = {}) {
       ctx.stroke();
     }
 
-    const marcasY = ticksY(capa.canal, rangoY);
-    for (const valor of marcasY) {
+    for (const valor of ejeY.marcas) {
       const y = yDe(valor, rangoY, geo);
       if (y < geo.plotTop - 0.5 || y > geo.plotBottom + 0.5) continue;
       ctx.beginPath();
@@ -1116,13 +1348,13 @@ export function createTraceChart(container, opciones = {}) {
 
     ctx.save();
     ctx.fillStyle = paleta.tenue;
-    ctx.font = FUENTE_PEQUENA;
+    ctx.font = fuentes.cifra;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    for (const valor of marcasY) {
+    for (const valor of ejeY.marcas) {
       const y = yDe(valor, rangoY, geo);
       if (y < geo.plotTop || y > geo.plotBottom) continue;
-      ctx.fillText(formatoEje(capa.canal, valor), geo.plotLeft - 6, y);
+      ctx.fillText(formatoMarca(valor, ejeY.decimales), geo.plotLeft - 6, y);
     }
     ctx.restore();
 
@@ -1155,7 +1387,7 @@ export function createTraceChart(container, opciones = {}) {
     if (!capa.esUltimo) return;
     ctx.save();
     ctx.fillStyle = paleta.tenue;
-    ctx.font = FUENTE_PEQUENA;
+    ctx.font = fuentes.cifra;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     for (const marca of marcasX) {
@@ -1338,21 +1570,23 @@ export function createTraceChart(container, opciones = {}) {
     ctx.restore();
   }
 
-  function dibujarEtiquetaCanal(ctx, capa) {
+  function dibujarEtiquetaCanal(ctx, capa, geo) {
     ctx.save();
     ctx.fillStyle = paleta.texto;
-    ctx.font = FUENTE;
+    ctx.font = fuentes.titulo;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     const unidad = capa.canal.unit ? ` (${capa.canal.unit})` : '';
-    ctx.fillText(`${capa.canal.label}${unidad}`, 6, 11);
+    // El título vive en la franja de arriba; el área de datos empieza por
+    // debajo del todo, así que no comparte píxeles con las cifras del eje.
+    ctx.fillText(`${capa.canal.label}${unidad}`, 6, geo.centroTitulo);
     ctx.restore();
   }
 
   function dibujarSinDatos(ctx, capa, geo) {
     ctx.save();
     ctx.fillStyle = paleta.tenue;
-    ctx.font = FUENTE;
+    ctx.font = fuentes.titulo;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('Sin datos en este tramo', (geo.plotLeft + geo.plotRight) / 2,
@@ -1372,7 +1606,7 @@ export function createTraceChart(container, opciones = {}) {
     const rangoY = calcularRangoY(capa.canal, decimados);
     dibujarBandas(ctx, capa, geo);
     dibujarRejilla(ctx, capa, geo, rangoY, marcasX);
-    dibujarEtiquetaCanal(ctx, capa);
+    dibujarEtiquetaCanal(ctx, capa, geo);
 
     if (rangoY.sinDatos) {
       dibujarSinDatos(ctx, capa, geo);
@@ -1405,6 +1639,10 @@ export function createTraceChart(container, opciones = {}) {
       }
       return;
     }
+
+    // El tamaño del texto del lienzo se relee en cada repintado: así respeta un
+    // cambio del tamaño de fuente del navegador sin recargar la página.
+    fuentes = fuentesCanvas();
 
     const geoBase = geometria(capas[0]);
     const marcasX = ticksDistancia(rango.sFrom, rango.sTo, geoBase.anchoPlot);
@@ -1822,7 +2060,8 @@ export function createTraceChart(container, opciones = {}) {
     if (!punto) return;
 
     enfocarEnvoltorio();
-    const esEje = capa.esUltimo && punto.y >= capa.altoCss - ALTO_EJE;
+    const geo = geometria(capa);
+    const esEje = capa.esUltimo && punto.y >= capa.altoCss - geo.margenInferior;
     arrastre = {
       tipo: esEje ? 'zoom' : 'cursor',
       x0: acotarPixel(punto.x),
@@ -1926,19 +2165,21 @@ export function createTraceChart(container, opciones = {}) {
     resetRange();
   }
 
+  // Teclado: la izquierda y la derecha mueven el cursor (2 m, y con Mayúsculas
+  // 50 m). Las flechas arriba y abajo se dejan al navegador: el contenedor es
+  // enfocable y mide varios cientos de píxeles, así que quedárselas dejaba al
+  // usuario de teclado sin poder desplazar la página (M5 de ux-22).
   function alTeclear(evento) {
     if (destruido || vueltasSeleccionadas.length === 0) return;
     if (evento.altKey || evento.ctrlKey || evento.metaKey) return;
     let manejado = true;
     switch (evento.key) {
-      case 'ArrowLeft':
-      case 'ArrowUp': {
+      case 'ArrowLeft': {
         const paso = evento.shiftKey ? PASO_CURSOR_RAPIDO_M : PASO_CURSOR_M;
         setCursor(acotarCursor(cursorS - paso, rango.sFrom, rango.sTo));
         break;
       }
-      case 'ArrowRight':
-      case 'ArrowDown': {
+      case 'ArrowRight': {
         const paso = evento.shiftKey ? PASO_CURSOR_RAPIDO_M : PASO_CURSOR_M;
         setCursor(acotarCursor(cursorS + paso, rango.sFrom, rango.sTo));
         break;

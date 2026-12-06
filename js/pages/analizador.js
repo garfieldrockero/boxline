@@ -52,7 +52,18 @@ const MAX_MS = 600000;
 // Canales de las gráficas, en el orden de docs/IBT.md (delta, velocidad,
 // acelerador, freno, marcha y volante). El volante se queda fuera si el .ibt
 // no lo trae; trace-chart decide qué puede pintar con los datos que recibe.
-const CANALES = ['delta', 'speed', 'throttle', 'brake', 'gear', 'steer'];
+// UX A2: alturas repartidas por canal, pasadas como opción que trace-chart ya
+// admite (height, en píxeles CSS). El Δt es el que más se mira y el que más
+// alto va; gas, freno y volante ganan área de datos sin perder el título del
+// carril, y la marcha se queda compacta.
+const CANALES = [
+  { id: 'delta', height: 160 },
+  { id: 'speed', height: 140 },
+  { id: 'throttle', height: 96 },
+  { id: 'brake', height: 96 },
+  { id: 'gear', height: 68 },
+  { id: 'steer', height: 96 }
+];
 
 // Alias de los nombres que publica iRacing en TrackName frente a los ids de
 // data/circuits.json. Se comparan normalizados (minúsculas, sin acentos y
@@ -92,6 +103,8 @@ const estado = {
   vistas: new WeakMap(),
   chart: null,
   mapApi: null,
+  modoMapa: null,
+  mapaCircuitoId: null,
   mapaGpsLap: null,
   mapaGpsSinDatos: false,
   avisoTrazado: null,
@@ -117,6 +130,13 @@ function esNumero(valor) {
   return typeof valor === 'number' && Number.isFinite(valor);
 }
 
+// Una sola fuente de verdad para la guía de curvas: la usan la tabla, la
+// leyenda y el mapa. Sin guía no se pintan insignias ni la leyenda de frenadas;
+// con guía, la tabla y las insignias salen del mismo estado.
+function hayGuiaCurvas() {
+  return estado.circuito !== null && estado.circuitoId !== null;
+}
+
 // Texto de fuera (YAML, motivos del lector): fuera caracteres de control y
 // recortado; se pinta siempre con textContent.
 function limpiarTexto(valor, max) {
@@ -135,6 +155,16 @@ function normaliza(valor) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+}
+
+// Preferencia de movimiento reducido del sistema. La usan los desplazamientos
+// suaves (UX M3): con ella, scrollIntoView va con behavior 'auto'.
+function prefiereMenosMovimiento() {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return false;
+  }
 }
 
 // Kilómetros con coma decimal y tres decimales, como el resto de la web.
@@ -607,7 +637,7 @@ function pintarSesion() {
       + 'pero no se compara con los tiempos de referencia.'));
   }
 
-  if (estado.circuito === null) {
+  if (!hayGuiaCurvas()) {
     if (estado.avisoTrazado !== null) {
       cont.append(h('p', { class: 'state-error' }, estado.avisoTrazado));
       cont.append(h('p', { class: 'state-empty' },
@@ -648,7 +678,7 @@ function pintarSesion() {
 
   // Fiabilidad del encaje de la referencia elegida. Sin guía de curvas no hay
   // encaje que medir: el mapa y las gráficas usan la distancia del .ibt.
-  if (estado.referencia !== null && estado.circuito !== null) {
+  if (estado.referencia !== null && hayGuiaCurvas()) {
     const vista = vistaDe(estado.referencia);
     const clase = vista && vista.fiable ? 'state-empty' : 'state-error';
     cont.append(h('p', { class: clase },
@@ -694,6 +724,171 @@ function elegirPorDefecto() {
   estado.comparar = resto;
 }
 
+// UX M1: una entrada de la leyenda de las gráficas. La muestra usa el mismo
+// data-lap que las fichas de la lista (ref para la referencia y 1-3 para las
+// comparadas), así que hereda su color y su trama. Función pura que prueban
+// js/tests-ibt.js. El índice es la posición de la vuelta en las gráficas; a
+// partir de la tercera comparada todo cae en la muestra 3.
+export function entradaLeyendaVuelta(lap, indice) {
+  const posicion = Number.isInteger(indice) && indice > 0 ? Math.min(indice, 3) : 0;
+  const numero = lap && Number.isInteger(lap.lap) ? String(lap.lap) : '—';
+  const ms = msDeVuelta(lap);
+  return {
+    dataLap: posicion === 0 ? 'ref' : String(posicion),
+    marca: posicion === 0 ? 'R' : String(posicion),
+    texto: `Vuelta ${numero} · ${ms === null ? 'sin tiempo' : formatLapTime(ms)}`
+  };
+}
+
+// UX A3: reparto de la lista de vueltas. A la vista quedan la referencia y las
+// comparadas; el resto va al desplegable «Ver las otras N vueltas», con las no
+// válidas o sin tiempo al final. Función pura que prueban js/tests-ibt.js.
+export function repartirVueltasLista(vueltas, referencia, comparar) {
+  const lista = Array.isArray(vueltas) ? vueltas : [];
+  const comparadas = Array.isArray(comparar) ? comparar : [];
+  const visibles = [];
+  const conTiempo = [];
+  const sinTiempo = [];
+  for (const lap of lista) {
+    if (lap === referencia || comparadas.includes(lap)) {
+      visibles.push(lap);
+      continue;
+    }
+    if (lap && lap.valid === true && msDeVuelta(lap) !== null) conTiempo.push(lap);
+    else sinTiempo.push(lap);
+  }
+  return { visibles, otras: conTiempo.concat(sinTiempo) };
+}
+
+// UX A3: <details> y <summary> no están en la lista blanca de js/dom.js. Se
+// intenta con h() (por si la amplían) y, si no, se crean con createElement:
+// son etiquetas fijas, sin datos de fuera, y su texto entra con textContent.
+// Es el mismo cinturón que ya usa el <dialog> de borrado.
+function crearNodoSeguro(tag, attrs) {
+  try {
+    return h(tag, attrs);
+  } catch {
+    const el = document.createElement(tag);
+    if (attrs && typeof attrs.class === 'string') el.className = attrs.class;
+    return el;
+  }
+}
+
+let grupoVueltas = null;
+
+// El desplegable vive justo después de #vueltas, dentro del bloque de vueltas
+// de la sesión: un <details> como hijo directo de la <ul> rompería el modelo
+// de contenido de la lista.
+function asegurarGrupoVueltas() {
+  const cont = document.getElementById('vueltas');
+  const padre = cont instanceof HTMLElement ? cont.parentElement : null;
+  if (!(cont instanceof HTMLElement) || !(padre instanceof HTMLElement)) return null;
+  if (grupoVueltas && grupoVueltas.detalles.isConnected
+    && grupoVueltas.detalles.parentElement === padre) {
+    return grupoVueltas;
+  }
+  for (const resto of padre.querySelectorAll('.lap-more')) resto.remove();
+  const detalles = crearNodoSeguro('details', { class: 'lap-more' });
+  const resumen = crearNodoSeguro('summary');
+  const lista = h('ul', {
+    class: 'lap-list lap-list--more',
+    role: 'list',
+    'aria-label': 'Las otras vueltas del fichero'
+  });
+  detalles.append(resumen, lista);
+  if (typeof cont.after === 'function') cont.after(detalles);
+  else padre.append(detalles);
+  grupoVueltas = { detalles, resumen, lista };
+  return grupoVueltas;
+}
+
+function crearFichaVuelta(lap, indice) {
+  const esReferencia = lap === estado.referencia;
+  const estaComparando = estado.comparar.includes(lap);
+  const radio = h('input', {
+    type: 'radio',
+    name: 'ibt-referencia',
+    value: String(indice),
+    checked: esReferencia,
+    'aria-label': `Usar ${etiquetaVuelta(lap)} como referencia`
+  });
+  radio.addEventListener('change', () => {
+    if (!radio.checked) return;
+    estado.referencia = lap;
+    estado.comparar = estado.comparar.filter((l) => l !== lap);
+    actualizarAnalisis();
+  });
+  const casilla = h('input', {
+    type: 'checkbox',
+    value: String(indice),
+    checked: estaComparando,
+    disabled: !estaComparando && estado.comparar.length >= MAX_COMPARAR,
+    'aria-label': `Comparar ${etiquetaVuelta(lap)}`
+  });
+  casilla.addEventListener('change', () => {
+    if (casilla.checked) {
+      if (estado.comparar.length >= MAX_COMPARAR) {
+        casilla.checked = false;
+        return;
+      }
+      if (!estado.comparar.includes(lap)) estado.comparar.push(lap);
+    } else {
+      estado.comparar = estado.comparar.filter((l) => l !== lap);
+    }
+    actualizarAnalisis();
+  });
+  const posicion = estado.comparar.indexOf(lap);
+  const marcaTexto = esReferencia ? 'R' : posicion >= 0 ? String(posicion + 1) : '·';
+  const marca = h('span', {
+    class: 'lap-swatch',
+    'aria-hidden': 'true',
+    'data-lap': esReferencia ? 'ref' : posicion >= 0 ? String(posicion + 1) : 'none'
+  }, marcaTexto);
+  const tramo = h('li', { class: 'lap-item' },
+    marca,
+    h('label', { class: 'lap-control' }, radio, ' Referencia'),
+    h('label', { class: 'lap-control' }, casilla, ' Comparar'),
+    h('span', { class: 'lap-text' }, etiquetaVuelta(lap)));
+  estado.elementosVuelta.push({ lap, li: tramo, radio, casilla, marca });
+  return tramo;
+}
+
+// Coloca cada ficha en la lista visible o en el desplegable sin rehacerla: los
+// controles conservan su estado y el foco que tuvieran.
+function repartirVueltas() {
+  const cont = document.getElementById('vueltas');
+  if (!(cont instanceof HTMLElement)) return;
+  const laps = todasLasVueltas();
+  if (laps.length === 0) return;
+  const { visibles, otras } = repartirVueltasLista(laps, estado.referencia, estado.comparar);
+  // El desplegable solo se crea cuando hace falta: sin «otras» vueltas no deja
+  // un bloque oculto en la página.
+  const grupo = otras.length > 0 || grupoVueltas !== null ? asegurarGrupoVueltas() : null;
+  const porVuelta = new Map(estado.elementosVuelta.map((elemento) => [elemento.lap, elemento]));
+  // Mover un nodo enfocado puede perder el foco en algunos navegadores: se
+  // recuerda cuál lo tenía y se le devuelve después del reparto.
+  const activo = document.activeElement;
+  for (const lap of visibles) {
+    const elemento = porVuelta.get(lap);
+    if (elemento) cont.append(elemento.li);
+  }
+  for (const lap of otras) {
+    const elemento = porVuelta.get(lap);
+    if (elemento) (grupo ? grupo.lista : cont).append(elemento.li);
+  }
+  if (grupo) {
+    const total = otras.length;
+    grupo.resumen.textContent = total === 1
+      ? 'Ver la otra vuelta'
+      : `Ver las otras ${total} vueltas`;
+    grupo.detalles.hidden = total === 0;
+  }
+  if (activo instanceof HTMLElement && activo.isConnected
+    && document.activeElement !== activo && typeof activo.focus === 'function') {
+    activo.focus({ preventScroll: true });
+  }
+}
+
 function renderVueltas() {
   // #vueltas ya es el <ul class="lap-list"> del HTML: se rellenan sus <li>
   // sin meter otra lista dentro.
@@ -705,58 +900,19 @@ function renderVueltas() {
   if (laps.length === 0) {
     cont.append(h('li', { class: 'state-empty' },
       'Todavía no hay vueltas. Sube un .ibt para ver la lista.'));
+    if (grupoVueltas) {
+      clear(grupoVueltas.lista);
+      grupoVueltas.detalles.hidden = true;
+    }
     return;
   }
-  laps.forEach((lap, indice) => {
-    const esReferencia = lap === estado.referencia;
-    const estaComparando = estado.comparar.includes(lap);
-    const radio = h('input', {
-      type: 'radio',
-      name: 'ibt-referencia',
-      value: String(indice),
-      checked: esReferencia,
-      'aria-label': `Usar ${etiquetaVuelta(lap)} como referencia`
-    });
-    radio.addEventListener('change', () => {
-      if (!radio.checked) return;
-      estado.referencia = lap;
-      estado.comparar = estado.comparar.filter((l) => l !== lap);
-      actualizarAnalisis();
-    });
-    const casilla = h('input', {
-      type: 'checkbox',
-      value: String(indice),
-      checked: estaComparando,
-      disabled: !estaComparando && estado.comparar.length >= MAX_COMPARAR,
-      'aria-label': `Comparar ${etiquetaVuelta(lap)}`
-    });
-    casilla.addEventListener('change', () => {
-      if (casilla.checked) {
-        if (estado.comparar.length >= MAX_COMPARAR) {
-          casilla.checked = false;
-          return;
-        }
-        if (!estado.comparar.includes(lap)) estado.comparar.push(lap);
-      } else {
-        estado.comparar = estado.comparar.filter((l) => l !== lap);
-      }
-      actualizarAnalisis();
-    });
-    const posicion = estado.comparar.indexOf(lap);
-    const marcaTexto = esReferencia ? 'R' : posicion >= 0 ? String(posicion + 1) : '·';
-    const marca = h('span', {
-      class: 'lap-swatch',
-      'aria-hidden': 'true',
-      'data-lap': esReferencia ? 'ref' : posicion >= 0 ? String(posicion + 1) : 'none'
-    }, marcaTexto);
-    const tramo = h('li', { class: 'lap-item' },
-      marca,
-      h('label', { class: 'lap-control' }, radio, ' Referencia'),
-      h('label', { class: 'lap-control' }, casilla, ' Comparar'),
-      h('span', { class: 'lap-text' }, etiquetaVuelta(lap)));
-    cont.append(tramo);
-    estado.elementosVuelta.push({ lap, radio, casilla, marca });
-  });
+  const grupo = asegurarGrupoVueltas();
+  if (grupo) {
+    clear(grupo.lista);
+    grupo.detalles.hidden = true;
+  }
+  laps.forEach((lap, indice) => crearFichaVuelta(lap, indice));
+  repartirVueltas();
 }
 
 function actualizarControlesVuelta() {
@@ -773,6 +929,12 @@ function actualizarControlesVuelta() {
         esReferencia ? 'ref' : posicion >= 0 ? String(posicion + 1) : 'none');
     }
   }
+  try {
+    // La referencia y las comparadas cambian de sitio al elegirlas.
+    repartirVueltas();
+  } catch {
+    // Si el desplegable no se puede montar, las fichas se quedan donde están.
+  }
 }
 
 // ---------- encaje y vistas ----------
@@ -782,7 +944,7 @@ function vistaDe(lap) {
   if (estado.vistas.has(lap)) return estado.vistas.get(lap);
   // Sin guía de curvas no hay encaje que hacer: las gráficas, el cursor y el
   // mapa usan la distancia del propio .ibt.
-  if (!estado.circuito) {
+  if (!hayGuiaCurvas()) {
     const vista = { lap, match: null, error: null, fiable: false };
     estado.vistas.set(lap, vista);
     return vista;
@@ -945,6 +1107,10 @@ function desmontarMapa(cont) {
     }
   }
   estado.mapApi = null;
+  estado.modoMapa = null;
+  estado.mapaCircuitoId = null;
+  estado.mapaGpsLap = null;
+  estado.mapaGpsSinDatos = false;
   for (const previa of cont.querySelectorAll('.track-overlay')) previa.remove();
   const zoom = cont.querySelector('.map-zoom');
   if (zoom instanceof HTMLElement) zoom.hidden = true;
@@ -982,7 +1148,7 @@ function actualizarLeyendaMapa() {
     : document.querySelector('.map-legend');
   if (!(leyenda instanceof HTMLElement)) return;
 
-  const sinGuia = estado.circuito === null;
+  const sinGuia = !hayGuiaCurvas();
   const tituloFrenada = leyenda.querySelector('#leyenda-trazada');
   const filaFrenada = tituloFrenada instanceof Element
     ? tituloFrenada.closest('.map-legend__row')
@@ -1007,20 +1173,35 @@ function actualizarLeyendaMapa() {
   }
   // La nota solo tiene sentido cuando hay un .ibt abierto y el mapa GPS se ha
   // dibujado de verdad (si la vuelta no trae Lat/Lon, ya hay otro aviso).
-  const gpsDibujado = sinGuia && estado.principal !== null
+  const gpsDibujado = sinGuia && estado.modoMapa === 'gps' && estado.principal !== null
     && mapa instanceof Element && mapa.querySelector('.track-overlay') !== null
     && !estado.mapaGpsSinDatos;
   avisoMapaGps.hidden = !gpsDibujado;
 }
 
+// Mapa con la guía de curvas. Solo se monta desde un estado con guía y no se
+// rehace si ya está montado el mismo circuito: así el zoom y la selección no
+// bailan en cada repintado.
 function montarMapaCircuito(cont) {
+  if (!cont) return;
+  if (estado.modoMapa === 'guia' && estado.mapaCircuitoId === estado.circuitoId
+    && estado.mapApi !== null) {
+    return;
+  }
   desmontarMapa(cont);
-  estado.mapaGpsLap = null;
-  estado.mapaGpsSinDatos = false;
-  estado.mapApi = renderTrackMap(cont, estado.circuito, {
-    onSelect: (corner) => alSeleccionarCurva(corner),
-    onScrub: (s) => alArrastrarMapa(s)
-  });
+  estado.modoMapa = 'guia';
+  estado.mapaCircuitoId = estado.circuitoId;
+  try {
+    estado.mapApi = renderTrackMap(cont, estado.circuito, {
+      onSelect: (corner) => alSeleccionarCurva(corner),
+      onScrub: (s) => alArrastrarMapa(s)
+    });
+  } catch (err) {
+    console.error(err);
+    estado.mapApi = null;
+    escribirAvisoMapa(cont, 'No se ha podido dibujar el mapa; la tabla y las gráficas siguen disponibles.');
+    return;
+  }
   mostrarZoomMapa(cont);
 }
 
@@ -1030,12 +1211,13 @@ function montarMapaCircuito(cont) {
 function montarMapaGps(cont, forzar) {
   if (!cont) return;
   const lap = estado.referencia;
-  if (!forzar && estado.mapaGpsLap === lap && (estado.mapApi !== null || estado.mapaGpsSinDatos)) {
+  if (!forzar && estado.modoMapa === 'gps' && estado.mapaGpsLap === lap
+    && (estado.mapApi !== null || estado.mapaGpsSinDatos)) {
     return;
   }
   desmontarMapa(cont);
+  estado.modoMapa = 'gps';
   estado.mapaGpsLap = lap;
-  estado.mapaGpsSinDatos = false;
   if (!lap) {
     escribirAvisoMapa(cont, 'El mapa aparecerá cuando abras un .ibt.');
     return;
@@ -1047,18 +1229,33 @@ function montarMapaGps(cont, forzar) {
       + 'Las gráficas y la comparación por distancia siguen disponibles.');
     return;
   }
-  estado.mapApi = renderTrackMap(cont, circuitoGps, {
-    onScrub: (s) => alArrastrarMapa(s)
-  });
+  try {
+    estado.mapApi = renderTrackMap(cont, circuitoGps, {
+      onScrub: (s) => alArrastrarMapa(s)
+    });
+  } catch (err) {
+    console.error(err);
+    estado.mapApi = null;
+    escribirAvisoMapa(cont, 'No se ha podido dibujar el mapa; la tabla y las gráficas siguen disponibles.');
+    return;
+  }
   mostrarZoomMapa(cont);
 }
 
+// El mapa y la tabla salen del mismo estado: o guía (insignias, leyenda de
+// frenadas y tabla por curva) o GPS (forma de la vuelta, sin insignias ni
+// leyenda de frenadas). Si se pierde la guía, el mapa guía se retira aunque no
+// haya una vuelta con la que dibujar el GPS.
 function montarMapa() {
   const cont = document.getElementById('mapa');
   if (!cont) return;
-  if (estado.circuito !== null) {
+  if (hayGuiaCurvas()) {
     montarMapaCircuito(cont);
     return;
+  }
+  if (estado.modoMapa === 'guia') {
+    desmontarMapa(cont);
+    escribirAvisoMapa(cont, 'El mapa aparecerá cuando abras un .ibt.');
   }
   if (estado.principal !== null) montarMapaGps(cont, false);
 }
@@ -1147,7 +1344,7 @@ function estiloCursor(indice) {
 function vistaConDistancia(vista) {
   if (!vista || !vista.lap) return false;
   if (vista.match) return vista.fiable;
-  return estado.circuito === null && longitudDeVuelta(vista.lap) > 0;
+  return !hayGuiaCurvas() && longitudDeVuelta(vista.lap) > 0;
 }
 
 function pintarCursoresMapa() {
@@ -1193,19 +1390,35 @@ let sincronizandoMapa = false;
 // un gesto de zoom: la tabla acerca el mapa por su cuenta.
 let ignorarZoomGraficas = false;
 
-// UX B11: #trazas-lectura es la región viva. Al arrastrar sobre el mapa o las
-// gráficas se reescribe muchas veces por segundo, así que mientras hay un
-// puntero pulsado se actualiza como mucho cada RETARDO_LECTURA_MS; al soltar
-// se escribe siempre el valor final.
-let arrastrandoPuntero = false;
-let ultimaLecturaMs = 0;
+// UX M4: #trazas-lectura (el texto completo) NO es la región viva: al pasar el
+// ratón por encima de las gráficas se reescribiría decenas de veces por
+// segundo. Los lectores de pantalla oyen un resumen corto en #trazas-anuncio,
+// con retardo siempre (también con el puntero suelto): es un debounce, así que
+// se anuncia cuando el cursor se detiene.
 let temporizadorLectura = 0;
+let ultimoResumenLectura = '';
 
-function ahoraLecturaMs() {
-  if (typeof performance !== 'undefined' && typeof performance.now === 'function') {
-    return performance.now();
+// La región viva del resumen. Se crea a mano con h() (un <p> oculto a la vista)
+// junto a la lectura, porque analizador.html solo trae #trazas-lectura.
+function regionAnuncioLectura() {
+  let region = document.getElementById('trazas-anuncio');
+  if (region instanceof HTMLElement) return region;
+  const lectura = document.getElementById('trazas-lectura');
+  const padre = lectura instanceof HTMLElement ? lectura.parentElement : null;
+  region = h('p', {
+    id: 'trazas-anuncio',
+    class: 'visually-hidden',
+    role: 'status',
+    'aria-live': 'polite'
+  });
+  if (padre && lectura instanceof HTMLElement && typeof lectura.after === 'function') {
+    lectura.after(region);
+  } else if (padre) {
+    padre.append(region);
+  } else {
+    document.body.append(region);
   }
-  return Date.now();
+  return region;
 }
 
 // Tramo que abarcan las gráficas con las vueltas elegidas (de la primera a la
@@ -1266,6 +1479,27 @@ function alArrastrarMapa(s) {
   pintarLectura();
 }
 
+// UX M3: elegir una curva cambia las gráficas y resalta una fila de la tabla;
+// si el destino queda fuera de la vista, el piloto no ve nada. Se lleva el
+// panel de las gráficas a la vista (sin saltos y con movimiento reducido
+// respetado) y se anuncia lo que ha pasado en la región de estado, sin
+// repetirlo a la vista.
+function llevarGraficasALaVista() {
+  const trazas = document.getElementById('trazas');
+  if (!(trazas instanceof HTMLElement) || typeof trazas.scrollIntoView !== 'function') return;
+  trazas.scrollIntoView({
+    block: 'nearest',
+    behavior: prefiereMenosMovimiento() ? 'auto' : 'smooth'
+  });
+}
+
+function anunciarCurvaAmpliada(corner) {
+  const numero = esNumero(Number(corner.number)) ? String(Math.round(Number(corner.number))) : '';
+  const nombre = limpiarTexto(corner.name, 40);
+  const sujeto = numero.length > 0 ? `Curva ${numero}` : (nombre || 'La curva');
+  ui.showStatus(`${sujeto} ampliada en las gráficas.`, '', { oculto: true });
+}
+
 function alSeleccionarCurva(corner, opciones) {
   if (!corner || !Number.isFinite(Number(corner.sApex))) return;
   estado.seleccionCurva = corner.id;
@@ -1277,6 +1511,8 @@ function alSeleccionarCurva(corner, opciones) {
     estado.mapApi.zoomTo(rango.desde, rango.hasta);
   }
   resaltarFila(corner.id);
+  llevarGraficasALaVista();
+  anunciarCurvaAmpliada(corner);
 }
 
 // Tramo de pista que abarca una curva, con margen. Si la curva ocupa más de
@@ -1345,8 +1581,8 @@ function muestraEnS(vista, s) {
   };
 }
 
-// Texto de la lectura del cursor. Se separa de pintarLectura para poder
-// retrasar la escritura en la región viva sin recalcular nada (B11).
+// Texto completo de la lectura del cursor, el que se ve. Ya no se anuncia en
+// vivo: la región viva solo lleva el resumen corto de resumenLectura().
 function textoLectura() {
   const vistas = vistasSeleccionadas();
   if (vistas.length === 0) {
@@ -1391,37 +1627,102 @@ function textoLectura() {
   return partes.join(' · ');
 }
 
-function pintarLectura(forzar) {
-  // #trazas-lectura es un <p>: la lectura va como texto (con separadores),
-  // no como listas ni párrafos anidados.
-  const cont = document.getElementById('trazas-lectura');
-  if (!cont) return;
-  const texto = textoLectura();
-  const ahora = ahoraLecturaMs();
-  if (forzar !== true && arrastrandoPuntero) {
-    const transcurrido = ahora - ultimaLecturaMs;
-    if (transcurrido < RETARDO_LECTURA_MS) {
-      // Se reprograma una sola vez (y no uno por movimiento) con el tiempo que
-      // falte; al llegar se relee el cursor, que ya estará en su sitio final.
-      if (!temporizadorLectura) {
-        const espera = Math.max(0, RETARDO_LECTURA_MS - transcurrido);
-        temporizadorLectura = setTimeout(() => {
-          temporizadorLectura = 0;
-          pintarLectura(false);
-        }, espera);
-      }
-      return;
+// Resumen corto para la región viva (UX M4): la distancia y el Δt de cada
+// vuelta comparada frente a la referencia. Nada de canales, que es lo que
+// convertía el anuncio en un párrafo.
+function resumenLectura() {
+  const vistas = vistasSeleccionadas();
+  if (vistas.length === 0) {
+    return 'Mueve el cursor sobre las gráficas o toca la pista en el mapa para leer los valores.';
+  }
+  if (vistas[0].match && !vistas[0].fiable) {
+    return 'El encaje de la referencia no es fiable: la lectura por distancia no se puede dar por buena.';
+  }
+  const s = estado.cursorS;
+  const partes = [`A ${Math.round(s)} m`];
+  const ref = muestraEnS(vistas[0], s);
+  const refT = ref !== null && Number.isFinite(ref.t) ? ref.t : null;
+  const deltas = [];
+  for (let indice = 1; indice < vistas.length; indice++) {
+    const vista = vistas[indice];
+    const muestra = muestraEnS(vista, s);
+    if (muestra === null || refT === null || !Number.isFinite(muestra.t)) continue;
+    const numero = Number.isInteger(vista.lap.lap) ? vista.lap.lap : '—';
+    const origen = vista.lap._origen === 'otro' ? ' (otro .ibt)' : '';
+    deltas.push(`vuelta ${numero}${origen} ${formatDelta(Math.round((muestra.t - refT) * 1000))} s`);
+    if (deltas.length >= MAX_COMPARAR) break;
+  }
+  if (deltas.length > 0) partes.push(`Δt: ${deltas.join(', ')}`);
+  return `${partes.join('. ')}.`;
+}
+
+// Programa el anuncio con retardo: cada movimiento reinicia la espera, así que
+// solo se anuncia el resumen del sitio donde el cursor se queda quieto. Sin
+// vueltas elegidas no hay nada que anunciar (el HTML ya explica qué hacer).
+function anunciarLectura() {
+  if (vistasSeleccionadas().length === 0) {
+    if (temporizadorLectura) {
+      clearTimeout(temporizadorLectura);
+      temporizadorLectura = 0;
     }
+    return;
   }
-  if (temporizadorLectura) {
-    clearTimeout(temporizadorLectura);
+  const resumen = resumenLectura();
+  if (temporizadorLectura) clearTimeout(temporizadorLectura);
+  temporizadorLectura = setTimeout(() => {
     temporizadorLectura = 0;
+    if (ultimoResumenLectura === resumen) return;
+    ultimoResumenLectura = resumen;
+    const region = regionAnuncioLectura();
+    if (region.textContent !== resumen) region.textContent = resumen;
+  }, RETARDO_LECTURA_MS);
+}
+
+function pintarLectura() {
+  // #trazas-lectura es un <p>: la lectura va como texto (con separadores),
+  // no como listas ni párrafos anidados. Sin aria-live: solo se ve.
+  const cont = document.getElementById('trazas-lectura');
+  if (cont instanceof HTMLElement) {
+    if (cont.hasAttribute('aria-live')) cont.removeAttribute('aria-live');
+    const texto = textoLectura();
+    if (cont.textContent !== texto) cont.textContent = texto;
   }
-  if (cont.textContent !== texto) cont.textContent = texto;
-  ultimaLecturaMs = ahora;
+  anunciarLectura();
 }
 
 // ---------- gráficas ----------
+
+// UX M1: leyenda de las gráficas. Una entrada por vuelta pintada (muestra
+// .lap-swatch con su color y su trama y «Vuelta 9 · 1:57.230») y las dos del
+// delta con las muestras que ya usa el mapa. Si el HTML no trae
+// #trazas-leyenda, no pasa nada.
+function renderLeyendaTrazas() {
+  const cont = document.getElementById('trazas-leyenda');
+  if (!(cont instanceof HTMLElement)) return;
+  clear(cont);
+  const vistas = vistasSeleccionadas();
+  const graficable = (vista) => Boolean(vista && vista.lap
+    && (vista.match || longitudDeVuelta(vista.lap) > 0));
+  if (vistas.length === 0 || !graficable(vistas[0])) return;
+  vistas.forEach((vista, indice) => {
+    if (!graficable(vista)) return;
+    const entrada = entradaLeyendaVuelta(vista.lap, indice);
+    cont.append(h('li', { class: 'trace-legend__item' },
+      h('span', {
+        class: 'lap-swatch',
+        'aria-hidden': 'true',
+        'data-lap': entrada.dataLap
+      }, entrada.marca),
+      h('span', { class: 'trace-legend__text' }, entrada.texto)));
+  });
+  cont.append(
+    h('li', { class: 'trace-legend__item' },
+      h('span', { class: 'map-legend__sample map-legend__sample--delta-gain', 'aria-hidden': 'true' }),
+      h('span', { class: 'trace-legend__text' }, 'Δt a favor')),
+    h('li', { class: 'trace-legend__item' },
+      h('span', { class: 'map-legend__sample map-legend__sample--delta-loss', 'aria-hidden': 'true' }),
+      h('span', { class: 'trace-legend__text' }, 'Δt en contra')));
+}
 
 function renderGraficas() {
   const vistas = vistasSeleccionadas();
@@ -1432,6 +1733,7 @@ function renderGraficas() {
   if (vistas.length === 0 || !graficable(vistas[0])) {
     conChart('setLaps', [], 0);
     actualizarBotonZoomGraficas(false);
+    renderLeyendaTrazas();
     // Sin gráficas no hay tramo que encuadrar: el mapa vuelve a la vista entera.
     if (estado.mapApi) estado.mapApi.resetZoom();
     pintarCursoresMapa();
@@ -1450,6 +1752,7 @@ function renderGraficas() {
   } else {
     conChart('setLaps', [], 0);
   }
+  renderLeyendaTrazas();
   pintarCursoresMapa();
   pintarDeltaMapa();
   pintarLectura();
@@ -1528,6 +1831,15 @@ function resaltarFila(cornerId) {
   }
 }
 
+// Número real de columnas de la tabla. El aviso de estado vacío ocupa toda la
+// fila con un `td` cuyo colspan es exactamente ese número, también si el
+// maquetado cambia de columnas.
+function columnasTabla(tabla) {
+  const fila = tabla.querySelector('thead tr');
+  const total = fila instanceof Element ? fila.children.length : 0;
+  return total > 0 ? total : 7;
+}
+
 // #tabla-curvas es la propia <table> del HTML: se actualiza su caption, su
 // cabecera ordenable y el tbody, sin meter una tabla dentro de otra.
 function mensajeTabla(texto, clase) {
@@ -1536,7 +1848,7 @@ function mensajeTabla(texto, clase) {
   const tbody = tabla.querySelector('tbody');
   if (!tbody) return;
   const td = h('td', { class: clase }, texto);
-  td.setAttribute('colspan', '7');
+  td.setAttribute('colspan', String(columnasTabla(tabla)));
   tbody.replaceChildren(h('tr', {}, td));
 }
 
@@ -1607,10 +1919,15 @@ function renderTabla() {
   estado.filasCurvas = [];
   estado.thColumnas = [];
 
-  if (estado.circuito === null) {
+  if (!hayGuiaCurvas()) {
     estado.focoTabla = null;
     caption.textContent = 'Tabla por curva';
-    mensajeTabla('Sin guía de curvas para este trazado.', 'state-empty');
+    if (estado.principal === null) {
+      mensajeTabla('Abre un fichero .ibt para ver la frenada, la velocidad mínima, el gas, la marcha, '
+        + 'la pérdida de tiempo y el consejo de cada curva.', 'state-empty');
+    } else {
+      mensajeTabla('Sin guía de curvas para este trazado.', 'state-empty');
+    }
     return;
   }
 
@@ -1701,7 +2018,7 @@ function renderTabla() {
     const td = h('td', { class: 'state-error' },
       `El encaje no es fiable (error lateral medio ${error}; el límite es ${MATCH_MAX_ERR_M} m). `
       + 'Puede que el .ibt sea de otro trazado del mismo circuito: no se dan consejos por curva.');
-    td.setAttribute('colspan', '7');
+    td.setAttribute('colspan', String(columnasTabla(tabla)));
     filasFinales.push(h('tr', {}, td));
   }
 
@@ -1896,6 +2213,15 @@ function guardarMejorDelPrincipal() {
   escribirAnalisis(datos);
 }
 
+// UX M7: «Pasar a Mis tiempos» y «Borrar mis análisis» están al final de la
+// página, lejos de #estado (bajo el h1). El aviso visible va junto al propio
+// panel de acciones con showFormStatus y el mismo texto se anuncia en la
+// región viva sin duplicarlo a la vista.
+function avisoAcciones(texto, kind = '') {
+  ui.showFormStatus('resumen-acciones', texto, kind);
+  ui.showStatus(texto, kind, { oculto: true });
+}
+
 function pasarAMisTiempos() {
   const best = estado.principal !== null ? mejorVuelta(estado.principal.laps) : null;
   const ms = msDeVuelta(best);
@@ -1908,19 +2234,19 @@ function pasarAMisTiempos() {
     note: 'Análisis .ibt'
   });
   if (resultado.ok) {
-    ui.showStatus('Vuelta pasada a Mis tiempos. También puedes verla en la página Mis tiempos.');
+    avisoAcciones('Vuelta pasada a Mis tiempos. También puedes verla en la página Mis tiempos.');
     renderAcciones();
   } else {
-    ui.showStatus(resultado.error, 'error');
+    avisoAcciones(resultado.error, 'error');
   }
 }
 
 function borrarTodosLosAnalisis() {
   if (borrarAnalisis()) {
-    ui.showStatus('Análisis borrados de este navegador.');
+    avisoAcciones('Análisis borrados de este navegador.');
     renderAcciones();
   } else {
-    ui.showStatus('No se han podido borrar los análisis (el navegador bloquea el almacenamiento local).', 'error');
+    avisoAcciones('No se han podido borrar los análisis (el navegador bloquea el almacenamiento local).', 'error');
   }
 }
 
@@ -2041,14 +2367,31 @@ function renderAcciones() {
 // ---------- orquestación ----------
 
 function actualizarAnalisis() {
-  // Sin guía de curvas el mapa se dibuja con el GPS de la vuelta de
-  // referencia; si esa vuelta cambia, se reconstruye. Con circuito montado
-  // manda aplicarCircuito y aquí no se toca.
-  if (estado.circuito === null && estado.principal !== null) montarMapaGps(document.getElementById('mapa'), false);
-  actualizarLeyendaMapa();
+  // El mapa se elige con el mismo estado que la tabla: guía si la hay y GPS si
+  // no. Si cambiar el mapa falla, la tabla y las gráficas no pueden quedarse
+  // con el mensaje viejo (por eso van después y en su propio paso).
+  try {
+    montarMapa();
+  } catch (err) {
+    console.error(err);
+    // Sin mapa se sigue: la lectura, las gráficas y la tabla valen igual.
+  }
+  try {
+    actualizarLeyendaMapa();
+  } catch (err) {
+    console.error(err);
+    // La leyenda es una ayuda: no puede tumbar el análisis.
+  }
   actualizarControlesVuelta();
-  renderGraficas();
+  // La tabla se pinta antes que las gráficas: un fallo del canvas no puede
+  // dejar «Sin guía de curvas…» junto a un mapa que sí tiene insignias.
   renderTabla();
+  try {
+    renderGraficas();
+  } catch (err) {
+    console.error(err);
+    ui.showStatus('No se han podido dibujar las gráficas; la tabla y el mapa siguen disponibles.', 'error');
+  }
   renderNivel();
   renderAcciones();
   renderSesion();
@@ -2084,7 +2427,7 @@ async function aplicarCircuito(id, sesionExplicita = null, manual = false) {
   // Mismo circuito que ya estaba cargado: no se vuelve a montar el mapa ni
   // las gráficas (cada montaje crea observadores nuevos); solo se cambian
   // las vueltas y se recalcula el análisis.
-  if (estado.circuito !== null && estado.circuitoId === id) {
+  if (hayGuiaCurvas() && estado.circuitoId === id) {
     estado.corners = null;
     estado.vistas = new WeakMap();
     estado.seleccionCurva = null;
@@ -2117,8 +2460,19 @@ async function aplicarCircuito(id, sesionExplicita = null, manual = false) {
   } catch (err) {
     estado.circuito = null;
     estado.circuitoId = null;
+    estado.corners = null;
+    estado.vistas = new WeakMap();
+    estado.seleccionCurva = null;
     mostrarError(mensajeDatos(err), { fatal: false });
-    renderSesion();
+    // Se retira el mapa guía (si lo había) y la tabla vuelve al estado sin
+    // guía; la página no puede quedarse con insignias de un circuito que no
+    // se ha llegado a cargar.
+    try {
+      actualizarAnalisis();
+    } catch (err) {
+      console.error(err);
+      renderSesion();
+    }
   } finally {
     estado.cargandoCircuito = false;
     ocupado(false);
@@ -2189,6 +2543,8 @@ async function cargarArchivo(file, origen) {
         estado.circuito = null;
         estado.circuitoId = null;
         estado.corners = null;
+        estado.vistas = new WeakMap();
+        estado.seleccionCurva = null;
         elegirPorDefecto();
         asegurarChart();
         montarMapa();
@@ -2243,24 +2599,13 @@ async function cargarArchivo(file, origen) {
 
 // ---------- eventos de la interfaz ----------
 
-// UX B11: mientras se arrastra sobre el mapa o las gráficas, la lectura viva se
-// limita a una actualización cada RETARDO_LECTURA_MS; al soltar se escribe el
-// valor final. Los listeners viven en las dos zonas y en window.
-function prepararLecturaPuntero() {
-  const zonas = [document.getElementById('trazas'), document.getElementById('mapa')];
-  for (const zona of zonas) {
-    if (!(zona instanceof Element)) continue;
-    zona.addEventListener('pointerdown', () => {
-      arrastrandoPuntero = true;
-    }, { capture: true });
-  }
-  const soltar = () => {
-    if (!arrastrandoPuntero) return;
-    arrastrandoPuntero = false;
-    pintarLectura(true);
-  };
-  window.addEventListener('pointerup', soltar);
-  window.addEventListener('pointercancel', soltar);
+// UX M4: la lectura visible se queda fuera del árbol vivo y el resumen corto
+// tiene su propia región (role="status"). Aquí se prepara una sola vez: se
+// retira el aria-live que traía el HTML y se crea el anunciador.
+function prepararLecturaViva() {
+  const lectura = document.getElementById('trazas-lectura');
+  if (lectura instanceof HTMLElement) lectura.removeAttribute('aria-live');
+  regionAnuncioLectura();
 }
 
 function prepararSubida() {
@@ -2369,7 +2714,7 @@ async function cargarDatos() {
 if (esPaginaAnalizador) {
   prepararSubida();
   prepararAcciones();
-  prepararLecturaPuntero();
+  prepararLecturaViva();
   ponerProgreso(0, false);
   renderSesion();
   renderVueltas();

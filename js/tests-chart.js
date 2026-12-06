@@ -1,11 +1,13 @@
-// Pruebas de js/trace-chart.js: diezmado min/max por píxel, marcas del eje de
-// distancia y lógica pura de cursor y zoom. Mismo estilo de asserts que
-// tests.js y tests-analisis.js: sin Node y sin dependencias. El módulo corre al
-// importarse y publica el resultado con el evento tests-resultado.
+// Pruebas de js/trace-chart.js: diezmado min/max por píxel, marcas de los ejes
+// (distancia y verticales), rango del Δt y lógica pura de cursor y zoom. Mismo
+// estilo de asserts que tests.js y tests-analisis.js: sin Node y sin
+// dependencias. El módulo corre al importarse y publica el resultado con el
+// evento tests-resultado.
 
 import { h, clear } from './dom.js';
 import {
   minMaxPorPixel, ticksDistancia, acotarCursor, acotarRango, zoomAlrededor,
+  bandaTitulo, geometriaCanal, marcasBonitas, formatoMarca, rangoDelta,
   ZOOM_MIN_M, PASO_CURSOR_M, PASO_CURSOR_RAPIDO_M
 } from './trace-chart.js';
 
@@ -223,6 +225,119 @@ test('chart: zoomAlrededor trabaja sobre un tramo ya acotado', () => {
   casi(r.sFrom, 450, 1e-9, 'inicio');
   casi(r.sTo, 550, 1e-9, 'fin');
   casi((r.sFrom + r.sTo) / 2, 500, 1e-9, 'centro');
+});
+
+// ---------- franja del título y geometría del carril ----------
+
+test('chart: la franja del título queda por encima del área de datos', () => {
+  eq(bandaTitulo(48), 14, 'carril pequeño');
+  eq(bandaTitulo(62), 14, 'carril de la marcha');
+  eq(bandaTitulo(80), 18, 'carril normal');
+  eq(bandaTitulo(140), 18, 'carril del delta');
+  eq(bandaTitulo(NaN), 18, 'sin alto válido se usa la franja normal');
+
+  for (const alto of [48, 62, 80, 120, 140, 220]) {
+    for (const ultimo of [false, true]) {
+      const geo = geometriaCanal(alto, ultimo, 900);
+      ok(geo.bandaTitulo >= 14, `franja reservada con ${alto} px`);
+      ok(geo.plotTop - geo.bandaTitulo >= 4, `separación título-datos con ${alto} px`);
+      ok(geo.altoPlot >= 8, `área de datos con ${alto} px`);
+      ok(geo.centroTitulo + 6 <= geo.plotTop, `el título no invade los datos con ${alto} px`);
+      ok(geo.plotBottom <= alto, `el área no se sale del carril con ${alto} px`);
+    }
+  }
+});
+
+test('chart: la geometría del carril reserva el margen de las cifras del eje', () => {
+  for (const ancho of [120, 320, 640, 900, 1600]) {
+    const geo = geometriaCanal(140, false, ancho);
+    ok(geo.plotLeft >= 20, `margen izquierdo con ${ancho} px`);
+    ok(geo.plotLeft < geo.plotRight, `área horizontal con ${ancho} px`);
+    ok(geo.anchoPlot >= 8, `ancho mínimo del área con ${ancho} px`);
+    ok(geo.plotRight <= Math.max(40, ancho), `sin salirse por la derecha con ${ancho} px`);
+  }
+  const invalida = geometriaCanal(NaN, 'no', -5);
+  ok(invalida.altoPlot >= 8 && invalida.anchoPlot >= 8, 'argumentos no válidos no rompen el carril');
+});
+
+// ---------- marcas «bonitas» del eje vertical ----------
+
+test('chart: las marcas del eje son 1/2/5 × 10ⁿ y caben en el área de datos', () => {
+  const casos = [
+    { min: 4.4, max: 206.4, alto: 90 },
+    { min: 0, max: 212, alto: 70 },
+    { min: -145.2, max: 145.2, alto: 50 },
+    { min: -0.5, max: 0.5, alto: 110 },
+    { min: -20, max: 8.8, alto: 40 },
+    { min: 0.9, max: 1.15, alto: 160 }
+  ];
+  for (const caso of casos) {
+    const eje = marcasBonitas(caso.min, caso.max, caso.alto);
+    const etiqueta = ` (${caso.min}..${caso.max} en ${caso.alto} px)`;
+    ok(eje.marcas.length >= 1, `al menos una marca${etiqueta}`);
+    ok(eje.marcas.length <= 6, `como mucho seis marcas${etiqueta}`);
+    for (const marca of eje.marcas) {
+      ok(marca >= caso.min - 1e-9 && marca <= caso.max + 1e-9,
+        `marca dentro del rango${etiqueta}: ${marca}`);
+    }
+    if (eje.marcas.length < 2) continue;
+    const paso = eje.marcas[1] - eje.marcas[0];
+    ok(pasoRedondo(paso), `paso 1/2/5 × 10ⁿ${etiqueta}: ${paso}`);
+    for (let i = 1; i < eje.marcas.length; i++) {
+      ok(eje.marcas[i] > eje.marcas[i - 1], `marcas en orden${etiqueta}`);
+      casi(eje.marcas[i] - eje.marcas[i - 1], paso, 1e-9, `paso constante${etiqueta}`);
+    }
+  }
+});
+
+test('chart: un eje continuo gana marcas cuando el área de datos es más alta', () => {
+  const bajo = marcasBonitas(4.4, 206.4, 40);
+  const normal = marcasBonitas(4.4, 206.4, 90);
+  ok(normal.marcas.length >= bajo.marcas.length,
+    'con más alto no hay menos marcas que con menos');
+  ok(bajo.marcas.length <= 3, 'en un carril bajo se quedan dos o tres');
+  const vacio = marcasBonitas(NaN, 10, 90);
+  eq(vacio.marcas.length, 0, 'un rango no válido no da marcas');
+  eq(marcasBonitas(10, 10, 90).marcas.length, 0, 'un rango de ancho cero no da marcas');
+});
+
+test('chart: todas las cifras de un eje llevan los mismos decimales', () => {
+  const delta = marcasBonitas(-0.5, 0.5, 110, 2);
+  eq(delta.decimales, 2, 'dos decimales en un Δt menor de un segundo');
+  ok(delta.marcas.length >= 3, 'el Δt conserva varias marcas');
+  for (const marca of delta.marcas) {
+    ok(/^-?\d+,\d{2}$/.test(formatoMarca(marca, delta.decimales)),
+      `dos decimales en todas las cifras (${marca})`);
+  }
+  eq(formatoMarca(delta.marcas[0], delta.decimales), '-0,40', 'primera marca del Δt');
+
+  const velocidad = marcasBonitas(4.4, 206.4, 90);
+  eq(velocidad.decimales, 0, 'la velocidad va sin decimales');
+  eq(formatoMarca(velocidad.marcas[0], velocidad.decimales), '50', 'primera marca de velocidad');
+
+  eq(formatoMarca(1, 0), '1', 'sin decimales');
+  eq(formatoMarca(-2, 0), '-2', 'negativo sin decimales');
+  eq(formatoMarca(-2.5, 1), '-2,5', 'coma decimal');
+  eq(formatoMarca(-1e-12, 1), '0,0', 'el cero negativo no se cuela');
+  eq(formatoMarca(NaN, 1), '—', 'sin número, raya');
+});
+
+test('chart: el rango del Δt recorta los atípicos y va en pasos redondos', () => {
+  eq(rangoDelta([]), 0.5, 'sin datos, medio segundo');
+  eq(rangoDelta([0, 0, 0]), 0.5, 'delta plano');
+  eq(rangoDelta([0.2, -0.45, 0.31]), 0.5, 'menos de medio segundo');
+  eq(rangoDelta([0.8, -0.9]), 1, 'hasta un segundo');
+  eq(rangoDelta([1.4, -1.7]), 2, 'hasta dos segundos');
+  eq(rangoDelta([3.2, -4.9]), 5, 'hasta cinco segundos');
+  eq(rangoDelta([9.5, -8.1]), 10, 'hasta diez segundos');
+  eq(rangoDelta([40, 2]), 50, 'por encima de diez se sigue el escalón bonito');
+
+  // Un pico suelto de 17 s no aplana el eje: el percentil 99 lo descarta.
+  const valores = [];
+  for (let i = 0; i < 300; i++) valores.push(i % 2 === 0 ? 0.32 : -0.28);
+  valores.push(17);
+  eq(rangoDelta(valores), 0.5, 'el atípico se recorta');
+  eq(rangoDelta(new Float32Array([0.6, -0.7])), 1, 'acepta los Float32Array de la telemetría');
 });
 
 // ---------- pintado de resultados (si la página lo ofrece) ----------

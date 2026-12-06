@@ -196,6 +196,8 @@
   --space-2xl: 4.5rem;
 
   --size-content: 72rem;
+  /* Analizador: contenedor más ancho en pantallas grandes (M2). */
+  --size-content-wide: 96rem;
   --size-narrow: 46rem;
   --size-header: 4.5rem;
   /* Altura a reservar al saltar a un ancla; crece cuando el menú ocupa varias filas. */
@@ -426,6 +428,15 @@
   main {
     inline-size: min(100% - (2 * var(--space-s)), var(--size-content));
     margin-inline: auto;
+  }
+
+  /* Analizador: en pantalla grande la hoja usa un contenedor más ancho para
+     que las gráficas no queden planas en una segunda pantalla (M2). La clase
+     va en el <body> y alcanza a la cabecera y a main, así el h1, el titular y
+     los paneles siguen alineados con la cabecera. */
+  .page--wide .site-header__inner,
+  .page--wide main {
+    inline-size: min(100% - (2 * var(--space-s)), var(--size-content-wide));
   }
 
   main {
@@ -2841,10 +2852,31 @@
     gap: var(--space-2xs);
   }
 
-  /* Analizador de telemetría (.ibt). En escritorio es una hoja fija: sesión,
-     gráficas y mapa en tres columnas, y la tabla por curva debajo. En el móvil
-     va en una columna en el orden del contrato (sesión, mapa, gráficas,
-     tabla). Los paneles son cajas de 1 px y las cifras van tabulares. */
+  /* A4: la entradilla del analizador baja a --text-m para que la herramienta
+     empiece antes y el dato no sea lo más pequeño de la pantalla. Por debajo
+     de 40rem se limita a tres líneas; el resto del texto sigue en el árbol y
+     lo leen los lectores de pantalla. */
+  .analysis-intro .lede {
+    font-size: var(--text-m);
+  }
+
+  @media (max-width: 40rem) {
+    .analysis-intro .lede {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+  }
+
+  /* Analizador de telemetría (.ibt). La sesión va arriba a todo el ancho; en
+     escritorio, el mapa ocupa la izquierda y las gráficas la derecha con la
+     misma altura, y la tabla por curva va debajo a lo ancho. En el móvil y en
+     la tableta es una columna en el orden del contrato (sesión, mapa,
+     gráficas, tabla). Ningún panel de la parte de arriba tiene desplazamiento
+     propio: la página es la que se desplaza. Los paneles son cajas de 1 px y
+     las cifras van tabulares. */
   .analysis-stage {
     display: grid;
     gap: var(--space-s);
@@ -2890,13 +2922,103 @@
 
   .analysis-session {
     align-content: start;
+    gap: var(--space-s);
+  }
+
+  /* Cabecera de la barra: título y privacidad en la misma línea cuando caben. */
+  .analysis-session__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-m);
+    min-inline-size: 0;
+  }
+
+  /* Barra de sesión: abrir el fichero, lo que trae la sesión y el selector de
+     vueltas. En el móvil se apila; en escritorio comparte fila. */
+  .analysis-session__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-s);
+    align-items: start;
+    min-inline-size: 0;
+  }
+
+  .analysis-session__upload,
+  .analysis-session__data,
+  .analysis-session__laps {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+    /* En la fila de escritorio la barra estira sus celdas: la zona de abrir el
+       fichero se queda con el alto de su contenido y arriba, no con el de la
+       ficha de la sesión que tiene al lado. */
+    align-self: start;
+    min-inline-size: 0;
+  }
+
+  .analysis-session__laps > .hint {
+    margin: 0;
+  }
+
+  .analysis-session__data .detail-grid > * {
+    padding: var(--space-2xs) var(--space-xs);
+  }
+
+  /* Pie de la barra: progreso de lectura y «Abrir otro .ibt» en una línea. */
+  .analysis-session__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-m);
+    min-inline-size: 0;
+    padding-block-start: var(--space-xs);
+    border-block-start: var(--border-hairline);
+  }
+
+  .analysis-session__foot .analysis-progress {
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+  }
+
+  .analysis-session__foot .analysis-progress__label {
+    flex: none;
+  }
+
+  .analysis-session__foot .analysis-progress__bar {
+    flex: 1 1 6rem;
+    inline-size: auto;
+    min-inline-size: 6rem;
+  }
+
+  .analysis-session__foot .field {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+  }
+
+  .analysis-session__foot .field .hint {
+    margin: 0;
   }
 
   /* Prueba 16, D3: «Abrir otro .ibt» empieza con [hidden] y su bloque no
      ocupa sitio hasta que hay un primer fichero. La lógica quita el atributo
      al cargar la sesión y, al dejar de coincidir :has(), el bloque vuelve a
      mostrarse con su ayuda. */
-  .analysis-session > .field:has(#ibt-otro[hidden]) {
+  .analysis-session .field:has(#ibt-otro[hidden]) {
+    display: none;
+  }
+
+  /* Sin progreso y sin «Abrir otro .ibt» el pie no tiene nada que enseñar:
+     no deja una línea vacía entre la barra y el resto de la página. */
+  .analysis-session__foot:has(> .analysis-progress[hidden]):has(> .field:has(#ibt-otro[hidden])) {
     display: none;
   }
 
@@ -3110,8 +3232,9 @@
   }
 
   /* Cada vuelta: muestra de línea a la izquierda y, a su derecha, el texto y
-     los dos controles (referencia y comparar). Los controles se apilan porque
-     la columna de sesión es estrecha en escritorio. */
+     los dos controles (referencia y comparar). En pantallas estrechas los
+     controles van debajo del tiempo; en la barra de escritorio, en una fila
+     compacta de dos alturas (ver .analysis-session .lap-item). */
   .lap-item {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -3226,18 +3349,182 @@
     overflow-wrap: anywhere;
   }
 
+  /* En la barra de sesión cada vuelta es una ficha compacta de dos filas: la
+     muestra y el tiempo arriba, los dos controles debajo. Las fichas se
+     reparten en columnas y ocupan todo el ancho disponible (auto-fit colapsa
+     las columnas vacías, así que con tres vueltas se quedan las tres y no
+     sobran huecos a la derecha). La lista crece en alto; nunca hay
+     desplazamiento dentro del panel (la página es la que se desplaza). */
+  .analysis-session .lap-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .analysis-session .lap-list > li {
+    padding: var(--space-3xs) var(--space-2xs);
+  }
+
+  .analysis-session .lap-item {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+    gap: 0 var(--space-2xs);
+    align-items: center;
+  }
+
+  .analysis-session .lap-swatch {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .analysis-session .lap-text {
+    grid-column: 2 / span 3;
+    grid-row: 1;
+    font-size: var(--text-xs);
+    /* M6: el texto de la ficha parte línea en vez de cortarse con puntos
+       suspensivos cuando se amplía el texto del sistema. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .analysis-session .lap-control {
+    grid-row: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    inline-size: auto;
+    min-block-size: 44px;
+    padding-inline: 0;
+  }
+
+  .analysis-session .lap-control:first-of-type {
+    grid-column: 2;
+  }
+
+  .analysis-session .lap-control:last-of-type {
+    grid-column: 3 / span 2;
+  }
+
+  .analysis-session .lap-list > .state-empty {
+    grid-column: 1 / -1;
+  }
+
+  /* A3: las vueltas que no están en la referencia y las tres comparadas se
+     pliegan en un <details class="lap-more">, para que la lista no empuje el
+     mapa y las gráficas fuera de la pantalla en sesiones largas. El summary
+     se lee como un botón HUD discreto, con sus 44 px de objetivo táctil, y las
+     fichas de dentro usan la misma rejilla que la lista de arriba. */
+  .lap-more {
+    min-inline-size: 0;
+    margin-block-start: var(--space-2xs);
+  }
+
+  .lap-more > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: 44px;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.02em;
+    line-height: var(--leading-snug);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .lap-more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* La flecha la dibuja el CSS: una escuadra girada que apunta hacia abajo y
+     gira hacia arriba al abrir. No hay icono externo ni carácter de texto. */
+  .lap-more > summary::after {
+    content: "";
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    flex: none;
+    margin-inline-start: var(--space-3xs);
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .lap-more[open] > summary::after {
+    transform: rotate(225deg);
+  }
+
+  @media (hover: hover) {
+    .lap-more > summary:hover {
+      border-color: var(--color-text);
+      background-color: var(--color-surface-raised);
+    }
+  }
+
+  .lap-more > summary:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .lap-more .lap-list {
+    margin-block-start: var(--space-2xs);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  /* M1: leyenda de las gráficas. Una fila que envuelve con la muestra de cada
+     vuelta (color y trama, las mismas del canvas) y su nombre y tiempo. Las
+     cifras van tabulares y el texto no baja de 12 px. */
+  .trace-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-s);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    font-size: max(var(--text-xs), 12px);
+    font-variant-numeric: tabular-nums;
+    list-style: none;
+  }
+
+  .trace-legend:empty {
+    display: none;
+  }
+
+  .trace-legend > li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+    font-size: max(var(--text-xs), 12px);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .trace-legend .lap-swatch {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
   .analysis-traces {
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
-    min-block-size: 24rem;
+    min-block-size: 0;
     min-inline-size: 0;
     max-inline-size: 100%;
   }
 
-  /* La lectura y la ayuda no se encogen: el único que cede alto es el
-     gráfico, que ya tiene su propio desplazamiento. */
-  .analysis-traces > :is(.section-title, .trace-readout, .hint) {
+  /* La lectura y la ayuda no se encogen: el gráfico ocupa lo que le queda y
+     crece con la columna; aquí no hay desplazamiento interno. */
+  .analysis-traces > :is(.section-title, .trace-legend, .trace-readout, .hint) {
     flex: none;
   }
 
@@ -3248,10 +3535,8 @@
     align-content: start;
     min-inline-size: 0;
     max-inline-size: 100%;
-    min-block-size: 18rem;
-    overflow: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
+    min-block-size: 0;
+    overflow: visible;
     /* El cursor de lectura es una cruz sobre toda la hoja de canales; el
        gesto horizontal es del gráfico y el vertical sigue siendo de la
        página (touch-action: pan-y). */
@@ -3321,6 +3606,13 @@
     color: var(--color-text-muted);
     text-align: center;
     text-wrap: balance;
+  }
+
+  /* Sin gráficas no hay cursor que mover: la ayuda de teclado se oculta
+     mientras el aviso de vacío siga a la vista (el aviso lleva [hidden] en
+     cuanto hay datos). */
+  #trazas:has(.trace-chart__vacio:not([hidden])) ~ #trazas-ayuda {
+    display: none;
   }
 
   .trace-chart ul {
@@ -3440,13 +3732,88 @@
     font-weight: var(--weight-semibold);
   }
 
+  /* Mapa del analizador: ocupa la columna entera del panel con la proporción
+     que calcula el mapa (--map-ratio) y, sin dato, el 4:3 de siempre. La pista
+     de un circuito es más ancha que alta y, con la figura estirada a lo alto,
+     quedaba pequeña en el centro y dejaba franjas vacías arriba y abajo. En
+     escritorio tampoco crece con la fila de las gráficas: se queda arriba con
+     su proporción. El lienzo sigue a la figura por el ResizeObserver de
+     js/track-map.js. */
   .analysis-map {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2xs);
     align-content: start;
     min-inline-size: 0;
   }
 
   .analysis-map .track-map-figure {
+    flex: 0 0 auto;
+    aspect-ratio: var(--map-ratio, 4 / 3);
+    min-block-size: 0;
     max-block-size: none;
+  }
+
+  /* Sin fichero no hay mapa: la atribución de OpenStreetMap no pinta nada
+     mientras no haya una pista que citar. La lógica monta la capa
+     .track-overlay al cargar; en cuanto existe, la figura deja de coincidir y
+     la atribución vuelve. */
+  .analysis-map .track-map-figure:not(:has(.track-overlay)) + .track-attribution {
+    display: none;
+  }
+
+  /* Sin mapa todavía, el zoom está oculto y la figura no reserva su fila ni
+     deja ver lo que sobresalga. */
+  .analysis-map .track-map-figure:has(.map-zoom[hidden]) {
+    overflow: clip;
+    margin-block-end: 0;
+  }
+
+  /* Los botones de zoom siguen dentro de la figura (la lógica los busca ahí),
+     pero se pintan debajo del lienzo, como en circuito.html, para no tapar la
+     pista. La figura deja ver lo que sobresale y reserva ese alto. */
+  .analysis-map .track-map-figure:has(.map-zoom:not([hidden])) {
+    overflow: visible;
+    margin-block-end: calc(3rem + var(--space-2xs));
+  }
+
+  .analysis-map .map-zoom {
+    inset-block-start: auto;
+    inset-block-end: calc(-1 * (3rem + var(--space-2xs)));
+    inset-inline: 0;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: var(--space-2xs);
+  }
+
+  /* Leyenda compacta en filas: muestras cortas y texto pequeño para que no
+     ocupe más alto que el propio mapa. */
+  .analysis-map .map-legend {
+    gap: var(--space-2xs);
+    font-size: var(--text-xs);
+  }
+
+  .analysis-map .map-legend__row {
+    gap: var(--space-3xs) var(--space-s);
+  }
+
+  .analysis-map .map-legend__title {
+    flex: 0 0 auto;
+    font-size: var(--text-xs);
+  }
+
+  .analysis-map .map-legend ul {
+    flex: 1 1 auto;
+    gap: var(--space-3xs) var(--space-s);
+  }
+
+  .analysis-map .map-legend li {
+    font-size: var(--text-xs);
+  }
+
+  .analysis-map .map-legend__sample {
+    inline-size: 1.1rem;
   }
 
   .analysis-bottom {
@@ -3473,6 +3840,16 @@
 
   #tabla-curvas {
     min-inline-size: 48rem;
+  }
+
+  /* La fila de aviso que pinta la lógica trae colspan 7: es un td de estado y
+     tiene que ocupar la fila entera. El display:flex de .state-empty lo
+     sacaba del modelo de tabla y lo dejaba con el ancho de una columna. */
+  #tabla-curvas tbody > tr > :is(td, th):is(.state-empty, .state-error, .state-loading) {
+    display: table-cell;
+    inline-size: auto;
+    max-inline-size: none;
+    text-align: start;
   }
 
   #tabla-curvas tbody tr {
@@ -3618,7 +3995,7 @@
     white-space: normal;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     #tabla-curvas thead th {
       position: sticky;
       inset-block-start: 0;
@@ -3693,10 +4070,11 @@
     display: none;
   }
 
-  /* Tabla por curva como tarjetas en el móvil: se oculta el encabezado a la
-     vista (sigue en el árbol) y cada celda recupera su etiqueta. La primera
-     celda, que es el nombre de la curva, hace de título de la tarjeta. */
-  @media (max-width: 47.99rem) {
+  /* Tabla por curva como tarjetas mientras no cabe a lo ancho (móvil y
+     tableta): se mantiene el encabezado como barra de ordenación y cada celda
+     recupera su etiqueta. La primera celda, el nombre de la curva, hace de
+     título de la tarjeta. */
+  @media (max-width: 63.99rem) {
     /* En tarjetas la tabla no necesita ancho propio, pero el marco sigue
        siendo el que desplaza si algo no cabe: nunca la página. */
     .analysis-table .table-scroll {
@@ -3847,67 +4225,163 @@
     #tabla-curvas td:last-child {
       min-inline-size: 0;
     }
-  }
 
-  /* Red de seguridad en pantallas estrechas: el escenario del analizador no
-     puede aportar ancho a la página. Lo que no quepa ya se desplaza dentro de
-     la tabla o de las gráficas; esto solo impide que un residuo de 1-2 px
-     haga que el documento se desplace en horizontal (y, con el menú, arrastre
-     la cabecera y el titular fuera de la vista). */
-  @media (max-width: 47.99rem) {
-    .analysis-stage {
-      overflow-x: clip;
+    /* El aviso de la tabla llega con colspan 7: en tarjetas ocupa la fila
+       entera y se lee como un estado, no como una celda más. */
+    #tabla-curvas tbody tr:has(> :is(td, th):is(.state-empty, .state-error, .state-loading)) {
+      margin-block-end: 0;
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+    }
+
+    #tabla-curvas tbody > tr > :is(td, th):is(.state-empty, .state-error, .state-loading) {
+      display: block;
+      inline-size: auto;
+      padding: var(--space-m);
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
   }
 
-  /* Hoja fija en escritorio: tres columnas arriba y la tabla a lo ancho
-     debajo. La fila de arriba tiene un alto acotado; lo que no cabe se
-     desplaza por dentro del panel, nunca empuja la página. */
+  /* Red de seguridad mientras la hoja va en una columna: el escenario del
+     analizador no puede aportar ancho a la página. Lo que no quepa ya se
+     desplaza dentro de la tabla o de las gráficas; esto solo impide que un
+     residuo de 1-2 px haga que el documento se desplace en horizontal (y, con
+     el menú, arrastre la cabecera y el titular fuera de la vista). */
+  @media (max-width: 63.99rem) {
+    .analysis-stage {
+      overflow-x: clip;
+    }
+
+    /* Sin .ibt todavía no hay mapa: el recuadro de espera no necesita el alto
+       del mapa real y deja ver antes las gráficas y la tabla. */
+    .analysis-map .track-map-figure:not(:has(.track-overlay)) {
+      min-block-size: 14rem;
+    }
+
+    /* En el móvil el pie de la sesión no cabe en una línea: el botón «Abrir
+       otro .ibt» va arriba y su ayuda debajo, con el texto partiendo dentro
+       del panel en vez de salirse por la derecha. */
+    .analysis-session__foot .field {
+      flex: 1 1 100%;
+      align-items: flex-start;
+    }
+
+    .analysis-session__foot .field .hint {
+      flex: 1 1 100%;
+      min-inline-size: 0;
+    }
+  }
+
+  /* Con el panel a menos de 30rem, las fichas de la sesión («Del fichero») se
+     quedan en una sola columna: en media columna, nombres como «Charlotte
+     Motor Speedway» se partían en tres líneas. */
+  @media (max-width: 30rem) {
+    .analysis-session__data .detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Escritorio: la sesión ocupa el ancho completo arriba; debajo, el mapa a
+     la izquierda (≈40 %) y las gráficas a la derecha (≈60 %) con la misma
+     altura de fila; la tabla, a lo ancho, al final. Ningún panel de arriba
+     tiene desplazamiento propio: la página es la que se desplaza. */
   @media (min-width: 64rem) {
     .analysis-stage {
-      grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2.3fr) minmax(14rem, 1fr);
-      grid-template-rows: minmax(28rem, 58svh) auto;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: auto minmax(30rem, auto) auto;
       grid-template-areas:
-        "session traces map"
-        "bottom bottom bottom";
+        "session session"
+        "map     traces"
+        "bottom  bottom";
       align-items: stretch;
     }
 
     .analysis-session {
       grid-area: session;
-      max-block-size: 100%;
-      overflow: auto;
-      scrollbar-width: thin;
+    }
+
+    .analysis-session__bar {
+      grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2.6fr);
+      grid-template-areas:
+        "upload data"
+        "laps   laps";
+      align-items: stretch;
+    }
+
+    .analysis-session__upload {
+      grid-area: upload;
+    }
+
+    .analysis-session__data {
+      grid-area: data;
+    }
+
+    .analysis-session__laps {
+      grid-area: laps;
+    }
+
+    /* «Del fichero»: las fichas se reparten solas según el ancho y la última
+       fila estira lo que le queda, así no queda un hueco a la derecha con las
+       siete fichas de la sesión. Es el mismo comportamiento que auto-fit, pero
+       con la última fila siempre completa. */
+    .analysis-session__data .session-block dl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-s);
+    }
+
+    .analysis-session__data .session-block dl > div {
+      flex: 1 1 11rem;
+      min-inline-size: 0;
+    }
+
+    .analysis-map {
+      grid-area: map;
+      min-block-size: 30rem;
     }
 
     .analysis-traces {
       grid-area: traces;
       min-block-size: 0;
-      overflow: hidden;
-    }
-
-    .analysis-map {
-      grid-area: map;
-      max-block-size: 100%;
-      overflow: auto;
-      scrollbar-width: thin;
     }
 
     .analysis-bottom {
       grid-area: bottom;
-    }
-
-    .trace-chart {
-      min-block-size: 0;
+      align-items: start;
     }
   }
 
-  /* Segunda pantalla: la hoja puede crecer hasta 88rem, como el circuito. */
-  @media (min-width: 100rem) {
-    .analysis-stage {
-      inline-size: min(88rem, calc(100vw - 2 * var(--space-s)));
-      margin-inline: calc((100% - min(88rem, calc(100vw - 2 * var(--space-s)))) / 2);
-    }
+  /* La hoja del analizador no se ensancha por su cuenta: ocupa el ancho de
+     main (72rem y, con la clase .page--wide, hasta 96rem), el mismo de la
+     cabecera y del titular. Antes crecía a 88rem en pantalla grande y, con el
+     tope de max-inline-size, los márgenes negativos la desplazaban 128 px a la
+     izquierda: dejaba de cuadrar con el h1. Sin regla propia, como bloque de
+     main hereda su ancho y sus márgenes exactos. */
+
+  /* A4: el dato del analizador no baja de 12 px. Las etiquetas de vuelta,
+     las fichas de la sesión, la leyenda y la lectura del cursor se quedan en
+     el token pequeño, pero con un suelo que no se pierde si el token cambia.
+     El canvas de las gráficas calcula su tamaño desde la raíz en
+     js/trace-chart.js. */
+  .analysis-stage :is(
+    .lap-text,
+    .lap-swatch,
+    .lap-control,
+    .session-block dt,
+    .trace-legend,
+    .trace-legend > li
+  ) {
+    font-size: max(var(--text-xs), 12px);
+  }
+
+  .analysis-stage .analysis-map :is(.map-legend, .map-legend__title, .map-legend li) {
+    font-size: max(var(--text-xs), 12px);
+  }
+
+  .analysis-stage .trace-readout {
+    font-size: max(var(--text-s), 12px);
   }
 
   /* Animaciones. */
@@ -4823,6 +5297,7 @@
   .panel,
   .analysis-panel,
   .drop-zone,
+  .lap-more > summary,
   .map-zoom button {
     border: 1px solid ButtonText;
   }

@@ -926,6 +926,37 @@ test('data v2: lengthM que no cuadra con lengthKm lanza', () => {
   lanza(() => validateCircuits(mal), 'lengthM +100');
 });
 
+// Geometría sin estirar (decisión del 06-12-2026): geometry.lengthM es la
+// longitud real del anillo de OSM y lengthKm la oficial, así que el margen es
+// el mayor de 50 m o el 8 % de la oficial.
+test('data v2: la geometría puede diferir un 5 % de lengthKm', () => {
+  const data = environ(circuitoConPuntos(puntosOvalo(0, 0, 900, 60, 5)));
+  data.circuits[0].lengthKm = Math.round(data.circuits[0].geometry.lengthM / 1.05) / 1000;
+  const validado = validateCircuits(data);
+  const circuito = validado.circuits[0];
+  const oficialM = circuito.lengthKm * 1000;
+  const dif = Math.abs(circuito.geometry.lengthM - oficialM);
+  ok(dif > 50, `la diferencia (${Math.round(dif)} m) pasa de los 50 m fijos`);
+  ok(dif <= oficialM * 0.08, `y cabe en el 8 % de ${Math.round(oficialM)} m`);
+});
+
+test('data v2: un 9 % de diferencia entre geometría y lengthKm lanza', () => {
+  const mal = environ(circuitoConPuntos(puntosOvalo(0, 0, 900, 60, 5)));
+  mal.circuits[0].lengthKm = Math.round(mal.circuits[0].geometry.lengthM / 1.09) / 1000;
+  const err = lanza(() => validateCircuits(mal), 'un 9 % de diferencia');
+  ok(err instanceof DataError, 'es DataError');
+  ok(err.message.includes('margen'), 'el mensaje nombra el margen');
+});
+
+test('data v2: 40 m de diferencia en un óvalo corto pasan', () => {
+  const data = environ(circuitoConPuntos(ovaloDePerimetro(350)));
+  data.circuits[0].lengthKm = Math.round(data.circuits[0].geometry.lengthM + 40) / 1000;
+  const validado = validateCircuits(data);
+  const circuito = validado.circuits[0];
+  const dif = Math.abs(circuito.geometry.lengthM - circuito.lengthKm * 1000);
+  ok(dif > 39 && dif < 41, `la diferencia ronda los 40 m (${dif.toFixed(1)} m)`);
+});
+
 test('data v2: startFinishS en s = lengthM lanza', () => {
   const mal = circuitosV2Ok();
   mal.circuits[0].startFinishS = mal.circuits[0].geometry.lengthM;
@@ -3165,6 +3196,35 @@ test('mapa: vista previa (A4) sin SVG de marcadores y con API vacía', () => {
   const rect = fig.getBoundingClientRect();
   if (rect.width > 10 && rect.height > 10) {
     ok(base.width > 10, 'el canvas se redimensiona al tamaño de la figura');
+  }
+});
+
+// Regresión: pintarCursores guardaba la s del cursor en una variable `s` que
+// tapaba la función s() de dom.js y el analizador se quedaba sin cursores
+// («No se han podido dibujar las gráficas»). Con la figura ya dimensionada,
+// el punto se dibuja; sin tamaño, al menos setCursors no lanza.
+test('mapa: setCursors dibuja el cursor sin tapar la s() de dom.js', () => {
+  const fig = document.getElementById('mapa-preview-test');
+  ok(fig instanceof Element, 'la figura de prueba está en tests.html');
+  const circuito = circuitoConPuntos(puntosOvalo(0, 0, 200, 60, 5));
+  circuito.crossing = null;
+  const api = renderTrackMap(fig, circuito, {});
+  const svg = fig.querySelector('.track-overlay');
+  ok(svg instanceof Element, 'el mapa completo crea la capa SVG');
+  api.setLayer('car', false); // sin animación de fondo durante los tests
+  api.setCursors([{ s: 100, estilo: 'ref' }]);
+  const grupo = svg.querySelector('.map-cursors');
+  ok(grupo instanceof Element, 'existe el grupo de cursores');
+  // Con la figura ya dimensionada (el caso normal en tests.html) el cursor se
+  // dibuja. Sin layout (por ejemplo, una página oculta) pintarCursores no
+  // llega al bucle, pero setCursors ya ha demostrado que no lanza.
+  const base = fig.querySelector('canvas.track-canvas--base');
+  const rect = base instanceof HTMLCanvasElement ? base.getBoundingClientRect() : null;
+  if (rect && rect.width > 200 && rect.height > 200) {
+    const punto = grupo.querySelector('.map-cursor--ref');
+    ok(punto instanceof Element, 'el cursor se dibuja sobre la trazada');
+    ok(punto.querySelector('circle.map-cursor-dot') instanceof Element,
+      'el cursor lleva su punto central');
   }
 });
 

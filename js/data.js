@@ -210,8 +210,14 @@ function validarGeometria(g, lengthKm, direction, label, conCruce) {
   // longitud (curvas, zonas y s) son rangos abiertos hasta lengthM y no
   // impiden validar un circuito de 300-500 m.
   reqNumber(g.lengthM, 300, 30000, `${label}.geometry.lengthM`, CIRCUITS_FILE);
-  if (Math.abs(g.lengthM - lengthKm * 1000) > 50) {
-    fail(`${label}: geometry.lengthM no cuadra con lengthKm (máximo 50 m de diferencia).`, CIRCUITS_FILE);
+  // Geometría sin estirar (CONTRATO, 06-12-2026): lengthM es la longitud real
+  // del anillo de OSM y lengthKm, la oficial que se muestra. Por eso se admite
+  // una diferencia del 8 % de la oficial, con 50 m de mínimo para los óvalos
+  // cortos (donde el 8 % serían pocos metros).
+  const margenLongitud = Math.max(50, lengthKm * 1000 * 0.08);
+  const diferenciaLongitud = Math.abs(g.lengthM - lengthKm * 1000);
+  if (diferenciaLongitud > margenLongitud) {
+    fail(`${label}: geometry.lengthM no cuadra con lengthKm (${Math.round(diferenciaLongitud)} m de diferencia; el margen es ${Math.round(margenLongitud)} m).`, CIRCUITS_FILE);
   }
   if (!Array.isArray(g.points) || g.points.length < MIN_PUNTOS_GEOMETRIA
     || g.points.length > MAX_PUNTOS_GEOMETRIA) {

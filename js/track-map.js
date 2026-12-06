@@ -1813,8 +1813,8 @@ export function renderTrackMap(container, circuit, options = {}) {
     if (onScrub !== null && vistaBase !== null) {
       const mundo = mundoDeEvento(ev);
       if (mundo !== null) {
-        const s = sCercana(track, mundo[0], mundo[1]);
-        if (s !== null) onScrub(s);
+        const sPista = sCercana(track, mundo[0], mundo[1]);
+        if (sPista !== null) onScrub(sPista);
       }
     }
   });
@@ -1830,8 +1830,8 @@ export function renderTrackMap(container, circuit, options = {}) {
     if (ev.detail === 0) return;
     const mundo = mundoDeEvento(ev);
     if (mundo === null) return;
-    const s = sCercana(track, mundo[0], mundo[1]);
-    if (s !== null) onScrub(s);
+    const sPista = sCercana(track, mundo[0], mundo[1]);
+    if (sPista !== null) onScrub(sPista);
   });
 
   // ----- posición de los marcadores -----
@@ -1883,11 +1883,14 @@ export function renderTrackMap(container, circuit, options = {}) {
     const vista = vistaAhora();
     if (vista === null || cursores.length === 0) return;
     for (const cursor of cursores) {
-      const s = Number(cursor.s);
-      if (!Number.isFinite(s)) continue;
+      // Ojo: la variable no puede llamarse `s`, que es la función de dom.js
+      // que crea los nodos SVG de dos líneas más abajo (la tapaba y el
+      // analizador se quedaba sin cursores).
+      const sCursor = Number(cursor.s);
+      if (!Number.isFinite(sCursor)) continue;
       const estilo = cursor && typeof cursor.estilo === 'string' ? cursor.estilo : 'ref';
       const def = ESTILOS_CURSOR[estilo] || ESTILOS_CURSOR.ref;
-      const punto = linePointAtS(track, s);
+      const punto = linePointAtS(track, sCursor);
       const q = toScreen(vista, punto[0], punto[1]);
       const cx = q[0].toFixed(1);
       const cy = q[1].toFixed(1);

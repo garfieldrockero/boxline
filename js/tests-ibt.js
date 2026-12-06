@@ -1,12 +1,15 @@
 // Pruebas nativas de js/ibt.js: construye ficheros .ibt sintéticos en memoria
 // (ArrayBuffer con cabecera, subcabecera, cabeceras de variable, YAML y
-// registros) y comprueba la lectura, la validación y el remuestreo. Pinta el
-// resultado con textContent, como js/tests.js.
+// registros) y comprueba la lectura, la validación y el remuestreo. Incluye
+// las funciones puras del reparto de la lista de vueltas y de la leyenda de
+// las gráficas del analizador (UX A3 y M1). Pinta el resultado con
+// textContent, como js/tests.js.
 
 import {
   readIbt, parseHeader, parseVarHeaders, parseSessionInfo, IbtError,
   reconocerCircuito, trazadoDistinto, textoAvisoTrazado
 } from './ibt.js';
+import { repartirVueltasLista, entradaLeyendaVuelta } from './pages/analizador.js';
 import { h } from './dom.js';
 import { showStatus } from './ui.js';
 
@@ -1122,6 +1125,40 @@ async function main() {
     eq(res.warnings.length, 1, 'un aviso');
     ok(res.warnings[0].includes('muestras'), `el aviso explica el motivo (${res.warnings[0]})`);
     ok(res.warnings[0].includes('1 segmento'), `el aviso cuenta el segmento (${res.warnings[0]})`);
+  });
+
+  // UX A3: la lista de vueltas solo deja a la vista la referencia y las
+  // comparadas; el resto va al desplegable, con las inválidas o sin tiempo al
+  // final. Función pura del analizador.
+  await test('analizador: la lista deja a la vista la referencia y las comparadas', async () => {
+    const vuelta = (numero, seg, valid = true) => ({ lap: numero, timeS: seg, valid });
+    const ref = vuelta(9, 117.23);
+    const comparada = vuelta(10, 117.9);
+    const noValida = vuelta(11, 118.4, false);
+    const sinTiempo = { lap: 12, timeS: 0, valid: true };
+    const otraValida = vuelta(13, 116.5);
+    const reparto = repartirVueltasLista([ref, comparada, noValida, sinTiempo, otraValida], ref, [comparada]);
+    eq(reparto.visibles.length, 2, 'referencia y comparada a la vista');
+    eq(reparto.visibles[0], ref, 'la referencia va primero');
+    eq(reparto.visibles[1], comparada, 'después la comparada');
+    eq(reparto.otras.length, 3, 'las demás van al desplegable');
+    eq(reparto.otras[0], otraValida, 'las válidas con tiempo van delante');
+    eq(reparto.otras[1], noValida, 'las no válidas, después');
+    eq(reparto.otras[2], sinTiempo, 'las que no tienen tiempo, al final');
+  });
+
+  // UX M1: la leyenda de las gráficas reutiliza las muestras de la lista y
+  // escribe «Vuelta N · tiempo». Función pura del analizador.
+  await test('analizador: la leyenda de las gráficas reutiliza las muestras de vuelta', async () => {
+    const referencia = entradaLeyendaVuelta({ lap: 9, timeS: 117.23, valid: true }, 0);
+    eq(referencia.dataLap, 'ref', 'la referencia usa la muestra de referencia');
+    eq(referencia.marca, 'R', 'la marca de la referencia es R');
+    eq(referencia.texto, 'Vuelta 9 · 1:57.230', 'texto con número y tiempo');
+    const primera = entradaLeyendaVuelta({ lap: 10, timeS: 0, valid: false }, 1);
+    eq(primera.dataLap, '1', 'la primera comparada usa la muestra 1');
+    eq(primera.texto, 'Vuelta 10 · sin tiempo', 'sin tiempo se dice tal cual');
+    const cuarta = entradaLeyendaVuelta({ lap: 13, timeS: 116.5, valid: true }, 5);
+    eq(cuarta.dataLap, '3', 'más allá de la tercera comparada se usa la muestra 3');
   });
 }
 
