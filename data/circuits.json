@@ -370,6 +370,21 @@
       ]
     },
     {
+      "id": "hockenheim-gp",
+      "name": "Hockenheimring Baden-Württemberg",
+      "country": "Alemania",
+      "layout": "Trazado GP",
+      "lengthKm": 4.574,
+      "turns": 10,
+      "direction": "cw",
+      "file": "circuits/hockenheim-gp.json",
+      "aliases": [
+        "Hockenheim",
+        "Hockenheimring",
+        "Motodrom"
+      ]
+    },
+    {
       "id": "homestead-miami",
       "name": "Homestead-Miami Speedway",
       "country": "Estados Unidos",
@@ -1072,6 +1087,21 @@
       "turns": 6,
       "direction": "cw",
       "file": "circuits/thruxton.json"
+    },
+    {
+      "id": "tsukuba",
+      "name": "Tsukuba Circuit",
+      "country": "Japón",
+      "layout": "Trazado 2000",
+      "lengthKm": 2.045,
+      "turns": 8,
+      "direction": "cw",
+      "file": "circuits/tsukuba.json",
+      "aliases": [
+        "Tsukuba",
+        "Tsukuba 2000",
+        "Tsukuba Circuit 2000"
+      ]
     },
     {
       "id": "vir-full",

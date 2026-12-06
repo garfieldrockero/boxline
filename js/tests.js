@@ -1,14 +1,14 @@
 // Tests nativos de Box Line: laptime.js, dom.js, corner-label.js, data.js,
 // glossary.js, track-geometry.js, track-canvas.js, track-map.js (vista previa,
 // zoom y etiquetas compactas), storage.js, compare.js, las funciones puras de
-// effects.js y la elección de circuito del analizador. Pinta el resultado con
-// textContent (sin innerHTML).
+// effects.js, la elección de circuito del analizador y los datos por clase de
+// la ficha del circuito. Pinta el resultado con textContent (sin innerHTML).
 
 import { h, s, clear } from './dom.js';
 import { parseLapTime, lapTimeFromParts, splitLapTimeFields, formatLapTime, formatDelta } from './laptime.js';
 import {
   validateCircuits, validateCircuit, validateCircuitIndex, validateCars, validateCarIndex, validateCarFile,
-  validateReference, validateGlossary, CAR_CATEGORIES, CAR_SILHOUETTES,
+  validateReference, validateGlossary, CAR_CATEGORIES, CAR_SILHOUETTES, CLASS_IDS,
   loadCircuits, loadCircuit, loadCircuitIndex, loadCars, loadCar, clearDataCache, DataError, byteLength
 } from './data.js';
 import { etiquetaCurva, sufijoCurvas } from './corner-label.js';
@@ -25,13 +25,14 @@ import {
   renderTrackMap, proporcionMapa, anchoInsignia, separacionMinima, curvaMasCercana,
   insigniaEnPunto, limitarVista, vistaParaRango, nombreInsignia, colocarEtiquetas
 } from './track-map.js';
-import { loadUserData, setAlias, addLap, deleteLap, clearAll, bestLap, lapsFor } from './storage.js';
+import { loadUserData, setAlias, addLap, deleteLap, clearAll, bestLap, lapsFor, getClaseCircuito, setClaseCircuito } from './storage.js';
 import { compareLap } from './compare.js';
 import { siguienteGlifo, formatoCuenta } from './effects.js';
 import {
   decidirGuiaCircuito, etiquetaCircuito, textoAvisoGuiaManual
 } from './pages/analizador.js';
 import * as ui from './ui.js';
+import { datosDeCurva } from './pages/circuito.js';
 
 ui.init();
 
@@ -1152,6 +1153,252 @@ test('validateCircuit: el sobre v2 completo no es un circuito suelto', () => {
   lanza(() => validateCircuit(circuitosV2Ok()), 'el sobre entero');
 });
 
+// ---------- data.js: guía por clase de coche (CONTRATO §1) ----------
+// Bloque opcional: si algo no cuadra se descarta entero (classes y todos los
+// byClass) y el circuito sigue siendo válido con sus valores base.
+
+function circuitoConClases() {
+  const data = circuitosV2Ok();
+  const c = data.circuits[0];
+  c.classes = [
+    { id: 'gt3', label: 'GT3', series: ['GT World Challenge'], car: 'BMW M4 GT3' },
+    { id: 'gt4', label: 'GT4', series: [], car: 'Porsche 718 Cayman GT4' }
+  ];
+  c.corners[0].byClass = {
+    gt3: {
+      gear: 5,
+      speedKmh: 210,
+      brake: { intensity: 'heavy', marker: 'Cartel de 100 m' },
+      line: 'Entra abierto y toca el vértice tarde.'
+    },
+    gt4: { speedKmh: 190 }
+  };
+  return data;
+}
+
+test('data v2: la lista cerrada de clases es la del contrato', () => {
+  eq(CLASS_IDS.length, 31, '31 clases');
+  const esperadas = [
+    'gt3', 'gt4', 'tcr', 'porsche-cup', 'mx5', 'gr86', 'f4', 'formula-vee',
+    'ff1600', 'usf2000-pro', 'f3-fr', 'super-formula', 'indycar', 'f1', 'lmp2',
+    'lmp3-radical', 'gtp', 'supercars', 'cup-nextgen', 'xfinity', 'trucks',
+    'arca', 'late-model', 'modified', 'street-stock', 'legends', 'sprint-car',
+    'dirt-late-model', 'dirt-modified', 'rallycross', 'offroad'
+  ];
+  for (const id of esperadas) ok(CLASS_IDS.includes(id), `clase ${id}`);
+});
+
+test('data v2: classes y byClass válidos se conservan', () => {
+  const data = validateCircuits(circuitoConClases());
+  const c = data.circuits[0];
+  eq(c.classes.length, 2, 'dos clases');
+  eq(c.classes[0].id, 'gt3', 'la primera es la de referencia');
+  eq(c.corners[0].byClass.gt3.gear, 5, 'marcha de GT3');
+  eq(c.corners[0].byClass.gt3.brake.marker, 'Cartel de 100 m', 'referencia de frenada');
+  eq(c.corners[0].byClass.gt4.speedKmh, 190, 'velocidad de GT4');
+});
+
+test('data v2: classes también vale en validateCircuit (fichero suelto)', () => {
+  const circuito = circuitoConClases().circuits[0];
+  const validado = validateCircuit(circuito);
+  eq(validado.classes.length, 2, 'dos clases');
+  eq(validado.corners[0].byClass.gt3.gear, 5, 'byClass conservado');
+});
+
+test('data v2: una clase fuera de la lista cerrada descarta el bloque entero', () => {
+  const data = circuitoConClases();
+  data.circuits[0].classes[1].id = 'lmp';
+  const c = validateCircuits(data).circuits[0];
+  ok(!('classes' in c), 'sin classes');
+  ok(!('byClass' in c.corners[0]), 'sin byClass en la curva que lo tenía');
+  eq(c.corners.length, 3, 'el circuito sigue entero');
+  eq(c.corners[0].gear, 4, 'los valores base se conservan');
+});
+
+test('data v2: un byClass con una clase no declarada descarta el bloque entero', () => {
+  const data = circuitoConClases();
+  data.circuits[0].corners[1].byClass = { f1: { gear: 7 } };
+  const c = validateCircuits(data).circuits[0];
+  ok(!('classes' in c), 'sin classes');
+  ok(!('byClass' in c.corners[0]), 'sin byClass en la primera curva');
+  ok(!('byClass' in c.corners[1]), 'sin byClass en la segunda');
+});
+
+test('data v2: byClass sin classes se descarta', () => {
+  const data = circuitosV2Ok();
+  data.circuits[0].corners[1].byClass = { gt3: { gear: 4 } };
+  const c = validateCircuits(data).circuits[0];
+  ok(!('byClass' in c.corners[1]), 'sin byClass');
+  eq(c.corners.length, 3, 'el circuito sigue entero');
+});
+
+test('data v2: byClass con valores fuera de rango descarta el bloque entero', () => {
+  const casos = [
+    ['gear 8', (c) => { c.corners[0].byClass.gt3.gear = 8; }],
+    ['speedKmh 19', (c) => { c.corners[0].byClass.gt3.speedKmh = 19; }],
+    ['speedKmh 401', (c) => { c.corners[0].byClass.gt3.speedKmh = 401; }],
+    ['intensidad desconocida', (c) => { c.corners[0].byClass.gt3.brake.intensity = 'fuerte'; }],
+    ['line de 201', (c) => { c.corners[0].byClass.gt3.line = 'x'.repeat(201); }],
+    ['marker de 161', (c) => { c.corners[0].byClass.gt3.brake.marker = 'x'.repeat(161); }],
+    ['clave extra en byClass', (c) => { c.corners[0].byClass.gt3.aero = 'high'; }],
+    ['clave extra en brake', (c) => { c.corners[0].byClass.gt3.brake.sFrom = 10; }],
+    ['clave extra en la clase', (c) => { c.classes[0].extra = true; }],
+    ['line con "<"', (c) => { c.corners[0].byClass.gt3.line = 'Curva < 50 m'; }]
+  ];
+  for (const [nombre, romper] of casos) {
+    const data = circuitoConClases();
+    romper(data.circuits[0]);
+    const c = validateCircuits(data).circuits[0];
+    ok(!('classes' in c), `${nombre}: sin classes`);
+    ok(!('byClass' in c.corners[0]), `${nombre}: sin byClass`);
+  }
+});
+
+test('data v2: classes mal formadas descartan el bloque entero', () => {
+  const casos = [
+    ['lista vacía', (c) => { c.classes = []; }],
+    ['seis clases', (c) => {
+      c.classes = [];
+      for (const id of ['gt3', 'gt4', 'tcr', 'mx5', 'gr86', 'f4']) {
+        c.classes.push({ id, label: id });
+      }
+    }],
+    ['id repetido', (c) => { c.classes[1].id = 'gt3'; }],
+    ['label de 25', (c) => { c.classes[0].label = 'x'.repeat(25); }],
+    ['label con HTML', (c) => { c.classes[0].label = '<b>GT3</b>'; }],
+    ['label con "<"', (c) => { c.classes[0].label = 'GT3 < 4'; }],
+    ['series de 5', (c) => { c.classes[0].series = ['a', 'b', 'c', 'd', 'e']; }],
+    ['serie de 61', (c) => { c.classes[0].series = ['x'.repeat(61)]; }],
+    ['sin series', (c) => { delete c.classes[0].series; }],
+    ['sin car', (c) => { delete c.classes[0].car; }],
+    ['car de 61', (c) => { c.classes[0].car = 'x'.repeat(61); }]
+  ];
+  for (const [nombre, romper] of casos) {
+    const data = circuitoConClases();
+    romper(data.circuits[0]);
+    const c = validateCircuits(data).circuits[0];
+    ok(!('classes' in c), `${nombre}: sin classes`);
+    ok(!('byClass' in c.corners[0]), `${nombre}: sin byClass`);
+  }
+});
+
+test('data v2: byClass con marcas de glosario válidas pasa', () => {
+  const g = glosarioSintetico();
+  const data = circuitoConClases();
+  data.circuits[0].corners[0].byClass.gt3.line = 'Toca el vértice con [[trail-braking|trail-braking]].';
+  const c = validateCircuits(data, g).circuits[0];
+  eq(c.classes.length, 2, 'el bloque se conserva');
+  ok(c.corners[0].byClass.gt3.line.includes('[['), 'la marca sigue en el dato');
+});
+
+test('data v2: una marca de glosario desconocida en byClass descarta el bloque', () => {
+  const g = glosarioSintetico();
+  const data = circuitoConClases();
+  data.circuits[0].corners[0].byClass.gt3.line = 'Toca el vértice [[tarde|no-existe]].';
+  const c = validateCircuits(data, g).circuits[0];
+  ok(!('classes' in c), 'sin classes');
+  ok(!('byClass' in c.corners[0]), 'sin byClass');
+  eq(c.corners.length, 3, 'el circuito sigue entero');
+});
+
+// ---------- circuito.js: datos por clase (función pura) ----------
+// La ficha comparte este cálculo con los tests: el primer elemento de classes
+// es la clase de referencia y los valores base de las curvas son los suyos.
+
+const CLASES_PRUEBA = [
+  { id: 'gt3', label: 'GT3', series: [], car: 'BMW M4 GT3' },
+  { id: 'gt4', label: 'GT4', series: [], car: 'Porsche 718 Cayman GT4' },
+  { id: 'f4', label: 'F4', series: [], car: 'Tatuus F4' },
+  { id: 'f1', label: 'F1', series: [], car: 'Fórmula 1' },
+  { id: 'mx5', label: 'MX-5', series: [], car: 'Mazda MX-5' }
+];
+
+function curvaConGuias() {
+  return {
+    gear: 4,
+    speedKmh: 180,
+    brake: { intensity: 'light', sFrom: 10, sTo: 20, marker: 'Al final de la recta' },
+    byClass: {
+      gt4: { speedKmh: 190 },
+      f4: { gear: 3, speedKmh: 150, brake: { intensity: 'none' }, line: 'Entra abierto.' },
+      f1: {
+        gear: 7,
+        speedKmh: 280,
+        brake: { intensity: 'heavy', marker: 'Cartel de 100 m' },
+        line: 'Toca el vértice tarde.'
+      }
+    }
+  };
+}
+
+test('circuito: sin datos de la clase se usan los base y se avisa', () => {
+  const datos = datosDeCurva(curvaConGuias(), 'mx5', CLASES_PRUEBA);
+  eq(datos.estado, 'base', 'estado');
+  eq(datos.clase.label, 'MX-5', 'clase elegida');
+  eq(datos.referencia.label, 'GT3', 'clase de referencia');
+  eq(datos.gear.valor, 4, 'marcha');
+  eq(datos.gear.origen, 'base', 'origen de la marcha');
+  eq(datos.speedKmh.valor, 180, 'velocidad');
+  eq(datos.speedKmh.origen, 'base', 'origen de la velocidad');
+  eq(datos.brake.intensity, 'light', 'intensidad');
+  eq(datos.brake.origen, 'base', 'origen de la intensidad');
+  eq(datos.brake.marker, 'Al final de la recta', 'referencia de frenada');
+  eq(datos.brake.origenMarker, 'base', 'origen de la referencia');
+  eq(datos.line, null, 'sin línea de clase');
+  eq(datos.aviso,
+    'Sin datos de MX-5 en esta curva: se muestran los de GT3, la clase de referencia.',
+    'aviso con las dos clases');
+});
+
+test('circuito: datos parciales marcan los campos que vienen de la referencia', () => {
+  const datos = datosDeCurva(curvaConGuias(), 'gt4', CLASES_PRUEBA);
+  eq(datos.estado, 'parcial', 'estado');
+  eq(datos.speedKmh.valor, 190, 'velocidad de la clase');
+  eq(datos.speedKmh.origen, 'clase', 'origen de la velocidad');
+  eq(datos.gear.valor, 4, 'marcha base');
+  eq(datos.gear.origen, 'base', 'origen de la marcha');
+  eq(datos.brake.origen, 'base', 'origen de la frenada');
+  eq(datos.brake.origenMarker, 'base', 'origen de la referencia');
+  eq(datos.aviso, null, 'sin aviso global: la clase sí tiene datos');
+});
+
+test('circuito: la frenada sin marker no hereda la referencia de otra clase', () => {
+  const datos = datosDeCurva(curvaConGuias(), 'f4', CLASES_PRUEBA);
+  eq(datos.estado, 'parcial', 'estado');
+  eq(datos.gear.valor, 3, 'marcha de la clase');
+  eq(datos.gear.origen, 'clase', 'origen de la marcha');
+  eq(datos.brake.intensity, 'none', 'intensidad de la clase');
+  eq(datos.brake.origen, 'clase', 'origen de la intensidad');
+  eq(datos.brake.marker, '', 'sin marker heredado');
+  eq(datos.brake.origenMarker, 'ninguno', 'sin referencia de frenada');
+  eq(datos.line.texto, 'Entra abierto.', 'línea de la clase');
+});
+
+test('circuito: con todos los datos de la clase no se usa ningún base', () => {
+  const datos = datosDeCurva(curvaConGuias(), 'f1', CLASES_PRUEBA);
+  eq(datos.estado, 'clase', 'estado');
+  eq(datos.gear.valor, 7, 'marcha');
+  eq(datos.gear.origen, 'clase', 'origen de la marcha');
+  eq(datos.speedKmh.valor, 280, 'velocidad');
+  eq(datos.speedKmh.origen, 'clase', 'origen de la velocidad');
+  eq(datos.brake.intensity, 'heavy', 'intensidad');
+  eq(datos.brake.origen, 'clase', 'origen de la intensidad');
+  eq(datos.brake.marker, 'Cartel de 100 m', 'referencia de frenada');
+  eq(datos.brake.origenMarker, 'clase', 'origen de la referencia');
+  eq(datos.line.texto, 'Toca el vértice tarde.', 'línea de la clase');
+  eq(datos.aviso, null, 'sin aviso');
+});
+
+test('circuito: la clase de referencia no avisa de que faltan sus datos', () => {
+  const datos = datosDeCurva(curvaConGuias(), 'gt3', CLASES_PRUEBA);
+  eq(datos.estado, 'base', 'estado');
+  eq(datos.aviso, null, 'sin aviso para la referencia');
+  const sinClase = datosDeCurva(curvaConGuias(), '', CLASES_PRUEBA);
+  eq(sinClase.estado, 'base', 'sin clase elegida');
+  eq(sinClase.clase, null, 'sin datos de clase');
+  eq(sinClase.gear.valor, 4, 'marcha base');
+});
+
 // ---------- data.js: validateCars ----------
 
 test('data: coches válidos pasan', () => {
@@ -2078,6 +2325,31 @@ test('storage: addLap genera un id uuid que sobrevive al releer', () => {
 test('storage: clearAll deja el almacenamiento vacío', () => {
   clearAll();
   eq(loadUserData().laps.length, 0, 'sin vueltas');
+});
+
+test('storage: la clase de coche elegida se guarda y se valida', () => {
+  clearAll();
+  eq(getClaseCircuito(), '', 'sin clase al principio');
+  const bien = setClaseCircuito('gt3');
+  ok(bien.ok, 'gt3 se guarda');
+  eq(getClaseCircuito(), 'gt3', 'se lee');
+  const malo = setClaseCircuito('lmp');
+  ok(!malo.ok, 'una clase fuera de la lista se rechaza');
+  eq(getClaseCircuito(), 'gt3', 'la buena no se pisa');
+  eq(setClaseCircuito(7).ok, false, 'un número no es una clase');
+  try {
+    window.localStorage.setItem(CLAVE, JSON.stringify({
+      v: 1, alias: '', laps: [], claseCircuito: 'no-existe'
+    }));
+  } catch {
+    return;
+  }
+  eq(getClaseCircuito(), '', 'una clase corrupta se descarta');
+  window.localStorage.setItem(CLAVE, JSON.stringify({
+    v: 1, alias: '', laps: [], claseCircuito: 'gt4'
+  }));
+  eq(getClaseCircuito(), 'gt4', 'una clase válida se conserva');
+  clearAll();
 });
 
 // Restaurar los datos del usuario.

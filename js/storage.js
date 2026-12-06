@@ -2,6 +2,8 @@
 // Lo que viene de localStorage se trata como no confiable: si algo no
 // cuadra, se usan los valores por defecto.
 
+import { CLASS_IDS } from './data.js';
+
 const KEY = 'irapp:v1';
 const MIN_MS = 30000;
 const MAX_MS = 600000;
@@ -44,7 +46,7 @@ function newId() {
 }
 
 function datosPorDefecto() {
-  return { v: 1, alias: '', laps: [] };
+  return { v: 1, alias: '', laps: [], claseCircuito: '' };
 }
 
 function leerBruto() {
@@ -86,8 +88,13 @@ export function loadUserData() {
     return datosPorDefecto();
   }
   if (!isObj(data) || data.v !== 1) return datosPorDefecto();
-  const saneado = { v: 1, alias: '', laps: [] };
+  const saneado = { v: 1, alias: '', laps: [], claseCircuito: '' };
   if (typeof data.alias === 'string') saneado.alias = data.alias.slice(0, 32);
+  // Clase de coche elegida en la guía de un circuito: solo un id de la lista
+  // cerrada. Cualquier otro valor se descarta.
+  if (typeof data.claseCircuito === 'string' && CLASS_IDS.includes(data.claseCircuito)) {
+    saneado.claseCircuito = data.claseCircuito;
+  }
   if (Array.isArray(data.laps)) {
     saneado.laps = data.laps.filter(vueltaValida).slice(0, MAX_LAPS);
   }
@@ -100,6 +107,25 @@ export function setAlias(str) {
   const data = loadUserData();
   data.alias = valor;
   if (!guardar(data)) return { ok: false, error: 'No se ha podido guardar el alias (el navegador bloquea el almacenamiento local).' };
+  return { ok: true };
+}
+
+// Clase de coche elegida en la guía por clase de un circuito (CONTRATO §1,
+// «Guía por clase de coche»). Es una sola clave, validada contra la lista
+// cerrada; devuelve '' si no hay ninguna guardada o está corrupta.
+export function getClaseCircuito() {
+  return loadUserData().claseCircuito;
+}
+
+export function setClaseCircuito(id) {
+  if (typeof id !== 'string' || !CLASS_IDS.includes(id)) {
+    return { ok: false, error: 'Esa clase de coche no es válida.' };
+  }
+  const data = loadUserData();
+  data.claseCircuito = id;
+  if (!guardar(data)) {
+    return { ok: false, error: 'No se ha podido guardar la clase (el navegador bloquea el almacenamiento local).' };
+  }
   return { ok: true };
 }
 

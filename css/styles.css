@@ -1836,6 +1836,115 @@
     }
   }
 
+  /* Guía por clase de coche: el fieldset no lleva caja y los radios se pintan
+     como chips en una fila que salta de línea cuando no caben (375 px). El
+     input se oculta a la vista pero sigue en el árbol de accesibilidad y en el
+     orden de tabulación; el label es el chip. La clase elegida toma el rojo de
+     acento, igual que el resto de controles seleccionados, y añade una marca
+     no cromática (negrita y doble filete) para no depender solo del color. */
+  .class-picker {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* En los navegadores que tratan el legend como un elemento más del flex, se
+     queda su propia fila; en el resto ya se dibuja sobre el grupo. */
+  .class-picker legend {
+    flex: 0 0 100%;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* Oculto visualmente, no con display: none: el radio conserva el foco, el
+     estado marcado y los anuncios del lector de pantalla. */
+  .class-picker input[type="radio"] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .class-picker input[type="radio"]:focus-visible {
+    /* El anillo de foco se pinta en el chip (label), que es lo que se ve. */
+    outline: none;
+  }
+
+  .class-picker label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    /* El chip sin elegir va sobre el fondo elevado: si no, solo lo separa del
+       panel un borde de 1 px (ux-17). */
+    background-color: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-s);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .class-picker label:hover {
+    border-color: var(--color-text);
+    background-color: var(--color-bg);
+  }
+
+  .class-picker input[type="radio"]:checked + label {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    background-image: var(--hud-corners-on-accent);
+    background-origin: border-box;
+    color: var(--color-on-accent);
+    /* Marca no cromática del chip elegido (1.4.1): el texto pasa a negrita y
+       el borde se dobla con un filete interior del color del texto, que se ve
+       también en escala de grises y en alto contraste. */
+    box-shadow: inset 0 0 0 var(--corner-weight) var(--color-on-accent);
+    font-weight: var(--weight-bold);
+  }
+
+  .class-picker input[type="radio"]:focus-visible + label {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Línea «Trazada con <clase>» del detalle: dato de apoyo, no un rótulo. */
+  .class-line {
+    color: var(--color-text-muted);
+    font-size: var(--text-s);
+    line-height: var(--leading-body);
+  }
+
+  /* Nota de apoyo del selector de clase (qué cambia y qué no, o de dónde
+     salen los datos): texto secundario pequeño que ocupa su propia fila
+     cuando vive dentro del fieldset de chips. */
+  .class-note {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  .class-picker .class-note {
+    flex: 0 0 100%;
+  }
+
   /* Detalle de curva. */
   .corner-detail {
     display: grid;
@@ -4693,6 +4802,20 @@
   .drop-zone:is(.is-dragover, .is-dragging, [data-dragover]) {
     border: 2px solid Highlight;
     background-color: Canvas;
+  }
+
+  /* La clase elegida no depende solo del rojo de acento: en alto contraste
+     usa el resalte del sistema y un borde de 2 px. La negrita del texto se
+     mantiene, que es la marca que sobrevive a los colores forzados. */
+  .class-picker label {
+    border: 1px solid ButtonText;
+  }
+
+  .class-picker input[type="radio"]:checked + label {
+    border: 2px solid Highlight;
+    background-color: Highlight;
+    background-image: none;
+    color: HighlightText;
   }
 
   .drop-zone__icon,

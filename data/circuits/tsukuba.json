@@ -1,0 +1,803 @@
+{
+  "id": "tsukuba",
+  "name": "Tsukuba Circuit",
+  "layout": "Trazado 2000",
+  "country": "Japón",
+  "lengthKm": 2.045,
+  "direction": "cw",
+  "geometry": {
+    "originLat": 36.1505953,
+    "originLon": 139.9215598,
+    "widthM": 12,
+    "lengthM": 2087.5,
+    "points": [
+      [
+        111.64897654384806,
+        6.801314300064519
+      ],
+      [
+        19.2,
+        134.0
+      ],
+      [
+        -47.3,
+        208.2
+      ],
+      [
+        -58.8,
+        218.0
+      ],
+      [
+        -72.3,
+        225.6
+      ],
+      [
+        -86.3,
+        230.2
+      ],
+      [
+        -101.7,
+        232.3
+      ],
+      [
+        -117.3,
+        232.0
+      ],
+      [
+        -131.8,
+        230.1
+      ],
+      [
+        -148.0,
+        224.3
+      ],
+      [
+        -163.0,
+        215.5
+      ],
+      [
+        -177.4,
+        201.5
+      ],
+      [
+        -185.5,
+        188.9
+      ],
+      [
+        -191.3,
+        172.3
+      ],
+      [
+        -192.8,
+        162.9
+      ],
+      [
+        -192.2,
+        152.1
+      ],
+      [
+        -142.9,
+        -70.9
+      ],
+      [
+        -143.8,
+        -118.9
+      ],
+      [
+        -137.0,
+        -150.2
+      ],
+      [
+        -128.8,
+        -167.0
+      ],
+      [
+        -119.5,
+        -175.0
+      ],
+      [
+        -109.2,
+        -179.2
+      ],
+      [
+        -104.4,
+        -179.9
+      ],
+      [
+        -91.4,
+        -178.8
+      ],
+      [
+        -85.4,
+        -176.3
+      ],
+      [
+        -74.5,
+        -166.9
+      ],
+      [
+        -71.0,
+        -161.1
+      ],
+      [
+        -66.9,
+        -147.5
+      ],
+      [
+        -67.7,
+        -138.1
+      ],
+      [
+        -108.2,
+        -13.7
+      ],
+      [
+        -110.1,
+        -4.8
+      ],
+      [
+        -111.5,
+        11.3
+      ],
+      [
+        -106.4,
+        67.5
+      ],
+      [
+        -106.3,
+        81.2
+      ],
+      [
+        -108.7,
+        95.8
+      ],
+      [
+        -130.2,
+        145.1
+      ],
+      [
+        -132.6,
+        152.9
+      ],
+      [
+        -132.0,
+        163.4
+      ],
+      [
+        -129.8,
+        169.0
+      ],
+      [
+        -121.6,
+        179.1
+      ],
+      [
+        -116.4,
+        181.6
+      ],
+      [
+        -109.8,
+        182.6
+      ],
+      [
+        -98.3,
+        181.1
+      ],
+      [
+        -87.1,
+        174.0
+      ],
+      [
+        -81.3,
+        164.1
+      ],
+      [
+        -79.4,
+        157.0
+      ],
+      [
+        -61.3,
+        31.5
+      ],
+      [
+        -56.5,
+        18.3
+      ],
+      [
+        -50.4,
+        10.2
+      ],
+      [
+        -47.1,
+        7.7
+      ],
+      [
+        -34.3,
+        2.1
+      ],
+      [
+        -27.8,
+        0.8
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        58.8,
+        -2.4
+      ],
+      [
+        66.8,
+        -4.2
+      ],
+      [
+        81.9,
+        -9.9
+      ],
+      [
+        96.4,
+        -18.2
+      ],
+      [
+        111.7,
+        -33.1
+      ],
+      [
+        118.6,
+        -41.8
+      ],
+      [
+        163.0,
+        -103.2
+      ],
+      [
+        169.5,
+        -115.3
+      ],
+      [
+        175.8,
+        -130.9
+      ],
+      [
+        193.5,
+        -193.8
+      ],
+      [
+        196.3,
+        -202.1
+      ],
+      [
+        199.7,
+        -207.1
+      ],
+      [
+        203.6,
+        -211.4
+      ],
+      [
+        209.4,
+        -214.7
+      ],
+      [
+        214.5,
+        -216.8
+      ],
+      [
+        221.0,
+        -216.8
+      ],
+      [
+        231.6,
+        -213.2
+      ],
+      [
+        239.8,
+        -205.5
+      ],
+      [
+        243.5,
+        -195.2
+      ],
+      [
+        242.4,
+        -183.5
+      ],
+      [
+        232.3,
+        -159.2
+      ]
+    ]
+  },
+  "startFinishS": 0.0,
+  "crossing": null,
+  "elevation": null,
+  "summary": "Circuito corto y técnico: recta principal larga, la horquilla Dunlop y curvas enlazadas que castigan el error.",
+  "generalTips": [
+    "Las [[marchas|marcha]] y velocidades son orientativas para un GT3. En un circuito tan corto manda el [[momentum|momentum]]: cada curva mal resuelta se paga en la siguiente.",
+    "La recta principal es la mejor zona de adelantamiento: prepara la salida de la última curva y usa el [[rebufo|rebufo]] si llegas cerca.",
+    "Las horquillas se defienden en el interior. Es mejor frenar un poco antes y salir con el coche recto que pasarse y perder la salida.",
+    "El [[tren trasero|tren-trasero]] sufre al acelerar en las curvas lentas: abre el gas con el volante casi recto y vigila el [[sobreviraje|sobreviraje]].",
+    "En los enlazados de la segunda parte, mejor un arco limpio que tocar todos los [[pianos|piano]]: el coche se desordena y pierdes la recta siguiente."
+  ],
+  "corners": [
+    {
+      "id": "t1",
+      "number": "1-2",
+      "name": "Curvas 1 y 2",
+      "sStart": 245.8,
+      "sApex": 445.7,
+      "sEnd": 467.7,
+      "side": "right",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 100,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 297.6,
+        "sTo": 445.7,
+        "marker": "Frena al final de la recta principal y busca el giro: la curva se cierra en la segunda mitad."
+      },
+      "apex": "Derecha larga con dos tiempos: entra abierto y deja que el coche se acerque al interior poco a poco. El [[vértice|vertice]] llega tarde, cuando la curva se cierra.",
+      "exit": "La salida abre hacia la recta de atrás. Endereza pronto y usa todo el ancho sin tocar el [[piano|piano]] exterior.",
+      "push": "En [[clasificación|clasificacion]] se puede aguantar más velocidad en la primera mitad; lo que no se puede es llegar pasado al cierre, porque la salida es larga.",
+      "mistakes": "Girar pronto y quedarse sin pista en el segundo tiempo: la curva se cierra y el coche acaba en el exterior. También abrir el gas antes de tiempo y salir con [[subviraje|subviraje]].",
+      "kerbs": "El [[piano|piano]] interior se roza en el segundo vértice. El exterior no hace falta si la salida está limpia."
+    },
+    {
+      "id": "t2",
+      "number": "3",
+      "name": "Dunlop",
+      "sStart": 751.6,
+      "sApex": 801.6,
+      "sEnd": 889.6,
+      "side": "right",
+      "type": "hairpin",
+      "gear": 2,
+      "speedKmh": 65,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 695.6,
+        "sTo": 801.6,
+        "marker": "Frena al final de la recta de atrás, con el coche recto y antes de que la pista gire a la derecha."
+      },
+      "apex": "[[Horquilla|horquilla]] de derechas: llega con el coche centrado, suelta el freno y toca el interior tarde, con el [[morro|morro]] ya apuntando a la salida. No cierres el volante de golpe.",
+      "exit": "Es la salida más importante de la primera mitad: abre el gas progresivamente y deja que el coche se abra hacia la izquierda.",
+      "push": "En carrera se defiende frenando un poco más tarde, pero el que se pasa pierde toda la tracción de la salida.",
+      "mistakes": "Entrar cruzado desde la recta y bloquear la rueda de dentro ([[bloqueo de rueda|bloqueo-de-rueda]]). También acelerar antes de que el coche esté girado: [[sobreviraje|sobreviraje]] y salida sucia.",
+      "kerbs": "El [[piano|piano]] interior se pisa entero en el vértice. El exterior, solo con el coche plano y sin prisas."
+    },
+    {
+      "id": "t3",
+      "number": "4",
+      "name": "Curva 4",
+      "sStart": 995.6,
+      "sApex": 1021.6,
+      "sEnd": 1043.6,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 100,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 990.0,
+        "sTo": 1021.6,
+        "marker": "Toque de freno al final de la recta corta, antes de que la pista gire a la izquierda."
+      },
+      "apex": "Izquierda de radio medio: entra abierto y toca el interior a media curva, sin cerrar el volante.",
+      "exit": "Sal enderezando y prepárate para el cambio de dirección: la curva siguiente llega inmediata.",
+      "push": "Se puede hacer casi con el gas si la entrada es limpia; el tiempo está en no desordenar el coche en el vértice.",
+      "mistakes": "Frenar de más por inercia de la horquilla anterior y perder velocidad en una curva que se hace rodando.",
+      "kerbs": "El [[piano|piano]] interior se roza. El exterior solo si has entrado largo."
+    },
+    {
+      "id": "t4",
+      "number": "5",
+      "name": "Curva 5",
+      "sStart": 1089.6,
+      "sApex": 1109.5,
+      "sEnd": 1129.5,
+      "side": "right",
+      "type": "kink",
+      "gear": 3,
+      "speedKmh": 95,
+      "brake": {
+        "intensity": "lift",
+        "sFrom": 1069.5,
+        "sTo": 1109.5,
+        "marker": "Solo un levante corto o un toque de freno: es un cambio de dirección más que una curva."
+      },
+      "apex": "Derecha corta: toca el interior con dos ruedas y vuelve al centro, porque la curva siguiente llega enseguida.",
+      "exit": "Sal recto y con el gas puesto; la salida deja el coche centrado para la izquierda siguiente.",
+      "push": "Aquí no se gana tiempo frenando tarde; se gana pasando el volante suave y sin desordenar el coche.",
+      "mistakes": "Darle demasiada importancia y frenar de más. También cerrar el volante y quedarse fuera del siguiente giro.",
+      "kerbs": "El interior se puede rozar. El exterior, mejor no tocarlo: descoloca el coche."
+    },
+    {
+      "id": "t5",
+      "number": "6",
+      "name": "Curva 6",
+      "sStart": 1155.5,
+      "sApex": 1213.5,
+      "sEnd": 1277.5,
+      "side": "left",
+      "type": "hairpin",
+      "gear": 2,
+      "speedKmh": 60,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 1179.5,
+        "sTo": 1213.5,
+        "marker": "Frena al final de la recta corta, en línea recta y antes de que la pista gire a la izquierda."
+      },
+      "apex": "[[Horquilla|horquilla]] de izquierdas: vértice tardío y corto. Suelta el freno al llegar al piano y deja que el coche gire solo.",
+      "exit": "La salida es hacia una recta corta: abre el gas con el volante abriéndose y no toques el exterior.",
+      "push": "Se puede apurar la entrada, pero la salida manda: aquí se pierde más de lo que se gana.",
+      "mistakes": "Pasarse de frenada y salir ancho. También girar pronto y quedarse sin ángulo para la salida.",
+      "kerbs": "El [[piano|piano]] interior se pisa en el vértice. El exterior solo con el coche plano."
+    },
+    {
+      "id": "t6",
+      "number": "7",
+      "name": "Curva 7",
+      "sStart": 1379.5,
+      "sApex": 1411.5,
+      "sEnd": 1455.5,
+      "side": "right",
+      "type": "slow",
+      "gear": 2,
+      "speedKmh": 70,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 1369.6,
+        "sTo": 1411.5,
+        "marker": "Frena al final de la recta corta, cuando la pista se cierra a la derecha. Hazlo con el coche recto."
+      },
+      "apex": "Derecha lenta de radio corto: toca el interior tarde, con el morro ya hacia la salida.",
+      "exit": "Sal hacia una recta muy corta: la prioridad es enderezar pronto y no perder la tracción.",
+      "push": "En [[clasificación|clasificacion]] se puede entrar un metro más, pero sin bloquear la rueda de dentro.",
+      "mistakes": "Frenar tarde y abrir la salida: la curva siguiente llega sin respiro y el coche va cruzado.",
+      "kerbs": "El interior se pisa. El exterior solo si has entrado largo."
+    },
+    {
+      "id": "t7",
+      "number": "8",
+      "name": "Curva 8",
+      "sStart": 1513.5,
+      "sApex": 1557.5,
+      "sEnd": 1601.5,
+      "side": "left",
+      "type": "medium",
+      "gear": 3,
+      "speedKmh": 90,
+      "brake": {
+        "intensity": "medium",
+        "sFrom": 1530.4,
+        "sTo": 1557.5,
+        "marker": "Toque de freno al salir de la curva anterior: la pista gira a la izquierda y después se abre."
+      },
+      "apex": "Izquierda de radio medio que abre: entra abierto y toca el interior sin forzar, con la vista ya en la última curva.",
+      "exit": "La salida es larga: acelera pronto y deja el coche ancho para la horquilla final.",
+      "push": "El tiempo está en no levantar: si el coche está centrado, se hace con el gas puesto.",
+      "mistakes": "Girar pronto y quedarse en el exterior. También levantar de más y perder la recta previa a la horquilla.",
+      "kerbs": "El interior se roza. El exterior solo si has entrado corto."
+    },
+    {
+      "id": "t8",
+      "number": "9",
+      "name": "Curva 9",
+      "sStart": 1759.4,
+      "sApex": 1801.4,
+      "sEnd": 1895.4,
+      "side": "right",
+      "type": "hairpin",
+      "gear": 2,
+      "speedKmh": 55,
+      "brake": {
+        "intensity": "heavy",
+        "sFrom": 1735.0,
+        "sTo": 1801.4,
+        "marker": "Frena al final de la recta, justo antes de que la pista se cierre a la derecha. Es la frenada más fuerte de la vuelta."
+      },
+      "apex": "[[Horquilla|horquilla]] de derechas muy cerrada: vértice tardío y corto. Suelta el freno al llegar al piano y deja girar el coche sin cruzarlo.",
+      "exit": "La salida es la recta principal: abre el gas progresivamente y endereza antes de pisar a fondo.",
+      "push": "La tentación es frenar tarde; mejor un poco antes y salir con el coche recto, porque la recta principal es larga.",
+      "mistakes": "Llegar pasado y bloquear la rueda de dentro. También acelerar con el volante girado y perder la salida hacia la recta.",
+      "kerbs": "El [[piano|piano]] interior se pisa entero. El exterior de la salida se puede usar si el coche va plano, pero con cuidado."
+    }
+  ],
+  "racingLine": {
+    "stepM": 10,
+    "offsets": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.043,
+      -0.368,
+      -0.722,
+      -0.757,
+      -0.432,
+      -0.078,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.05,
+      0.419,
+      0.815,
+      0.75,
+      -0.177,
+      -0.59,
+      -0.38,
+      -0.098,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.153,
+      -0.534,
+      -0.793,
+      -0.672,
+      -0.279,
+      0.222,
+      0.668,
+      0.895,
+      0.728,
+      0.3,
+      0.007,
+      0.0,
+      0.0,
+      -0.0,
+      -0.166,
+      -0.455,
+      -0.6,
+      -0.434,
+      -0.145,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.047,
+      0.376,
+      0.727,
+      0.67,
+      -0.187,
+      -0.881,
+      -0.411,
+      0.493,
+      0.526,
+      0.193,
+      -0.254,
+      -0.643,
+      -0.798,
+      0.108,
+      0.897,
+      0.094,
+      -0.598,
+      -0.099,
+      0.639,
+      0.771,
+      0.534,
+      0.146,
+      -0.289,
+      -0.667,
+      -0.882,
+      -0.792,
+      -0.383,
+      -0.034,
+      0.012,
+      0.226,
+      0.506,
+      0.588,
+      0.374,
+      0.094,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.001,
+      -0.225,
+      -0.61,
+      -0.799,
+      -0.371,
+      0.399,
+      0.889,
+      0.754,
+      0.327,
+      -0.173,
+      -0.536,
+      -0.576,
+      -0.381,
+      -0.062,
+      0.297,
+      0.608,
+      0.785,
+      0.7,
+      0.262,
+      -0.307,
+      -0.769,
+      -0.886,
+      -0.606,
+      -0.124,
+      0.346,
+      0.595,
+      0.483,
+      0.197,
+      0.004,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.001,
+      -0.229,
+      -0.614,
+      -0.799,
+      -0.53,
+      0.026,
+      0.592,
+      0.894,
+      0.721,
+      0.291,
+      0.006,
+      0.0,
+      0.0,
+      0.0,
+      -0.038,
+      -0.288,
+      -0.549,
+      -0.562,
+      -0.312,
+      -0.051,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "zones": [
+    {
+      "type": "throttle",
+      "sFrom": 0.0,
+      "sTo": 297.6,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 467.7,
+      "sTo": 695.6,
+      "intensity": "strong"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 889.6,
+      "sTo": 950.0,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 950.0,
+      "sTo": 990.0,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1043.6,
+      "sTo": 1089.6,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1089.6,
+      "sTo": 1109.5,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1129.5,
+      "sTo": 1179.5,
+      "intensity": "mild"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1277.5,
+      "sTo": 1329.6,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1329.6,
+      "sTo": 1369.6,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1455.5,
+      "sTo": 1490.4,
+      "intensity": "mild"
+    },
+    {
+      "type": "relief",
+      "sFrom": 1490.4,
+      "sTo": 1530.4,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1601.5,
+      "sTo": 1735.0,
+      "intensity": "medium"
+    },
+    {
+      "type": "throttle",
+      "sFrom": 1895.4,
+      "sTo": 2087.5,
+      "intensity": "medium"
+    }
+  ]
+}

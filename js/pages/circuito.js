@@ -10,21 +10,23 @@ import { renderTrackMap } from '../track-map.js';
 import { etiquetaCurva, sufijoCurvas } from '../corner-label.js';
 import { lapTimeFromParts, formatLapTime, formatDelta, splitLapTimeFields } from '../laptime.js';
 import { richText } from '../glossary.js';
-import { addLap, bestLap, lapsFor } from '../storage.js';
+import { addLap, bestLap, lapsFor, getClaseCircuito, setClaseCircuito } from '../storage.js';
 import { compareLap } from '../compare.js';
 import { decodificarTitulo } from '../effects.js';
 import * as ui from '../ui.js';
 
-// El h1 de esta ficha lo pinta main() con el nombre real del circuito: se
-// marca para que initEffects() no anime el texto provisional («Circuito»).
-// decodificarTitulo() se llama después de escribir el nombre, en pintar().
+// Esta página comparte módulo con js/tests.js, que importa datosDeCurva(): el
+// arranque de la ficha se ejecuta solo cuando el h1 de la página existe.
 const tituloPagina = document.getElementById('circuito-titulo');
-if (tituloPagina instanceof HTMLElement) {
+const esPaginaCircuito = tituloPagina instanceof HTMLElement;
+if (esPaginaCircuito) {
+  // El h1 lo pinta main() con el nombre real del circuito: se marca para que
+  // initEffects() no anime el texto provisional («Circuito»).
+  // decodificarTitulo() se llama después de escribir el nombre, en pintar().
   tituloPagina.setAttribute('data-titulo-dinamico', '');
+  ui.init();
+  ui.initMorphCabecera(tituloPagina, 'circuitos.html');
 }
-
-ui.init();
-ui.initMorphCabecera(document.getElementById('circuito-titulo'), 'circuitos.html');
 
 const NIVEL_LICENCIAS = ['P', 'A', 'B', 'C', 'D', 'R'];
 const NIVEL_DIVISIONES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
@@ -62,6 +64,10 @@ let glossary = null; // puede no existir aún (los enlaces degradan a texto)
 let cocheActual = '';
 let mapApi = null;
 let mejorCargado = null; // ms escritos en los campos al precargar tu mejor vuelta
+let curvaActual = null; // curva cuyo detalle se está viendo (para repintar la clase)
+let claseActual = ''; // clase de coche elegida en la guía por clase
+let claseRecordada = null; // clase guardada en localStorage (null = aún sin leer)
+let sinMapa = false; // renderTrackMap no pudo dibujar: el detalle usa la lista
 
 function mensajeError(err) {
   if (err instanceof DataError) return `Los datos no son válidos: ${err.message}`;
@@ -134,9 +140,219 @@ function partirTiempo(ms) {
   };
 }
 
+// ---------- guía por clase de coche (CONTRATO §1) ----------
+// Las clases llegan ya validadas de js/data.js. La elegida cambia la marcha,
+// la velocidad, la frenada, su referencia y la línea de la curva, y se
+// recuerda en localStorage (clave claseCircuito de irapp:v1).
+
+function clasesDelCircuito() {
+  return circuit && Array.isArray(circuit.classes) ? circuit.classes : [];
+}
+
+function datosClase(id) {
+  return clasesDelCircuito().find((clase) => clase && clase.id === id) || null;
+}
+
+// Clase activa: la elegida en esta visita, la recordada si existe en este
+// circuito o, si no, la primera (la de referencia).
+function claseElegida() {
+  const clases = clasesDelCircuito();
+  if (clases.length === 0) {
+    claseActual = '';
+    return '';
+  }
+  if (claseActual && clases.some((clase) => clase.id === claseActual)) return claseActual;
+  // localStorage se lee una sola vez por página: el detalle se repinta en
+  // cada curva y no conviene recorrer las vueltas guardadas cada vez.
+  if (claseRecordada === null) claseRecordada = getClaseCircuito();
+  claseActual = clases.some((clase) => clase.id === claseRecordada) ? claseRecordada : clases[0].id;
+  return claseActual;
+}
+
+// Texto visible de una clase: su label si existe y, si no, el id.
+function textoClase(clase) {
+  if (clase && typeof clase.label === 'string' && clase.label.length > 0) return clase.label;
+  if (clase && typeof clase.id === 'string') return clase.id;
+  return '';
+}
+
+// Valores de la curva con la clase elegida y el origen de cada campo ('clase'
+// cuando lo trae byClass[id] y 'base' cuando es el valor de la clase de
+// referencia). Es una función pura (no toca el DOM ni el circuito global) para
+// poder probarla en js/tests.js.
+// - classes es circuit.classes; la primera entrada es la clase de referencia.
+// - Nunca se hereda brake.marker de otra clase: si la clase trae frenada sin
+//   marker, origenMarker queda en 'ninguno'.
+// - aviso explica en una frase por qué se ven valores base (solo si la clase
+//   no tiene ningún dato en esta curva y no es la propia referencia).
+export function datosDeCurva(corner, claseId, classes) {
+  const lista = Array.isArray(classes) ? classes.filter((c) => c && typeof c === 'object') : [];
+  const referencia = lista.length > 0 ? lista[0] : null;
+  const tieneClaseId = typeof claseId === 'string' && claseId.length > 0;
+  const clase = tieneClaseId ? lista.find((c) => c.id === claseId) || null : null;
+  const base = {
+    gear: corner && Number.isInteger(corner.gear) ? corner.gear : null,
+    speedKmh: corner && Number.isInteger(corner.speedKmh) ? corner.speedKmh : null,
+    brake: corner && corner.brake && typeof corner.brake === 'object' ? corner.brake : null
+  };
+  const extra = tieneClaseId && corner && corner.byClass && typeof corner.byClass === 'object'
+    && corner.byClass[claseId] && typeof corner.byClass[claseId] === 'object'
+    ? corner.byClass[claseId]
+    : null;
+  const datos = {
+    clase: tieneClaseId ? { id: claseId, label: textoClase(clase) } : null,
+    referencia: referencia ? { id: referencia.id, label: textoClase(referencia) } : null,
+    gear: { valor: base.gear, origen: 'base' },
+    speedKmh: { valor: base.speedKmh, origen: 'base' },
+    brake: {
+      intensity: base.brake && typeof base.brake.intensity === 'string' ? base.brake.intensity : '',
+      marker: base.brake && typeof base.brake.marker === 'string' ? base.brake.marker : '',
+      origen: 'base',
+      origenMarker: 'base'
+    },
+    line: null,
+    estado: 'base',
+    aviso: null
+  };
+  if (extra) {
+    if (Number.isInteger(extra.gear)) {
+      datos.gear = { valor: extra.gear, origen: 'clase' };
+    }
+    if (Number.isInteger(extra.speedKmh)) {
+      datos.speedKmh = { valor: extra.speedKmh, origen: 'clase' };
+    }
+    if (extra.brake && typeof extra.brake === 'object') {
+      const intensidad = typeof extra.brake.intensity === 'string' && extra.brake.intensity.length > 0
+        ? extra.brake.intensity
+        : '';
+      if (intensidad) datos.brake.intensity = intensidad;
+      datos.brake.origen = intensidad ? 'clase' : 'base';
+      // Solo se acepta el marker de la clase: nada de mezclar la frenada de
+      // una clase con la referencia de frenada de otra.
+      const marker = typeof extra.brake.marker === 'string' ? extra.brake.marker : '';
+      datos.brake.marker = marker;
+      datos.brake.origenMarker = marker.length > 0 ? 'clase' : 'ninguno';
+    }
+    if (typeof extra.line === 'string' && extra.line.length > 0) {
+      datos.line = { texto: extra.line, origen: 'clase' };
+    }
+    const mezcla = datos.gear.origen === 'base' || datos.speedKmh.origen === 'base'
+      || datos.brake.origen === 'base' || datos.brake.origenMarker !== 'clase';
+    datos.estado = mezcla ? 'parcial' : 'clase';
+  }
+  if (!extra && tieneClaseId && datos.referencia && claseId !== datos.referencia.id) {
+    datos.aviso = `Sin datos de ${datos.clase.label} en esta curva: se muestran los de `
+      + `${datos.referencia.label}, la clase de referencia.`;
+  }
+  return datos;
+}
+
+// Nota bajo los consejos generales (ux-17, Medio 4): los textos están escritos
+// para la clase de referencia, así que con otra clase elegida hay que decirlo.
+function notaTipsClase() {
+  const tips = document.getElementById('tips-generales');
+  if (!tips) return;
+  const clases = clasesDelCircuito();
+  const referencia = clases.length > 0 ? clases[0] : null;
+  const elegida = datosClase(claseElegida());
+  const anterior = document.getElementById('tips-clase');
+  if (!referencia || !elegida || elegida.id === referencia.id) {
+    if (anterior) anterior.remove();
+    return;
+  }
+  let nota = anterior;
+  if (!nota) {
+    nota = h('p', { id: 'tips-clase', class: 'class-note' });
+    tips.after(nota);
+  }
+  nota.textContent = `Los consejos generales están escritos para ${textoClase(referencia)}.`;
+}
+
+// Fieldset «Clase» con un radio por clase. Solo aparece con 2 clases o más:
+// con una sola, la guía es la de referencia y no hay nada que elegir.
+// Debajo de los chips van la línea de alcance (enlazada con aria-describedby)
+// y el coche de referencia de la clase elegida.
+function crearSelectorClase() {
+  const clases = clasesDelCircuito();
+  if (clases.length < 2) return null;
+  const elegida = claseElegida();
+  const opciones = [];
+  for (const clase of clases) {
+    const id = `clase-${clase.id}`;
+    const radio = h('input', {
+      type: 'radio',
+      name: 'clase',
+      id,
+      value: clase.id,
+      checked: clase.id === elegida
+    });
+    radio.addEventListener('change', () => alCambiarClase(clase.id));
+    // El radio y su etiqueta van hermanos: el CSS pinta el chip en el label
+    // con «input:checked + label» y el input queda oculto a la vista pero
+    // enfocable (patrón de radios nativo bien etiquetado).
+    opciones.push(radio, h('label', { for: id }, clase.label));
+  }
+  const ayudaId = 'clase-ayuda';
+  const fieldset = h('fieldset', { class: 'class-picker', 'aria-describedby': ayudaId },
+    h('legend', {}, 'Clase'), opciones,
+    h('p', { id: ayudaId, class: 'class-note' },
+      'Solo cambia el detalle de la curva; el mapa y los tiempos de referencia no.'));
+  const claseDatos = datosClase(elegida);
+  if (claseDatos && typeof claseDatos.car === 'string' && claseDatos.car.length > 0) {
+    fieldset.append(h('p', { class: 'class-note' }, `Coche de referencia: ${claseDatos.car}`));
+  }
+  return fieldset;
+}
+
+// Al cambiar de clase se repinta el detalle de la curva que se está viendo
+// con los valores de la clase nueva. El mapa no cambia de colores. El cambio
+// se anuncia en #estado (oculto a la vista: el detalle ya lo cuenta) y en la
+// región aria-live de la curva con los valores nuevos, y se recuerda en
+// localStorage.
+function alCambiarClase(id) {
+  const clase = datosClase(id);
+  if (!clase) return;
+  claseActual = id;
+  claseRecordada = id;
+  const guardado = setClaseCircuito(id);
+  let texto;
+  if (curvaActual) {
+    renderDetalle(curvaActual);
+    anuncioCurva(curvaActual);
+    if (sinMapa) {
+      const detalle = document.getElementById('curva-detalle');
+      if (detalle) detalle.append(listaRespaldo());
+    }
+    // El repintado recrea los radios: el foco vuelve al que se acaba de
+    // elegir para no perder el sitio con el teclado.
+    const radio = document.getElementById(`clase-${id}`);
+    if (radio instanceof HTMLInputElement) radio.focus({ preventScroll: true });
+    const datos = datosDeCurva(curvaActual, id, clasesDelCircuito());
+    if (datos.estado === 'base' && datos.aviso) {
+      texto = `Clase ${clase.label} seleccionada. ${datos.aviso}`;
+    } else if (datos.estado === 'parcial') {
+      texto = `Clase ${clase.label} seleccionada. El detalle marca de dónde viene cada dato.`;
+    } else {
+      texto = `Clase ${clase.label} seleccionada. El detalle de la curva muestra sus datos.`;
+    }
+  } else {
+    texto = `Clase ${clase.label} seleccionada. Elige una curva para ver su detalle con esta clase.`;
+  }
+  notaTipsClase();
+  if (guardado.ok) {
+    ui.showStatus(texto, '', { oculto: true });
+  } else {
+    ui.showStatus(`${texto} No se ha podido recordar la elección.`, 'error', { oculto: true });
+  }
+}
+
 function renderDetalle(corner) {
   const detalle = document.getElementById('curva-detalle');
+  if (!detalle) return;
   clear(detalle);
+  curvaActual = corner || null;
+  const selector = crearSelectorClase();
+  if (selector) detalle.append(selector);
   if (!corner) {
     detalle.append(h('h3', { class: 'section-title' }, 'Detalle de curva'));
     detalle.append(
@@ -145,21 +361,54 @@ function renderDetalle(corner) {
     return;
   }
   detalle.append(h('h3', { class: 'section-title' }, etiquetaCurva(corner)));
+  // La clase elegida manda sobre los valores base de la curva.
+  const claseId = claseElegida();
+  const datos = datosDeCurva(corner, claseId, clasesDelCircuito());
+  // Si la clase no tiene ningún dato de esta curva, el piloto ve los base de
+  // la clase de referencia y tiene que saberlo antes de leer el dl.
+  if (datos.aviso) detalle.append(h('p', { class: 'class-note' }, datos.aviso));
+  // La línea de la clase va justo debajo del título (ux-17, Medio 2): es el
+  // dato que más cambia al elegir clase y no debe quedar al final del dl.
+  if (datos.line) {
+    detalle.append(h('p', { class: 'class-line' },
+      'Trazada con ',
+      h('strong', {}, datos.clase ? datos.clase.label : ''),
+      ': ',
+      richText(datos.line.texto, glossary)));
+  }
+  // Con datos parciales, cada campo que viene de la referencia se marca con
+  // «(<clase ref>)». Con datos base no se marca nada: lo explica el aviso.
+  const marcarBase = datos.estado === 'parcial';
+  const refLabel = datos.referencia ? datos.referencia.label : '';
+  const conOrigen = (nodo, origen) => (marcarBase && origen === 'base' && refLabel
+    ? h('span', {}, nodo, ` (${refLabel})`)
+    : nodo);
   // La frenada y su referencia visual son dos datos distintos: cada uno va
   // en su par dt/dd (diseno-1 §5.5), y la referencia solo aparece si existe.
-  const intensidad = corner.brake ? corner.brake.intensity : '';
+  const intensidad = datos.brake.intensity;
+  const marcha = datos.gear.valor === null
+    ? '—'
+    : conOrigen(h('span', { class: 'gear-badge' }, String(datos.gear.valor)), datos.gear.origen);
+  const velocidad = datos.speedKmh.valor === null
+    ? '—'
+    : conOrigen(`${datos.speedKmh.valor} km/h`, datos.speedKmh.origen);
+  const frenada = conOrigen(INTENSIDAD[intensidad] || 'Frenada', datos.brake.origen);
   const pares = [
-    par('Marcha', h('span', { class: 'gear-badge' }, String(corner.gear))),
-    par('Velocidad de referencia', `${corner.speedKmh} km/h`),
-    par('Frenada', INTENSIDAD[intensidad] || 'Frenada')
+    par('Marcha', marcha),
+    par('Velocidad de referencia', velocidad),
+    par('Frenada', frenada)
   ];
-  if (corner.brake && corner.brake.marker) {
+  if (datos.brake.marker) {
     // La referencia de frenada puede traer marcas de glosario (M-2), como
     // el resto de los consejos: se pinta igual, con enlaces al glosario.
     // Con «lift» o sin frenada el texto aclara que no se frena: el término
     // «Referencia de frenada» solo vale con heavy, medium o light (ux-12).
     const tituloRef = CON_FRENADA.has(intensidad) ? 'Referencia de frenada' : 'Referencia';
-    pares.push(par(tituloRef, richText(corner.brake.marker, glossary)));
+    pares.push(par(tituloRef, conOrigen(richText(datos.brake.marker, glossary), datos.brake.origenMarker)));
+  } else if (marcarBase && datos.brake.origenMarker === 'ninguno' && datos.clase) {
+    // La clase trae frenada pero no su referencia: no se hereda la de otra.
+    const tituloRef = CON_FRENADA.has(intensidad) ? 'Referencia de frenada' : 'Referencia';
+    pares.push(par(tituloRef, `Sin referencia para ${datos.clase.label}`));
   }
   pares.push(
     par('Vértice', richText(corner.apex, glossary)),
@@ -176,11 +425,27 @@ function anuncioCurva(corner) {
   const anuncio = document.getElementById('curva-anuncio');
   if (!anuncio) return;
   // Misma guarda que renderDetalle(): sin brake la curva no rompe el anuncio
-  // y la frenada se dice como «Frenada» (ux-13, N-3).
-  const clave = corner.brake ? corner.brake.intensity : '';
+  // y la frenada se dice como «Frenada» (ux-13, N-3). Con una clase elegida,
+  // se anuncian los valores de esa clase y de dónde salen.
+  const datos = datosDeCurva(corner, claseElegida(), clasesDelCircuito());
+  const clave = datos.brake.intensity;
   const intensidad = INTENSIDAD[clave] || 'Frenada';
-  const texto = `${etiquetaCurva(corner)}. Marcha ${corner.gear}, `
-    + `${corner.speedKmh} km/h, ${intensidad.toLowerCase()}.`;
+  const marcha = datos.gear.valor === null ? '—' : String(datos.gear.valor);
+  const velocidad = datos.speedKmh.valor === null ? '—' : String(datos.speedKmh.valor);
+  let texto = `${etiquetaCurva(corner)}. Marcha ${marcha}, `
+    + `${velocidad} km/h, ${intensidad.toLowerCase()}.`;
+  if (datos.estado === 'base' && datos.aviso) {
+    texto += ` ${datos.aviso}`;
+  } else if (datos.estado === 'parcial') {
+    const camposBase = datos.gear.origen === 'base' || datos.speedKmh.origen === 'base'
+      || datos.brake.origen === 'base';
+    if (camposBase && datos.referencia) {
+      texto += ` Los campos que no trae la clase se toman de ${datos.referencia.label}.`;
+    }
+    if (datos.brake.origenMarker === 'ninguno' && datos.clase) {
+      texto += ` Sin referencia de frenada para ${datos.clase.label}.`;
+    }
+  }
   if (anuncio.textContent !== texto) anuncio.textContent = texto;
 }
 
@@ -232,6 +497,9 @@ function renderListaRespaldo() {
   const detalle = document.getElementById('curva-detalle');
   if (!detalle) return;
   clear(detalle);
+  curvaActual = null;
+  const selector = crearSelectorClase();
+  if (selector) detalle.append(selector);
   detalle.append(h('h3', { class: 'section-title' }, 'Detalle de curva'));
   detalle.append(h('p', { class: 'state-empty' },
     'El mapa no se ha podido dibujar. Elige una curva de la lista para ver su detalle.'));
@@ -659,6 +927,7 @@ function pintar() {
       anuncio.textContent = 'El mapa no se ha podido dibujar. Las curvas están en la lista del detalle.';
     }
   }
+  sinMapa = respaldo;
   // M5/A-2: al elegir una curva desde el propio mapa en pantallas estrechas,
   // el detalle queda debajo y se acerca a la vista sin sacar el mapa de la
   // pantalla si cabe. El corte es el mismo que el del CSS de las dos columnas
@@ -680,6 +949,9 @@ function pintar() {
   for (const tip of circuit.generalTips) {
     tips.append(h('li', {}, richText(tip, glossary)));
   }
+  // Los consejos están escritos para la clase de referencia: si se elige otra,
+  // se avisa bajo la lista (ux-17, Medio 4).
+  notaTipsClase();
 
   // Flujo: la curva 1 viene preseleccionada al cargar (en móvil, sin este
   // paso, el detalle nace vacío fuera de la vista). La preselección no acerca
@@ -775,4 +1047,6 @@ async function main() {
   pintar();
 }
 
-main();
+// Arranque solo en circuito.html: js/tests.js importa datosDeCurva() de este
+// módulo y no debe ejecutar fetches ni tocar el DOM de las pruebas.
+if (esPaginaCircuito) main();

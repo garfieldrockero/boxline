@@ -145,6 +145,27 @@ function reqMarkedText(value, label, max, file, idsGlosario) {
 const DIRECTIONS = ['cw', 'ccw'];
 const CORNER_TYPES = ['hairpin', 'slow', 'medium', 'fast', 'chicane', 'kink'];
 const INTENSITIES = ['heavy', 'medium', 'light', 'lift', 'none'];
+
+// Guía por clase de coche (CONTRATO §1, «Guía por clase de coche»): lista
+// cerrada de ids. La comparten js/data.js y js/storage.js (clave
+// claseCircuito de irapp:v1), para no duplicarla.
+export const CLASS_IDS = [
+  'gt3', 'gt4', 'tcr', 'porsche-cup', 'mx5', 'gr86', 'f4', 'formula-vee',
+  'ff1600', 'usf2000-pro', 'f3-fr', 'super-formula', 'indycar', 'f1', 'lmp2',
+  'lmp3-radical', 'gtp', 'supercars', 'cup-nextgen', 'xfinity', 'trucks',
+  'arca', 'late-model', 'modified', 'street-stock', 'legends', 'sprint-car',
+  'dirt-late-model', 'dirt-modified', 'rallycross', 'offroad'
+];
+const MAX_CLASSES = 5;
+const MAX_CLASS_LABEL = 24;
+const MAX_CLASS_SERIES = 4;
+const MAX_CLASS_SERIES_TEXT = 60;
+const MAX_CLASS_CAR_TEXT = 60;
+const MAX_CLASS_MARKER = 160;
+const MAX_CLASS_LINE = 200;
+const CLASS_KEYS = ['id', 'label', 'series', 'car'];
+const BYCLASS_KEYS = ['gear', 'speedKmh', 'brake', 'line'];
+const BYCLASS_BRAKE_KEYS = ['intensity', 'marker'];
 const SIDES = ['left', 'right'];
 const ZONE_TYPES = ['throttle', 'relief'];
 const ZONE_INTENSITIES = ['strong', 'medium', 'mild'];
@@ -373,6 +394,131 @@ function validarCurva(corner, label, lengthM, apexAnterior, ids, idsGlosario) {
   return corner.sApex;
 }
 
+// ---------- guía por clase de coche (CONTRATO §1) ----------
+// Es un bloque opcional: si "classes" o algún "byClass" no cuadra, se
+// descarta el bloque entero (classes y todos los byClass) y el circuito
+// sigue siendo válido con sus valores base. Nunca se lanza por esto.
+
+// Quita el bloque de clases de un circuito ya validado.
+function descartarClases(circuito) {
+  delete circuito.classes;
+  if (!Array.isArray(circuito.corners)) return;
+  for (const corner of circuito.corners) {
+    if (isObj(corner)) delete corner.byClass;
+  }
+}
+
+// Claves exactas de un objeto de clase: solo se admiten las del contrato.
+function comprobarClavesExactas(obj, permitidas, label) {
+  for (const clave of Object.keys(obj)) {
+    if (!permitidas.includes(clave)) {
+      fail(`${label} no admite la clave "${clave}".`, CIRCUITS_FILE);
+    }
+  }
+}
+
+// La guía por clase no admite ningún "<" en sus textos (ni suelto): son
+// descripciones cortas y no hay motivo para comparar magnitudes.
+function comprobarSinMenorQue(value, label) {
+  if (value.includes('<')) fail(`${label} no puede llevar "<".`, CIRCUITS_FILE);
+}
+
+// byClass de una curva: { "<classId>": {gear?, speedKmh?, brake?, line?} }.
+// Solo se aceptan ids declarados en "classes"; el resto descarta el bloque.
+function validarByClass(byClass, idsClases, label, idsGlosario) {
+  if (!isObj(byClass)) fail(`${label} debe ser un objeto de clases.`, CIRCUITS_FILE);
+  for (const claseId of Object.keys(byClass)) {
+    const etiqueta = `${label}.${claseId}`;
+    if (!idsClases.has(claseId)) {
+      fail(`${etiqueta}: la clase "${claseId}" no está declarada en "classes".`, CIRCUITS_FILE);
+    }
+    const valores = byClass[claseId];
+    if (!isObj(valores)) fail(`${etiqueta} debe ser un objeto.`, CIRCUITS_FILE);
+    comprobarClavesExactas(valores, BYCLASS_KEYS, etiqueta);
+    if (valores.gear !== undefined) reqInt(valores.gear, 1, 7, `${etiqueta}.gear`, CIRCUITS_FILE);
+    if (valores.speedKmh !== undefined) {
+      reqInt(valores.speedKmh, 20, 400, `${etiqueta}.speedKmh`, CIRCUITS_FILE);
+    }
+    if (valores.brake !== undefined) {
+      const frenada = valores.brake;
+      if (!isObj(frenada)) fail(`${etiqueta}.brake debe ser un objeto.`, CIRCUITS_FILE);
+      comprobarClavesExactas(frenada, BYCLASS_BRAKE_KEYS, `${etiqueta}.brake`);
+      if (!INTENSITIES.includes(frenada.intensity)) {
+        fail(`${etiqueta}.brake.intensity no es válido.`, CIRCUITS_FILE);
+      }
+      if (frenada.marker !== undefined) {
+        if (typeof frenada.marker !== 'string') {
+          fail(`${etiqueta}.brake.marker debe ser un texto.`, CIRCUITS_FILE);
+        }
+        if (frenada.marker.length > 0) {
+          comprobarSinMenorQue(frenada.marker, `${etiqueta}.brake.marker`);
+          reqMarkedText(frenada.marker, `${etiqueta}.brake.marker`, MAX_CLASS_MARKER, CIRCUITS_FILE, idsGlosario);
+        }
+      }
+    }
+    if (valores.line !== undefined) {
+      if (typeof valores.line !== 'string') {
+        fail(`${etiqueta}.line debe ser un texto.`, CIRCUITS_FILE);
+      }
+      if (valores.line.length > 0) {
+        comprobarSinMenorQue(valores.line, `${etiqueta}.line`);
+        reqMarkedText(valores.line, `${etiqueta}.line`, MAX_CLASS_LINE, CIRCUITS_FILE, idsGlosario);
+      }
+    }
+  }
+}
+
+// Valida "classes" y los "byClass" de todas las curvas. Si algo falla, se
+// descarta el bloque entero y se sigue: el circuito se queda con sus datos
+// base, como si la guía por clase no existiera.
+function validarClasesYByClass(circuito, idsGlosario) {
+  if (circuito.classes === undefined || circuito.classes === null) {
+    descartarClases(circuito);
+    return;
+  }
+  try {
+    const clases = circuito.classes;
+    if (!Array.isArray(clases) || clases.length < 1 || clases.length > MAX_CLASSES) {
+      fail(`"classes" debe tener entre 1 y ${MAX_CLASSES} entradas.`, CIRCUITS_FILE);
+    }
+    const idsClases = new Set();
+    for (let i = 0; i < clases.length; i++) {
+      const clase = clases[i];
+      const label = `classes[${i}]`;
+      if (!isObj(clase)) fail(`${label} debe ser un objeto.`, CIRCUITS_FILE);
+      comprobarClavesExactas(clase, CLASS_KEYS, label);
+      if (typeof clase.id !== 'string' || !CLASS_IDS.includes(clase.id)) {
+        fail(`${label}.id no está en la lista cerrada de clases.`, CIRCUITS_FILE);
+      }
+      if (idsClases.has(clase.id)) {
+        fail(`La clase "${clase.id}" está repetida en "classes".`, CIRCUITS_FILE);
+      }
+      idsClases.add(clase.id);
+      reqString(clase.label, `${label}.label`, MAX_CLASS_LABEL, CIRCUITS_FILE);
+      comprobarSinMenorQue(clase.label, `${label}.label`);
+      if (!Array.isArray(clase.series)) fail(`${label}.series debe ser una lista.`, CIRCUITS_FILE);
+      if (clase.series.length > MAX_CLASS_SERIES) {
+        fail(`${label}.series no puede pasar de ${MAX_CLASS_SERIES} textos.`, CIRCUITS_FILE);
+      }
+      clase.series.forEach((serie, j) => {
+        reqString(serie, `${label}.series[${j}]`, MAX_CLASS_SERIES_TEXT, CIRCUITS_FILE);
+        comprobarSinMenorQue(serie, `${label}.series[${j}]`);
+      });
+      reqString(clase.car, `${label}.car`, MAX_CLASS_CAR_TEXT, CIRCUITS_FILE);
+      comprobarSinMenorQue(clase.car, `${label}.car`);
+    }
+    for (let i = 0; i < circuito.corners.length; i++) {
+      const corner = circuito.corners[i];
+      if (corner.byClass === undefined) continue;
+      validarByClass(corner.byClass, idsClases, `corners[${i}].byClass`, idsGlosario);
+    }
+  } catch (err) {
+    // Solo se descarta por un fallo de esquema: si es otro error, se propaga.
+    if (!(err instanceof DataError)) throw err;
+    descartarClases(circuito);
+  }
+}
+
 function validarRacingLine(rl, lengthM, label) {
   if (!isObj(rl)) fail(`${label}.racingLine debe ser un objeto.`, CIRCUITS_FILE);
   reqNumber(rl.stepM, 5, 25, `${label}.racingLine.stepM`, CIRCUITS_FILE);
@@ -458,6 +604,7 @@ function validarEntradaCircuito(c, label, ids, idsGlosario) {
   c.corners.forEach((corner, j) => {
     apexAnterior = validarCurva(corner, `${label}.corners[${j}]`, c.geometry.lengthM, apexAnterior, cornerIds, idsGlosario);
   });
+  validarClasesYByClass(c, idsGlosario);
   validarRacingLine(c.racingLine, c.geometry.lengthM, label);
   validarZonas(c.zones, c.geometry.lengthM, label);
   return c;
